@@ -1,0 +1,2239 @@
+{
+  "id": "d2-03b-the-slash",
+  "title": "R. v. Kachur",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault with a weapon causing bodily harm (a hockey stick)",
+    "summary": "Wednesday night men's league at the Ironbridge rink, 10:30 p.m. In the second period, Clint Kachur's stick came down on Reuben Dueck's hands in the corner. Reuben's wrist is broken. Clint says he was playing the puck, and that Reuben had boarded him from behind in the first. The referee called two minutes for slashing. A constable came to the rink that night and charged him.",
+    "client": "kachur",
+    "prepDays": 4,
+    "lines": [
+      "d2-03b.intake.amadi.01",
+      "d2-03b.intake.amadi.02",
+      "d2-03b.intake.player.01",
+      "d2-03b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-03b.outcome.lisle.01",
+      "d2-03b.outcome.kachur.01",
+      "d2-03b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-03b.outcome.lisle.02",
+      "d2-03b.outcome.kachur.02",
+      "d2-03b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-03b.outcome.lisle.03",
+      "d2-03b.outcome.kachur.03",
+      "d2-03b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "kachur",
+      "name": "Clint Kachur",
+      "role": "your client, 34, furnace technician, a Wednesday night defenceman"
+    },
+    {
+      "id": "dueck",
+      "name": "Reuben Dueck",
+      "role": "the complainant, 38, insurance adjuster"
+    },
+    {
+      "id": "bilodeau",
+      "name": "Karim Bilodeau",
+      "role": "Mr. Dueck's teammate"
+    },
+    {
+      "id": "chartrand",
+      "name": "Constable Omar Chartrand",
+      "role": "Carrow Police Service, patrol"
+    },
+    {
+      "id": "gareau",
+      "name": "Pascal Gareau",
+      "role": "the referee, 61, retired letter carrier"
+    },
+    {
+      "id": "laliberte",
+      "name": "Dr. Deepa Laliberte",
+      "role": "orthopaedic surgeon, Westbank General"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:boarded",
+      "fact:prior-slash",
+      "fact:got-him-back"
+    ],
+    "themes": [
+      {
+        "id": "payback",
+        "label": "Payback for the first period",
+        "issues": [
+          "consent"
+        ],
+        "lines": [
+          "d2-03b.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "two-hands",
+        "label": "A stick is a weapon",
+        "issues": [
+          "force",
+          "consent"
+        ],
+        "lines": [
+          "d2-03b.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "the-wrist",
+        "label": "A broken wrist",
+        "issues": [
+          "harm",
+          "force"
+        ],
+        "lines": [
+          "d2-03b.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "harm",
+      "name": "The broken wrist",
+      "question": "Did Reuben Dueck suffer bodily harm?",
+      "start": 96
+    },
+    {
+      "id": "force",
+      "name": "Clint's stick",
+      "question": "Did Clint's slash break the wrist?",
+      "start": 82
+    },
+    {
+      "id": "consent",
+      "name": "Outside the game",
+      "question": "Was the slash beyond what hockey players agree to?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-clint",
+        "label": "Meet Clint at the rink before his next game",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has his gear bag and a coffee and a lot of feelings about the first period.",
+        "summary": "Clint says Reuben drove him into the boards from behind in the first period and got a major for it. In the second, the puck was in the corner, Clint reached for it one-handed, and Reuben's glove came down on top of it. He felt the stick hit glove. The constable kept him in the dressing room and asked him questions; nobody mentioned a lawyer.",
+        "reveals": [
+          "fact:boarded",
+          "fact:one-handed",
+          "fact:kept-in-room"
+        ],
+        "lines": [
+          "d2-03b.lead.kachur.01",
+          "d2-03b.lead.kachur.02",
+          "d2-03b.lead.player.01",
+          "d2-03b.lead.kachur.03"
+        ]
+      },
+      {
+        "id": "police-notes",
+        "label": "Read Constable Chartrand's notes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The disclosure is thin. Thin is sometimes a gift.",
+        "summary": "Constable Chartrand arrived at 11:40, \"told accused to remain in dressing room\", then wrote: \"Accused stated: I got him back for the hit.\" No caution and no right to counsel are recorded until the arrest at 12:05.",
+        "reveals": [
+          "fact:no-rights",
+          "fact:got-him-back"
+        ],
+        "lines": [
+          "d2-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "get-game-sheet",
+        "label": "Get the league's game sheet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every beer league game has a sheet. Someone in a parka fills it in.",
+        "summary": "The game sheet: a five-minute boarding major to Dueck at 6:12 of the first period. A two-minute slashing minor to Kachur at 9:48 of the second. No match penalty, no ejection, no note of intent to injure.",
+        "reveals": [
+          "ev:game-sheet",
+          "fact:minor"
+        ],
+        "lines": [
+          "d2-03b.lead.player.03"
+        ]
+      },
+      {
+        "id": "find-stream",
+        "label": "Find the rink's livestream of the game",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The league streams every game on RinkCast so wives and girlfriends can watch from bed. Somebody always does.",
+        "summary": "The stream, from the far end: the puck is a stick's length from both men; Clint sweeps one-handed at it as Reuben's glove reaches down; the stick hits the glove. Reuben falls forward onto his hands. The whistle comes two seconds later.",
+        "reveals": [
+          "ev:stream",
+          "fact:before-whistle",
+          "fact:fell"
+        ],
+        "lines": [
+          "d2-03b.lead.player.04"
+        ]
+      },
+      {
+        "id": "referee",
+        "label": "Talk to the referee, Pascal Gareau",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Thirty years of reffing beer league. He has seen every bad idea a grown man can have on skates.",
+        "summary": "Gareau called it a slashing minor: \"a hack at the hands going for the puck, I call ten a night\". If he'd seen intent to injure, he'd have called a match penalty. He says Reuben had been running people all night.",
+        "reveals": [
+          "fact:ref-minor"
+        ],
+        "lines": [
+          "d2-03b.lead.gareau.01",
+          "d2-03b.lead.player.05",
+          "d2-03b.lead.gareau.02"
+        ]
+      },
+      {
+        "id": "surgeon",
+        "label": "Ask an orthopaedic surgeon to read the X-rays",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Dr. Laliberte at Westbank General reads wrists the way the rest of us read menus. Two days.",
+        "summary": "The X-rays show a distal radius fracture, bent backward: the classic break from falling on an outstretched hand. A stick across the forearm usually snaps the ulna, the other bone, straight across: a \"nightstick fracture\". Reuben's ulna is intact.",
+        "reveals": [
+          "ev:xray-report",
+          "fact:foosh"
+        ],
+        "lines": [
+          "d2-03b.lead.laliberte.01",
+          "d2-03b.lead.laliberte.02"
+        ]
+      },
+      {
+        "id": "league-records",
+        "label": "Ask the league for both players' discipline records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The league keeps a binder of suspensions. Beer leagues are serious about their binders.",
+        "summary": "Reuben Dueck has two suspensions in three seasons, for boarding and for fighting. Clint has one: a game for slashing, two seasons ago.",
+        "reveals": [
+          "fact:reuben-history",
+          "fact:prior-slash"
+        ],
+        "lines": [
+          "d2-03b.lead.player.06"
+        ]
+      },
+      {
+        "id": "lounge",
+        "label": "Ask around the rink lounge after a game",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Men in wet hair drinking out of plastic cups. They know everything and remember nothing.",
+        "summary": "Nobody in the lounge saw it, or everybody did, depending on which team they play for. No statements.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-03b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-statement",
+      "label": "Exclude Clint's statement in the dressing room",
+      "argument": "Constable Chartrand told Clint to stay in the dressing room and questioned him there without telling him he could call a lawyer. He was detained, and his right to counsel under section 10(b) of the Charter was breached. Ask the judge to exclude \"I got him back for the hit\". Needs the constable's notes.",
+      "requires": [
+        "fact:no-rights"
+      ],
+      "grantedLines": [
+        "d2-03b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d2-03b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to common assault: a conditional discharge",
+    "result": "Plea to common assault; a conditional discharge",
+    "terms": "Clint pleads guilty to common assault, without the weapon or the bodily harm. A conditional discharge, a year's probation, no hockey for a year, and $1,500 toward Reuben's lost work. No criminal record once probation ends.",
+    "pressure": {
+      "ids": [
+        "ev:stream",
+        "ev:xray-report",
+        "fact:no-rights",
+        "ev:game-sheet"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-03b.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-puck",
+      "label": "He was playing the puck",
+      "summary": "The puck was a stick's length away. Clint reached for it one-handed, before any whistle, and Reuben's glove got there at the same moment. That is a hack, a minor penalty, part of the game every man on that ice agreed to.",
+      "themes": [
+        {
+          "id": "puck",
+          "label": "The puck was right there",
+          "issues": [
+            "consent"
+          ],
+          "lines": [
+            "d2-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "minor",
+          "label": "Two minutes for slashing",
+          "issues": [
+            "consent"
+          ],
+          "lines": [
+            "d2-03b.opening.player.02"
+          ]
+        },
+        {
+          "id": "game",
+          "label": "Part of the game",
+          "issues": [
+            "consent"
+          ],
+          "lines": [
+            "d2-03b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-fall",
+      "label": "The fall broke his wrist",
+      "requires": [
+        "ev:xray-report"
+      ],
+      "shift": {
+        "force": -3
+      },
+      "summary": "Reuben fell forward onto his outstretched hands right after. The break is the classic falling break, not the one a stick makes. The Crown can't prove the stick did it.",
+      "themes": [
+        {
+          "id": "fell",
+          "label": "He fell on his hands",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d2-03b.opening.player.04"
+          ]
+        },
+        {
+          "id": "foosh",
+          "label": "The falling break",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d2-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "ulna",
+          "label": "Not the stick break",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d2-03b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before-whistle",
+      "label": "Before the whistle, in the play",
+      "requires": [
+        "ev:stream"
+      ],
+      "shift": {
+        "consent": -2
+      },
+      "summary": "The video shows the slash came during the play, at the puck, two seconds before the whistle. No retaliation, no chop after the play was dead.",
+      "themes": [
+        {
+          "id": "stream",
+          "label": "The video",
+          "issues": [
+            "consent"
+          ],
+          "lines": [
+            "d2-03b.opening.player.07"
+          ]
+        },
+        {
+          "id": "whistle",
+          "label": "Two seconds before the whistle",
+          "issues": [
+            "consent"
+          ],
+          "lines": [
+            "d2-03b.opening.player.08"
+          ]
+        },
+        {
+          "id": "glove",
+          "label": "Stick on glove",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "d2-03b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "dueck",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "due-slash",
+          "topic": "The slash",
+          "lines": [
+            "d2-03b.direct.achterberg.01",
+            "d2-03b.direct.dueck.01"
+          ],
+          "effects": {
+            "force": 6,
+            "consent": 4
+          }
+        },
+        {
+          "id": "due-harm",
+          "topic": "His wrist",
+          "lines": [
+            "d2-03b.direct.achterberg.02",
+            "d2-03b.direct.dueck.02"
+          ],
+          "effects": {
+            "harm": 4
+          }
+        },
+        {
+          "id": "due-bench-meant",
+          "topic": "What the accused intended",
+          "lines": [
+            "d2-03b.bench.achterberg.01",
+            "d2-03b.bench.dueck.01"
+          ],
+          "effects": {
+            "consent": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "due-boarded",
+          "kind": "question",
+          "topic": "The first period",
+          "lines": [
+            "d2-03b.cross.player.01",
+            "d2-03b.cross.dueck.01"
+          ],
+          "effects": {
+            "consent": -3
+          },
+          "requires": [
+            "fact:boarded"
+          ]
+        },
+        {
+          "id": "due-onehand",
+          "kind": "question",
+          "topic": "One hand or two",
+          "lines": [
+            "d2-03b.cross.player.02",
+            "d2-03b.cross.dueck.02"
+          ],
+          "effects": {
+            "consent": -3,
+            "force": -1
+          },
+          "requires": [
+            "ev:stream"
+          ]
+        },
+        {
+          "id": "due-fell",
+          "kind": "press",
+          "topic": "The fall",
+          "lines": [
+            "d2-03b.cross.player.03",
+            "d2-03b.cross.dueck.03"
+          ],
+          "effects": {
+            "force": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:fell"
+          ],
+          "holdLines": [
+            "d2-03b.cross.dueck.04"
+          ]
+        },
+        {
+          "id": "due-history",
+          "kind": "question",
+          "topic": "His own record",
+          "lines": [
+            "d2-03b.cross.player.04",
+            "d2-03b.cross.dueck.05"
+          ],
+          "effects": {
+            "consent": -2
+          },
+          "requires": [
+            "fact:reuben-history"
+          ]
+        },
+        {
+          "id": "due-bench-hockey",
+          "kind": "question",
+          "topic": "What players expect",
+          "lines": [
+            "d2-03b.bench.player.01",
+            "d2-03b.bench.dueck.02"
+          ],
+          "effects": {
+            "consent": -1
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "force": -3,
+          "consent": -2
+        },
+        "lines": [
+          "d2-03b.broken.dueck.01"
+        ]
+      }
+    },
+    {
+      "id": "bilodeau",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "bil-saw",
+          "topic": "What he saw",
+          "lines": [
+            "d2-03b.direct.achterberg.03",
+            "d2-03b.direct.bilodeau.01"
+          ],
+          "effects": {
+            "consent": 5,
+            "force": 4
+          }
+        },
+        {
+          "id": "bil-said",
+          "topic": "What the accused said after",
+          "lines": [
+            "d2-03b.direct.achterberg.04",
+            "d2-03b.direct.bilodeau.02"
+          ],
+          "effects": {
+            "consent": 4
+          }
+        },
+        {
+          "id": "bil-bench-bench",
+          "topic": "What the bench thought",
+          "lines": [
+            "d2-03b.bench.achterberg.02",
+            "d2-03b.bench.bilodeau.01"
+          ],
+          "effects": {
+            "consent": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bil-gone",
+          "kind": "question",
+          "topic": "Where the puck was",
+          "lines": [
+            "d2-03b.cross.player.05",
+            "d2-03b.cross.bilodeau.01"
+          ],
+          "effects": {
+            "consent": -4
+          },
+          "requires": [
+            "ev:stream"
+          ]
+        },
+        {
+          "id": "bil-team",
+          "kind": "question",
+          "topic": "Whose team he plays on",
+          "lines": [
+            "d2-03b.cross.player.06",
+            "d2-03b.cross.bilodeau.02"
+          ],
+          "effects": {
+            "consent": -2
+          }
+        },
+        {
+          "id": "bil-noise",
+          "kind": "press",
+          "topic": "What he could hear",
+          "lines": [
+            "d2-03b.cross.player.07",
+            "d2-03b.cross.bilodeau.03"
+          ],
+          "effects": {
+            "consent": -3
+          },
+          "composure": 40,
+          "holdLines": [
+            "d2-03b.cross.bilodeau.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "consent": -3
+        },
+        "lines": [
+          "d2-03b.broken.bilodeau.01"
+        ]
+      }
+    },
+    {
+      "id": "chartrand",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "cha-arrive",
+          "topic": "His attendance",
+          "lines": [
+            "d2-03b.direct.achterberg.05",
+            "d2-03b.direct.chartrand.01"
+          ],
+          "effects": {
+            "harm": 3
+          }
+        },
+        {
+          "id": "cha-said",
+          "topic": "What the accused told him",
+          "lines": [
+            "d2-03b.direct.achterberg.06",
+            "d2-03b.direct.chartrand.02"
+          ],
+          "effects": {
+            "consent": 7
+          },
+          "requires": [
+            "fact:got-him-back"
+          ],
+          "excludedBy": "exclude-statement"
+        },
+        {
+          "id": "cha-weapon",
+          "topic": "The stick",
+          "lines": [
+            "d2-03b.direct.achterberg.07",
+            "d2-03b.direct.chartrand.03"
+          ],
+          "effects": {
+            "force": 3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cha-stay",
+          "kind": "question",
+          "topic": "Stay put",
+          "lines": [
+            "d2-03b.cross.player.08",
+            "d2-03b.cross.chartrand.01"
+          ],
+          "effects": {
+            "consent": -1
+          },
+          "requires": [
+            "fact:kept-in-room"
+          ]
+        },
+        {
+          "id": "cha-counsel",
+          "kind": "question",
+          "topic": "The right to counsel",
+          "lines": [
+            "d2-03b.cross.player.09",
+            "d2-03b.cross.chartrand.02"
+          ],
+          "effects": {
+            "consent": -2
+          },
+          "requires": [
+            "fact:no-rights"
+          ]
+        },
+        {
+          "id": "cha-video",
+          "kind": "question",
+          "topic": "The video",
+          "lines": [
+            "d2-03b.cross.player.10",
+            "d2-03b.cross.chartrand.03"
+          ],
+          "effects": {
+            "consent": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "consent": -2
+        },
+        "lines": [
+          "d2-03b.broken.chartrand.01"
+        ]
+      }
+    },
+    {
+      "id": "kachur",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "kac-puck",
+          "topic": "The puck",
+          "lines": [
+            "d2-03b.direct.player.01",
+            "d2-03b.direct.kachur.01"
+          ],
+          "effects": {
+            "consent": -4
+          }
+        },
+        {
+          "id": "kac-meant",
+          "topic": "Whether he meant to hurt him",
+          "lines": [
+            "d2-03b.direct.player.02",
+            "d2-03b.direct.kachur.02"
+          ],
+          "effects": {
+            "consent": -4,
+            "force": -1
+          }
+        },
+        {
+          "id": "kac-after",
+          "topic": "After the play",
+          "lines": [
+            "d2-03b.direct.player.03",
+            "d2-03b.direct.kachur.03"
+          ],
+          "effects": {
+            "force": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "kac-back",
+          "kind": "press",
+          "topic": "Getting him back",
+          "lines": [
+            "d2-03b.cross.achterberg.01",
+            "d2-03b.cross.kachur.01"
+          ],
+          "effects": {
+            "consent": 7
+          },
+          "composure": 35,
+          "requires": [
+            "fact:got-him-back"
+          ],
+          "excludedBy": "exclude-statement",
+          "holdLines": [
+            "d2-03b.cross.kachur.02"
+          ]
+        },
+        {
+          "id": "kac-prior",
+          "kind": "question",
+          "topic": "His suspension",
+          "lines": [
+            "d2-03b.cross.achterberg.02",
+            "d2-03b.cross.kachur.03"
+          ],
+          "effects": {
+            "consent": 5
+          },
+          "requires": [
+            "fact:prior-slash"
+          ]
+        },
+        {
+          "id": "kac-angry",
+          "kind": "question",
+          "topic": "His temper after the boarding",
+          "lines": [
+            "d2-03b.cross.achterberg.03",
+            "d2-03b.cross.kachur.04"
+          ],
+          "effects": {
+            "consent": 4
+          },
+          "requires": [
+            "fact:boarded"
+          ]
+        },
+        {
+          "id": "kac-bench-skill",
+          "kind": "question",
+          "topic": "Whether he is any good",
+          "lines": [
+            "d2-03b.bench.achterberg.03",
+            "d2-03b.bench.kachur.01"
+          ],
+          "effects": {
+            "consent": 2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "consent": 6,
+          "force": 3
+        },
+        "lines": [
+          "d2-03b.broken.kachur.01"
+        ]
+      }
+    },
+    {
+      "id": "gareau",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:referee"
+      ],
+      "direct": [
+        {
+          "id": "gar-minor",
+          "topic": "The call",
+          "lines": [
+            "d2-03b.direct.player.04",
+            "d2-03b.direct.gareau.01"
+          ],
+          "effects": {
+            "consent": -4
+          }
+        },
+        {
+          "id": "gar-match",
+          "topic": "Intent to injure",
+          "lines": [
+            "d2-03b.direct.player.05",
+            "d2-03b.direct.gareau.02"
+          ],
+          "effects": {
+            "consent": -4
+          }
+        },
+        {
+          "id": "gar-bench-dueck",
+          "topic": "Mr. Dueck that night",
+          "lines": [
+            "d2-03b.bench.player.02",
+            "d2-03b.bench.gareau.01"
+          ],
+          "effects": {
+            "consent": -4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "gar-saw",
+          "kind": "question",
+          "topic": "Where he stood",
+          "lines": [
+            "d2-03b.cross.achterberg.04",
+            "d2-03b.cross.gareau.01"
+          ],
+          "effects": {
+            "consent": 4
+          }
+        },
+        {
+          "id": "gar-only",
+          "kind": "question",
+          "topic": "Only two minutes",
+          "lines": [
+            "d2-03b.cross.achterberg.05",
+            "d2-03b.cross.gareau.02"
+          ],
+          "effects": {
+            "consent": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "consent": 3
+        },
+        "lines": [
+          "d2-03b.broken.gareau.01"
+        ]
+      }
+    },
+    {
+      "id": "laliberte",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:surgeon"
+      ],
+      "direct": [
+        {
+          "id": "lal-foosh",
+          "topic": "The break",
+          "lines": [
+            "d2-03b.direct.player.06",
+            "d2-03b.direct.laliberte.01"
+          ],
+          "effects": {
+            "force": -5
+          }
+        },
+        {
+          "id": "lal-ulna",
+          "topic": "What a stick does",
+          "lines": [
+            "d2-03b.direct.player.07",
+            "d2-03b.direct.laliberte.02"
+          ],
+          "effects": {
+            "force": -4
+          }
+        },
+        {
+          "id": "lal-glove",
+          "topic": "Through a glove",
+          "lines": [
+            "d2-03b.direct.player.08",
+            "d2-03b.direct.laliberte.03"
+          ],
+          "effects": {
+            "force": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "lal-both",
+          "kind": "question",
+          "topic": "A blow and a fall together",
+          "lines": [
+            "d2-03b.cross.achterberg.06",
+            "d2-03b.cross.laliberte.01"
+          ],
+          "effects": {
+            "force": 5
+          }
+        },
+        {
+          "id": "lal-never",
+          "kind": "question",
+          "topic": "She was not there",
+          "lines": [
+            "d2-03b.cross.achterberg.07",
+            "d2-03b.cross.laliberte.02"
+          ],
+          "effects": {
+            "force": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "force": 4
+        },
+        "lines": [
+          "d2-03b.broken.laliberte.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "game-sheet",
+      "name": "the game sheet",
+      "description": "The league game sheet: boarding major to Dueck at 6:12 of the first; slashing minor to Kachur at 9:48 of the second; no match penalty, no ejection.",
+      "side": "defence",
+      "through": [
+        "gareau",
+        "dueck"
+      ],
+      "effects": {
+        "consent": -4
+      },
+      "requires": [
+        "ev:game-sheet"
+      ],
+      "lines": [
+        "d2-03b.exhibit.player.01",
+        "d2-03b.exhibit.gareau.01",
+        "d2-03b.exhibit.dueck.01"
+      ]
+    },
+    {
+      "id": "stream",
+      "name": "the RinkCast video",
+      "description": "The league's livestream from the far end: the puck a stick's length away; a one-handed sweep that hits Dueck's glove; Dueck falling forward onto his hands; the whistle two seconds later.",
+      "side": "defence",
+      "through": [
+        "dueck",
+        "bilodeau",
+        "kachur",
+        "gareau"
+      ],
+      "effects": {
+        "consent": -4,
+        "force": -1
+      },
+      "requires": [
+        "ev:stream"
+      ],
+      "lines": [
+        "d2-03b.exhibit.player.02",
+        "d2-03b.exhibit.dueck.02",
+        "d2-03b.exhibit.bilodeau.01",
+        "d2-03b.exhibit.kachur.01",
+        "d2-03b.exhibit.gareau.02"
+      ]
+    },
+    {
+      "id": "xray-report",
+      "name": "Dr. Laliberte's report",
+      "description": "Dr. Laliberte's report on the X-rays: a dorsally displaced distal radius fracture, typical of a fall on an outstretched hand; the ulna intact.",
+      "side": "defence",
+      "through": [
+        "laliberte"
+      ],
+      "effects": {
+        "force": -4
+      },
+      "requires": [
+        "ev:xray-report"
+      ],
+      "lines": [
+        "d2-03b.exhibit.player.03",
+        "d2-03b.exhibit.laliberte.01"
+      ]
+    },
+    {
+      "id": "stick",
+      "name": "the accused's stick",
+      "description": "Clint Kachur's hockey stick, seized at the rink: a composite stick, taped, a fresh scuff on the shaft.",
+      "side": "claim",
+      "through": [
+        "chartrand",
+        "kachur"
+      ],
+      "effects": {
+        "force": 3
+      },
+      "lines": [
+        "d2-03b.exhibit.achterberg.01",
+        "d2-03b.exhibit.chartrand.01",
+        "d2-03b.exhibit.kachur.02"
+      ]
+    },
+    {
+      "id": "hospital",
+      "name": "the hospital record",
+      "description": "Westbank General emergency record: Reuben Dueck, 38, fractured right wrist; surgery the next morning, plate and six screws.",
+      "side": "claim",
+      "through": [
+        "dueck",
+        "chartrand"
+      ],
+      "effects": {
+        "harm": 4
+      },
+      "lines": [
+        "d2-03b.exhibit.achterberg.02",
+        "d2-03b.exhibit.dueck.03",
+        "d2-03b.exhibit.chartrand.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-puck",
+      "party": "defence",
+      "label": "He was playing the puck",
+      "issue": "consent",
+      "delta": -4,
+      "needs": [
+        "said:kac-puck"
+      ],
+      "lines": [
+        "d2-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-minor",
+      "party": "defence",
+      "label": "Two minutes, not a match",
+      "issue": "consent",
+      "delta": -4,
+      "needs": [
+        "exhibit:game-sheet"
+      ],
+      "lines": [
+        "d2-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-stream",
+      "party": "defence",
+      "label": "One hand, in the play",
+      "issue": "consent",
+      "delta": -4,
+      "needs": [
+        "exhibit:stream"
+      ],
+      "lines": [
+        "d2-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-foosh",
+      "party": "defence",
+      "label": "The fall broke the wrist",
+      "issue": "force",
+      "delta": -5,
+      "needs": [
+        "exhibit:xray-report"
+      ],
+      "lines": [
+        "d2-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-boarded",
+      "party": "defence",
+      "label": "He started it",
+      "issue": "consent",
+      "delta": -2,
+      "needs": [
+        "said:due-boarded"
+      ],
+      "lines": [
+        "d2-03b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-excluded",
+      "party": "defence",
+      "label": "No confession",
+      "issue": "consent",
+      "delta": -3,
+      "needs": [
+        "said:cha-counsel"
+      ],
+      "lines": [
+        "d2-03b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-ref",
+      "party": "defence",
+      "label": "The referee saw no intent",
+      "issue": "consent",
+      "delta": -4,
+      "needs": [
+        "said:gar-match"
+      ],
+      "lines": [
+        "d2-03b.closing.player.07"
+      ]
+    },
+    {
+      "id": "c-back",
+      "party": "claim",
+      "label": "He got him back",
+      "issue": "consent",
+      "delta": 7,
+      "needs": [
+        "said:cha-said"
+      ],
+      "lines": [
+        "d2-03b.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-heard",
+      "party": "claim",
+      "label": "That's for the first period",
+      "issue": "consent",
+      "delta": 5,
+      "needs": [
+        "said:bil-said"
+      ],
+      "lines": [
+        "d2-03b.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-wrist",
+      "party": "claim",
+      "label": "A plate and six screws",
+      "issue": "harm",
+      "delta": 4,
+      "needs": [
+        "exhibit:hospital"
+      ],
+      "lines": [
+        "d2-03b.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "c-stick",
+      "party": "claim",
+      "label": "A stick on his wrists",
+      "issue": "force",
+      "delta": 5,
+      "needs": [
+        "said:due-slash"
+      ],
+      "lines": [
+        "d2-03b.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "c-prior",
+      "party": "claim",
+      "label": "He has done it before",
+      "issue": "consent",
+      "delta": 3,
+      "needs": [
+        "said:kac-prior"
+      ],
+      "lines": [
+        "d2-03b.closing.achterberg.05"
+      ]
+    },
+    {
+      "id": "c-admitted",
+      "party": "claim",
+      "label": "He wanted to whack him",
+      "issue": "consent",
+      "delta": 7,
+      "needs": [
+        "broken:kachur"
+      ],
+      "lines": [
+        "d2-03b.closing.achterberg.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-03b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Assault with a weapon causing bodily harm. The weapon is a hockey stick and the bodily harm is a wrist. Beer league, ten-thirty on a Wednesday night."
+    },
+    {
+      "id": "d2-03b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Clint Kachur. Thirty-four, fixes furnaces, plays defence badly and happily. He says he went for the puck."
+    },
+    {
+      "id": "d2-03b.intake.player.01",
+      "speaker": "player",
+      "text": "Can you even assault someone in a hockey game?"
+    },
+    {
+      "id": "d2-03b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Players agree to the ordinary rough stuff. Not to everything. The Crown has to prove this was outside the game, beyond a reasonable doubt. Achterberg will have the video slowed down to one frame a minute."
+    },
+    {
+      "id": "d2-03b.lead.kachur.01",
+      "speaker": "kachur",
+      "text": "First period, he puts me into the glass from behind. Numbers right in his face. Ref gives him five. Fine. That's hockey."
+    },
+    {
+      "id": "d2-03b.lead.kachur.02",
+      "speaker": "kachur",
+      "text": "Second period, puck's in the corner, I reach for it one-handed and his glove comes down on it right as I get there. I felt it hit glove. I didn't hear anything break."
+    },
+    {
+      "id": "d2-03b.lead.player.01",
+      "speaker": "player",
+      "text": "What happened when the police came?"
+    },
+    {
+      "id": "d2-03b.lead.kachur.03",
+      "speaker": "kachur",
+      "text": "Big guy in a vest stands in the dressing room door and says stay put. Asks me what happened. Never said anything about a lawyer. I was in my underwear, for what it's worth.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.lead.player.02",
+      "speaker": "player",
+      "text": "Eleven-forty, told the accused to remain in the dressing room. Then, accused stated: I got him back for the hit. No caution, no lawyer, until he arrested him at five past twelve."
+    },
+    {
+      "id": "d2-03b.lead.player.03",
+      "speaker": "player",
+      "text": "Boarding major to Dueck in the first. Two minutes for slashing to Kachur in the second. No match penalty, no ejection. The referee didn't think it was meant to injure."
+    },
+    {
+      "id": "d2-03b.lead.player.04",
+      "speaker": "player",
+      "text": "Puck's right there. One hand on the stick, sweeping at it, and his glove arrives at the same time. Then Dueck goes down face first, hands out. The whistle's two seconds after."
+    },
+    {
+      "id": "d2-03b.lead.gareau.01",
+      "speaker": "gareau",
+      "text": "Hack at the hands going for the puck. I call ten of those a night. Two minutes and sit down."
+    },
+    {
+      "id": "d2-03b.lead.player.05",
+      "speaker": "player",
+      "text": "Did it look like he meant to hurt him?"
+    },
+    {
+      "id": "d2-03b.lead.gareau.02",
+      "speaker": "gareau",
+      "text": "If I thought that, I'd have tossed him. Match penalty, gone. I didn't. Dueck had been running guys all night, mind you. You tend to collect a few hacks that way."
+    },
+    {
+      "id": "d2-03b.lead.laliberte.01",
+      "speaker": "laliberte",
+      "text": "Distal radius, dorsally displaced. Textbook fall on an outstretched hand. We see forty of these every icy week in January."
+    },
+    {
+      "id": "d2-03b.lead.laliberte.02",
+      "speaker": "laliberte",
+      "text": "A stick across the forearm breaks the ulna, usually straight across the shaft. Police used to call it the nightstick fracture, for obvious reasons. His ulna is perfect."
+    },
+    {
+      "id": "d2-03b.lead.player.06",
+      "speaker": "player",
+      "text": "Dueck: two suspensions, boarding and fighting. Clint: one game, for slashing, two seasons ago. Achterberg will have that one."
+    },
+    {
+      "id": "d2-03b.lead.player.07",
+      "speaker": "player",
+      "text": "Half the lounge says Clint's an animal and the other half says Dueck had it coming. Nobody will put a word on paper."
+    },
+    {
+      "id": "d2-03b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "The officer stood in the doorway and told him to stay put. That's a detention. No caution, no lawyer, then questions. The statement is excluded."
+    },
+    {
+      "id": "d2-03b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "A chat in a dressing room is not an interrogation. The statement is admitted. Denied."
+    },
+    {
+      "id": "d2-03b.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Common assault, a conditional discharge, and a year without hockey. That's an offer I'd take, Counsel, before I play the video to Judge Lisle in slow motion."
+    },
+    {
+      "id": "d2-03b.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Dueck boarded the accused in the first period. In the second, the accused got him back. He told the constable so in those words."
+    },
+    {
+      "id": "d2-03b.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Players agree to bumps and checks. Nobody agrees to a stick brought down on their wrist."
+    },
+    {
+      "id": "d2-03b.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Mr. Dueck went to the rink to play a game and went home in a cast."
+    },
+    {
+      "id": "d2-03b.opening.player.01",
+      "speaker": "player",
+      "text": "The puck was in that corner, Your Honour, a stick's length from both men."
+    },
+    {
+      "id": "d2-03b.opening.player.02",
+      "speaker": "player",
+      "text": "The referee called two minutes. Not a match penalty. Not intent to injure. Two minutes."
+    },
+    {
+      "id": "d2-03b.opening.player.03",
+      "speaker": "player",
+      "text": "Men who play hockey at ten-thirty on a Wednesday night agree to be hacked at. That's why they wear gloves."
+    },
+    {
+      "id": "d2-03b.opening.player.04",
+      "speaker": "player",
+      "text": "Mr. Dueck went down face first, hands out, on the ice."
+    },
+    {
+      "id": "d2-03b.opening.player.05",
+      "speaker": "player",
+      "text": "The surgeon will tell you this is the break you get from falling on your hand. Forty a week in January."
+    },
+    {
+      "id": "d2-03b.opening.player.06",
+      "speaker": "player",
+      "text": "A stick breaks the other bone. That bone is perfect."
+    },
+    {
+      "id": "d2-03b.opening.player.07",
+      "speaker": "player",
+      "text": "Watch it at full speed, the way the referee saw it. One hand, at the puck, during the play."
+    },
+    {
+      "id": "d2-03b.opening.player.08",
+      "speaker": "player",
+      "text": "The whistle blew two seconds after the stick touched his glove."
+    },
+    {
+      "id": "d2-03b.opening.player.09",
+      "speaker": "player",
+      "text": "The stick hit his glove, which is what gloves are for."
+    },
+    {
+      "id": "d2-03b.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Mr. Dueck, what happened in the corner?"
+    },
+    {
+      "id": "d2-03b.direct.dueck.01",
+      "speaker": "dueck",
+      "text": "I'm going for the puck, and he brings his stick down on my wrists. Two hands. I heard it crack."
+    },
+    {
+      "id": "d2-03b.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What was the injury?"
+    },
+    {
+      "id": "d2-03b.direct.dueck.02",
+      "speaker": "dueck",
+      "text": "Broken wrist. Plate and six screws. I couldn't drive for seven weeks. I adjust claims for a living. I need my hands."
+    },
+    {
+      "id": "d2-03b.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What was the accused trying to do?"
+    },
+    {
+      "id": "d2-03b.bench.dueck.01",
+      "speaker": "dueck",
+      "text": "Break my wrist. He'd been eyeing me since the first period. You could see it."
+    },
+    {
+      "id": "d2-03b.cross.player.01",
+      "speaker": "player",
+      "text": "You drove Mr. Kachur into the boards from behind in the first period, and got a major for it?"
+    },
+    {
+      "id": "d2-03b.cross.dueck.01",
+      "speaker": "dueck",
+      "text": "It was a hit. The ref saw it different."
+    },
+    {
+      "id": "d2-03b.cross.player.02",
+      "speaker": "player",
+      "text": "On the video, Mr. Kachur has one hand on his stick, doesn't he?"
+    },
+    {
+      "id": "d2-03b.cross.dueck.02",
+      "speaker": "dueck",
+      "text": "It felt like two.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.cross.player.03",
+      "speaker": "player",
+      "text": "And after the stick touched your glove, you fell forward onto your outstretched hands on the ice, didn't you?"
+    },
+    {
+      "id": "d2-03b.cross.dueck.03",
+      "speaker": "dueck",
+      "text": "I fell because he broke my wrist!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-03b.cross.dueck.04",
+      "speaker": "dueck",
+      "text": "I'm not going to agree with that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03b.cross.player.04",
+      "speaker": "player",
+      "text": "You've been suspended twice in three seasons in this league, for boarding and for fighting?"
+    },
+    {
+      "id": "d2-03b.cross.dueck.05",
+      "speaker": "dueck",
+      "text": "It's men's league. Everybody's been suspended for something.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-03b.bench.player.01",
+      "speaker": "player",
+      "text": "Do players in your league expect to be slashed now and then?"
+    },
+    {
+      "id": "d2-03b.bench.dueck.02",
+      "speaker": "dueck",
+      "text": "Now and then on the gloves, sure. Not like that. Not on the wrists."
+    },
+    {
+      "id": "d2-03b.broken.dueck.01",
+      "speaker": "dueck",
+      "text": "I don't know if it was the stick or the ice. I landed on it. It all happened at once. I wanted him to pay for something.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03b.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Mr. Bilodeau, what did you see from the bench?"
+    },
+    {
+      "id": "d2-03b.direct.bilodeau.01",
+      "speaker": "bilodeau",
+      "text": "Kachur chopping down on Reuben's hands. Hard. The puck was gone already, I think."
+    },
+    {
+      "id": "d2-03b.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Did you hear the accused say anything?"
+    },
+    {
+      "id": "d2-03b.direct.bilodeau.02",
+      "speaker": "bilodeau",
+      "text": "On his way to the box he said that's for the first period. I heard it plain."
+    },
+    {
+      "id": "d2-03b.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did the players on your bench say about the slash?"
+    },
+    {
+      "id": "d2-03b.bench.bilodeau.01",
+      "speaker": "bilodeau",
+      "text": "Every one of them said he did it on purpose."
+    },
+    {
+      "id": "d2-03b.cross.player.05",
+      "speaker": "player",
+      "text": "You said the puck was gone already, you think. On the video the puck is a stick's length away when the stick lands."
+    },
+    {
+      "id": "d2-03b.cross.bilodeau.01",
+      "speaker": "bilodeau",
+      "text": "From the bench it looked gone. I'd have to watch it again.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.cross.player.06",
+      "speaker": "player",
+      "text": "You and Mr. Dueck have played on the same line for six years?"
+    },
+    {
+      "id": "d2-03b.cross.bilodeau.02",
+      "speaker": "bilodeau",
+      "text": "Seven. He's my brother-in-law's cousin. That's not why I'm here."
+    },
+    {
+      "id": "d2-03b.cross.player.07",
+      "speaker": "player",
+      "text": "From the far bench, over the boards and the music, you could hear a man say six words on his way to the penalty box?"
+    },
+    {
+      "id": "d2-03b.cross.bilodeau.03",
+      "speaker": "bilodeau",
+      "text": "They don't play music in beer league.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-03b.cross.bilodeau.04",
+      "speaker": "bilodeau",
+      "text": "I heard what I heard."
+    },
+    {
+      "id": "d2-03b.broken.bilodeau.01",
+      "speaker": "bilodeau",
+      "text": "Maybe he said something about the first period. Maybe it was, you started it. Guys say stuff. It's hockey."
+    },
+    {
+      "id": "d2-03b.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "Constable, what did you find at the rink?"
+    },
+    {
+      "id": "d2-03b.direct.chartrand.01",
+      "speaker": "chartrand",
+      "text": "The complainant in the lobby with his arm in a bag of ice from the canteen. I spoke to him, then to the accused in his dressing room."
+    },
+    {
+      "id": "d2-03b.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "What did the accused tell you?"
+    },
+    {
+      "id": "d2-03b.direct.chartrand.02",
+      "speaker": "chartrand",
+      "text": "That he got him back for the hit."
+    },
+    {
+      "id": "d2-03b.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "Did you seize anything?"
+    },
+    {
+      "id": "d2-03b.direct.chartrand.03",
+      "speaker": "chartrand",
+      "text": "The accused's stick. It's in the exhibit locker. It's a hockey stick."
+    },
+    {
+      "id": "d2-03b.cross.player.08",
+      "speaker": "player",
+      "text": "You told Mr. Kachur to stay in the dressing room before you asked him anything?"
+    },
+    {
+      "id": "d2-03b.cross.chartrand.01",
+      "speaker": "chartrand",
+      "text": "I asked him to remain there, yes. For the investigation."
+    },
+    {
+      "id": "d2-03b.cross.player.09",
+      "speaker": "player",
+      "text": "And you didn't tell him he had the right to call a lawyer until you arrested him at five past twelve?"
+    },
+    {
+      "id": "d2-03b.cross.chartrand.02",
+      "speaker": "chartrand",
+      "text": "I was getting his side first. It's a hockey game. I didn't think of it as an interrogation.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.cross.player.10",
+      "speaker": "player",
+      "text": "Did you look at the RinkCast stream before you laid the charge?"
+    },
+    {
+      "id": "d2-03b.cross.chartrand.03",
+      "speaker": "chartrand",
+      "text": "No. I didn't know there was one."
+    },
+    {
+      "id": "d2-03b.broken.chartrand.01",
+      "speaker": "chartrand",
+      "text": "Look, a guy in a cast in the lobby and a guy who says I got him back. I wrote it up. I didn't watch any hockey."
+    },
+    {
+      "id": "d2-03b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Kachur, what were you doing in that corner?"
+    },
+    {
+      "id": "d2-03b.direct.kachur.01",
+      "speaker": "kachur",
+      "text": "Going for the puck. One hand, reaching. His glove came down on it the same second. I hit glove."
+    },
+    {
+      "id": "d2-03b.direct.player.02",
+      "speaker": "player",
+      "text": "Did you mean to hurt Mr. Dueck?"
+    },
+    {
+      "id": "d2-03b.direct.kachur.02",
+      "speaker": "kachur",
+      "text": "No. I fix furnaces. I play hockey on Wednesdays because my doctor told me to move more. I wanted the puck."
+    },
+    {
+      "id": "d2-03b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened after your stick touched his glove?"
+    },
+    {
+      "id": "d2-03b.direct.kachur.03",
+      "speaker": "kachur",
+      "text": "He went down face first. I thought he was selling it for a penalty, honestly. Then he didn't get up."
+    },
+    {
+      "id": "d2-03b.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "You told the constable you got him back for the hit. Those were your words, weren't they?"
+    },
+    {
+      "id": "d2-03b.cross.kachur.01",
+      "speaker": "kachur",
+      "text": "I said a lot of things in my underwear at midnight.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.cross.kachur.02",
+      "speaker": "kachur",
+      "text": "I was angry about the first period. I wasn't trying to hurt him.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03b.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "You were suspended two seasons ago in this same league, for slashing?"
+    },
+    {
+      "id": "d2-03b.cross.kachur.03",
+      "speaker": "kachur",
+      "text": "One game. For a slash on a guy's pants. He laughed about it."
+    },
+    {
+      "id": "d2-03b.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "After Mr. Dueck boarded you, you were angry for the rest of the game?"
+    },
+    {
+      "id": "d2-03b.cross.kachur.04",
+      "speaker": "kachur",
+      "text": "I was annoyed. Getting hit from behind is annoying."
+    },
+    {
+      "id": "d2-03b.bench.achterberg.03",
+      "speaker": "achterberg",
+      "text": "How good a hockey player are you, Mr. Kachur?"
+    },
+    {
+      "id": "d2-03b.bench.kachur.01",
+      "speaker": "kachur",
+      "text": "Bad. Everybody will tell you. I mostly fall down."
+    },
+    {
+      "id": "d2-03b.broken.kachur.01",
+      "speaker": "kachur",
+      "text": "Okay. I wanted to give him a whack. On the gloves. Everybody does it. I didn't want to break anything. I didn't think you could break anything through a glove.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Gareau, what did you call?"
+    },
+    {
+      "id": "d2-03b.direct.gareau.01",
+      "speaker": "gareau",
+      "text": "Slashing. Two minutes. A hack at the hands, going for the puck. I call ten a night."
+    },
+    {
+      "id": "d2-03b.direct.player.05",
+      "speaker": "player",
+      "text": "If you'd thought he meant to injure Mr. Dueck, what would you have called?"
+    },
+    {
+      "id": "d2-03b.direct.gareau.02",
+      "speaker": "gareau",
+      "text": "A match penalty. He'd be gone and the league would have him for five games. I didn't think it, so I didn't call it."
+    },
+    {
+      "id": "d2-03b.bench.player.02",
+      "speaker": "player",
+      "text": "What were players saying about Mr. Dueck that night?"
+    },
+    {
+      "id": "d2-03b.bench.gareau.01",
+      "speaker": "gareau",
+      "text": "That he'd run three guys before he got to Kachur. Somebody was going to hack him."
+    },
+    {
+      "id": "d2-03b.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "You were at centre ice, forty metres from that corner, when it happened?"
+    },
+    {
+      "id": "d2-03b.cross.gareau.01",
+      "speaker": "gareau",
+      "text": "About that. I've got good eyes for a man of sixty-one."
+    },
+    {
+      "id": "d2-03b.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "A referee in a recreational league decides penalties, not crimes?"
+    },
+    {
+      "id": "d2-03b.cross.gareau.02",
+      "speaker": "gareau",
+      "text": "That's right. I decide two minutes. You lot decide the rest."
+    },
+    {
+      "id": "d2-03b.broken.gareau.01",
+      "speaker": "gareau",
+      "text": "I was watching the puck. I'm always watching the puck. I didn't see the stick land, I saw the glove go up."
+    },
+    {
+      "id": "d2-03b.direct.player.06",
+      "speaker": "player",
+      "text": "Dr. Laliberte, what kind of fracture does Mr. Dueck have?"
+    },
+    {
+      "id": "d2-03b.direct.laliberte.01",
+      "speaker": "laliberte",
+      "text": "A distal radius fracture, displaced backward. The textbook fall on an outstretched hand. We see forty of them every icy week."
+    },
+    {
+      "id": "d2-03b.direct.player.07",
+      "speaker": "player",
+      "text": "What does a direct blow from a stick across the forearm usually break?"
+    },
+    {
+      "id": "d2-03b.direct.laliberte.02",
+      "speaker": "laliberte",
+      "text": "The ulna, straight across the shaft. It used to be called the nightstick fracture. His ulna is untouched."
+    },
+    {
+      "id": "d2-03b.direct.player.08",
+      "speaker": "player",
+      "text": "Could a stick through a hockey glove cause this fracture?"
+    },
+    {
+      "id": "d2-03b.direct.laliberte.03",
+      "speaker": "laliberte",
+      "text": "Not this one. Not without the fall. The fall's what the bone tells me about."
+    },
+    {
+      "id": "d2-03b.cross.achterberg.06",
+      "speaker": "achterberg",
+      "text": "A blow to the wrist could make a man fall on that wrist, Doctor. Both together?"
+    },
+    {
+      "id": "d2-03b.cross.laliberte.01",
+      "speaker": "laliberte",
+      "text": "It could start the chain. The bone tells me the fall did the breaking."
+    },
+    {
+      "id": "d2-03b.cross.achterberg.07",
+      "speaker": "achterberg",
+      "text": "You never examined Mr. Dueck yourself. Only his X-rays?"
+    },
+    {
+      "id": "d2-03b.cross.laliberte.02",
+      "speaker": "laliberte",
+      "text": "Only his X-rays. X-rays don't take sides."
+    },
+    {
+      "id": "d2-03b.broken.laliberte.01",
+      "speaker": "laliberte",
+      "text": "I can't exclude that the stick cracked something the fall then finished. I said I can't exclude it."
+    },
+    {
+      "id": "d2-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The official game sheet from the Ironbridge rink that night."
+    },
+    {
+      "id": "d2-03b.exhibit.gareau.01",
+      "speaker": "gareau",
+      "text": "My sheet. Five for boarding, two for slashing. My handwriting's worse than it used to be."
+    },
+    {
+      "id": "d2-03b.exhibit.dueck.01",
+      "speaker": "dueck",
+      "text": "Yeah. That's the sheet.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The league's RinkCast stream, the second period, nine forty-eight."
+    },
+    {
+      "id": "d2-03b.exhibit.dueck.02",
+      "speaker": "dueck",
+      "text": "That's me going down.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-03b.exhibit.bilodeau.01",
+      "speaker": "bilodeau",
+      "text": "That's the play. It's from the other end."
+    },
+    {
+      "id": "d2-03b.exhibit.kachur.01",
+      "speaker": "kachur",
+      "text": "There's the puck. There's my one hand."
+    },
+    {
+      "id": "d2-03b.exhibit.gareau.02",
+      "speaker": "gareau",
+      "text": "That's what I saw. Two minutes."
+    },
+    {
+      "id": "d2-03b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Dr. Laliberte's report on Mr. Dueck's X-rays."
+    },
+    {
+      "id": "d2-03b.exhibit.laliberte.01",
+      "speaker": "laliberte",
+      "text": "Panel two. The radius, bent backward. The ulna, perfect."
+    },
+    {
+      "id": "d2-03b.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The accused's stick, seized at the rink."
+    },
+    {
+      "id": "d2-03b.exhibit.chartrand.01",
+      "speaker": "chartrand",
+      "text": "That's the stick I seized. Exhibit sticker's on the blade."
+    },
+    {
+      "id": "d2-03b.exhibit.kachur.02",
+      "speaker": "kachur",
+      "text": "That's my stick. I'd like it back at some point."
+    },
+    {
+      "id": "d2-03b.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Mr. Dueck's emergency record from Westbank General."
+    },
+    {
+      "id": "d2-03b.exhibit.dueck.03",
+      "speaker": "dueck",
+      "text": "Plate and six screws."
+    },
+    {
+      "id": "d2-03b.exhibit.chartrand.02",
+      "speaker": "chartrand",
+      "text": "I got a copy for the file."
+    },
+    {
+      "id": "d2-03b.closing.player.01",
+      "speaker": "player",
+      "text": "Mr. Kachur reached for a puck a stick's length away. That's hockey, Your Honour."
+    },
+    {
+      "id": "d2-03b.closing.player.02",
+      "speaker": "player",
+      "text": "The man paid to judge that play called two minutes. If it had been outside the game, he'd have thrown him out."
+    },
+    {
+      "id": "d2-03b.closing.player.03",
+      "speaker": "player",
+      "text": "Watch it at full speed. One hand, at the puck, two seconds before the whistle."
+    },
+    {
+      "id": "d2-03b.closing.player.04",
+      "speaker": "player",
+      "text": "The bone says it was broken by a fall, not a stick. The stick break is the other bone, and that bone is perfect."
+    },
+    {
+      "id": "d2-03b.closing.player.05",
+      "speaker": "player",
+      "text": "Mr. Dueck had been running players all night. He collected the hack that kind of night collects."
+    },
+    {
+      "id": "d2-03b.closing.player.06",
+      "speaker": "player",
+      "text": "The constable kept my client in a dressing room and questioned him without a word about a lawyer."
+    },
+    {
+      "id": "d2-03b.closing.player.07",
+      "speaker": "player",
+      "text": "The referee would have called a match penalty if he'd seen intent. He didn't."
+    },
+    {
+      "id": "d2-03b.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "He told the constable what it was: getting Mr. Dueck back for the hit."
+    },
+    {
+      "id": "d2-03b.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "On his way to the penalty box, he said it again: that's for the first period."
+    },
+    {
+      "id": "d2-03b.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "A plate and six screws. That's bodily harm by anybody's measure."
+    },
+    {
+      "id": "d2-03b.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "He brought a stick down on a man's wrists and the wrist broke."
+    },
+    {
+      "id": "d2-03b.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "This isn't the first time the league has sat him down for his stick."
+    },
+    {
+      "id": "d2-03b.closing.achterberg.06",
+      "speaker": "achterberg",
+      "text": "In the end he told you: he wanted to give him a whack. That isn't playing the puck."
+    },
+    {
+      "id": "d2-03b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel. The last witness you cross-examined in this room needed a glass of water and a minute. Today nobody needs either.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. Your last trial in front of me was done by lunch. I'd be grateful for a repeat."
+    },
+    {
+      "id": "d2-03b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. I remember your objections. Fewer of them today, and better ones."
+    },
+    {
+      "id": "d2-03b.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've watched this video four hundred times. I'd like to tell you that's unusual for me."
+    },
+    {
+      "id": "d2-03b.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Good morning. I'll try to make this as orderly as last time."
+    },
+    {
+      "id": "d2-03b.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You took my offer last time. I've made one again. I rarely make the same mistake twice, so consider it a compliment."
+    },
+    {
+      "id": "d2-03b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "A hack at the puck during the play, called as two minutes by the referee, and a fracture the surgeon says came from the fall. I have a doubt that this was outside the game, and a doubt about what broke the wrist. Not guilty."
+    },
+    {
+      "id": "d2-03b.outcome.kachur.01",
+      "speaker": "kachur",
+      "text": "I'm going to quit hockey. I'm going to take up curling. Nobody gets hit in curling.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-03b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You found the X-rays and the stream before Achterberg thought to look. That's the job."
+    },
+    {
+      "id": "d2-03b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea to common assault, a conditional discharge, a year's probation, no organized hockey for a year, and fifteen hundred dollars to Mr. Dueck."
+    },
+    {
+      "id": "d2-03b.outcome.kachur.02",
+      "speaker": "kachur",
+      "text": "A year off the ice. My doctor's going to be thrilled."
+    },
+    {
+      "id": "d2-03b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record at the end of it. Make sure you'd have chosen that if you'd seen the X-rays first."
+    },
+    {
+      "id": "d2-03b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "He said he got him back, and his own teammate heard him say it again. That isn't the game anyone agreed to. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-03b.outcome.kachur.03",
+      "speaker": "kachur",
+      "text": "A criminal record. For beer league. My mother's going to read about this.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-03b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "When a client talks to police in a doorway, read every word of the notes. That's where these are won."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-03b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-03b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "d2-03b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-03b.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-03b.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:deal"
+      ],
+      "unless": [
+        "memory:achterberg:beaten",
+        "memory:achterberg:lost"
+      ],
+      "lines": [
+        "d2-03b.recall.achterberg.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "tape-roll",
+    "name": "A roll of black hockey tape with a note in the core",
+    "description": "From Clint, on his way to the curling club: \"Retired. Two minutes for slashing, one year for thinking about it. Thanks for watching the video at full speed.\""
+  }
+}

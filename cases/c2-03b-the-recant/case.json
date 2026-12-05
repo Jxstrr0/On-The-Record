@@ -1,0 +1,2773 @@
+{
+  "id": "c2-03b-the-recant",
+  "title": "R. v. Eberle",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Assault causing bodily harm (a house party)",
+    "summary": "At 1:10 a.m. on an April Saturday, on the front porch of a student house in Westbank, Isaiah Quinlan, 24, was knocked down the steps and left with a broken eye socket and two broken teeth. At 4 a.m. Brodie Eberle's roommate, Dawson Hanowski, swore on video that Brodie hit him three times, the last two while he was down. Last week Dawson told the Crown he was drunk and didn't see a thing.",
+    "client": "eberle",
+    "prepDays": 4,
+    "lines": [
+      "c2-03b.intake.crake.01",
+      "c2-03b.intake.crake.02",
+      "c2-03b.intake.player.01",
+      "c2-03b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-03b.outcome.okafor.01",
+      "c2-03b.outcome.quinlan.01",
+      "c2-03b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-03b.outcome.okafor.02",
+      "c2-03b.outcome.quinlan.02",
+      "c2-03b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-03b.outcome.okafor.03",
+      "c2-03b.outcome.quinlan.03",
+      "c2-03b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-03b.outcome.okafor.04",
+      "c2-03b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "eberle",
+      "name": "Brodie Eberle",
+      "role": "the accused, 23, an apprentice electrician"
+    },
+    {
+      "id": "quinlan",
+      "name": "Isaiah Quinlan",
+      "role": "the man who was hurt, 24, a graduate student"
+    },
+    {
+      "id": "hanowski",
+      "name": "Dawson Hanowski",
+      "role": "the accused's roommate and oldest friend, 23"
+    },
+    {
+      "id": "rahal",
+      "name": "Constable Nadim Rahal",
+      "role": "Carrow Police Service, the officer who took the sworn statement"
+    },
+    {
+      "id": "doucette",
+      "name": "Layla Doucette",
+      "role": "who hosted the party, 22"
+    },
+    {
+      "id": "bourassa",
+      "name": "Mei Bourassa",
+      "role": "Dawson's girlfriend, 22"
+    },
+    {
+      "id": "ansah",
+      "name": "Dr. Efua Ansah",
+      "role": "emergency physician, Westbank General"
+    },
+    {
+      "id": "magnusson",
+      "name": "Torben Magnusson",
+      "role": "a guest at the party, 23"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:shove",
+      "fact:youth-record"
+    ],
+    "themes": [
+      {
+        "id": "drunk",
+        "label": "Eight beers at four in the morning",
+        "issues": [
+          "blows"
+        ],
+        "lines": [
+          "c2-03b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "shove",
+        "label": "Isaiah started it",
+        "issues": [
+          "force"
+        ],
+        "lines": [
+          "c2-03b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "one-punch",
+        "label": "One punch and a fall",
+        "issues": [
+          "blows",
+          "injury"
+        ],
+        "lines": [
+          "c2-03b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "injury",
+      "name": "Bodily harm",
+      "question": "Was Isaiah Quinlan seriously hurt by the blows?",
+      "start": 92
+    },
+    {
+      "id": "blows",
+      "name": "On the ground",
+      "question": "Did Brodie Eberle keep hitting Isaiah after he went down?",
+      "start": 72
+    },
+    {
+      "id": "force",
+      "name": "Beyond self-defence",
+      "question": "Was it more force than self-defence allows?",
+      "start": 64
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "watch-statement",
+        "label": "Watch Dawson's sworn video statement",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Forty minutes of a 23-year-old in a police interview room at four in the morning. Watch the start closely.",
+        "summary": "Constable Rahal swore Dawson in on camera before a single question and warned him that lying in a statement could be charged. Then Dawson said, unprompted: Brodie hit him once on the porch, Isaiah went down the steps, and Brodie went down after him and hit him twice more on the walk. He also said he'd had about eight beers.",
+        "reveals": [
+          "ev:kgb-video",
+          "fact:sworn"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:eight-beers"
+          ],
+          "note": "Dawson Hanowski's sworn video statement, including that he'd had about eight beers."
+        },
+        "lines": [
+          "c2-03b.lead.player.01",
+          "c2-03b.lead.player.02"
+        ]
+      },
+      {
+        "id": "get-phone-video",
+        "label": "Get Layla Doucette's phone video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The host was filming through the screen door. Everyone at that party films everything.",
+        "summary": "Nine seconds through the screen door: Isaiah shoves Brodie, Brodie punches him, Isaiah drops out of frame down the steps, Brodie goes after him. Then, off camera, two heavy thuds and a voice shouting, \"Brodie, he's done! He's done!\" Layla says the voice is Dawson's.",
+        "reveals": [
+          "ev:party-video",
+          "fact:hes-done"
+        ],
+        "lines": [
+          "c2-03b.lead.doucette.01",
+          "c2-03b.lead.player.03",
+          "c2-03b.lead.doucette.02"
+        ]
+      },
+      {
+        "id": "talk-bourassa",
+        "label": "Talk to Dawson's girlfriend, Mei Bourassa",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He texted somebody that night. Twenty-three-year-olds always text somebody.",
+        "summary": "At 1:14 a.m. Dawson texted Mei: \"brodie just lost it on some guy. he kept going. i had to pull him off.\" Mei also says Brodie came to their place in May and talked to Dawson on the balcony for an hour, and that Dawson went quiet about the case after.",
+        "reveals": [
+          "ev:text",
+          "fact:balcony"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:balcony-told"
+          ],
+          "note": "Mei Bourassa's statement about Brodie's visit to Dawson in May."
+        },
+        "lines": [
+          "c2-03b.lead.bourassa.01",
+          "c2-03b.lead.bourassa.02"
+        ]
+      },
+      {
+        "id": "read-er-chart",
+        "label": "Read Isaiah's emergency chart",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Westbank General wrote down every injury, and which side of his face it was on.",
+        "summary": "Dr. Efua Ansah charted a broken left eye socket, a cut over the right cheekbone with a tread-shaped bruise around it, and two broken upper teeth. One punch and one fall down the steps doesn't usually do both sides of a face.",
+        "reveals": [
+          "ev:er-chart",
+          "fact:both-sides"
+        ],
+        "lines": [
+          "c2-03b.lead.player.04"
+        ]
+      },
+      {
+        "id": "talk-quinlan",
+        "label": "Meet Isaiah Quinlan",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's the victim. He'll also be the first person Marr goes after.",
+        "summary": "Isaiah remembers chirping Brodie about his hat, shoving him, and then waking up in an ambulance. He tells you before you ask that he had a youth court finding for a fight at fifteen; the access period ran out years ago.",
+        "reveals": [
+          "fact:shove-admitted",
+          "fact:youth-record"
+        ],
+        "lines": [
+          "c2-03b.lead.quinlan.01",
+          "c2-03b.lead.quinlan.02",
+          "c2-03b.lead.quinlan.03"
+        ]
+      },
+      {
+        "id": "meet-hanowski",
+        "label": "Sit down with Dawson before trial",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's your witness, whatever he says now. Best to hear it in your office first.",
+        "summary": "Dawson says he was drunk, didn't see the ground, and the constable kept asking until he said what the constable wanted. He won't say why he changed his mind. He keeps looking at his phone.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-03b.lead.hanowski.01",
+          "c2-03b.lead.player.05",
+          "c2-03b.lead.hanowski.02"
+        ]
+      },
+      {
+        "id": "canvass-party",
+        "label": "Canvass the other guests",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Forty people were at that party. Somebody saw the walk.",
+        "summary": "Everybody was in the kitchen. Nobody saw anything. Two people ask if they're in trouble for the beer.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-03b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-youth",
+      "label": "Keep out Isaiah's youth record",
+      "argument": "The defence wants to ask Isaiah about a youth court finding from when he was fifteen, to paint him as the aggressor. Under the Youth Criminal Justice Act, the access period for that record ran out years ago, and nobody may use it now. Needs to know about the record before the defence raises it.",
+      "requires": [
+        "fact:youth-record"
+      ],
+      "grantedLines": [
+        "c2-03b.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c2-03b.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to simple assault",
+    "result": "Plea to simple assault, with restitution",
+    "terms": "Brodie pleads guilty to assault, without the bodily harm, pays $3,000 toward Isaiah's dental work and does eighteen months' probation with anger counselling. Assault causing bodily harm is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:kgb-video",
+        "ev:party-video",
+        "ev:text",
+        "ev:er-chart"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-03b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "one-punch-more",
+      "label": "He went down the steps after him",
+      "summary": "Isaiah shoved first, and Brodie answered with a punch. Then Isaiah was down the steps and finished, and Brodie went down after him anyway. Whatever the shove allowed, it didn't allow that.",
+      "themes": [
+        {
+          "id": "after",
+          "label": "He followed him down",
+          "issues": [
+            "blows",
+            "force"
+          ],
+          "lines": [
+            "c2-03b.opening.player.01"
+          ]
+        },
+        {
+          "id": "down",
+          "label": "A man on the ground",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "c2-03b.opening.player.02"
+          ]
+        },
+        {
+          "id": "injury",
+          "label": "Both sides of his face",
+          "issues": [
+            "injury"
+          ],
+          "lines": [
+            "c2-03b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-oath",
+      "label": "Dawson told the truth at four a.m.",
+      "requires": [
+        "ev:kgb-video"
+      ],
+      "shift": {
+        "blows": 3
+      },
+      "summary": "Three hours after the fight, sworn, on camera, warned about lying, Dawson described the porch, the steps and the two blows on the walk, in his own words. What changed between April and now was a conversation on a balcony, not what happened.",
+      "themes": [
+        {
+          "id": "sworn",
+          "label": "Sworn and on camera",
+          "issues": [
+            "blows"
+          ],
+          "lines": [
+            "c2-03b.opening.player.04"
+          ]
+        },
+        {
+          "id": "own-words",
+          "label": "In his own words",
+          "issues": [
+            "blows"
+          ],
+          "lines": [
+            "c2-03b.opening.player.05"
+          ]
+        },
+        {
+          "id": "changed",
+          "label": "What changed",
+          "issues": [
+            "blows",
+            "force"
+          ],
+          "lines": [
+            "c2-03b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-is-done",
+      "label": "\"Brodie, he's done\"",
+      "requires": [
+        "ev:party-video"
+      ],
+      "shift": {
+        "blows": 3,
+        "force": 2
+      },
+      "summary": "Layla's video shows the shove, the punch and Isaiah falling, then Brodie following him down. Off camera there are two more thuds, and Dawson shouting, \"Brodie, he's done!\" That's the moment self-defence ended, and the moment Dawson saw it.",
+      "themes": [
+        {
+          "id": "nine",
+          "label": "Nine seconds",
+          "issues": [
+            "blows"
+          ],
+          "lines": [
+            "c2-03b.opening.player.07"
+          ]
+        },
+        {
+          "id": "thuds",
+          "label": "Two thuds",
+          "issues": [
+            "blows",
+            "force"
+          ],
+          "lines": [
+            "c2-03b.opening.player.08"
+          ]
+        },
+        {
+          "id": "done",
+          "label": "He's done",
+          "issues": [
+            "force"
+          ],
+          "lines": [
+            "c2-03b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "quinlan",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "qui-injury",
+          "topic": "His injuries",
+          "lines": [
+            "c2-03b.direct.player.01",
+            "c2-03b.direct.quinlan.01"
+          ],
+          "effects": {
+            "injury": 7
+          }
+        },
+        {
+          "id": "qui-shove",
+          "topic": "The shove",
+          "lines": [
+            "c2-03b.direct.player.02",
+            "c2-03b.direct.quinlan.02"
+          ],
+          "effects": {
+            "force": 3
+          }
+        },
+        {
+          "id": "qui-remember",
+          "topic": "What he remembers",
+          "lines": [
+            "c2-03b.direct.player.03",
+            "c2-03b.direct.quinlan.03"
+          ],
+          "effects": {
+            "blows": 1
+          }
+        },
+        {
+          "id": "qui-bench-told",
+          "topic": "What people told him",
+          "lines": [
+            "c2-03b.bench.player.01",
+            "c2-03b.bench.quinlan.01"
+          ],
+          "effects": {
+            "blows": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "qui-first",
+          "kind": "question",
+          "topic": "Who started it",
+          "lines": [
+            "c2-03b.cross.marr.01",
+            "c2-03b.cross.quinlan.01"
+          ],
+          "effects": {
+            "force": -5
+          },
+          "requires": [
+            "fact:shove"
+          ]
+        },
+        {
+          "id": "qui-drunk",
+          "kind": "question",
+          "topic": "How much he had",
+          "lines": [
+            "c2-03b.cross.marr.02",
+            "c2-03b.cross.quinlan.02"
+          ],
+          "effects": {
+            "force": -3
+          }
+        },
+        {
+          "id": "qui-youth",
+          "kind": "press",
+          "topic": "His record",
+          "lines": [
+            "c2-03b.cross.marr.03",
+            "c2-03b.cross.quinlan.03"
+          ],
+          "effects": {
+            "force": -5
+          },
+          "composure": 40,
+          "requires": [
+            "fact:youth-record"
+          ],
+          "excludedBy": "exclude-youth",
+          "holdLines": [
+            "c2-03b.cross.quinlan.04"
+          ]
+        },
+        {
+          "id": "qui-bench-hat",
+          "kind": "question",
+          "topic": "Why he went after Brodie",
+          "lines": [
+            "c2-03b.bench.marr.01",
+            "c2-03b.bench.quinlan.02"
+          ],
+          "effects": {
+            "force": -2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "force": -3
+        },
+        "lines": [
+          "c2-03b.broken.quinlan.01"
+        ]
+      }
+    },
+    {
+      "id": "hanowski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 35,
+      "credibility": 45,
+      "direct": [
+        {
+          "id": "han-now",
+          "topic": "What he says now",
+          "lines": [
+            "c2-03b.direct.player.04",
+            "c2-03b.direct.hanowski.01"
+          ],
+          "effects": {
+            "blows": -4
+          }
+        },
+        {
+          "id": "han-sworn",
+          "topic": "His sworn statement",
+          "lines": [
+            "c2-03b.direct.player.05",
+            "c2-03b.direct.hanowski.02"
+          ],
+          "effects": {
+            "blows": 8
+          },
+          "requires": [
+            "ev:kgb-video"
+          ]
+        },
+        {
+          "id": "han-shout",
+          "topic": "\"He's done\"",
+          "lines": [
+            "c2-03b.direct.player.06",
+            "c2-03b.direct.hanowski.03"
+          ],
+          "effects": {
+            "blows": 6,
+            "force": 4
+          },
+          "requires": [
+            "fact:hes-done"
+          ]
+        },
+        {
+          "id": "han-text",
+          "topic": "The 1:14 text",
+          "lines": [
+            "c2-03b.direct.player.07",
+            "c2-03b.direct.hanowski.04"
+          ],
+          "effects": {
+            "blows": 5
+          },
+          "requires": [
+            "ev:text"
+          ]
+        },
+        {
+          "id": "han-balcony",
+          "topic": "The balcony",
+          "lines": [
+            "c2-03b.direct.player.08",
+            "c2-03b.direct.hanowski.05"
+          ],
+          "effects": {
+            "blows": 5
+          },
+          "requires": [
+            "fact:balcony"
+          ]
+        },
+        {
+          "id": "han-bench-feel",
+          "topic": "What Brodie felt",
+          "lines": [
+            "c2-03b.bench.player.02",
+            "c2-03b.bench.hanowski.01"
+          ],
+          "effects": {
+            "force": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "han-beers",
+          "kind": "question",
+          "topic": "Eight beers",
+          "lines": [
+            "c2-03b.cross.marr.04",
+            "c2-03b.cross.hanowski.01"
+          ],
+          "effects": {
+            "blows": -5
+          },
+          "requires": [
+            "fact:eight-beers"
+          ]
+        },
+        {
+          "id": "han-pushed",
+          "kind": "question",
+          "topic": "The officer",
+          "lines": [
+            "c2-03b.cross.marr.05",
+            "c2-03b.cross.hanowski.02"
+          ],
+          "effects": {
+            "blows": -4
+          }
+        },
+        {
+          "id": "han-told",
+          "kind": "press",
+          "topic": "Balcony talk",
+          "lines": [
+            "c2-03b.cross.marr.06",
+            "c2-03b.cross.hanowski.03"
+          ],
+          "effects": {
+            "blows": -3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:balcony-told"
+          ],
+          "holdLines": [
+            "c2-03b.cross.hanowski.04"
+          ]
+        },
+        {
+          "id": "han-bench-cop",
+          "kind": "question",
+          "topic": "What the constable said after",
+          "lines": [
+            "c2-03b.bench.marr.02",
+            "c2-03b.bench.hanowski.02"
+          ],
+          "effects": {
+            "blows": -3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": 7,
+          "force": 3
+        },
+        "lines": [
+          "c2-03b.broken.hanowski.01"
+        ]
+      }
+    },
+    {
+      "id": "rahal",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:watch-statement"
+      ],
+      "direct": [
+        {
+          "id": "rah-oath",
+          "topic": "The oath and the warning",
+          "lines": [
+            "c2-03b.direct.player.09",
+            "c2-03b.direct.rahal.01"
+          ],
+          "effects": {
+            "blows": 6
+          },
+          "requires": [
+            "fact:sworn"
+          ]
+        },
+        {
+          "id": "rah-free",
+          "topic": "How he told it",
+          "lines": [
+            "c2-03b.direct.player.10",
+            "c2-03b.direct.rahal.02"
+          ],
+          "effects": {
+            "blows": 4
+          },
+          "requires": [
+            "ev:kgb-video"
+          ]
+        },
+        {
+          "id": "rah-sober",
+          "topic": "His condition",
+          "lines": [
+            "c2-03b.direct.player.11",
+            "c2-03b.direct.rahal.03"
+          ],
+          "effects": {
+            "blows": 3
+          }
+        },
+        {
+          "id": "rah-bench-truth",
+          "topic": "Whether he was truthful",
+          "lines": [
+            "c2-03b.bench.player.03",
+            "c2-03b.bench.rahal.01"
+          ],
+          "effects": {
+            "blows": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "rah-repeat",
+          "kind": "question",
+          "topic": "Four times about the walk",
+          "lines": [
+            "c2-03b.cross.marr.07",
+            "c2-03b.cross.rahal.01"
+          ],
+          "effects": {
+            "blows": -4
+          }
+        },
+        {
+          "id": "rah-hour",
+          "kind": "question",
+          "topic": "Four in the morning",
+          "lines": [
+            "c2-03b.cross.marr.08",
+            "c2-03b.cross.rahal.02"
+          ],
+          "effects": {
+            "blows": -3
+          },
+          "requires": [
+            "fact:eight-beers"
+          ]
+        },
+        {
+          "id": "rah-bench-others",
+          "kind": "question",
+          "topic": "Other officers",
+          "lines": [
+            "c2-03b.bench.marr.03",
+            "c2-03b.bench.rahal.02"
+          ],
+          "effects": {
+            "blows": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": -3
+        },
+        "lines": [
+          "c2-03b.broken.rahal.01"
+        ]
+      }
+    },
+    {
+      "id": "doucette",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "requires": [
+        "lead:get-phone-video"
+      ],
+      "direct": [
+        {
+          "id": "dou-video",
+          "topic": "The video",
+          "lines": [
+            "c2-03b.direct.player.12",
+            "c2-03b.direct.doucette.01"
+          ],
+          "effects": {
+            "blows": 6,
+            "force": 3
+          },
+          "requires": [
+            "ev:party-video"
+          ]
+        },
+        {
+          "id": "dou-voice",
+          "topic": "The voice",
+          "lines": [
+            "c2-03b.direct.player.13",
+            "c2-03b.direct.doucette.02"
+          ],
+          "effects": {
+            "blows": 5,
+            "force": 3
+          },
+          "requires": [
+            "fact:hes-done"
+          ]
+        },
+        {
+          "id": "dou-bench-heard",
+          "topic": "What guests said after",
+          "lines": [
+            "c2-03b.bench.player.04",
+            "c2-03b.bench.doucette.01"
+          ],
+          "effects": {
+            "blows": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "dou-shove",
+          "kind": "question",
+          "topic": "The shove",
+          "lines": [
+            "c2-03b.cross.marr.09",
+            "c2-03b.cross.doucette.01"
+          ],
+          "effects": {
+            "force": -4
+          },
+          "requires": [
+            "fact:shove"
+          ]
+        },
+        {
+          "id": "dou-cant-see",
+          "kind": "question",
+          "topic": "What the camera did not see",
+          "lines": [
+            "c2-03b.cross.marr.10",
+            "c2-03b.cross.doucette.02"
+          ],
+          "effects": {
+            "blows": -5
+          }
+        },
+        {
+          "id": "dou-steps",
+          "kind": "question",
+          "topic": "Five concrete steps",
+          "lines": [
+            "c2-03b.cross.marr.11",
+            "c2-03b.cross.doucette.03"
+          ],
+          "effects": {
+            "blows": -3,
+            "injury": -1
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": -3
+        },
+        "lines": [
+          "c2-03b.broken.doucette.01"
+        ]
+      }
+    },
+    {
+      "id": "bourassa",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:talk-bourassa"
+      ],
+      "direct": [
+        {
+          "id": "bou-text",
+          "topic": "The text at 1:14",
+          "lines": [
+            "c2-03b.direct.player.14",
+            "c2-03b.direct.bourassa.01"
+          ],
+          "effects": {
+            "blows": 6
+          },
+          "requires": [
+            "ev:text"
+          ]
+        },
+        {
+          "id": "bou-balcony",
+          "topic": "The visit in May",
+          "lines": [
+            "c2-03b.direct.player.15",
+            "c2-03b.direct.bourassa.02"
+          ],
+          "effects": {
+            "blows": 5
+          },
+          "requires": [
+            "fact:balcony"
+          ]
+        },
+        {
+          "id": "bou-bench-scared",
+          "topic": "Why Dawson changed",
+          "lines": [
+            "c2-03b.bench.player.05",
+            "c2-03b.bench.bourassa.01"
+          ],
+          "effects": {
+            "blows": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bou-didnt-hear",
+          "kind": "question",
+          "topic": "What she heard",
+          "lines": [
+            "c2-03b.cross.marr.12",
+            "c2-03b.cross.bourassa.01"
+          ],
+          "effects": {
+            "blows": -4
+          },
+          "requires": [
+            "fact:balcony-told"
+          ]
+        },
+        {
+          "id": "bou-dramatic",
+          "kind": "question",
+          "topic": "His texts",
+          "lines": [
+            "c2-03b.cross.marr.13",
+            "c2-03b.cross.bourassa.02"
+          ],
+          "effects": {
+            "blows": -3
+          }
+        },
+        {
+          "id": "bou-fight",
+          "kind": "question",
+          "topic": "Her and Brodie",
+          "lines": [
+            "c2-03b.cross.marr.14",
+            "c2-03b.cross.bourassa.03"
+          ],
+          "effects": {
+            "blows": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": -3
+        },
+        "lines": [
+          "c2-03b.broken.bourassa.01"
+        ]
+      }
+    },
+    {
+      "id": "ansah",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:read-er-chart"
+      ],
+      "direct": [
+        {
+          "id": "ans-injuries",
+          "topic": "What she found",
+          "lines": [
+            "c2-03b.direct.player.16",
+            "c2-03b.direct.ansah.01"
+          ],
+          "effects": {
+            "injury": 6,
+            "blows": 3
+          },
+          "requires": [
+            "ev:er-chart"
+          ]
+        },
+        {
+          "id": "ans-both",
+          "topic": "Both sides of the face",
+          "lines": [
+            "c2-03b.direct.player.17",
+            "c2-03b.direct.ansah.02"
+          ],
+          "effects": {
+            "blows": 6
+          },
+          "requires": [
+            "fact:both-sides"
+          ]
+        },
+        {
+          "id": "ans-bench-kick",
+          "topic": "Whether he was kicked",
+          "lines": [
+            "c2-03b.bench.player.06",
+            "c2-03b.bench.ansah.01"
+          ],
+          "effects": {
+            "blows": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ans-steps",
+          "kind": "question",
+          "topic": "A fall down steps",
+          "lines": [
+            "c2-03b.cross.marr.15",
+            "c2-03b.cross.ansah.01"
+          ],
+          "effects": {
+            "blows": -4
+          }
+        },
+        {
+          "id": "ans-not-there",
+          "kind": "question",
+          "topic": "What she saw",
+          "lines": [
+            "c2-03b.cross.marr.16",
+            "c2-03b.cross.ansah.02"
+          ],
+          "effects": {
+            "blows": -3
+          }
+        },
+        {
+          "id": "ans-shoe",
+          "kind": "question",
+          "topic": "The sole",
+          "lines": [
+            "c2-03b.cross.marr.17",
+            "c2-03b.cross.ansah.03"
+          ],
+          "effects": {
+            "blows": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": -3
+        },
+        "lines": [
+          "c2-03b.broken.ansah.01"
+        ]
+      }
+    },
+    {
+      "id": "eberle",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "ebe-shoved",
+          "topic": "The shove",
+          "lines": [
+            "c2-03b.direct.marr.01",
+            "c2-03b.direct.eberle.01"
+          ],
+          "effects": {
+            "force": -6
+          }
+        },
+        {
+          "id": "ebe-walk",
+          "topic": "After the fall",
+          "lines": [
+            "c2-03b.direct.marr.02",
+            "c2-03b.direct.eberle.02"
+          ],
+          "effects": {
+            "blows": -6
+          }
+        },
+        {
+          "id": "ebe-sorry",
+          "topic": "How he feels",
+          "lines": [
+            "c2-03b.direct.marr.03",
+            "c2-03b.direct.eberle.03"
+          ],
+          "effects": {
+            "force": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ebe-followed",
+          "kind": "question",
+          "topic": "Down the steps",
+          "lines": [
+            "c2-03b.cross.player.01",
+            "c2-03b.cross.eberle.01"
+          ],
+          "effects": {
+            "blows": 5,
+            "force": 4
+          },
+          "requires": [
+            "ev:party-video"
+          ]
+        },
+        {
+          "id": "ebe-done",
+          "kind": "question",
+          "topic": "\"He's done\"",
+          "lines": [
+            "c2-03b.cross.player.02",
+            "c2-03b.cross.eberle.02"
+          ],
+          "effects": {
+            "blows": 6,
+            "force": 4
+          },
+          "requires": [
+            "fact:hes-done"
+          ]
+        },
+        {
+          "id": "ebe-balcony",
+          "kind": "press",
+          "topic": "The balcony",
+          "lines": [
+            "c2-03b.cross.player.03",
+            "c2-03b.cross.eberle.03"
+          ],
+          "effects": {
+            "blows": 5
+          },
+          "composure": 35,
+          "requires": [
+            "fact:balcony"
+          ],
+          "holdLines": [
+            "c2-03b.cross.eberle.04"
+          ]
+        },
+        {
+          "id": "ebe-shoe",
+          "kind": "question",
+          "topic": "The shoe",
+          "lines": [
+            "c2-03b.cross.player.04",
+            "c2-03b.cross.eberle.05"
+          ],
+          "effects": {
+            "blows": 4
+          },
+          "requires": [
+            "fact:both-sides"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": 7,
+          "force": 5
+        },
+        "lines": [
+          "c2-03b.broken.eberle.01"
+        ]
+      }
+    },
+    {
+      "id": "magnusson",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "mag-shove",
+          "topic": "Who started it",
+          "lines": [
+            "c2-03b.direct.marr.04",
+            "c2-03b.direct.magnusson.01"
+          ],
+          "effects": {
+            "force": -5
+          }
+        },
+        {
+          "id": "mag-legs",
+          "topic": "At the bottom of the steps",
+          "lines": [
+            "c2-03b.direct.marr.05",
+            "c2-03b.direct.magnusson.02"
+          ],
+          "effects": {
+            "blows": -4
+          }
+        },
+        {
+          "id": "mag-bench-reputation",
+          "topic": "What people think of Isaiah",
+          "lines": [
+            "c2-03b.bench.marr.04",
+            "c2-03b.bench.magnusson.01"
+          ],
+          "effects": {
+            "force": -4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "mag-where",
+          "kind": "question",
+          "topic": "Where he was standing",
+          "lines": [
+            "c2-03b.cross.player.05",
+            "c2-03b.cross.magnusson.01"
+          ],
+          "effects": {
+            "blows": 4
+          },
+          "requires": [
+            "ev:party-video"
+          ]
+        },
+        {
+          "id": "mag-friend",
+          "kind": "question",
+          "topic": "His friendship",
+          "lines": [
+            "c2-03b.cross.player.06",
+            "c2-03b.cross.magnusson.02"
+          ],
+          "effects": {
+            "blows": 3,
+            "force": 2
+          }
+        },
+        {
+          "id": "mag-statement",
+          "kind": "question",
+          "topic": "When he came forward",
+          "lines": [
+            "c2-03b.cross.player.07",
+            "c2-03b.cross.magnusson.03"
+          ],
+          "effects": {
+            "blows": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blows": 4
+        },
+        "lines": [
+          "c2-03b.broken.magnusson.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "kgb-video",
+      "name": "Dawson's sworn statement",
+      "description": "Dawson Hanowski's video statement at 4:02 a.m.: sworn and warned on camera before questions; he describes one punch on the porch and two more blows on the walk.",
+      "side": "claim",
+      "through": [
+        "rahal",
+        "hanowski"
+      ],
+      "effects": {
+        "blows": 7
+      },
+      "requires": [
+        "ev:kgb-video"
+      ],
+      "lines": [
+        "c2-03b.exhibit.player.01",
+        "c2-03b.exhibit.rahal.01",
+        "c2-03b.exhibit.hanowski.01"
+      ]
+    },
+    {
+      "id": "party-video",
+      "name": "Layla's video",
+      "description": "Nine seconds of phone video through the screen door: the shove, one punch, Isaiah falling down the steps, Brodie following; off camera, two thuds and a shout: \"Brodie, he's done!\"",
+      "side": "claim",
+      "through": [
+        "doucette",
+        "hanowski"
+      ],
+      "effects": {
+        "blows": 5,
+        "force": 3
+      },
+      "requires": [
+        "ev:party-video"
+      ],
+      "lines": [
+        "c2-03b.exhibit.player.02",
+        "c2-03b.exhibit.doucette.01",
+        "c2-03b.exhibit.hanowski.02"
+      ]
+    },
+    {
+      "id": "text",
+      "name": "the 1:14 text",
+      "description": "Dawson's text to Mei Bourassa at 1:14 a.m.: \"brodie just lost it on some guy. he kept going. i had to pull him off.\"",
+      "side": "claim",
+      "through": [
+        "bourassa",
+        "hanowski"
+      ],
+      "effects": {
+        "blows": 5
+      },
+      "requires": [
+        "ev:text"
+      ],
+      "lines": [
+        "c2-03b.exhibit.player.03",
+        "c2-03b.exhibit.bourassa.01",
+        "c2-03b.exhibit.hanowski.03"
+      ]
+    },
+    {
+      "id": "er-chart",
+      "name": "the emergency chart",
+      "description": "Westbank General's chart: a broken left eye socket, two broken upper teeth, a cut over the right cheekbone with patterned bruising.",
+      "side": "claim",
+      "through": [
+        "ansah",
+        "quinlan"
+      ],
+      "effects": {
+        "injury": 6,
+        "blows": 3
+      },
+      "requires": [
+        "ev:er-chart"
+      ],
+      "lines": [
+        "c2-03b.exhibit.player.04",
+        "c2-03b.exhibit.ansah.01",
+        "c2-03b.exhibit.quinlan.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-sworn",
+      "party": "claim",
+      "label": "Sworn, on camera, three hours later",
+      "issue": "blows",
+      "delta": 6,
+      "needs": [
+        "exhibit:kgb-video"
+      ],
+      "lines": [
+        "c2-03b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-done",
+      "party": "claim",
+      "label": "\"Brodie, he's done\"",
+      "issue": "force",
+      "delta": 6,
+      "needs": [
+        "said:han-shout"
+      ],
+      "lines": [
+        "c2-03b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-thuds",
+      "party": "claim",
+      "label": "The fall, then two more",
+      "issue": "blows",
+      "delta": 5,
+      "needs": [
+        "exhibit:party-video"
+      ],
+      "lines": [
+        "c2-03b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-text",
+      "party": "claim",
+      "label": "He kept going",
+      "issue": "blows",
+      "delta": 5,
+      "needs": [
+        "exhibit:text"
+      ],
+      "lines": [
+        "c2-03b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-both",
+      "party": "claim",
+      "label": "Both sides of his face",
+      "issue": "blows",
+      "delta": 5,
+      "needs": [
+        "said:ans-both"
+      ],
+      "lines": [
+        "c2-03b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-balcony",
+      "party": "claim",
+      "label": "What changed was a balcony",
+      "issue": "blows",
+      "delta": 4,
+      "needs": [
+        "said:bou-balcony"
+      ],
+      "lines": [
+        "c2-03b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-followed",
+      "party": "claim",
+      "label": "He followed him down",
+      "issue": "force",
+      "delta": 5,
+      "needs": [
+        "said:dou-video"
+      ],
+      "lines": [
+        "c2-03b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He admitted the blows on the walk",
+      "issue": "blows",
+      "delta": 7,
+      "needs": [
+        "broken:eberle"
+      ],
+      "lines": [
+        "c2-03b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-beers",
+      "party": "defence",
+      "label": "Eight beers and a long night",
+      "issue": "blows",
+      "delta": -5,
+      "needs": [
+        "said:han-beers"
+      ],
+      "lines": [
+        "c2-03b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-shove",
+      "party": "defence",
+      "label": "Isaiah shoved first",
+      "issue": "force",
+      "delta": -5,
+      "needs": [
+        "said:qui-first"
+      ],
+      "lines": [
+        "c2-03b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-cant-see",
+      "party": "defence",
+      "label": "The camera saw nothing after the fall",
+      "issue": "blows",
+      "delta": -5,
+      "needs": [
+        "said:dou-cant-see"
+      ],
+      "lines": [
+        "c2-03b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-steps",
+      "party": "defence",
+      "label": "Steps have edges",
+      "issue": "blows",
+      "delta": -4,
+      "needs": [
+        "said:ans-steps"
+      ],
+      "lines": [
+        "c2-03b.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-now",
+      "party": "defence",
+      "label": "Sober, he says he didn't see",
+      "issue": "blows",
+      "delta": -4,
+      "needs": [
+        "said:han-now"
+      ],
+      "lines": [
+        "c2-03b.closing.marr.05"
+      ]
+    },
+    {
+      "id": "d-legs",
+      "party": "defence",
+      "label": "Isaiah was grabbing his legs",
+      "issue": "force",
+      "delta": -4,
+      "needs": [
+        "said:mag-legs"
+      ],
+      "lines": [
+        "c2-03b.closing.marr.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-03b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Assault causing bodily harm. A porch, a party, a graduate student with a broken eye socket. Gideon Marr is defending."
+    },
+    {
+      "id": "c2-03b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Your best witness is the accused's roommate. At four in the morning he swore on video that Brodie kept hitting a man who was down. Last week he phoned to say he was drunk and saw nothing."
+    },
+    {
+      "id": "c2-03b.intake.player.01",
+      "speaker": "player",
+      "text": "Can we still use the video?"
+    },
+    {
+      "id": "c2-03b.intake.crake.03",
+      "speaker": "crake",
+      "text": "If it was done properly. Under oath, on camera, warned about lying, and him in the witness box where Marr can cross-examine him. Then Judge Okafor can take the statement for its truth. Go and watch it. All of it."
+    },
+    {
+      "id": "c2-03b.lead.player.01",
+      "speaker": "player",
+      "text": "He's sworn in on camera before the first question, and warned about lying. Then he tells it himself: one punch on the porch, Isaiah down the steps, and Brodie follows him down and hits him twice more."
+    },
+    {
+      "id": "c2-03b.lead.player.02",
+      "speaker": "player",
+      "text": "He also says he'd had about eight beers. Marr will have that circled in red."
+    },
+    {
+      "id": "c2-03b.lead.doucette.01",
+      "speaker": "doucette",
+      "text": "I was filming because Isaiah and Brodie were already chirping. Then it just went."
+    },
+    {
+      "id": "c2-03b.lead.player.03",
+      "speaker": "player",
+      "text": "The shove. The punch. He goes down the steps, and Brodie follows him out of frame. Then two thuds, and somebody shouting, Brodie, he's done."
+    },
+    {
+      "id": "c2-03b.lead.doucette.02",
+      "speaker": "doucette",
+      "text": "That's Dawson. I've known Dawson since frosh week. That's his voice.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.lead.bourassa.01",
+      "speaker": "bourassa",
+      "text": "One-fourteen in the morning. Brodie just lost it on some guy. He kept going. I had to pull him off."
+    },
+    {
+      "id": "c2-03b.lead.bourassa.02",
+      "speaker": "bourassa",
+      "text": "In May Brodie came over and they sat on the balcony for an hour with the door shut. After that, Dawson wouldn't talk about it. He said it was complicated. It wasn't complicated in April.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.lead.player.04",
+      "speaker": "player",
+      "text": "Left eye socket broken. A cut on the right cheekbone with a bruise around it shaped like a sole. Two teeth. That's both sides of his face, and one of them looks like a shoe."
+    },
+    {
+      "id": "c2-03b.lead.quinlan.01",
+      "speaker": "quinlan",
+      "text": "I shoved him. I'm not going to pretend I didn't. I was mouthing off about his hat and he got in my face and I shoved him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.lead.quinlan.02",
+      "speaker": "quinlan",
+      "text": "Then I'm in an ambulance. That's it. That's all I've got."
+    },
+    {
+      "id": "c2-03b.lead.quinlan.03",
+      "speaker": "quinlan",
+      "text": "And you should know, I had a fight when I was fifteen. Youth court. I did my hours. I was told nobody could ever bring that up again."
+    },
+    {
+      "id": "c2-03b.lead.hanowski.01",
+      "speaker": "hanowski",
+      "text": "I was hammered. I don't know what I saw. The cop kept asking the same thing till I said yes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.lead.player.05",
+      "speaker": "player",
+      "text": "Did Brodie ask you to change your story?"
+    },
+    {
+      "id": "c2-03b.lead.hanowski.02",
+      "speaker": "hanowski",
+      "text": "Brodie's my best friend since grade six. I'm not doing this. Can I go?",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03b.lead.player.06",
+      "speaker": "player",
+      "text": "Forty guests and every one of them was in the kitchen at ten past one. Two asked if they're in trouble for the beer."
+    },
+    {
+      "id": "c2-03b.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "The access period is over, Mr. Marr. Parliament says that record no longer exists for our purposes. You won't mention it."
+    },
+    {
+      "id": "c2-03b.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I'll allow Mr. Marr a question on whether Mr. Quinlan has fought before, and no more. Denied."
+    },
+    {
+      "id": "c2-03b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Simple assault. Three thousand dollars toward Mr. Quinlan's teeth, eighteen months' probation, counselling. My client doesn't get a record for something your star witness now says he didn't see, and you don't have to explain to Judge Okafor why you're relying on a drunk man's four a.m. memory."
+    },
+    {
+      "id": "c2-03b.opening.marr.01",
+      "speaker": "marr",
+      "text": "The Crown's case is a statement from a young man who'd had eight beers and been awake for twenty-two hours, taken by an officer who wanted an answer. Today, sober, he'll tell you the truth: he didn't see."
+    },
+    {
+      "id": "c2-03b.opening.marr.02",
+      "speaker": "marr",
+      "text": "Isaiah Quinlan put his hands on Brodie first. The law doesn't require a man to stand on a porch and wait to be hit twice."
+    },
+    {
+      "id": "c2-03b.opening.marr.03",
+      "speaker": "marr",
+      "text": "One punch, Your Honour, and a fall down five concrete steps. A fall does terrible things to a face. That is the whole of it."
+    },
+    {
+      "id": "c2-03b.opening.player.01",
+      "speaker": "player",
+      "text": "When Isaiah went down the steps, the fight was over. Brodie Eberle went down after him."
+    },
+    {
+      "id": "c2-03b.opening.player.02",
+      "speaker": "player",
+      "text": "Self-defence protects you from a man who's coming at you. It doesn't cover a man lying on a walk."
+    },
+    {
+      "id": "c2-03b.opening.player.03",
+      "speaker": "player",
+      "text": "A broken eye socket, two teeth and a cut on the other cheek."
+    },
+    {
+      "id": "c2-03b.opening.player.04",
+      "speaker": "player",
+      "text": "Dawson Hanowski took an oath on camera before the first question. He was told what lying would cost him."
+    },
+    {
+      "id": "c2-03b.opening.player.05",
+      "speaker": "player",
+      "text": "Nobody fed him the steps or the walk. He said them himself, at four in the morning, while it was still fresh."
+    },
+    {
+      "id": "c2-03b.opening.player.06",
+      "speaker": "player",
+      "text": "Nothing about that night changed between April and today. Dawson's friendship did."
+    },
+    {
+      "id": "c2-03b.opening.player.07",
+      "speaker": "player",
+      "text": "Nine seconds of video. The shove, the punch, the fall. Then Brodie goes out of frame after him."
+    },
+    {
+      "id": "c2-03b.opening.player.08",
+      "speaker": "player",
+      "text": "Off camera, two heavy thuds. Then a voice."
+    },
+    {
+      "id": "c2-03b.opening.player.09",
+      "speaker": "player",
+      "text": "\"Brodie, he's done!\" Someone was standing right there, telling him the fight was over. That someone was Dawson."
+    },
+    {
+      "id": "c2-03b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Quinlan, what injuries did you have after that night?"
+    },
+    {
+      "id": "c2-03b.direct.quinlan.01",
+      "speaker": "quinlan",
+      "text": "A broken eye socket on the left. Two front teeth snapped. Stitches on my right cheek. I couldn't see properly out of the left eye for six weeks."
+    },
+    {
+      "id": "c2-03b.direct.player.02",
+      "speaker": "player",
+      "text": "Tell the court what you did before you were hit."
+    },
+    {
+      "id": "c2-03b.direct.quinlan.02",
+      "speaker": "quinlan",
+      "text": "I shoved him. I was mouthing off about his hat and he stepped into me, and I shoved him. I've regretted it every day since.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.direct.player.03",
+      "speaker": "player",
+      "text": "What's the next thing you remember?"
+    },
+    {
+      "id": "c2-03b.direct.quinlan.03",
+      "speaker": "quinlan",
+      "text": "The ambulance. The paramedic asking me what day it was. I said Tuesday. It was Saturday."
+    },
+    {
+      "id": "c2-03b.bench.player.01",
+      "speaker": "player",
+      "text": "What did people at the party tell you happened after you fell?"
+    },
+    {
+      "id": "c2-03b.bench.quinlan.01",
+      "speaker": "quinlan",
+      "text": "That he kept going. Three or four people messaged me the next day and said the same thing."
+    },
+    {
+      "id": "c2-03b.cross.marr.01",
+      "speaker": "marr",
+      "text": "You put your hands on Brodie first, didn't you, Mr. Quinlan?"
+    },
+    {
+      "id": "c2-03b.cross.quinlan.01",
+      "speaker": "quinlan",
+      "text": "I shoved him. Yes."
+    },
+    {
+      "id": "c2-03b.cross.marr.02",
+      "speaker": "marr",
+      "text": "And you'd been drinking since nine?"
+    },
+    {
+      "id": "c2-03b.cross.quinlan.02",
+      "speaker": "quinlan",
+      "text": "Since nine. I'd had a few. So had everybody."
+    },
+    {
+      "id": "c2-03b.cross.marr.03",
+      "speaker": "marr",
+      "text": "This isn't your first fight, is it, Mr. Quinlan? You've been to court for fighting before."
+    },
+    {
+      "id": "c2-03b.cross.quinlan.03",
+      "speaker": "quinlan",
+      "text": "I was fifteen. I was told that was over.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03b.cross.quinlan.04",
+      "speaker": "quinlan",
+      "text": "I'm not answering that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03b.bench.marr.01",
+      "speaker": "marr",
+      "text": "You were jealous because Brodie was talking to your ex, weren't you?"
+    },
+    {
+      "id": "c2-03b.bench.quinlan.02",
+      "speaker": "quinlan",
+      "text": "I don't know where you heard that. It was about a hat."
+    },
+    {
+      "id": "c2-03b.broken.quinlan.01",
+      "speaker": "quinlan",
+      "text": "I'd have hit him if he hadn't hit me first. I think. I don't know. I'd had a lot.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Hanowski, what did you see after Isaiah went down the steps?"
+    },
+    {
+      "id": "c2-03b.direct.hanowski.01",
+      "speaker": "hanowski",
+      "text": "Nothing. I was drunk. I didn't see the walk from where I was.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.direct.player.05",
+      "speaker": "player",
+      "text": "At four that morning, under oath and on camera, you told Constable Rahal Brodie went down the steps after Isaiah and hit him twice more on the walk. Did you say that?"
+    },
+    {
+      "id": "c2-03b.direct.hanowski.02",
+      "speaker": "hanowski",
+      "text": "I said it. It's on the tape. I don't know if it's what happened.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.direct.player.06",
+      "speaker": "player",
+      "text": "On Layla's video, somebody shouts, \"Brodie, he's done.\" Is that your voice?"
+    },
+    {
+      "id": "c2-03b.direct.hanowski.03",
+      "speaker": "hanowski",
+      "text": "Yeah. That's me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.direct.player.07",
+      "speaker": "player",
+      "text": "At one-fourteen you texted Mei: Brodie just lost it on some guy, he kept going, I had to pull him off. Why did you write that?"
+    },
+    {
+      "id": "c2-03b.direct.hanowski.04",
+      "speaker": "hanowski",
+      "text": "Because I was freaked out. I write dumb stuff when I'm freaked out.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.direct.player.08",
+      "speaker": "player",
+      "text": "Brodie came to see you in May and you talked on the balcony for an hour. What did he ask you?"
+    },
+    {
+      "id": "c2-03b.direct.hanowski.05",
+      "speaker": "hanowski",
+      "text": "He's my best friend. We talked. He said he's going to lose his apprenticeship. That's all.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03b.bench.player.02",
+      "speaker": "player",
+      "text": "Was Brodie angry when he went down the steps?"
+    },
+    {
+      "id": "c2-03b.bench.hanowski.01",
+      "speaker": "hanowski",
+      "text": "He wanted to finish it. You could tell. He's like that."
+    },
+    {
+      "id": "c2-03b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You'd had eight beers by four in the morning, Mr. Hanowski. You told the constable so yourself."
+    },
+    {
+      "id": "c2-03b.cross.hanowski.01",
+      "speaker": "hanowski",
+      "text": "About eight. Yeah."
+    },
+    {
+      "id": "c2-03b.cross.marr.05",
+      "speaker": "marr",
+      "text": "The constable asked you the same question four different ways until you gave him the answer he wanted, didn't he?"
+    },
+    {
+      "id": "c2-03b.cross.hanowski.02",
+      "speaker": "hanowski",
+      "text": "It felt like that. He kept going back to the walk."
+    },
+    {
+      "id": "c2-03b.cross.marr.06",
+      "speaker": "marr",
+      "text": "Brodie never asked you to change a word, did he? He told you to tell the truth."
+    },
+    {
+      "id": "c2-03b.cross.hanowski.03",
+      "speaker": "hanowski",
+      "text": "He told me to say what I actually saw. That's what I'm doing.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03b.cross.hanowski.04",
+      "speaker": "hanowski",
+      "text": "He didn't ask me anything."
+    },
+    {
+      "id": "c2-03b.bench.marr.02",
+      "speaker": "marr",
+      "text": "After the tape stopped, the constable told you that you did the right thing turning on your friend, didn't he?"
+    },
+    {
+      "id": "c2-03b.bench.hanowski.02",
+      "speaker": "hanowski",
+      "text": "Something like that. He shook my hand."
+    },
+    {
+      "id": "c2-03b.broken.hanowski.01",
+      "speaker": "hanowski",
+      "text": "Fine. He hit him on the walk. Twice. I pulled him off. I said it then and it was true then. He's my best friend and he's going to lose everything and I didn't want it to be me who did it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.direct.player.09",
+      "speaker": "player",
+      "text": "Constable Rahal, how did you begin Mr. Hanowski's statement?"
+    },
+    {
+      "id": "c2-03b.direct.rahal.01",
+      "speaker": "rahal",
+      "text": "I swore him in on camera, before any questions, and warned him that a false statement could lead to a charge. He said he understood. It's the first two minutes of the video."
+    },
+    {
+      "id": "c2-03b.direct.player.10",
+      "speaker": "player",
+      "text": "Who first mentioned the steps and the walk?"
+    },
+    {
+      "id": "c2-03b.direct.rahal.02",
+      "speaker": "rahal",
+      "text": "He did. My first question was, tell me what happened on the porch. He told me about the steps and the walk himself, in the first four minutes."
+    },
+    {
+      "id": "c2-03b.direct.player.11",
+      "speaker": "player",
+      "text": "How did Mr. Hanowski seem when you took the statement?"
+    },
+    {
+      "id": "c2-03b.direct.rahal.03",
+      "speaker": "rahal",
+      "text": "He'd been drinking, he said so, but he was steady and he answered clearly. I wouldn't have sworn him if he wasn't fit to understand the oath."
+    },
+    {
+      "id": "c2-03b.bench.player.03",
+      "speaker": "player",
+      "text": "In your experience, was Mr. Hanowski telling you the truth?"
+    },
+    {
+      "id": "c2-03b.bench.rahal.01",
+      "speaker": "rahal",
+      "text": "I believed him, yes. He was upset in the way people are when they're telling on a friend."
+    },
+    {
+      "id": "c2-03b.cross.marr.07",
+      "speaker": "marr",
+      "text": "You asked him about the walk four separate times, Constable."
+    },
+    {
+      "id": "c2-03b.cross.rahal.01",
+      "speaker": "rahal",
+      "text": "I asked for detail four times. His answer didn't change."
+    },
+    {
+      "id": "c2-03b.cross.marr.08",
+      "speaker": "marr",
+      "text": "At four in the morning, after eight beers, twenty-two hours awake. Not ideal conditions, are they?"
+    },
+    {
+      "id": "c2-03b.cross.rahal.02",
+      "speaker": "rahal",
+      "text": "Not ideal. Three hours after a fight, while it's fresh, is when I'd want it."
+    },
+    {
+      "id": "c2-03b.bench.marr.03",
+      "speaker": "marr",
+      "text": "Your sergeant thought the statement was too thin to charge on, didn't he?"
+    },
+    {
+      "id": "c2-03b.bench.rahal.02",
+      "speaker": "rahal",
+      "text": "You'd have to ask my sergeant."
+    },
+    {
+      "id": "c2-03b.broken.rahal.01",
+      "speaker": "rahal",
+      "text": "I did lean on the walk. I thought it mattered. Maybe I asked more than I needed to."
+    },
+    {
+      "id": "c2-03b.direct.player.12",
+      "speaker": "player",
+      "text": "Ms. Doucette, what does your video show?"
+    },
+    {
+      "id": "c2-03b.direct.doucette.01",
+      "speaker": "doucette",
+      "text": "Isaiah shoves Brodie, Brodie punches him, Isaiah goes down the steps, and Brodie goes after him. Then you can't see, but you can hear it."
+    },
+    {
+      "id": "c2-03b.direct.player.13",
+      "speaker": "player",
+      "text": "Whose voice shouts at the end of the video?"
+    },
+    {
+      "id": "c2-03b.direct.doucette.02",
+      "speaker": "doucette",
+      "text": "Dawson's. Brodie, he's done. I've known Dawson since frosh week."
+    },
+    {
+      "id": "c2-03b.bench.player.04",
+      "speaker": "player",
+      "text": "What were people saying on the porch after the ambulance left?"
+    },
+    {
+      "id": "c2-03b.bench.doucette.01",
+      "speaker": "doucette",
+      "text": "That Brodie kicked him. Everybody was saying it."
+    },
+    {
+      "id": "c2-03b.cross.marr.09",
+      "speaker": "marr",
+      "text": "Your video starts with Isaiah putting both hands on Brodie and shoving him, doesn't it?"
+    },
+    {
+      "id": "c2-03b.cross.doucette.01",
+      "speaker": "doucette",
+      "text": "It does. Hard."
+    },
+    {
+      "id": "c2-03b.cross.marr.10",
+      "speaker": "marr",
+      "text": "After Isaiah falls, your camera sees nothing at all. You can't say what those sounds were."
+    },
+    {
+      "id": "c2-03b.cross.doucette.02",
+      "speaker": "doucette",
+      "text": "I can't see them. I can hear them."
+    },
+    {
+      "id": "c2-03b.cross.marr.11",
+      "speaker": "marr",
+      "text": "Five concrete steps, Ms. Doucette. A man falling down them makes a sound, doesn't he?"
+    },
+    {
+      "id": "c2-03b.cross.doucette.03",
+      "speaker": "doucette",
+      "text": "One sound. There were two after."
+    },
+    {
+      "id": "c2-03b.broken.doucette.01",
+      "speaker": "doucette",
+      "text": "It could have been him landing and then something else. I don't know. I was screaming too.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.direct.player.14",
+      "speaker": "player",
+      "text": "Ms. Bourassa, what did Dawson text you at 1:14 that morning?"
+    },
+    {
+      "id": "c2-03b.direct.bourassa.01",
+      "speaker": "bourassa",
+      "text": "Brodie just lost it on some guy. He kept going. I had to pull him off."
+    },
+    {
+      "id": "c2-03b.direct.player.15",
+      "speaker": "player",
+      "text": "Did anything change between Dawson and the case after April?"
+    },
+    {
+      "id": "c2-03b.direct.bourassa.02",
+      "speaker": "bourassa",
+      "text": "Brodie came over in May. They sat on the balcony for an hour with the door shut. After that, Dawson wouldn't talk about it."
+    },
+    {
+      "id": "c2-03b.bench.player.05",
+      "speaker": "player",
+      "text": "Why did Dawson change his story?"
+    },
+    {
+      "id": "c2-03b.bench.bourassa.01",
+      "speaker": "bourassa",
+      "text": "Because Brodie scared him. Or guilted him. One of those."
+    },
+    {
+      "id": "c2-03b.cross.marr.12",
+      "speaker": "marr",
+      "text": "You weren't on that balcony, Ms. Bourassa. You don't know a word they said."
+    },
+    {
+      "id": "c2-03b.cross.bourassa.01",
+      "speaker": "bourassa",
+      "text": "No. I know what Dawson was like before and after."
+    },
+    {
+      "id": "c2-03b.cross.marr.13",
+      "speaker": "marr",
+      "text": "Dawson texts you a lot when he's had a few, doesn't he? Dramatic texts?"
+    },
+    {
+      "id": "c2-03b.cross.bourassa.02",
+      "speaker": "bourassa",
+      "text": "He texts a lot. That one wasn't dramatic. That one was scared."
+    },
+    {
+      "id": "c2-03b.cross.marr.14",
+      "speaker": "marr",
+      "text": "You've never liked Brodie, have you?"
+    },
+    {
+      "id": "c2-03b.cross.bourassa.03",
+      "speaker": "bourassa",
+      "text": "He's fine. He's loud. I don't hate him."
+    },
+    {
+      "id": "c2-03b.broken.bourassa.01",
+      "speaker": "bourassa",
+      "text": "He does write a lot of stuff he doesn't mean. He told me once our landlord was going to kill us. Over a sink."
+    },
+    {
+      "id": "c2-03b.direct.player.16",
+      "speaker": "player",
+      "text": "Dr. Ansah, what injuries did you find on Mr. Quinlan?"
+    },
+    {
+      "id": "c2-03b.direct.ansah.01",
+      "speaker": "ansah",
+      "text": "A fracture of the floor of the left eye socket, two fractured upper incisors, and a laceration over the right cheekbone with patterned bruising around it."
+    },
+    {
+      "id": "c2-03b.direct.player.17",
+      "speaker": "player",
+      "text": "Could one punch and one fall cause all of that?"
+    },
+    {
+      "id": "c2-03b.direct.ansah.02",
+      "speaker": "ansah",
+      "text": "One blow and one fall could do one side. Injuries on both sides of the face, and that patterned bruise, suggest at least two separate impacts after the first. The pattern on the right cheek looked like a sole."
+    },
+    {
+      "id": "c2-03b.bench.player.06",
+      "speaker": "player",
+      "text": "So Mr. Quinlan was kicked in the face on the ground?"
+    },
+    {
+      "id": "c2-03b.bench.ansah.01",
+      "speaker": "ansah",
+      "text": "That would fit what I saw."
+    },
+    {
+      "id": "c2-03b.cross.marr.15",
+      "speaker": "marr",
+      "text": "A fall down five concrete steps can strike both sides of a face, can't it, Doctor? Steps have edges."
+    },
+    {
+      "id": "c2-03b.cross.ansah.01",
+      "speaker": "ansah",
+      "text": "It can. Steps don't usually leave a tread pattern."
+    },
+    {
+      "id": "c2-03b.cross.marr.16",
+      "speaker": "marr",
+      "text": "You weren't there. You can't tell the court what caused any particular injury."
+    },
+    {
+      "id": "c2-03b.cross.ansah.02",
+      "speaker": "ansah",
+      "text": "I can say what fits and what doesn't. I can't tell you who."
+    },
+    {
+      "id": "c2-03b.cross.marr.17",
+      "speaker": "marr",
+      "text": "You didn't compare that bruise to anybody's shoe."
+    },
+    {
+      "id": "c2-03b.cross.ansah.03",
+      "speaker": "ansah",
+      "text": "No. Nobody brought me a shoe."
+    },
+    {
+      "id": "c2-03b.broken.ansah.01",
+      "speaker": "ansah",
+      "text": "A tumble with a twist can mark both sides. I'd call two impacts more likely. I wouldn't call it certain."
+    },
+    {
+      "id": "c2-03b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Eberle, what happened on the porch?"
+    },
+    {
+      "id": "c2-03b.direct.eberle.01",
+      "speaker": "eberle",
+      "text": "He was chirping my hat for ten minutes, then he shoved me with both hands. I nearly went through the screen door. I hit him once."
+    },
+    {
+      "id": "c2-03b.direct.marr.02",
+      "speaker": "marr",
+      "text": "What did you do after Isaiah went down the steps?"
+    },
+    {
+      "id": "c2-03b.direct.eberle.02",
+      "speaker": "eberle",
+      "text": "Went down to see if he was okay. He was trying to get up and grabbing at my legs. I pulled away. Dawson grabbed me. That's it."
+    },
+    {
+      "id": "c2-03b.direct.marr.03",
+      "speaker": "marr",
+      "text": "How do you feel about what happened to Isaiah?"
+    },
+    {
+      "id": "c2-03b.direct.eberle.03",
+      "speaker": "eberle",
+      "text": "Sick. I've written him a letter. I didn't mean for him to get hurt like that."
+    },
+    {
+      "id": "c2-03b.cross.player.01",
+      "speaker": "player",
+      "text": "Isaiah was at the bottom of the steps. He wasn't on the porch anymore. Why did you go down after him?"
+    },
+    {
+      "id": "c2-03b.cross.eberle.01",
+      "speaker": "eberle",
+      "text": "To see if he was okay, I said.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.cross.player.02",
+      "speaker": "player",
+      "text": "Your best friend shouted, Brodie, he's done. Why would he shout that at someone checking whether a man was okay?"
+    },
+    {
+      "id": "c2-03b.cross.eberle.02",
+      "speaker": "eberle",
+      "text": "Because it looked bad. It wasn't what it looked like.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.cross.player.03",
+      "speaker": "player",
+      "text": "You went to Dawson's place in May and sat on the balcony with the door shut for an hour. What did you need to tell him that couldn't be said inside?"
+    },
+    {
+      "id": "c2-03b.cross.eberle.03",
+      "speaker": "eberle",
+      "text": "That I'm losing my apprenticeship. That's what. I didn't tell him what to say.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-03b.cross.eberle.04",
+      "speaker": "eberle",
+      "text": "I'm not answering for a conversation with my friend.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03b.cross.player.04",
+      "speaker": "player",
+      "text": "The doctor found a bruise shaped like the sole of a shoe on Isaiah's right cheek. Whose shoe was near his face, Mr. Eberle?"
+    },
+    {
+      "id": "c2-03b.cross.eberle.05",
+      "speaker": "eberle",
+      "text": "He was grabbing my legs. I pulled my foot away. Maybe it caught him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.broken.eberle.01",
+      "speaker": "eberle",
+      "text": "I hit him. On the walk. I was so angry he'd put his hands on me, in front of everybody, and I just... I hit him twice and Dawson pulled me off. I've been telling it the other way so long I almost believed it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.direct.marr.04",
+      "speaker": "marr",
+      "text": "Mr. Magnusson, who started the fight?"
+    },
+    {
+      "id": "c2-03b.direct.magnusson.01",
+      "speaker": "magnusson",
+      "text": "Isaiah. He'd been on Brodie all night, and then he two-handed him into the door. Brodie barely hit him."
+    },
+    {
+      "id": "c2-03b.direct.marr.05",
+      "speaker": "marr",
+      "text": "What did you see at the bottom of the steps?"
+    },
+    {
+      "id": "c2-03b.direct.magnusson.02",
+      "speaker": "magnusson",
+      "text": "Isaiah grabbing at Brodie's legs. Brodie trying to get loose. Then Dawson pulled him back."
+    },
+    {
+      "id": "c2-03b.bench.marr.04",
+      "speaker": "marr",
+      "text": "What's Isaiah's reputation at those parties?"
+    },
+    {
+      "id": "c2-03b.bench.magnusson.01",
+      "speaker": "magnusson",
+      "text": "Everybody says he's a mouthy drunk who starts things."
+    },
+    {
+      "id": "c2-03b.cross.player.05",
+      "speaker": "player",
+      "text": "You were in the doorway behind Layla, weren't you? The same doorway her camera couldn't see the walk from?"
+    },
+    {
+      "id": "c2-03b.cross.magnusson.01",
+      "speaker": "magnusson",
+      "text": "Sort of beside her. I could see more than the phone."
+    },
+    {
+      "id": "c2-03b.cross.player.06",
+      "speaker": "player",
+      "text": "You play on Brodie's ball team, Mr. Magnusson?"
+    },
+    {
+      "id": "c2-03b.cross.magnusson.02",
+      "speaker": "magnusson",
+      "text": "Second base. That doesn't change what I saw."
+    },
+    {
+      "id": "c2-03b.cross.player.07",
+      "speaker": "player",
+      "text": "You never gave police a statement that night. The first anyone heard of you was a letter from Mr. Marr's office in June?"
+    },
+    {
+      "id": "c2-03b.cross.magnusson.03",
+      "speaker": "magnusson",
+      "text": "Nobody asked me that night."
+    },
+    {
+      "id": "c2-03b.broken.magnusson.01",
+      "speaker": "magnusson",
+      "text": "I didn't really see the walk. I saw them go down. I heard Dawson yell. I'm saying what Brodie told me happened."
+    },
+    {
+      "id": "c2-03b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I ask that Mr. Hanowski's sworn video statement be admitted for its truth."
+    },
+    {
+      "id": "c2-03b.exhibit.rahal.01",
+      "speaker": "rahal",
+      "text": "That's the statement. The oath and warning are the first two minutes."
+    },
+    {
+      "id": "c2-03b.exhibit.hanowski.01",
+      "speaker": "hanowski",
+      "text": "That's me. That's the tape.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The video Ms. Doucette took on her phone through the screen door."
+    },
+    {
+      "id": "c2-03b.exhibit.doucette.01",
+      "speaker": "doucette",
+      "text": "That's my video. That's the porch."
+    },
+    {
+      "id": "c2-03b.exhibit.hanowski.02",
+      "speaker": "hanowski",
+      "text": "That's the porch. That's my voice at the end.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Mr. Hanowski's text message to Ms. Bourassa at 1:14 that morning."
+    },
+    {
+      "id": "c2-03b.exhibit.bourassa.01",
+      "speaker": "bourassa",
+      "text": "That's the text. One-fourteen."
+    },
+    {
+      "id": "c2-03b.exhibit.hanowski.03",
+      "speaker": "hanowski",
+      "text": "I wrote that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-03b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Mr. Quinlan's emergency chart from Westbank General."
+    },
+    {
+      "id": "c2-03b.exhibit.ansah.01",
+      "speaker": "ansah",
+      "text": "My chart. The diagram shows both sides of his face."
+    },
+    {
+      "id": "c2-03b.exhibit.quinlan.01",
+      "speaker": "quinlan",
+      "text": "That's what they wrote. I don't remember most of it."
+    },
+    {
+      "id": "c2-03b.closing.player.01",
+      "speaker": "player",
+      "text": "Three hours after the fight, sworn and warned, Dawson told it in his own words. That statement is evidence of what happened."
+    },
+    {
+      "id": "c2-03b.closing.player.02",
+      "speaker": "player",
+      "text": "Dawson stood at the bottom of those steps and shouted that the fight was over. Brodie didn't stop."
+    },
+    {
+      "id": "c2-03b.closing.player.03",
+      "speaker": "player",
+      "text": "The video shows the fall. Then two more sounds. Then a man shouting he's done."
+    },
+    {
+      "id": "c2-03b.closing.player.04",
+      "speaker": "player",
+      "text": "At one-fourteen, before anyone had a reason to shade it, Dawson wrote: he kept going. I had to pull him off."
+    },
+    {
+      "id": "c2-03b.closing.player.05",
+      "speaker": "player",
+      "text": "A punch and a fall do one side of a face. Something else did the other side, and it left the shape of a sole."
+    },
+    {
+      "id": "c2-03b.closing.player.06",
+      "speaker": "player",
+      "text": "Nothing about that night changed between April and now. A conversation on a balcony did."
+    },
+    {
+      "id": "c2-03b.closing.player.07",
+      "speaker": "player",
+      "text": "When Isaiah went down those steps, the shove was answered. Brodie went down after him anyway."
+    },
+    {
+      "id": "c2-03b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Mr. Eberle told you himself: twice, on the walk, until his friend pulled him off."
+    },
+    {
+      "id": "c2-03b.closing.marr.01",
+      "speaker": "marr",
+      "text": "The Crown asks you to convict on a statement from a young man with eight beers in him at four in the morning."
+    },
+    {
+      "id": "c2-03b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The complainant admits he put his hands on Brodie first. Brodie answered once."
+    },
+    {
+      "id": "c2-03b.closing.marr.03",
+      "speaker": "marr",
+      "text": "Nobody saw what happened on that walk. The video certainly didn't."
+    },
+    {
+      "id": "c2-03b.closing.marr.04",
+      "speaker": "marr",
+      "text": "Five concrete steps. The Crown's own doctor agrees a fall can mark both sides of a face."
+    },
+    {
+      "id": "c2-03b.closing.marr.05",
+      "speaker": "marr",
+      "text": "Sober, under oath, in front of you, Dawson told you what he saw on that walk: nothing."
+    },
+    {
+      "id": "c2-03b.closing.marr.06",
+      "speaker": "marr",
+      "text": "At the bottom of the steps, Isaiah was still grabbing at Brodie. Pulling free isn't an assault."
+    },
+    {
+      "id": "c2-03b.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, I remember how hard you went at a witness the last time. Today your own witness may not say what you want. You'll still treat him fairly.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03b.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Good morning, Counsel. You were careful in here the last time. I suspect today's statement will need the same care."
+    },
+    {
+      "id": "c2-03b.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Good morning, Counsel. I have the application materials. Let's be efficient with them."
+    },
+    {
+      "id": "c2-03b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I've watched that statement eleven times, and I'll be asking about every one of the four questions on the walk."
+    },
+    {
+      "id": "c2-03b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Morning. A recanting witness and a four a.m. statement. I'm almost sorry for you. Almost."
+    },
+    {
+      "id": "c2-03b.recall.marr.03",
+      "speaker": "marr",
+      "text": "We came to terms last time. The terms on this one are better than you think. For you."
+    },
+    {
+      "id": "c2-03b.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "I accept Mr. Hanowski's sworn statement as the truth of what happened, and it fits the video, the text and the medical evidence. The shove justified a response. It did not justify following Mr. Quinlan down the steps. Guilty."
+    },
+    {
+      "id": "c2-03b.outcome.quinlan.01",
+      "speaker": "quinlan",
+      "text": "I shoved him. I'll carry that. But I didn't deserve the walk. Thank you for saying so out loud.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You made the four a.m. statement do the work the witness wouldn't. That's how a recant is beaten."
+    },
+    {
+      "id": "c2-03b.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On the plea to assault, eighteen months' probation with counselling, and three thousand dollars toward Mr. Quinlan's dental work."
+    },
+    {
+      "id": "c2-03b.outcome.quinlan.02",
+      "speaker": "quinlan",
+      "text": "Teeth paid for. I suppose that's something. I'd hoped someone would say it was more than a fight."
+    },
+    {
+      "id": "c2-03b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "A conviction and restitution. Ask yourself whether the walk got lost in the deal."
+    },
+    {
+      "id": "c2-03b.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Mr. Quinlan shoved first, the camera stops at the steps, and the only witness to the walk now disowns his statement. I'm not sure enough of what happened down there. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-03b.outcome.quinlan.03",
+      "speaker": "quinlan",
+      "text": "So it was a fight. That's what everyone will say. It was a fight.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-03b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "A recanting witness is only a problem if he's your whole case. Next time, build the case around him, not on him."
+    },
+    {
+      "id": "c2-03b.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn. Mr. Eberle, you're free to go."
+    },
+    {
+      "id": "c2-03b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Mr. Quinlan yourself. He'll think it's because he shoved first. Tell him the truth, whatever it is."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-03b.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-03b.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully",
+        "memory:okafor:respect"
+      ],
+      "lines": [
+        "c2-03b.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-03b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-03b.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-03b.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "mouthguard-case",
+    "name": "A dentist's mouthguard case",
+    "description": "From Isaiah, with a note: \"New teeth, and the guard my dentist says to wear for beer league. I don't play beer league. I'm keeping it anyway.\""
+  }
+}

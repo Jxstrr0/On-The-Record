@@ -33,21 +33,37 @@ scenes in `career/stages.json`, the career's endings in `career/endings.json`. E
 | `d2-01-swallow` | Defence, 2 | R. v. Lusk | Fraud under $5,000 (two forged cheques) |
 | `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |
 | `d2-02-cold-room` | Defence, 2 | Abernathy v. Rennick Holdings | Small claim: $4,400 for a dead cooler |
+| `d2-02b-the-sled` | Defence, 2 (pair) | Brekke v. Hrabok Powersports | Small claim: $8,050 for a used snowmobile |
 | `c2-02-mouthwash` | Crown, 2 | R. v. Ashby | Driving over 80 (breath) |
+| `c2-02b-the-converter` | Crown, 2 (pair) | R. v. Wiens | Theft under $5,000 (a catalytic converter) |
 | `d2-03-group-chat` | Defence, 2 | R. v. Mwangi | Break and enter with intent (a garage) |
+| `d2-03b-the-slash` | Defence, 2 (pair) | R. v. Kachur | Assault with a weapon causing bodily harm (a hockey stick) |
 | `c2-03-new-name` | Crown, 2 | R. v. Sandvik | Fraud over $5,000 (three renovation deposits) |
+| `c2-03b-the-recant` | Crown, 2 (pair) | R. v. Eberle | Assault causing bodily harm (a house party) |
 | `d2-04-last-shift` | Defence, 2 | Bly v. Ashdown Hardware | Small claim: $1,760 for a firing |
+| `d2-04b-the-poplar` | Defence, 2 (pair) | Grewal v. Gerwing | Small claim: $10,000 for a fallen tree |
 | `c2-04-tracker` | Crown, 2 | R. v. Fisk | Criminal harassment (a GPS tag on a car) |
+| `c2-04b-the-fundraiser` | Crown, 2 (pair) | R. v. Goertzen | Fraud over $5,000 (an online fundraiser) |
 | `d2-05-night-nine` | Defence, 2 | R. v. Pahl | Assault on a transit operator |
+| `d2-05b-the-tablet` | Defence, 2 (pair) | R. v. Babiuk | Theft under $5,000 (a tablet left on a bus) |
 | `c2-05-garage-fire` | Crown, 2 | R. v. Holloway | Arson to defraud an insurer |
+| `c2-05b-the-referee` | Crown, 2 (pair) | R. v. Semenko | Uttering threats (to a teenage referee) |
 | `d2-06-tip-jar` | Defence, 2 | R. v. Haddad | Theft under $5,000 (drivers' tips) |
+| `d2-06b-the-odometer` | Defence, 2 (pair) | R. v. Hiltz | Fraud over $5,000 (a pickup with the wrong kilometres) |
 | `c2-06-fuel-cards` | Crown, 2 | R. v. Brennan | Theft over $5,000 (fuel cards) |
+| `c2-06b-the-glass` | Crown, 2 (pair) | R. v. Kuzma | Break and enter (a cannabis store) |
 | `d2-07-the-closer` | Defence, 2 | R. v. Seaborn | Robbery (a pharmacy) |
+| `d2-07b-the-trunk` | Defence, 2 (pair) | R. v. Nolin | Possession of stolen property over $5,000 (tools in a borrowed trunk) |
 | `c2-07-second-man` | Crown, 2 | R. v. Okoro | Robbery (a liquor store) |
+| `c2-07b-the-strobes` | Crown, 2 (pair) | R. v. Charpentier | Personating a peace officer (two night stops) |
 | `d2-08-door-staff` | Defence, 2 | Pruitt v. Kostash | Small claim: $14,500 for a broken wrist |
+| `d2-08b-the-tubing-hill` | Defence, 2 (pair) | Belcourt v. Sundqvist Hill Tubing | Small claim: $16,000 for a broken ankle on a tubing hill |
 | `c2-08-cyclist` | Crown, 2 | R. v. Delorme | Dangerous driving causing bodily harm (a delivery driver) |
+| `c2-08b-the-plow` | Crown, 2 (pair) | R. v. Teichroeb | Failing to stop after an accident causing bodily harm (a sidewalk plow) |
 | `d2-09-whiteout` | Defence, 2 | R. v. Dyck | Dangerous driving causing bodily harm (a city snowplow) |
+| `d2-09b-the-cigarette` | Defence, 2 (pair) | R. v. Yakimchuk | Arson by negligence (a fire behind a tavern) |
 | `c2-09-grandson` | Crown, 2 | R. v. Arsenault | Fraud over $5,000 (a grandparent scam courier) |
+| `c2-09b-the-ring` | Crown, 2 (pair) | R. v. Wasylyshen | Theft over $5,000 (a switched diamond ring) |
 | `d2-10-the-cabinet` | Defence, 2 | R. v. Calloway | Theft of hydromorphone from a hospital cabinet |
 | `c2-10-bodycam` | Crown, 2 | R. v. Kell | Assault causing bodily harm, by a police officer |
 | `sc1-01-parkade` | Second chance, 1 (either chair) | R. v. Ruud | Mischief under $5,000 (a keyed truck) |

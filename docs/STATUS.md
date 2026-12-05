@@ -22,11 +22,11 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
 | Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
-| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06). File pairs in slots 2 to 5 (1.0 prep, 4 December 2026): 4 more per path (d1-02b to d1-05b, c1-02b to c1-05b); the file the player passes goes to an early colleague (Ruiz or Achterberg). Stage 2 pairs next |
+| Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06). File pairs in slots 2 to 5 (1.0 prep, 4 December 2026): 4 more per path (d1-02b to d1-05b, c1-02b to c1-05b); the file the player passes goes to an early colleague (Ruiz or Achterberg) |
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3 has both (sc3-01 and sc3-02, King's Bench juries, 0.80.0.0) |
-| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). File pairs in slots 2 to 9 (1.0 prep, 4 December 2026): 8 more per path (d2-02b to d2-09b, c2-02b to c2-09b); the passed file goes to Ruiz or Achterberg. Voice lines for all 24 stage 1 and 2 pair files next. Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
 | Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is built (0.84.0.0): the panel on the bench, counsel arguing from the lectern, the four justices in their own faces and gowns |
@@ -48,6 +48,27 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **4 December 2026, 0.99.9.0.** Stage 2 file pairs. Slots 2 to 9 of stage
+  2 now offer two files on each path, like stage 1's middle slots; the first
+  file and the stage finale stay fixed. Sixteen new cases. Defence: Brekke v.
+  Hrabok Powersports (a welded snowmobile sold as "no accidents"), Kachur (a
+  slash in a Wednesday night hockey game), Grewal v. Gerwing (a rotten poplar
+  through a garage roof), Babiuk (a tablet left on a bus), Hiltz (a pickup
+  with the wrong kilometres), Nolin (stolen tools in a borrowed trunk),
+  Belcourt v. Sundqvist Hill Tubing (linked tubes and a broken ankle) and
+  Yakimchuk (a fire behind the Ferry Street Tavern). Crown: Wiens (a sawn-off
+  catalytic converter), Eberle (a roommate who takes back his sworn video
+  statement), Goertzen (a fundraiser for a burned-out family), Semenko
+  (threats to a seventeen-year-old referee), Kuzma (blood on a cannabis
+  store's broken glass), Charpentier (fake police strobes on two night
+  stops), Teichroeb (a sidewalk plow that didn't stop) and Wasylyshen (a
+  switched diamond ring). Each has bench-only questions and bot win rates
+  close to its partner's. Later scenes that named one file have a line for
+  its partner (Crake's recalls in c2-05 to c2-09, d2-10, d3-01b, c3-03b,
+  c3-05a). 91 new speakers cast in `cases/voices.json` (no voice reused);
+  people added to the casting. The bench career now has 56 Provincial Court
+  cases.
 
 - **4 December 2026, 0.99.8.0.** Bench mode finished (Kelbo's call: finish
   it before the writing pass). From case difficulty 3, each ruling takes

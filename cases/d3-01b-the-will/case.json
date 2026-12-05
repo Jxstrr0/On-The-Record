@@ -1175,6 +1175,15 @@
       "lines": [
         "d3-01b.recall.ostrander.01"
       ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-02b-the-sled"
+      ],
+      "lines": [
+        "d3-01b.recall.ostrander.02"
+      ]
     }
   ],
   "memento": {
@@ -1223,6 +1232,11 @@
       "id": "d3-01b.recall.ostrander.01",
       "speaker": "ostrander",
       "text": "You carried a plaintiff's burden for the perogy woman, I'm told. Same burden. Bigger house."
+    },
+    {
+      "id": "d3-01b.recall.ostrander.02",
+      "speaker": "ostrander",
+      "text": "You carried a plaintiff's burden over a snowmobile weld, I'm told. Same burden. Bigger house."
     },
     {
       "id": "d3-01b.opening.marr.01",

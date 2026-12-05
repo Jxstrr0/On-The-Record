@@ -40,7 +40,7 @@ describe('the bench career', () => {
 
   it('Provincial Court sits every stage 1 and 2 case from both paths, taking turns', () => {
     expect(provincial.stage).toBe(1);
-    expect(provincial.cases.length).toBe(40);
+    expect(provincial.cases.length).toBe(56);
     expect(provincial.cases.slice(0, 4).map((c) => c.id)).toEqual(['d1-01-porch-light', 'c1-01-bike-rack', 'd1-02-bottom-rack', 'c1-02-bench-door']);
     // The make-or-break: the last case, the Crown path's stage 2 make-or-break.
     expect(provincial.cases.at(-1)!.id).toBe('c2-10-bodycam');

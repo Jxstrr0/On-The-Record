@@ -1,0 +1,2249 @@
+{
+  "id": "c2-05b-the-referee",
+  "title": "R. v. Semenko",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Uttering threats (to a teenage referee)",
+    "summary": "At 9:52 on a Friday night in February, after a U15 game at the Ironbridge rink, Riley Fiddler, a 17-year-old referee, got three direct messages from an account called dsroofing_46: \"I know where you work.\" \"You'll be picking your teeth up off the lot.\" \"Enjoy your shift tomorrow.\" The account belongs to Duane Semenko, 46, whose son played that night. He says his son has the password and it was hockey talk anyway.",
+    "client": "semenko",
+    "prepDays": 4,
+    "lines": [
+      "c2-05b.intake.crake.01",
+      "c2-05b.intake.crake.02",
+      "c2-05b.intake.player.01",
+      "c2-05b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-05b.outcome.lisle.01",
+      "c2-05b.outcome.fiddler.01",
+      "c2-05b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-05b.outcome.lisle.02",
+      "c2-05b.outcome.fiddler.02",
+      "c2-05b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-05b.outcome.lisle.03",
+      "c2-05b.outcome.fiddler.03",
+      "c2-05b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-05b.outcome.lisle.04",
+      "c2-05b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "semenko",
+      "name": "Duane Semenko",
+      "role": "the accused, 46, a roofer and hockey dad"
+    },
+    {
+      "id": "fiddler",
+      "name": "Riley Fiddler",
+      "role": "the referee, 17"
+    },
+    {
+      "id": "vandale",
+      "name": "Trina Vandale",
+      "role": "manager of the accused's son's team"
+    },
+    {
+      "id": "brassard",
+      "name": "Tariq Brassard",
+      "role": "manager of Spotless Car Wash"
+    },
+    {
+      "id": "reyes",
+      "name": "Constable Jordan Reyes",
+      "role": "Carrow Police Service",
+      "recurring": true
+    },
+    {
+      "id": "landon",
+      "name": "Landon Semenko",
+      "role": "the accused's son, 15"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:son-password",
+      "fact:missed-call"
+    ],
+    "themes": [
+      {
+        "id": "password",
+        "label": "The boy had the password",
+        "issues": [
+          "sent"
+        ],
+        "lines": [
+          "c2-05b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "hockey-talk",
+        "label": "Rink talk",
+        "issues": [
+          "threat",
+          "meant"
+        ],
+        "lines": [
+          "c2-05b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "missed-call",
+        "label": "A blown call",
+        "issues": [
+          "meant"
+        ],
+        "lines": [
+          "c2-05b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "sent",
+      "name": "His thumbs",
+      "question": "Did Duane Semenko send the messages?",
+      "start": 62
+    },
+    {
+      "id": "threat",
+      "name": "A threat",
+      "question": "Would a reasonable person take the words as a threat of bodily harm?",
+      "start": 82
+    },
+    {
+      "id": "meant",
+      "name": "Meant to frighten",
+      "question": "Did he mean them to intimidate, or to be taken seriously?",
+      "start": 63
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-fiddler",
+        "label": "Meet Riley Fiddler and his mother",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's seventeen. He's quit refereeing since. His mother will do some of the talking.",
+        "summary": "Riley works Saturdays at Spotless Car Wash on Quarter Street. The afternoon after the game, a red pickup with a roofing ladder sat across the lot for a long time, facing his bay. He didn't go out to the lot to get the vacuums all afternoon. He has quit refereeing. He also tells you he missed a tripping call in the third period that broke a player's wrist; the league has the video.",
+        "reveals": [
+          "fact:car-wash",
+          "fact:quit",
+          "fact:missed-call"
+        ],
+        "lines": [
+          "c2-05b.lead.fiddler.01",
+          "c2-05b.lead.fiddler.02",
+          "c2-05b.lead.player.01",
+          "c2-05b.lead.fiddler.03",
+          "c2-05b.lead.fiddler.04"
+        ]
+      },
+      {
+        "id": "get-carwash-video",
+        "label": "Get Spotless Car Wash's lot camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A car wash films its lot. Ask before it records over itself.",
+        "summary": "On the Saturday afternoon, Duane Semenko's red F-150 with a roofing ladder parked across from bay two at 2:41 p.m. and sat there, engine running, facing the bay, for fourteen minutes. Nobody got out. Then it left without washing.",
+        "requires": [
+          "fact:car-wash"
+        ],
+        "reveals": [
+          "ev:carwash-video",
+          "fact:watched"
+        ],
+        "disclose": {
+          "ids": [
+            "ev:carwash-video"
+          ],
+          "note": "The car wash lot video."
+        },
+        "lines": [
+          "c2-05b.lead.brassard.01",
+          "c2-05b.lead.player.02"
+        ]
+      },
+      {
+        "id": "get-league-file",
+        "label": "Ask the minor hockey league for its file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Leagues keep every email a parent sends about a referee. Usually there are a lot.",
+        "summary": "At 7:10 the next morning, from the same email address the dsroofing_46 account was registered to, Duane wrote to the league: \"I was out of line last night. I said things to the ref I shouldn't have. Heat of the moment.\" He doesn't mention his son.",
+        "reveals": [
+          "ev:league-email",
+          "fact:said-things"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:hockey-talk-email"
+          ],
+          "note": "Mr. Semenko's email to the league, which calls it heat of the moment."
+        },
+        "lines": [
+          "c2-05b.lead.player.03",
+          "c2-05b.lead.player.04"
+        ]
+      },
+      {
+        "id": "talk-vandale",
+        "label": "Talk to the team manager, Trina Vandale",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Team managers see everything in the lobby and nothing on the ice.",
+        "summary": "In the lobby after the game Trina heard Duane say, \"I'm going to find out where that kid works.\" She also runs the team's phone rule: every player's phone goes in a bin in the dressing room, handed back at 10:05. At 9:52 Landon's phone was in the bin.",
+        "reveals": [
+          "fact:find-out",
+          "fact:phone-bin"
+        ],
+        "lines": [
+          "c2-05b.lead.vandale.01",
+          "c2-05b.lead.vandale.02",
+          "c2-05b.lead.player.05",
+          "c2-05b.lead.vandale.03"
+        ]
+      },
+      {
+        "id": "account-records",
+        "label": "Get a production order for the account's records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The company is in California. They do answer production orders, eventually. Two days if you're lucky.",
+        "summary": "The messages were sent from the Semenkos' home internet. But the account was also logged in, that same week, from two phones: Duane's and Landon's.",
+        "reveals": [
+          "fact:home-ip",
+          "fact:two-phones"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:two-phones"
+          ],
+          "note": "The account records, including the log-ins from two phones that week."
+        },
+        "lines": [
+          "c2-05b.lead.player.06"
+        ]
+      },
+      {
+        "id": "ask-coach",
+        "label": "Ask the U15 coach what he saw",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The coach was on the bench all night. He might have seen something.",
+        "summary": "The coach was on the bench, then in the dressing room, then on the phone with his wife. He saw nothing and would rather not be involved in parents.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-05b.lead.player.07"
+        ]
+      },
+      {
+        "id": "read-forums",
+        "label": "Read the parents' hockey forum about the game",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody always posts about a bad call.",
+        "summary": "Forty posts about the missed tripping call in the third period, none about anything after the game.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-05b.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-call",
+      "label": "Keep out the league's review of the missed call",
+      "argument": "The defence wants to play the league's video review showing Riley missed a tripping call in the third period, to suggest he had it coming. Whether a seventeen-year-old blew a call has nothing to do with whether his messages were threats. Needs to know about the review before the defence uses it.",
+      "requires": [
+        "fact:missed-call"
+      ],
+      "grantedLines": [
+        "c2-05b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-05b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a peace bond",
+    "result": "The charge withdrawn on a peace bond",
+    "terms": "The charge is withdrawn and Duane enters a twelve-month peace bond: no contact with Riley, stay away from Spotless Car Wash and from any game Riley works, and a written apology.",
+    "pressure": {
+      "ids": [
+        "ev:league-email",
+        "ev:carwash-video",
+        "fact:find-out",
+        "fact:phone-bin"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-05b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-words",
+      "label": "Three messages, one after another",
+      "summary": "I know where you work. You'll be picking your teeth up off the lot. Enjoy your shift tomorrow. Each message makes the last one worse. A reasonable seventeen-year-old would be afraid, and Riley was.",
+      "themes": [
+        {
+          "id": "three",
+          "label": "One after another",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c2-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "afraid",
+          "label": "He was afraid",
+          "issues": [
+            "threat"
+          ],
+          "lines": [
+            "c2-05b.opening.player.02"
+          ]
+        },
+        {
+          "id": "his-account",
+          "label": "His account",
+          "issues": [
+            "sent"
+          ],
+          "lines": [
+            "c2-05b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "said-things",
+      "label": "\"I said things to the ref\"",
+      "requires": [
+        "ev:league-email"
+      ],
+      "shift": {
+        "sent": 3
+      },
+      "summary": "At 7:10 the next morning Duane wrote to the league from the account's own email address: I said things to the ref I shouldn't have. Not my son. I. And at 9:52 his son's phone was in a bin in the dressing room.",
+      "themes": [
+        {
+          "id": "i-said",
+          "label": "I said things",
+          "issues": [
+            "sent"
+          ],
+          "lines": [
+            "c2-05b.opening.player.04"
+          ]
+        },
+        {
+          "id": "bin",
+          "label": "The phone in the bin",
+          "issues": [
+            "sent"
+          ],
+          "lines": [
+            "c2-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "find-out",
+          "label": "Find out where that kid works",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c2-05b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-lot",
+      "label": "Fourteen minutes across the lot",
+      "requires": [
+        "ev:carwash-video"
+      ],
+      "shift": {
+        "meant": 5,
+        "sent": 2
+      },
+      "summary": "Duane said he'd find out where Riley worked. He wrote enjoy your shift tomorrow. The next afternoon his truck sat across from Riley's bay for fourteen minutes with the engine running. A man who's venting doesn't go and look.",
+      "themes": [
+        {
+          "id": "found-out",
+          "label": "He found out",
+          "issues": [
+            "meant"
+          ],
+          "lines": [
+            "c2-05b.opening.player.07"
+          ]
+        },
+        {
+          "id": "fourteen",
+          "label": "Fourteen minutes",
+          "issues": [
+            "meant",
+            "threat"
+          ],
+          "lines": [
+            "c2-05b.opening.player.08"
+          ]
+        },
+        {
+          "id": "morning-email",
+          "label": "The morning email",
+          "issues": [
+            "sent"
+          ],
+          "lines": [
+            "c2-05b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "fiddler",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 40,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "fid-messages",
+          "topic": "The messages",
+          "lines": [
+            "c2-05b.direct.player.01",
+            "c2-05b.direct.fiddler.01"
+          ],
+          "effects": {
+            "threat": 6
+          }
+        },
+        {
+          "id": "fid-afraid",
+          "topic": "What he did",
+          "lines": [
+            "c2-05b.direct.player.02",
+            "c2-05b.direct.fiddler.02"
+          ],
+          "effects": {
+            "threat": 5,
+            "meant": 2
+          }
+        },
+        {
+          "id": "fid-truck",
+          "topic": "The red truck",
+          "lines": [
+            "c2-05b.direct.player.03",
+            "c2-05b.direct.fiddler.03"
+          ],
+          "effects": {
+            "meant": 5
+          },
+          "requires": [
+            "fact:car-wash"
+          ]
+        },
+        {
+          "id": "fid-bench-others",
+          "topic": "What other referees told him",
+          "lines": [
+            "c2-05b.bench.player.01",
+            "c2-05b.bench.fiddler.01"
+          ],
+          "effects": {
+            "threat": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "fid-trip",
+          "kind": "press",
+          "topic": "The missed call",
+          "lines": [
+            "c2-05b.cross.haldane.01",
+            "c2-05b.cross.fiddler.01"
+          ],
+          "effects": {
+            "meant": -4
+          },
+          "composure": 35,
+          "requires": [
+            "fact:missed-call"
+          ],
+          "excludedBy": "exclude-call",
+          "holdLines": [
+            "c2-05b.cross.fiddler.02"
+          ]
+        },
+        {
+          "id": "fid-rink",
+          "kind": "question",
+          "topic": "Rink talk",
+          "lines": [
+            "c2-05b.cross.haldane.02",
+            "c2-05b.cross.fiddler.03"
+          ],
+          "effects": {
+            "threat": -4
+          }
+        },
+        {
+          "id": "fid-who",
+          "kind": "question",
+          "topic": "Who sent it",
+          "lines": [
+            "c2-05b.cross.haldane.03",
+            "c2-05b.cross.fiddler.04"
+          ],
+          "effects": {
+            "sent": -4
+          }
+        },
+        {
+          "id": "fid-bench-mom",
+          "kind": "question",
+          "topic": "His mother's opinion",
+          "lines": [
+            "c2-05b.bench.haldane.01",
+            "c2-05b.bench.fiddler.02"
+          ],
+          "effects": {
+            "threat": -2
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "threat": -3
+        },
+        "lines": [
+          "c2-05b.broken.fiddler.01"
+        ]
+      }
+    },
+    {
+      "id": "vandale",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:talk-vandale"
+      ],
+      "direct": [
+        {
+          "id": "van-lobby",
+          "topic": "In the lobby",
+          "lines": [
+            "c2-05b.direct.player.04",
+            "c2-05b.direct.vandale.01"
+          ],
+          "effects": {
+            "meant": 6,
+            "sent": 3
+          },
+          "requires": [
+            "fact:find-out"
+          ]
+        },
+        {
+          "id": "van-bin",
+          "topic": "The phone bin",
+          "lines": [
+            "c2-05b.direct.player.05",
+            "c2-05b.direct.vandale.02"
+          ],
+          "effects": {
+            "sent": 7
+          },
+          "requires": [
+            "fact:phone-bin"
+          ]
+        },
+        {
+          "id": "van-bench-temper",
+          "topic": "His reputation",
+          "lines": [
+            "c2-05b.bench.player.02",
+            "c2-05b.bench.vandale.01"
+          ],
+          "effects": {
+            "meant": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "van-spare",
+          "kind": "question",
+          "topic": "A spare device",
+          "lines": [
+            "c2-05b.cross.haldane.04",
+            "c2-05b.cross.vandale.01"
+          ],
+          "effects": {
+            "sent": -4
+          }
+        },
+        {
+          "id": "van-not-there",
+          "kind": "question",
+          "topic": "Where she was at 9:52",
+          "lines": [
+            "c2-05b.cross.haldane.05",
+            "c2-05b.cross.vandale.02"
+          ],
+          "effects": {
+            "sent": -3
+          }
+        },
+        {
+          "id": "van-dislike",
+          "kind": "question",
+          "topic": "Her and Duane",
+          "lines": [
+            "c2-05b.cross.haldane.06",
+            "c2-05b.cross.vandale.03"
+          ],
+          "effects": {
+            "meant": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "sent": -3
+        },
+        "lines": [
+          "c2-05b.broken.vandale.01"
+        ]
+      }
+    },
+    {
+      "id": "brassard",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:get-carwash-video"
+      ],
+      "direct": [
+        {
+          "id": "bra-video",
+          "topic": "The lot camera",
+          "lines": [
+            "c2-05b.direct.player.06",
+            "c2-05b.direct.brassard.01"
+          ],
+          "effects": {
+            "meant": 7,
+            "threat": 3
+          },
+          "requires": [
+            "ev:carwash-video"
+          ]
+        },
+        {
+          "id": "bra-bay",
+          "topic": "Who works bay two",
+          "lines": [
+            "c2-05b.direct.player.07",
+            "c2-05b.direct.brassard.02"
+          ],
+          "effects": {
+            "meant": 4
+          }
+        },
+        {
+          "id": "bra-bench-why",
+          "topic": "Why the truck was there",
+          "lines": [
+            "c2-05b.bench.player.03",
+            "c2-05b.bench.brassard.01"
+          ],
+          "effects": {
+            "meant": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bra-lineup",
+          "kind": "question",
+          "topic": "Waiting for a wash",
+          "lines": [
+            "c2-05b.cross.haldane.07",
+            "c2-05b.cross.brassard.01"
+          ],
+          "effects": {
+            "meant": -4
+          }
+        },
+        {
+          "id": "bra-plate",
+          "kind": "question",
+          "topic": "The plate",
+          "lines": [
+            "c2-05b.cross.haldane.08",
+            "c2-05b.cross.brassard.02"
+          ],
+          "effects": {
+            "sent": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "meant": -3
+        },
+        "lines": [
+          "c2-05b.broken.brassard.01"
+        ]
+      }
+    },
+    {
+      "id": "reyes",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "rey-account",
+          "topic": "Whose account",
+          "lines": [
+            "c2-05b.direct.player.08",
+            "c2-05b.direct.reyes.01"
+          ],
+          "effects": {
+            "sent": 5
+          }
+        },
+        {
+          "id": "rey-said",
+          "topic": "What he said when arrested",
+          "lines": [
+            "c2-05b.direct.player.09",
+            "c2-05b.direct.reyes.02"
+          ],
+          "effects": {
+            "sent": 2,
+            "meant": 2
+          }
+        },
+        {
+          "id": "rey-ip",
+          "topic": "The home internet",
+          "lines": [
+            "c2-05b.direct.player.10",
+            "c2-05b.direct.reyes.03"
+          ],
+          "effects": {
+            "sent": 3
+          },
+          "requires": [
+            "fact:home-ip"
+          ]
+        },
+        {
+          "id": "rey-bench-guilty",
+          "topic": "Whether he sent them",
+          "lines": [
+            "c2-05b.bench.player.04",
+            "c2-05b.bench.reyes.01"
+          ],
+          "effects": {
+            "sent": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "rey-two",
+          "kind": "question",
+          "topic": "Two phones",
+          "lines": [
+            "c2-05b.cross.haldane.09",
+            "c2-05b.cross.reyes.01"
+          ],
+          "effects": {
+            "sent": -5
+          },
+          "requires": [
+            "fact:two-phones"
+          ]
+        },
+        {
+          "id": "rey-password",
+          "kind": "question",
+          "topic": "The password",
+          "lines": [
+            "c2-05b.cross.haldane.10",
+            "c2-05b.cross.reyes.02"
+          ],
+          "effects": {
+            "sent": -4
+          },
+          "requires": [
+            "fact:son-password"
+          ]
+        },
+        {
+          "id": "rey-heat",
+          "kind": "question",
+          "topic": "Heat of the moment",
+          "lines": [
+            "c2-05b.cross.haldane.11",
+            "c2-05b.cross.reyes.03"
+          ],
+          "effects": {
+            "meant": -4
+          },
+          "requires": [
+            "fact:hockey-talk-email"
+          ]
+        },
+        {
+          "id": "rey-son",
+          "kind": "question",
+          "topic": "Whether he asked the son",
+          "lines": [
+            "c2-05b.cross.haldane.12",
+            "c2-05b.cross.reyes.04"
+          ],
+          "effects": {
+            "sent": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "sent": -3
+        },
+        "lines": [
+          "c2-05b.broken.reyes.01"
+        ]
+      }
+    },
+    {
+      "id": "semenko",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "sem-call",
+          "topic": "The game",
+          "lines": [
+            "c2-05b.direct.haldane.01",
+            "c2-05b.direct.semenko.01"
+          ],
+          "effects": {
+            "meant": -4
+          }
+        },
+        {
+          "id": "sem-password",
+          "topic": "The account",
+          "lines": [
+            "c2-05b.direct.haldane.02",
+            "c2-05b.direct.semenko.02"
+          ],
+          "effects": {
+            "sent": -6
+          }
+        },
+        {
+          "id": "sem-truck",
+          "topic": "The car wash",
+          "lines": [
+            "c2-05b.direct.haldane.03",
+            "c2-05b.direct.semenko.03"
+          ],
+          "effects": {
+            "meant": -5
+          },
+          "requires": [
+            "ev:carwash-video"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "sem-said",
+          "kind": "question",
+          "topic": "I said things",
+          "lines": [
+            "c2-05b.cross.player.01",
+            "c2-05b.cross.semenko.01"
+          ],
+          "effects": {
+            "sent": 7
+          },
+          "requires": [
+            "ev:league-email"
+          ]
+        },
+        {
+          "id": "sem-bin",
+          "kind": "question",
+          "topic": "The phone bin",
+          "lines": [
+            "c2-05b.cross.player.02",
+            "c2-05b.cross.semenko.02"
+          ],
+          "effects": {
+            "sent": 7
+          },
+          "requires": [
+            "fact:phone-bin"
+          ]
+        },
+        {
+          "id": "sem-find-out",
+          "kind": "press",
+          "topic": "Find out where that kid works",
+          "lines": [
+            "c2-05b.cross.player.03",
+            "c2-05b.cross.semenko.03"
+          ],
+          "effects": {
+            "meant": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:find-out"
+          ],
+          "holdLines": [
+            "c2-05b.cross.semenko.04"
+          ]
+        },
+        {
+          "id": "sem-line",
+          "kind": "question",
+          "topic": "The line",
+          "lines": [
+            "c2-05b.cross.player.04",
+            "c2-05b.cross.semenko.05"
+          ],
+          "effects": {
+            "meant": 4
+          },
+          "requires": [
+            "ev:carwash-video"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "sent": 6,
+          "meant": 5
+        },
+        "lines": [
+          "c2-05b.broken.semenko.01"
+        ]
+      }
+    },
+    {
+      "id": "landon",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 40,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "lan-wrote",
+          "topic": "Who wrote the messages",
+          "lines": [
+            "c2-05b.direct.haldane.04",
+            "c2-05b.direct.landon.01"
+          ],
+          "effects": {
+            "sent": -6
+          }
+        },
+        {
+          "id": "lan-password",
+          "topic": "The password",
+          "lines": [
+            "c2-05b.direct.haldane.05",
+            "c2-05b.direct.landon.02"
+          ],
+          "effects": {
+            "sent": -3
+          }
+        },
+        {
+          "id": "lan-bench-dad",
+          "topic": "What his dad thinks",
+          "lines": [
+            "c2-05b.bench.haldane.02",
+            "c2-05b.bench.landon.01"
+          ],
+          "effects": {
+            "sent": -3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "lan-bin",
+          "kind": "question",
+          "topic": "The bin",
+          "lines": [
+            "c2-05b.cross.player.05",
+            "c2-05b.cross.landon.01"
+          ],
+          "effects": {
+            "sent": 6
+          },
+          "requires": [
+            "fact:phone-bin"
+          ]
+        },
+        {
+          "id": "lan-whose",
+          "kind": "question",
+          "topic": "Whose phone",
+          "lines": [
+            "c2-05b.cross.player.06",
+            "c2-05b.cross.landon.02"
+          ],
+          "effects": {
+            "sent": 5
+          }
+        },
+        {
+          "id": "lan-work",
+          "kind": "question",
+          "topic": "Where Riley works",
+          "lines": [
+            "c2-05b.cross.player.07",
+            "c2-05b.cross.landon.03"
+          ],
+          "effects": {
+            "sent": 4,
+            "meant": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "sent": 6
+        },
+        "lines": [
+          "c2-05b.broken.landon.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "dms",
+      "name": "the three messages",
+      "description": "Screenshots of the three messages from dsroofing_46 at 9:52 p.m.: \"I know where you work.\" \"You'll be picking your teeth up off the lot.\" \"Enjoy your shift tomorrow.\"",
+      "side": "claim",
+      "through": [
+        "fiddler",
+        "reyes"
+      ],
+      "effects": {
+        "threat": 5,
+        "sent": 2
+      },
+      "lines": [
+        "c2-05b.exhibit.player.01",
+        "c2-05b.exhibit.fiddler.01",
+        "c2-05b.exhibit.reyes.01"
+      ]
+    },
+    {
+      "id": "league-email",
+      "name": "the email to the league",
+      "description": "Duane Semenko's email to the minor hockey league at 7:10 a.m., from the account's registered address: \"I was out of line last night. I said things to the ref I shouldn't have. Heat of the moment.\"",
+      "side": "claim",
+      "through": [
+        "reyes",
+        "vandale"
+      ],
+      "effects": {
+        "sent": 6
+      },
+      "requires": [
+        "ev:league-email"
+      ],
+      "lines": [
+        "c2-05b.exhibit.player.02",
+        "c2-05b.exhibit.reyes.02",
+        "c2-05b.exhibit.vandale.01"
+      ]
+    },
+    {
+      "id": "carwash-video",
+      "name": "the car wash video",
+      "description": "Spotless Car Wash's lot camera, the Saturday after the game: Duane Semenko's red F-150 with a roofing ladder parked across from bay two, engine running, 2:41 to 2:55 p.m. No other vehicles; no wash bought.",
+      "side": "claim",
+      "through": [
+        "brassard",
+        "fiddler"
+      ],
+      "effects": {
+        "meant": 6
+      },
+      "requires": [
+        "ev:carwash-video"
+      ],
+      "lines": [
+        "c2-05b.exhibit.player.03",
+        "c2-05b.exhibit.brassard.01",
+        "c2-05b.exhibit.fiddler.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-words",
+      "party": "claim",
+      "label": "Three messages, each worse",
+      "issue": "threat",
+      "delta": 5,
+      "needs": [
+        "exhibit:dms"
+      ],
+      "lines": [
+        "c2-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-afraid",
+      "party": "claim",
+      "label": "Riley gave back his whistle",
+      "issue": "threat",
+      "delta": 4,
+      "needs": [
+        "said:fid-afraid"
+      ],
+      "lines": [
+        "c2-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-said",
+      "party": "claim",
+      "label": "\"I said things to the ref\"",
+      "issue": "sent",
+      "delta": 6,
+      "needs": [
+        "exhibit:league-email"
+      ],
+      "lines": [
+        "c2-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-bin",
+      "party": "claim",
+      "label": "The son's phone was in a locked bin",
+      "issue": "sent",
+      "delta": 6,
+      "needs": [
+        "said:van-bin"
+      ],
+      "lines": [
+        "c2-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-find-out",
+      "party": "claim",
+      "label": "Find out where that kid works",
+      "issue": "meant",
+      "delta": 5,
+      "needs": [
+        "said:van-lobby"
+      ],
+      "lines": [
+        "c2-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-fourteen",
+      "party": "claim",
+      "label": "Fourteen minutes across the lot",
+      "issue": "meant",
+      "delta": 6,
+      "needs": [
+        "exhibit:carwash-video"
+      ],
+      "lines": [
+        "c2-05b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He admitted he wanted Riley scared",
+      "issue": "meant",
+      "delta": 7,
+      "needs": [
+        "broken:semenko"
+      ],
+      "lines": [
+        "c2-05b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-password",
+      "party": "defence",
+      "label": "Two phones on the account",
+      "issue": "sent",
+      "delta": -5,
+      "needs": [
+        "said:rey-two"
+      ],
+      "lines": [
+        "c2-05b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-landon",
+      "party": "defence",
+      "label": "His son says he wrote them",
+      "issue": "sent",
+      "delta": -5,
+      "needs": [
+        "said:lan-wrote"
+      ],
+      "lines": [
+        "c2-05b.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-rink",
+      "party": "defence",
+      "label": "Rink talk",
+      "issue": "threat",
+      "delta": -4,
+      "needs": [
+        "said:fid-rink"
+      ],
+      "lines": [
+        "c2-05b.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-line",
+      "party": "defence",
+      "label": "People sit in car wash lots",
+      "issue": "meant",
+      "delta": -4,
+      "needs": [
+        "said:bra-lineup"
+      ],
+      "lines": [
+        "c2-05b.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-never-asked",
+      "party": "defence",
+      "label": "Nobody asked the boy",
+      "issue": "sent",
+      "delta": -3,
+      "needs": [
+        "said:rey-son"
+      ],
+      "lines": [
+        "c2-05b.closing.haldane.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-05b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Uttering threats. A hockey dad, a seventeen-year-old referee, three messages after a U15 game."
+    },
+    {
+      "id": "c2-05b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Ines Haldane is defending, and she'll say two things: that the boy has his dad's password, and that every rink in Northmark sounds like this on a Friday night."
+    },
+    {
+      "id": "c2-05b.intake.player.01",
+      "speaker": "player",
+      "text": "Does it?"
+    },
+    {
+      "id": "c2-05b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Some nights. That's why the law asks whether the words would frighten a reasonable person and whether he meant them to. Find out who was holding the phone, and what he did after he put it down."
+    },
+    {
+      "id": "c2-05b.lead.fiddler.01",
+      "speaker": "fiddler",
+      "text": "I work Saturdays at Spotless, on Quarter. The second message, the lot, I figured that was our lot. I don't know how he knew.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.lead.fiddler.02",
+      "speaker": "fiddler",
+      "text": "Next afternoon there's a red truck with a ladder on it parked across from my bay. Just sitting there. I didn't go out to do the vacuums all shift."
+    },
+    {
+      "id": "c2-05b.lead.player.01",
+      "speaker": "player",
+      "text": "Are you still refereeing?"
+    },
+    {
+      "id": "c2-05b.lead.fiddler.03",
+      "speaker": "fiddler",
+      "text": "No. I gave my whistle back. I was going to do Juniors next year.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05b.lead.fiddler.04",
+      "speaker": "fiddler",
+      "text": "And you should know, I missed a trip in the third. A kid broke his wrist. The league reviewed it. I'd have been mad at me too. Not like that, though."
+    },
+    {
+      "id": "c2-05b.lead.brassard.01",
+      "speaker": "brassard",
+      "text": "Two-forty-one, the red Ford. Sits facing bay two, where Riley works. Fourteen minutes, engine on. Never comes in. Never buys a wash."
+    },
+    {
+      "id": "c2-05b.lead.player.02",
+      "speaker": "player",
+      "text": "Fourteen minutes, the day after he wrote, enjoy your shift tomorrow."
+    },
+    {
+      "id": "c2-05b.lead.player.03",
+      "speaker": "player",
+      "text": "Seven-ten the next morning, from the same address the account is registered to: I was out of line last night. I said things to the ref I shouldn't have."
+    },
+    {
+      "id": "c2-05b.lead.player.04",
+      "speaker": "player",
+      "text": "I said things. Not my son said things."
+    },
+    {
+      "id": "c2-05b.lead.vandale.01",
+      "speaker": "vandale",
+      "text": "He was in the lobby, red in the face. I'm going to find out where that kid works. Those words. I told him to go sit in his truck."
+    },
+    {
+      "id": "c2-05b.lead.vandale.02",
+      "speaker": "vandale",
+      "text": "And the boys' phones go in a bin in the dressing room. It's my rule. Nobody gets theirs back till I hand them out at five after ten."
+    },
+    {
+      "id": "c2-05b.lead.player.05",
+      "speaker": "player",
+      "text": "Landon's too?"
+    },
+    {
+      "id": "c2-05b.lead.vandale.03",
+      "speaker": "vandale",
+      "text": "Landon's too. Especially Landon's. He's the worst for it."
+    },
+    {
+      "id": "c2-05b.lead.player.06",
+      "speaker": "player",
+      "text": "Sent from the Semenkos' home internet. Logged in that week from two phones. His, and his son's."
+    },
+    {
+      "id": "c2-05b.lead.player.07",
+      "speaker": "player",
+      "text": "Bench, dressing room, phone call with his wife. He saw nothing and would like to keep it that way."
+    },
+    {
+      "id": "c2-05b.lead.player.08",
+      "speaker": "player",
+      "text": "Forty posts about a tripping call. Not one about what happened after."
+    },
+    {
+      "id": "c2-05b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "The quality of Mr. Fiddler's refereeing is not on trial, Ms. Haldane. We won't be watching the third period."
+    },
+    {
+      "id": "c2-05b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I'll allow you to mention the call, Ms. Haldane, and I'll stop you when it becomes a game review. Denied."
+    },
+    {
+      "id": "c2-05b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "A peace bond. Twelve months. He stays away from the boy, the car wash and any rink the boy works. He writes an apology, a real one, I'll see to it. No record, and Riley never has to sit in that witness box and hear me ask about the third period."
+    },
+    {
+      "id": "c2-05b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Duane Semenko shares that account with his fifteen-year-old son, who was angrier about that game than anyone. The Crown has a login, not a man."
+    },
+    {
+      "id": "c2-05b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Picking your teeth up. Every hockey parent in Northmark has heard it and said it. Ugly words, Your Honour, but words nobody in a rink takes literally."
+    },
+    {
+      "id": "c2-05b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "A seventeen-year-old waved off a trip that broke a boy's wrist. Tempers went where tempers go, and they cooled by morning."
+    },
+    {
+      "id": "c2-05b.opening.player.01",
+      "speaker": "player",
+      "text": "I know where you work. Then, picking your teeth up off the lot. Then, enjoy your shift tomorrow. Each one built on the last."
+    },
+    {
+      "id": "c2-05b.opening.player.02",
+      "speaker": "player",
+      "text": "Riley didn't go out to the lot all the next afternoon. He gave back his whistle."
+    },
+    {
+      "id": "c2-05b.opening.player.03",
+      "speaker": "player",
+      "text": "The messages came from an account called dsroofing, number forty-six. Mr. Semenko's business, Mr. Semenko's age."
+    },
+    {
+      "id": "c2-05b.opening.player.04",
+      "speaker": "player",
+      "text": "I said things to the ref I shouldn't have. He wrote that himself, at seven-ten the next morning."
+    },
+    {
+      "id": "c2-05b.opening.player.05",
+      "speaker": "player",
+      "text": "At nine-fifty-two, Landon Semenko's phone was in a bin in the dressing room, waiting for his team manager."
+    },
+    {
+      "id": "c2-05b.opening.player.06",
+      "speaker": "player",
+      "text": "In the lobby he said it out loud: I'm going to find out where that kid works."
+    },
+    {
+      "id": "c2-05b.opening.player.07",
+      "speaker": "player",
+      "text": "In the lobby: I'm going to find out where that kid works. That night: I know where you work."
+    },
+    {
+      "id": "c2-05b.opening.player.08",
+      "speaker": "player",
+      "text": "The next afternoon, his truck, across from Riley's bay, engine running, fourteen minutes. He didn't buy a wash."
+    },
+    {
+      "id": "c2-05b.opening.player.09",
+      "speaker": "player",
+      "text": "In the morning he told the league, I said things to the ref. Then he drove to the car wash."
+    },
+    {
+      "id": "c2-05b.direct.player.01",
+      "speaker": "player",
+      "text": "Riley, what messages did you get after the game?"
+    },
+    {
+      "id": "c2-05b.direct.fiddler.01",
+      "speaker": "fiddler",
+      "text": "Three. I know where you work. You'll be picking your teeth up off the lot. Enjoy your shift tomorrow. I read them in the car in the rink lot and locked the doors."
+    },
+    {
+      "id": "c2-05b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do the next day?"
+    },
+    {
+      "id": "c2-05b.direct.fiddler.02",
+      "speaker": "fiddler",
+      "text": "I went to work because my mom said I couldn't let him win. I didn't go outside the bay all shift. I usually do the vacuums."
+    },
+    {
+      "id": "c2-05b.direct.player.03",
+      "speaker": "player",
+      "text": "Did you see anything unusual at work that afternoon?"
+    },
+    {
+      "id": "c2-05b.direct.fiddler.03",
+      "speaker": "fiddler",
+      "text": "A red truck with a ladder on top parked across from my bay. Just sitting there, facing in. I went into the back until it left."
+    },
+    {
+      "id": "c2-05b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other referees tell you about Mr. Semenko?"
+    },
+    {
+      "id": "c2-05b.bench.fiddler.01",
+      "speaker": "fiddler",
+      "text": "That he's the guy at Ironbridge you don't turn your back on. Everybody knows him."
+    },
+    {
+      "id": "c2-05b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "You missed a trip in the third period that broke a fourteen-year-old's wrist, didn't you, Riley?"
+    },
+    {
+      "id": "c2-05b.cross.fiddler.01",
+      "speaker": "fiddler",
+      "text": "I didn't see it. I was behind the net. I felt sick when I saw the replay.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05b.cross.fiddler.02",
+      "speaker": "fiddler",
+      "text": "I'm not talking about the call.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Riley, you've heard parents yell far worse than that from the stands, haven't you?"
+    },
+    {
+      "id": "c2-05b.cross.fiddler.03",
+      "speaker": "fiddler",
+      "text": "From the stands. Not in my messages. Not knowing where I work."
+    },
+    {
+      "id": "c2-05b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "You don't know who was holding the phone that sent those messages?"
+    },
+    {
+      "id": "c2-05b.cross.fiddler.04",
+      "speaker": "fiddler",
+      "text": "No. I know whose name is on it."
+    },
+    {
+      "id": "c2-05b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "Your mother told you to report it because she wanted that man banned from the rink, didn't she?"
+    },
+    {
+      "id": "c2-05b.bench.fiddler.02",
+      "speaker": "fiddler",
+      "text": "She wanted me to be safe."
+    },
+    {
+      "id": "c2-05b.broken.fiddler.01",
+      "speaker": "fiddler",
+      "text": "Maybe it was just hockey stuff. I don't know. I'm seventeen. It felt real at the time.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Vandale, what did you hear Mr. Semenko say after the game?"
+    },
+    {
+      "id": "c2-05b.direct.vandale.01",
+      "speaker": "vandale",
+      "text": "I'm going to find out where that kid works. He said it twice, red in the face. I told him to go sit in his truck."
+    },
+    {
+      "id": "c2-05b.direct.player.05",
+      "speaker": "player",
+      "text": "Where was Landon Semenko's phone at 9:52 that night?"
+    },
+    {
+      "id": "c2-05b.direct.vandale.02",
+      "speaker": "vandale",
+      "text": "In my bin in the dressing room, with the other seventeen. I hand them back at five after ten. I wrote Landon's name on a sticky note on his. He's always trying."
+    },
+    {
+      "id": "c2-05b.bench.player.02",
+      "speaker": "player",
+      "text": "What do the other parents say about Mr. Semenko's temper?"
+    },
+    {
+      "id": "c2-05b.bench.vandale.01",
+      "speaker": "vandale",
+      "text": "That he's been warned twice. The league sent a letter last season."
+    },
+    {
+      "id": "c2-05b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Some boys keep a second phone or an iPad in their bag, don't they, Ms. Vandale?"
+    },
+    {
+      "id": "c2-05b.cross.vandale.01",
+      "speaker": "vandale",
+      "text": "Some try. I've caught two this year. Not Landon."
+    },
+    {
+      "id": "c2-05b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "At nine-fifty-two you were in the lobby, not standing over the bin?"
+    },
+    {
+      "id": "c2-05b.cross.vandale.02",
+      "speaker": "vandale",
+      "text": "The bin was in the coach's room. Door shut. I had the key."
+    },
+    {
+      "id": "c2-05b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "You and Mr. Semenko have clashed about his son's ice time all season?"
+    },
+    {
+      "id": "c2-05b.cross.vandale.03",
+      "speaker": "vandale",
+      "text": "He's clashed with me. I make the schedule. Everybody clashes with me."
+    },
+    {
+      "id": "c2-05b.broken.vandale.01",
+      "speaker": "vandale",
+      "text": "I had the key, but I don't watch the room every second. A kid could have got in. I don't think one did.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.direct.player.06",
+      "speaker": "player",
+      "text": "Mr. Brassard, what does your lot camera show on the Saturday afternoon?"
+    },
+    {
+      "id": "c2-05b.direct.brassard.01",
+      "speaker": "brassard",
+      "text": "A red Ford with a roofing ladder parks across from bay two at two-forty-one. Engine running. Facing the bay. Fourteen minutes. Nobody gets out, nobody buys a wash. Then it goes."
+    },
+    {
+      "id": "c2-05b.direct.player.07",
+      "speaker": "player",
+      "text": "Who was working bay two that afternoon?"
+    },
+    {
+      "id": "c2-05b.direct.brassard.02",
+      "speaker": "brassard",
+      "text": "Riley. Saturdays, always bay two. He's my best kid."
+    },
+    {
+      "id": "c2-05b.bench.player.03",
+      "speaker": "player",
+      "text": "Why was that truck sitting there for fourteen minutes?"
+    },
+    {
+      "id": "c2-05b.bench.brassard.01",
+      "speaker": "brassard",
+      "text": "To scare the kid. Why else?"
+    },
+    {
+      "id": "c2-05b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "People sit in your lot all the time deciding whether the line is worth it, don't they, Mr. Brassard?"
+    },
+    {
+      "id": "c2-05b.cross.brassard.01",
+      "speaker": "brassard",
+      "text": "Some do. Usually in the line. Not across the lot facing a bay."
+    },
+    {
+      "id": "c2-05b.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "Your camera doesn't show who was driving."
+    },
+    {
+      "id": "c2-05b.cross.brassard.02",
+      "speaker": "brassard",
+      "text": "It shows the truck. And the ladder. Not the face."
+    },
+    {
+      "id": "c2-05b.broken.brassard.01",
+      "speaker": "brassard",
+      "text": "Could've been waiting on someone. I didn't think about it till the police came asking."
+    },
+    {
+      "id": "c2-05b.direct.player.08",
+      "speaker": "player",
+      "text": "Constable Reyes, whose account sent the messages?"
+    },
+    {
+      "id": "c2-05b.direct.reyes.01",
+      "speaker": "reyes",
+      "text": "An account called dsroofing_46, registered to Duane Semenko's business email. His roofing company is DS Roofing. He's forty-six."
+    },
+    {
+      "id": "c2-05b.direct.player.09",
+      "speaker": "player",
+      "text": "What did Mr. Semenko say when you arrested him?"
+    },
+    {
+      "id": "c2-05b.direct.reyes.02",
+      "speaker": "reyes",
+      "text": "That the kid blew a call that broke a boy's wrist and somebody needed to tell him. Then that his son has the password. Then he asked for a lawyer."
+    },
+    {
+      "id": "c2-05b.direct.player.10",
+      "speaker": "player",
+      "text": "Where were the messages sent from?"
+    },
+    {
+      "id": "c2-05b.direct.reyes.03",
+      "speaker": "reyes",
+      "text": "The Semenkos' home internet."
+    },
+    {
+      "id": "c2-05b.bench.player.04",
+      "speaker": "player",
+      "text": "You're satisfied the accused sent those messages himself, aren't you?"
+    },
+    {
+      "id": "c2-05b.bench.reyes.01",
+      "speaker": "reyes",
+      "text": "Yes."
+    },
+    {
+      "id": "c2-05b.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "The account was logged in that week from two phones, Constable. Mr. Semenko's and his son's."
+    },
+    {
+      "id": "c2-05b.cross.reyes.01",
+      "speaker": "reyes",
+      "text": "That's what the records say."
+    },
+    {
+      "id": "c2-05b.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "And Mr. Semenko told you from the start that his son had the password?"
+    },
+    {
+      "id": "c2-05b.cross.reyes.02",
+      "speaker": "reyes",
+      "text": "He did. After he told me the kid blew the call."
+    },
+    {
+      "id": "c2-05b.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "His email to the league the next morning called it heat of the moment, didn't it, Constable?"
+    },
+    {
+      "id": "c2-05b.cross.reyes.03",
+      "speaker": "reyes",
+      "text": "Those were his words."
+    },
+    {
+      "id": "c2-05b.cross.haldane.12",
+      "speaker": "haldane",
+      "text": "Did you ever ask Landon whether he sent them?"
+    },
+    {
+      "id": "c2-05b.cross.reyes.04",
+      "speaker": "reyes",
+      "text": "No. He's fifteen, and his father was in the room."
+    },
+    {
+      "id": "c2-05b.broken.reyes.01",
+      "speaker": "reyes",
+      "text": "I didn't look hard at the boy. The dad was the one shouting about the call. It seemed obvious."
+    },
+    {
+      "id": "c2-05b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Semenko, what happened at the game?"
+    },
+    {
+      "id": "c2-05b.direct.semenko.01",
+      "speaker": "semenko",
+      "text": "The ref missed a trip that broke a fourteen-year-old's wrist. My son's linemate. I yelled. I'm not proud of it. Everybody yelled."
+    },
+    {
+      "id": "c2-05b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Who uses the dsroofing account?"
+    },
+    {
+      "id": "c2-05b.direct.semenko.02",
+      "speaker": "semenko",
+      "text": "Me, for the business. Landon posts the job pictures because I can't work it. He's got the password. He was angrier than me that night."
+    },
+    {
+      "id": "c2-05b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Why were you at Spotless Car Wash on Saturday?"
+    },
+    {
+      "id": "c2-05b.direct.semenko.03",
+      "speaker": "semenko",
+      "text": "To get the truck washed. The line was long. I sat and thought about it and left. That's it."
+    },
+    {
+      "id": "c2-05b.cross.player.01",
+      "speaker": "player",
+      "text": "At seven-ten the next morning you wrote to the league: I said things to the ref I shouldn't have. You, Mr. Semenko. Not your son."
+    },
+    {
+      "id": "c2-05b.cross.semenko.01",
+      "speaker": "semenko",
+      "text": "I meant in the rink. Yelling. From the stands.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.cross.player.02",
+      "speaker": "player",
+      "text": "At nine-fifty-two your son's phone was in a locked bin in the dressing room, with his name on a sticky note. Whose thumbs typed those messages?"
+    },
+    {
+      "id": "c2-05b.cross.semenko.02",
+      "speaker": "semenko",
+      "text": "He could've used somebody else's. I don't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.cross.player.03",
+      "speaker": "player",
+      "text": "In the lobby you said, I'm going to find out where that kid works. The next afternoon you were across from his bay for fourteen minutes. You found out, didn't you?"
+    },
+    {
+      "id": "c2-05b.cross.semenko.03",
+      "speaker": "semenko",
+      "text": "I didn't know he worked there. I wanted a wash.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-05b.cross.semenko.04",
+      "speaker": "semenko",
+      "text": "I'm done talking about the car wash.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05b.cross.player.04",
+      "speaker": "player",
+      "text": "There was no line that afternoon, Mr. Semenko. Your truck was the only vehicle in the lot."
+    },
+    {
+      "id": "c2-05b.cross.semenko.05",
+      "speaker": "semenko",
+      "text": "I didn't say it was a long line. I said I thought about it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.broken.semenko.01",
+      "speaker": "semenko",
+      "text": "Fine. I sent them. The kid broke a boy's wrist and laughed about it with the linesman, and I wanted him to feel it. I drove by to look at him. I never would have touched him. I wanted him scared.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-05b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Landon, who wrote the messages to the referee?"
+    },
+    {
+      "id": "c2-05b.direct.landon.01",
+      "speaker": "landon",
+      "text": "Me. On my dad's account. I was mad about my linemate's wrist.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "How do you have your dad's password?"
+    },
+    {
+      "id": "c2-05b.direct.landon.02",
+      "speaker": "landon",
+      "text": "I do the job pictures. Dad can't work Instagram. He thinks a story is a thing you tell."
+    },
+    {
+      "id": "c2-05b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "Does your dad know you wrote them?"
+    },
+    {
+      "id": "c2-05b.bench.landon.01",
+      "speaker": "landon",
+      "text": "He knows now. He said he'd take the blame. I said no."
+    },
+    {
+      "id": "c2-05b.cross.player.05",
+      "speaker": "player",
+      "text": "At nine-fifty-two, Landon, your phone was in Ms. Vandale's bin in a locked room. How did you send three messages from it?"
+    },
+    {
+      "id": "c2-05b.cross.landon.01",
+      "speaker": "landon",
+      "text": "I... I borrowed a phone. From a guy on the team.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.cross.player.06",
+      "speaker": "player",
+      "text": "Which guy, Landon?"
+    },
+    {
+      "id": "c2-05b.cross.landon.02",
+      "speaker": "landon",
+      "text": "I don't want to get him in trouble.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.cross.player.07",
+      "speaker": "player",
+      "text": "How did you know Riley worked at a car wash?"
+    },
+    {
+      "id": "c2-05b.cross.landon.03",
+      "speaker": "landon",
+      "text": "I don't know. Everybody knows.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.broken.landon.01",
+      "speaker": "landon",
+      "text": "I didn't write them. Dad said if I said I did, they'd go easy because I'm fifteen. I don't want him to go to jail. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness screenshots of the three messages."
+    },
+    {
+      "id": "c2-05b.exhibit.fiddler.01",
+      "speaker": "fiddler",
+      "text": "Those are the messages. Nine-fifty-two."
+    },
+    {
+      "id": "c2-05b.exhibit.reyes.01",
+      "speaker": "reyes",
+      "text": "Those are the screenshots Mr. Fiddler gave me, and the account they came from."
+    },
+    {
+      "id": "c2-05b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Mr. Semenko's email to the league the morning after the game."
+    },
+    {
+      "id": "c2-05b.exhibit.reyes.02",
+      "speaker": "reyes",
+      "text": "Same address the account is registered to."
+    },
+    {
+      "id": "c2-05b.exhibit.vandale.01",
+      "speaker": "vandale",
+      "text": "The league forwarded it to me. That's his address. I get a lot of email from it."
+    },
+    {
+      "id": "c2-05b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The lot camera video from Spotless Car Wash, the Saturday afternoon."
+    },
+    {
+      "id": "c2-05b.exhibit.brassard.01",
+      "speaker": "brassard",
+      "text": "That's my lot. That's bay two. That's the red Ford."
+    },
+    {
+      "id": "c2-05b.exhibit.fiddler.02",
+      "speaker": "fiddler",
+      "text": "That's the truck. That's my bay.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-05b.closing.player.01",
+      "speaker": "player",
+      "text": "I know where you work. Picking your teeth up off the lot. Enjoy your shift tomorrow. No reasonable person reads those as a joke."
+    },
+    {
+      "id": "c2-05b.closing.player.02",
+      "speaker": "player",
+      "text": "A seventeen-year-old stopped going out to the lot, and then stopped refereeing."
+    },
+    {
+      "id": "c2-05b.closing.player.03",
+      "speaker": "player",
+      "text": "The next morning he wrote it himself: I said things to the ref I shouldn't have."
+    },
+    {
+      "id": "c2-05b.closing.player.04",
+      "speaker": "player",
+      "text": "At nine-fifty-two Landon's phone was in a locked bin with his name on it."
+    },
+    {
+      "id": "c2-05b.closing.player.05",
+      "speaker": "player",
+      "text": "In the lobby he said he'd find out where Riley worked. By nine-fifty-two, he had."
+    },
+    {
+      "id": "c2-05b.closing.player.06",
+      "speaker": "player",
+      "text": "The next afternoon he sat across from Riley's bay for fourteen minutes. Venting doesn't drive to the car wash."
+    },
+    {
+      "id": "c2-05b.closing.player.07",
+      "speaker": "player",
+      "text": "In the end Mr. Semenko told you himself: he sent them, he drove by to look, and he wanted that boy scared."
+    },
+    {
+      "id": "c2-05b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "That account was used from two phones that week. One of them was a fifteen-year-old's."
+    },
+    {
+      "id": "c2-05b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "Landon Semenko stood in that box and told you he wrote them. That took courage."
+    },
+    {
+      "id": "c2-05b.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "Riley himself agreed: he's heard worse from the stands every weekend."
+    },
+    {
+      "id": "c2-05b.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "People sit in car wash lots. Mr. Brassard agreed. Fourteen minutes is a man deciding whether he wants a wash."
+    },
+    {
+      "id": "c2-05b.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "The police never asked the boy who had the password. They decided."
+    },
+    {
+      "id": "c2-05b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember a witness you left in pieces. Your complainant today is seventeen. I'll be watching.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Good morning, Counsel. You were efficient last time. Three messages shouldn't take us past lunch."
+    },
+    {
+      "id": "c2-05b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. I've read the file. I'd like to finish before the afternoon list, and I suspect you know why I'm saying so."
+    },
+    {
+      "id": "c2-05b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "You again. My last client still talks about you. Not fondly, but he talks."
+    },
+    {
+      "id": "c2-05b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Morning, Counsel. Have you ever been to a U15 game on a Friday night? You're about to."
+    },
+    {
+      "id": "c2-05b.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "We were sensible last time. A peace bond is sensible. Just saying."
+    },
+    {
+      "id": "c2-05b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The account is his, the email is his, his son's phone was locked in a bin, and the next afternoon he went to look at the boy. These were threats, and he meant them to be taken seriously. Guilty."
+    },
+    {
+      "id": "c2-05b.outcome.fiddler.01",
+      "speaker": "fiddler",
+      "text": "My mom wants to frame the transcript. I might do Juniors next year after all.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-05b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "The messages were the threat. The car wash was the meaning. You found both."
+    },
+    {
+      "id": "c2-05b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn on Mr. Semenko's entering into a recognizance to keep the peace for twelve months, on the conditions agreed."
+    },
+    {
+      "id": "c2-05b.outcome.fiddler.02",
+      "speaker": "fiddler",
+      "text": "So he can't come to the car wash. Okay. I'd still have liked someone to say it was real."
+    },
+    {
+      "id": "c2-05b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "No record for him, a year of distance for Riley. Make sure you'd have taken it even if the trial looked easy."
+    },
+    {
+      "id": "c2-05b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Two phones on the account, a son who says he wrote them, and words I've heard at too many rinks. I'm not sure who typed them or what was meant. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-05b.outcome.fiddler.03",
+      "speaker": "fiddler",
+      "text": "So it's just what refs get. Okay. I'm done anyway.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-05b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Logins aren't people. Next time, find out where every phone was when the messages went."
+    },
+    {
+      "id": "c2-05b.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Mr. Semenko, you're free to go."
+    },
+    {
+      "id": "c2-05b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Riley's mother yourself and tell her why. She'll be angry. She has a right to be."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-05b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-05b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "c2-05b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-05b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-05b.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c2-05b.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "referee-whistle",
+    "name": "A referee's whistle on a lanyard",
+    "description": "From Riley, with a note in a teenager's quick scrawl: \"Got it back. Doing Juniors in September. Come to a game. Don't yell.\""
+  }
+}

@@ -1,0 +1,2144 @@
+{
+  "id": "c2-09b-the-ring",
+  "title": "R. v. Wasylyshen",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft over $5,000 (a switched diamond ring)",
+    "summary": "On a Saturday in October, Larissa Wasylyshen, 34, spent twenty-five minutes trying on engagement rings at Halcyon Jewellers downtown, saying she was going to propose to her partner. Nine days later, Graziella Knelsen put a loupe to the store's $9,800 diamond solitaire for another customer and found a cubic zirconia in plated silver. Larissa says she tried rings on like anybody, and that nine days and a clerk with a key leave a lot of room.",
+    "client": "wasylyshen",
+    "prepDays": 5,
+    "lines": [
+      "c2-09b.intake.crake.01",
+      "c2-09b.intake.crake.02",
+      "c2-09b.intake.player.01",
+      "c2-09b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-09b.outcome.lisle.01",
+      "c2-09b.outcome.knelsen.01",
+      "c2-09b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-09b.outcome.lisle.02",
+      "c2-09b.outcome.knelsen.02",
+      "c2-09b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-09b.outcome.lisle.03",
+      "c2-09b.outcome.knelsen.03",
+      "c2-09b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-09b.outcome.lisle.04",
+      "c2-09b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "wasylyshen",
+      "name": "Larissa Wasylyshen",
+      "role": "the accused, 34, a real estate assistant"
+    },
+    {
+      "id": "knelsen",
+      "name": "Graziella Knelsen",
+      "role": "owner and gemologist, Halcyon Jewellers"
+    },
+    {
+      "id": "gagne",
+      "name": "Holly Gagne",
+      "role": "sales clerk, Halcyon Jewellers"
+    },
+    {
+      "id": "xiong",
+      "name": "Detective Constable Sela Xiong",
+      "role": "Carrow Police Service, property crimes"
+    },
+    {
+      "id": "vandenberg",
+      "name": "Pippa Vandenberg",
+      "role": "the accused's roommate"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:clerk-keys",
+      "fact:insurance-claim",
+      "fact:nine-days"
+    ],
+    "themes": [
+      {
+        "id": "nine-days",
+        "label": "Nine days and a clerk with keys",
+        "issues": [
+          "swap"
+        ],
+        "lines": [
+          "c2-09b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "three-seconds",
+        "label": "Three seconds",
+        "issues": [
+          "hers"
+        ],
+        "lines": [
+          "c2-09b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "roommate",
+        "label": "A roommate with a deal",
+        "issues": [
+          "hers"
+        ],
+        "lines": [
+          "c2-09b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "value",
+      "name": "Over $5,000",
+      "question": "Was the ring worth more than $5,000?",
+      "start": 92
+    },
+    {
+      "id": "swap",
+      "name": "The swap",
+      "question": "Was the ring switched during her visit?",
+      "start": 72
+    },
+    {
+      "id": "hers",
+      "name": "Her hands",
+      "question": "Did Larissa Wasylyshen make the switch, knowingly?",
+      "start": 74
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "watch-video",
+        "label": "Watch Halcyon's counter camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Twenty-five minutes of rings on a velvet pad. Watch the hands.",
+        "summary": "Larissa handles the solitaire four times. At 2:41 p.m., with Holly turned to the back case, a ring slips off the pad into Larissa's lap; for three seconds her hands are below the counter. She puts a ring back on the pad, thanks Holly and leaves without buying.",
+        "reveals": [
+          "ev:store-video",
+          "fact:drop"
+        ],
+        "disclose": {
+          "ids": [
+            "ev:store-video"
+          ],
+          "note": "The counter camera video."
+        },
+        "lines": [
+          "c2-09b.lead.player.01",
+          "c2-09b.lead.player.02"
+        ]
+      },
+      {
+        "id": "talk-gagne",
+        "label": "Talk to Holly Gagne, the clerk",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She served Larissa. She's also the person Marr will point at.",
+        "summary": "Holly counts the tray every night by number, not by stone. Larissa asked for the solitaire's exact measurements and to photograph it \"for my sister\" from three angles. Holly also volunteers that she's behind on her rent and has keys to the cases; Marr already has her bank statements.",
+        "reveals": [
+          "fact:photos-asked",
+          "fact:count-only"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:clerk-rent",
+            "fact:count-only"
+          ],
+          "note": "Ms. Gagne's statement, including that she is behind on her rent and has keys to the cases."
+        },
+        "lines": [
+          "c2-09b.lead.gagne.01",
+          "c2-09b.lead.gagne.02"
+        ]
+      },
+      {
+        "id": "examine-fake",
+        "label": "Have Ms. Knelsen take you through the fake",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She's a gemologist. She'll tell you more about that fake than whoever made it would like.",
+        "summary": "The fake is cubic zirconia set in rhodium-plated sterling silver, cast from a 3D model, not bought off a shelf. The real ring's diamond carries a microscopic laser inscription; the fake has a crude imitation stamped by hand. Inside the shank, polished nearly away, are two letters: CW. She also tells you Marr has asked about a 2022 insurance claim for a ring Canada Post lost.",
+        "reveals": [
+          "ev:fake",
+          "fact:cw-mark",
+          "fact:insurance-claim"
+        ],
+        "lines": [
+          "c2-09b.lead.knelsen.01",
+          "c2-09b.lead.knelsen.02",
+          "c2-09b.lead.knelsen.03"
+        ]
+      },
+      {
+        "id": "read-try-log",
+        "label": "Read the store's try-on log",
+        "kind": "records",
+        "days": 1,
+        "teaser": "High-end stores write down who handles what. Halcyon does.",
+        "summary": "In the nine days between Larissa's visit and the discovery, only two other customers handled the solitaire, each with Graziella beside them at the counter. Neither was left alone with it.",
+        "reveals": [
+          "fact:two-handled"
+        ],
+        "lines": [
+          "c2-09b.lead.player.03"
+        ]
+      },
+      {
+        "id": "pawn-records",
+        "label": "Search the province's pawn records for the inscription",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every pawnshop in Northmark has to report what it takes in. A laser inscription is searchable.",
+        "summary": "Three days after Larissa's visit, Greyhorn Pawn & Gold took in a 1.5-carat solitaire with the real ring's laser inscription for $1,400. The seller's ID: Pippa Vandenberg, Larissa's roommate.",
+        "reveals": [
+          "ev:pawn",
+          "fact:pippa"
+        ],
+        "lines": [
+          "c2-09b.lead.player.04",
+          "c2-09b.lead.player.05"
+        ]
+      },
+      {
+        "id": "talk-vandenberg",
+        "label": "Talk to Pippa Vandenberg",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She pawned a stolen ring under her own name. She probably wants to talk.",
+        "summary": "Pippa says Larissa asked her to pawn \"her grandmother's ring\" in Greyhorn, where nobody would know her, because she couldn't bear to do it herself. Larissa gave her a hundred dollars for the drive and kept the rest.",
+        "requires": [
+          "fact:pippa"
+        ],
+        "reveals": [
+          "fact:grandmother"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:pippa-deal"
+          ],
+          "note": "Ms. Vandenberg's statement, given after she was told she would not be charged."
+        },
+        "lines": [
+          "c2-09b.lead.vandenberg.01",
+          "c2-09b.lead.vandenberg.02"
+        ]
+      },
+      {
+        "id": "castwell-order",
+        "label": "Get a production order for whoever made the fake",
+        "kind": "records",
+        "days": 2,
+        "teaser": "C W. There's an online casting shop called Castwell that makes jewellery from uploaded models. Two days for the order.",
+        "summary": "Twelve days before Larissa's visit, a Castwell account using her email uploaded a 3D model of a 1.5-carat solitaire and ordered it in rhodium-plated silver with a cubic zirconia. It shipped to her address. The model was built from photographs.",
+        "requires": [
+          "fact:cw-mark"
+        ],
+        "reveals": [
+          "ev:castwell",
+          "fact:ordered"
+        ],
+        "disclose": {
+          "ids": [
+            "ev:castwell"
+          ],
+          "note": "The Castwell order records."
+        },
+        "lines": [
+          "c2-09b.lead.player.06"
+        ]
+      },
+      {
+        "id": "ask-neighbours",
+        "label": "Ask the other downtown jewellers",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "If someone's working the city, other stores may have seen her.",
+        "summary": "Two jewellers on the block remember nobody, and the third asks whether you're buying.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-09b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-claim",
+      "label": "Keep out Ms. Knelsen's old insurance claim",
+      "argument": "The defence wants to ask Ms. Knelsen about a 2022 insurance claim for a ring lost in the mail, to suggest she's swapping her own stock for the insurance. The claim was paid, nobody ever suggested fraud, and it has nothing to do with this ring. Needs to know about the claim before the defence uses it.",
+      "requires": [
+        "fact:insurance-claim"
+      ],
+      "grantedLines": [
+        "c2-09b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-09b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea with a joint submission",
+    "result": "Plea to theft over, with a conditional discharge",
+    "terms": "Larissa pleads guilty to theft over $5,000, repays Halcyon $2,000 to redeem the ring and cover the appraisal, and the Crown joins in asking for a conditional discharge with two years' probation.",
+    "pressure": {
+      "ids": [
+        "ev:store-video",
+        "ev:pawn",
+        "fact:grandmother",
+        "ev:castwell"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-09b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-video",
+      "label": "Three seconds below the counter",
+      "summary": "Larissa picked up the solitaire four times. When the clerk turned away, a ring fell into her lap, and for three seconds her hands were below the counter. The fake was good enough to sit in the case for nine days. It only had to be good enough for three seconds.",
+      "themes": [
+        {
+          "id": "four-times",
+          "label": "Four times",
+          "issues": [
+            "hers"
+          ],
+          "lines": [
+            "c2-09b.opening.player.01"
+          ]
+        },
+        {
+          "id": "below-counter",
+          "label": "Below the counter",
+          "issues": [
+            "swap",
+            "hers"
+          ],
+          "lines": [
+            "c2-09b.opening.player.02"
+          ]
+        },
+        {
+          "id": "value",
+          "label": "Nine thousand eight hundred dollars",
+          "issues": [
+            "value"
+          ],
+          "lines": [
+            "c2-09b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-mould",
+      "label": "A fake made to order",
+      "requires": [
+        "ev:castwell"
+      ],
+      "shift": {
+        "hers": 3
+      },
+      "summary": "Twelve days before her visit, Larissa's own email ordered a copy of that ring from an online casting shop, built from photographs, shipped to her address. On the day, she asked to photograph the ring from underneath. Nobody makes a copy of a ring by accident.",
+      "themes": [
+        {
+          "id": "ordered",
+          "label": "Ordered twelve days before",
+          "issues": [
+            "hers",
+            "swap"
+          ],
+          "lines": [
+            "c2-09b.opening.player.04"
+          ]
+        },
+        {
+          "id": "underneath",
+          "label": "Photos from underneath",
+          "issues": [
+            "hers"
+          ],
+          "lines": [
+            "c2-09b.opening.player.05"
+          ]
+        },
+        {
+          "id": "cw",
+          "label": "The maker's mark",
+          "issues": [
+            "swap"
+          ],
+          "lines": [
+            "c2-09b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-pawn",
+      "label": "The real ring in Greyhorn",
+      "requires": [
+        "ev:pawn"
+      ],
+      "shift": {
+        "hers": 1,
+        "swap": 2
+      },
+      "summary": "Three days after her visit, the real ring, with its own laser inscription, was pawned in Greyhorn by Larissa's roommate. Larissa sent her there with a story about a grandmother, a hundred dollars for gas, and kept the rest.",
+      "themes": [
+        {
+          "id": "greyhorn",
+          "label": "Three days later, in Greyhorn",
+          "issues": [
+            "swap",
+            "hers"
+          ],
+          "lines": [
+            "c2-09b.opening.player.07"
+          ]
+        },
+        {
+          "id": "inscription",
+          "label": "Its own inscription",
+          "issues": [
+            "swap"
+          ],
+          "lines": [
+            "c2-09b.opening.player.08"
+          ]
+        },
+        {
+          "id": "grandmother",
+          "label": "A grandmother's ring",
+          "issues": [
+            "hers"
+          ],
+          "lines": [
+            "c2-09b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "knelsen",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "kne-value",
+          "topic": "The ring",
+          "lines": [
+            "c2-09b.direct.player.01",
+            "c2-09b.direct.knelsen.01"
+          ],
+          "effects": {
+            "value": 7
+          }
+        },
+        {
+          "id": "kne-found",
+          "topic": "How she found the fake",
+          "lines": [
+            "c2-09b.direct.player.02",
+            "c2-09b.direct.knelsen.02"
+          ],
+          "effects": {
+            "swap": 4
+          }
+        },
+        {
+          "id": "kne-fake",
+          "topic": "The fake",
+          "lines": [
+            "c2-09b.direct.player.03",
+            "c2-09b.direct.knelsen.03"
+          ],
+          "effects": {
+            "swap": 6,
+            "hers": 2
+          },
+          "requires": [
+            "ev:fake"
+          ]
+        },
+        {
+          "id": "kne-bench-told",
+          "topic": "What the other jewellers told her",
+          "lines": [
+            "c2-09b.bench.player.01",
+            "c2-09b.bench.knelsen.01"
+          ],
+          "effects": {
+            "hers": 3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kne-count",
+          "kind": "question",
+          "topic": "Counting by number",
+          "lines": [
+            "c2-09b.cross.marr.01",
+            "c2-09b.cross.knelsen.01"
+          ],
+          "effects": {
+            "swap": -5
+          },
+          "requires": [
+            "fact:nine-days"
+          ]
+        },
+        {
+          "id": "kne-keys",
+          "kind": "question",
+          "topic": "The clerk's keys",
+          "lines": [
+            "c2-09b.cross.marr.02",
+            "c2-09b.cross.knelsen.02"
+          ],
+          "effects": {
+            "hers": -4
+          },
+          "requires": [
+            "fact:clerk-keys"
+          ]
+        },
+        {
+          "id": "kne-claim",
+          "kind": "press",
+          "topic": "Her old claim",
+          "lines": [
+            "c2-09b.cross.marr.03",
+            "c2-09b.cross.knelsen.03"
+          ],
+          "effects": {
+            "swap": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:insurance-claim"
+          ],
+          "excludedBy": "exclude-claim",
+          "holdLines": [
+            "c2-09b.cross.knelsen.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "swap": -3
+        },
+        "lines": [
+          "c2-09b.broken.knelsen.01"
+        ]
+      }
+    },
+    {
+      "id": "gagne",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:talk-gagne"
+      ],
+      "direct": [
+        {
+          "id": "gag-photos",
+          "topic": "The photographs",
+          "lines": [
+            "c2-09b.direct.player.04",
+            "c2-09b.direct.gagne.01"
+          ],
+          "effects": {
+            "hers": 6
+          },
+          "requires": [
+            "fact:photos-asked"
+          ]
+        },
+        {
+          "id": "gag-turned",
+          "topic": "When she turned away",
+          "lines": [
+            "c2-09b.direct.player.05",
+            "c2-09b.direct.gagne.02"
+          ],
+          "effects": {
+            "swap": 5,
+            "hers": 3
+          },
+          "requires": [
+            "fact:drop"
+          ]
+        },
+        {
+          "id": "gag-bench-knew",
+          "topic": "What the accused intended",
+          "lines": [
+            "c2-09b.bench.player.02",
+            "c2-09b.bench.gagne.01"
+          ],
+          "effects": {
+            "hers": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "gag-rent",
+          "kind": "question",
+          "topic": "Her rent",
+          "lines": [
+            "c2-09b.cross.marr.04",
+            "c2-09b.cross.gagne.01"
+          ],
+          "effects": {
+            "hers": -5
+          },
+          "requires": [
+            "fact:clerk-rent"
+          ]
+        },
+        {
+          "id": "gag-count",
+          "kind": "question",
+          "topic": "The nightly count",
+          "lines": [
+            "c2-09b.cross.marr.05",
+            "c2-09b.cross.gagne.02"
+          ],
+          "effects": {
+            "swap": -4
+          },
+          "requires": [
+            "fact:count-only"
+          ]
+        },
+        {
+          "id": "gag-bench-boss",
+          "kind": "question",
+          "topic": "What her boss thinks",
+          "lines": [
+            "c2-09b.bench.marr.01",
+            "c2-09b.bench.gagne.02"
+          ],
+          "effects": {
+            "hers": -2
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "swap": -3
+        },
+        "lines": [
+          "c2-09b.broken.gagne.01"
+        ]
+      }
+    },
+    {
+      "id": "xiong",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "xio-pawn",
+          "topic": "The pawn record",
+          "lines": [
+            "c2-09b.direct.player.06",
+            "c2-09b.direct.xiong.01"
+          ],
+          "effects": {
+            "swap": 7,
+            "hers": 3
+          },
+          "requires": [
+            "ev:pawn"
+          ]
+        },
+        {
+          "id": "xio-castwell",
+          "topic": "The casting order",
+          "lines": [
+            "c2-09b.direct.player.07",
+            "c2-09b.direct.xiong.02"
+          ],
+          "effects": {
+            "hers": 8,
+            "swap": 3
+          },
+          "requires": [
+            "ev:castwell"
+          ]
+        },
+        {
+          "id": "xio-try-log",
+          "topic": "The try-on log",
+          "lines": [
+            "c2-09b.direct.player.08",
+            "c2-09b.direct.xiong.03"
+          ],
+          "effects": {
+            "swap": 5
+          },
+          "requires": [
+            "fact:two-handled"
+          ]
+        },
+        {
+          "id": "xio-bench-sure",
+          "topic": "Whether the accused did it",
+          "lines": [
+            "c2-09b.bench.player.03",
+            "c2-09b.bench.xiong.01"
+          ],
+          "effects": {
+            "hers": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "xio-deal",
+          "kind": "question",
+          "topic": "The roommate's deal",
+          "lines": [
+            "c2-09b.cross.marr.06",
+            "c2-09b.cross.xiong.01"
+          ],
+          "effects": {
+            "hers": -5
+          },
+          "requires": [
+            "fact:pippa-deal"
+          ]
+        },
+        {
+          "id": "xio-clerk",
+          "kind": "question",
+          "topic": "The clerk",
+          "lines": [
+            "c2-09b.cross.marr.07",
+            "c2-09b.cross.xiong.02"
+          ],
+          "effects": {
+            "hers": -4
+          },
+          "requires": [
+            "fact:clerk-keys"
+          ]
+        },
+        {
+          "id": "xio-email",
+          "kind": "question",
+          "topic": "An email address",
+          "lines": [
+            "c2-09b.cross.marr.08",
+            "c2-09b.cross.xiong.03"
+          ],
+          "effects": {
+            "hers": -3
+          },
+          "requires": [
+            "ev:castwell"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "hers": -3
+        },
+        "lines": [
+          "c2-09b.broken.xiong.01"
+        ]
+      }
+    },
+    {
+      "id": "vandenberg",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "requires": [
+        "lead:talk-vandenberg"
+      ],
+      "direct": [
+        {
+          "id": "van-asked",
+          "topic": "What Larissa asked",
+          "lines": [
+            "c2-09b.direct.player.09",
+            "c2-09b.direct.vandenberg.01"
+          ],
+          "effects": {
+            "hers": 7
+          },
+          "requires": [
+            "fact:grandmother"
+          ]
+        },
+        {
+          "id": "van-money",
+          "topic": "The money",
+          "lines": [
+            "c2-09b.direct.player.10",
+            "c2-09b.direct.vandenberg.02"
+          ],
+          "effects": {
+            "hers": 5
+          },
+          "requires": [
+            "fact:grandmother"
+          ]
+        },
+        {
+          "id": "van-bench-grandmother",
+          "topic": "Her grandmother",
+          "lines": [
+            "c2-09b.bench.player.04",
+            "c2-09b.bench.vandenberg.01"
+          ],
+          "effects": {
+            "hers": 3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "van-deal",
+          "kind": "question",
+          "topic": "Her promise",
+          "lines": [
+            "c2-09b.cross.marr.09",
+            "c2-09b.cross.vandenberg.01"
+          ],
+          "effects": {
+            "hers": -5
+          },
+          "requires": [
+            "fact:pippa-deal"
+          ]
+        },
+        {
+          "id": "van-own",
+          "kind": "question",
+          "topic": "Her own idea",
+          "lines": [
+            "c2-09b.cross.marr.10",
+            "c2-09b.cross.vandenberg.02"
+          ],
+          "effects": {
+            "hers": -4
+          }
+        },
+        {
+          "id": "van-rent",
+          "kind": "question",
+          "topic": "Her money",
+          "lines": [
+            "c2-09b.cross.marr.11",
+            "c2-09b.cross.vandenberg.03"
+          ],
+          "effects": {
+            "hers": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "hers": -3
+        },
+        "lines": [
+          "c2-09b.broken.vandenberg.01"
+        ]
+      }
+    },
+    {
+      "id": "wasylyshen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "was-shopping",
+          "topic": "Her visit",
+          "lines": [
+            "c2-09b.direct.marr.01",
+            "c2-09b.direct.wasylyshen.01"
+          ],
+          "effects": {
+            "hers": -5
+          }
+        },
+        {
+          "id": "was-drop",
+          "topic": "The dropped ring",
+          "lines": [
+            "c2-09b.direct.marr.02",
+            "c2-09b.direct.wasylyshen.02"
+          ],
+          "effects": {
+            "swap": -4,
+            "hers": -3
+          },
+          "requires": [
+            "ev:store-video"
+          ]
+        },
+        {
+          "id": "was-photos",
+          "topic": "The photographs",
+          "lines": [
+            "c2-09b.direct.marr.03",
+            "c2-09b.direct.wasylyshen.03"
+          ],
+          "effects": {
+            "hers": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "was-castwell",
+          "kind": "question",
+          "topic": "The order",
+          "lines": [
+            "c2-09b.cross.player.01",
+            "c2-09b.cross.wasylyshen.01"
+          ],
+          "effects": {
+            "hers": 8
+          },
+          "requires": [
+            "ev:castwell"
+          ]
+        },
+        {
+          "id": "was-pawn",
+          "kind": "question",
+          "topic": "Greyhorn",
+          "lines": [
+            "c2-09b.cross.player.02",
+            "c2-09b.cross.wasylyshen.02"
+          ],
+          "effects": {
+            "hers": 7
+          },
+          "requires": [
+            "ev:pawn"
+          ]
+        },
+        {
+          "id": "was-underneath",
+          "kind": "press",
+          "topic": "Underneath",
+          "lines": [
+            "c2-09b.cross.player.03",
+            "c2-09b.cross.wasylyshen.03"
+          ],
+          "effects": {
+            "hers": 5
+          },
+          "composure": 35,
+          "requires": [
+            "fact:photos-asked"
+          ],
+          "holdLines": [
+            "c2-09b.cross.wasylyshen.04"
+          ]
+        },
+        {
+          "id": "was-earrings",
+          "kind": "question",
+          "topic": "The earrings",
+          "lines": [
+            "c2-09b.cross.player.04",
+            "c2-09b.cross.wasylyshen.05"
+          ],
+          "effects": {
+            "hers": 4
+          },
+          "requires": [
+            "fact:drop"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "hers": 6,
+          "swap": 5
+        },
+        "lines": [
+          "c2-09b.broken.wasylyshen.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "store-video",
+      "name": "the counter video",
+      "description": "Halcyon's counter camera: Larissa handles the solitaire four times; at 2:41 p.m., with the clerk turned to the back case, a ring falls into her lap and her hands are below the counter for three seconds.",
+      "side": "claim",
+      "through": [
+        "gagne",
+        "knelsen"
+      ],
+      "effects": {
+        "swap": 4,
+        "hers": 4
+      },
+      "requires": [
+        "ev:store-video"
+      ],
+      "lines": [
+        "c2-09b.exhibit.player.01",
+        "c2-09b.exhibit.gagne.01",
+        "c2-09b.exhibit.knelsen.01"
+      ]
+    },
+    {
+      "id": "fake",
+      "name": "the fake ring",
+      "description": "The ring found in the case: cubic zirconia in rhodium-plated sterling silver, cast from a 3D model, a hand-stamped imitation inscription, and a nearly polished-away maker's mark, CW, inside the shank.",
+      "side": "claim",
+      "through": [
+        "knelsen"
+      ],
+      "effects": {
+        "swap": 5
+      },
+      "requires": [
+        "ev:fake"
+      ],
+      "lines": [
+        "c2-09b.exhibit.player.02",
+        "c2-09b.exhibit.knelsen.02"
+      ]
+    },
+    {
+      "id": "pawn",
+      "name": "the pawn record",
+      "description": "Greyhorn Pawn & Gold's record: a 1.5-carat solitaire bearing the store ring's laser inscription, pawned three days after the visit for $1,400 by Pippa Vandenberg.",
+      "side": "claim",
+      "through": [
+        "xiong",
+        "vandenberg"
+      ],
+      "effects": {
+        "swap": 6,
+        "hers": 3
+      },
+      "requires": [
+        "ev:pawn"
+      ],
+      "lines": [
+        "c2-09b.exhibit.player.03",
+        "c2-09b.exhibit.xiong.01",
+        "c2-09b.exhibit.vandenberg.01"
+      ]
+    },
+    {
+      "id": "castwell",
+      "name": "the Castwell order",
+      "description": "Castwell's records: twelve days before the visit, an account using Larissa's email ordered a cast 1.5-carat solitaire in rhodium-plated silver with cubic zirconia, from a model built from photographs; shipped to her address.",
+      "side": "claim",
+      "through": [
+        "xiong"
+      ],
+      "effects": {
+        "hers": 7
+      },
+      "requires": [
+        "ev:castwell"
+      ],
+      "lines": [
+        "c2-09b.exhibit.player.04",
+        "c2-09b.exhibit.xiong.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-three",
+      "party": "claim",
+      "label": "Three seconds below the counter",
+      "issue": "swap",
+      "delta": 5,
+      "needs": [
+        "exhibit:store-video"
+      ],
+      "lines": [
+        "c2-09b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-underneath",
+      "party": "claim",
+      "label": "Photos from underneath",
+      "issue": "hers",
+      "delta": 5,
+      "needs": [
+        "said:gag-photos"
+      ],
+      "lines": [
+        "c2-09b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-fake",
+      "party": "claim",
+      "label": "A fake made from a model",
+      "issue": "swap",
+      "delta": 4,
+      "needs": [
+        "said:kne-fake"
+      ],
+      "lines": [
+        "c2-09b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-ordered",
+      "party": "claim",
+      "label": "Ordered twelve days before",
+      "issue": "hers",
+      "delta": 7,
+      "needs": [
+        "exhibit:castwell"
+      ],
+      "lines": [
+        "c2-09b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-greyhorn",
+      "party": "claim",
+      "label": "The real ring in Greyhorn",
+      "issue": "swap",
+      "delta": 6,
+      "needs": [
+        "said:xio-pawn"
+      ],
+      "lines": [
+        "c2-09b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-grandmother",
+      "party": "claim",
+      "label": "A grandmother's ring",
+      "issue": "hers",
+      "delta": 6,
+      "needs": [
+        "said:van-asked"
+      ],
+      "lines": [
+        "c2-09b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-only-two",
+      "party": "claim",
+      "label": "Nobody else alone with it",
+      "issue": "swap",
+      "delta": 4,
+      "needs": [
+        "said:xio-try-log"
+      ],
+      "lines": [
+        "c2-09b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "She admitted it",
+      "issue": "hers",
+      "delta": 7,
+      "needs": [
+        "broken:wasylyshen"
+      ],
+      "lines": [
+        "c2-09b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-nine",
+      "party": "defence",
+      "label": "Nine days, counted by number",
+      "issue": "swap",
+      "delta": -5,
+      "needs": [
+        "said:kne-count"
+      ],
+      "lines": [
+        "c2-09b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-clerk",
+      "party": "defence",
+      "label": "A clerk with keys and debts",
+      "issue": "hers",
+      "delta": -5,
+      "needs": [
+        "said:gag-rent"
+      ],
+      "lines": [
+        "c2-09b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-deal",
+      "party": "defence",
+      "label": "The roommate's promise",
+      "issue": "hers",
+      "delta": -5,
+      "needs": [
+        "said:van-deal"
+      ],
+      "lines": [
+        "c2-09b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-email",
+      "party": "defence",
+      "label": "Anyone can use an email",
+      "issue": "hers",
+      "delta": -4,
+      "needs": [
+        "said:xio-email"
+      ],
+      "lines": [
+        "c2-09b.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-never-looked",
+      "party": "defence",
+      "label": "Nobody looked at the clerk",
+      "issue": "hers",
+      "delta": -4,
+      "needs": [
+        "said:xio-clerk"
+      ],
+      "lines": [
+        "c2-09b.closing.marr.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-09b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Theft over five thousand. A diamond solitaire at Halcyon Jewellers, nine thousand eight hundred dollars, swapped for a fake good enough to sit in the case for nine days."
+    },
+    {
+      "id": "c2-09b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Gideon Marr is defending. He'll want every hand that touched that tray in nine days, and he'll mention that the clerk has keys and a rent problem."
+    },
+    {
+      "id": "c2-09b.intake.player.01",
+      "speaker": "player",
+      "text": "What does the video show?"
+    },
+    {
+      "id": "c2-09b.intake.crake.03",
+      "speaker": "crake",
+      "text": "A woman trying on rings, and three seconds where you can't see her hands. That's not a case. A fake that good was made by somebody, from something, and the real ring went somewhere. Find either end."
+    },
+    {
+      "id": "c2-09b.lead.player.01",
+      "speaker": "player",
+      "text": "Four times she picks up the solitaire. At two-forty-one, Holly turns to the back case, and a ring drops into Larissa's lap."
+    },
+    {
+      "id": "c2-09b.lead.player.02",
+      "speaker": "player",
+      "text": "Three seconds with her hands under the counter. Then a ring back on the pad, a thank you, and out the door."
+    },
+    {
+      "id": "c2-09b.lead.gagne.01",
+      "speaker": "gagne",
+      "text": "She asked how wide the band was. The exact millimetres. Then could she take pictures for her sister, top, side, underneath. Nobody asks for underneath."
+    },
+    {
+      "id": "c2-09b.lead.gagne.02",
+      "speaker": "gagne",
+      "text": "And I know what you're going to ask. Yes, I have keys. Yes, I'm behind on rent. I'd never. I've worked for Graziella for six years.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.lead.knelsen.01",
+      "speaker": "knelsen",
+      "text": "Cubic zirconia in plated silver. Cast, from a computer model of my ring. Somebody had very good photographs."
+    },
+    {
+      "id": "c2-09b.lead.knelsen.02",
+      "speaker": "knelsen",
+      "text": "And look. Inside the shank, where nobody looks. C W. A maker's mark. They tried to polish it off and they didn't quite."
+    },
+    {
+      "id": "c2-09b.lead.knelsen.03",
+      "speaker": "knelsen",
+      "text": "You'll hear about my insurance claim, by the way. Twenty twenty-two. Canada Post lost a ring on its way to a customer in Pellam. Mr. Marr's office has already asked.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.lead.player.03",
+      "speaker": "player",
+      "text": "Nine days. Two other customers handled it, each with Ms. Knelsen standing right there. Neither one was ever alone with it."
+    },
+    {
+      "id": "c2-09b.lead.player.04",
+      "speaker": "player",
+      "text": "Greyhorn Pawn and Gold, three days after the visit. The real ring, laser inscription and all, pawned for fourteen hundred dollars."
+    },
+    {
+      "id": "c2-09b.lead.player.05",
+      "speaker": "player",
+      "text": "By Pippa Vandenberg. Who lives with Larissa Wasylyshen."
+    },
+    {
+      "id": "c2-09b.lead.vandenberg.01",
+      "speaker": "vandenberg",
+      "text": "She said it was her grandmother's. She said she couldn't bear to walk it in herself. Greyhorn, so nobody would see her.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.lead.vandenberg.02",
+      "speaker": "vandenberg",
+      "text": "She gave me a hundred for gas and lunch. I didn't think. You don't think your roommate's a thief."
+    },
+    {
+      "id": "c2-09b.lead.player.06",
+      "speaker": "player",
+      "text": "Twelve days before the visit. Her email, her address. One solitaire, rhodium-plated silver, cubic zirconia, made from photographs."
+    },
+    {
+      "id": "c2-09b.lead.player.07",
+      "speaker": "player",
+      "text": "Nobody remembers her. One of them tried to sell me a watch."
+    },
+    {
+      "id": "c2-09b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "A parcel lost in the mail four years ago is not evidence of anything here, Mr. Marr. Leave it."
+    },
+    {
+      "id": "c2-09b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "One question, Mr. Marr, and then we'll move on. Denied."
+    },
+    {
+      "id": "c2-09b.offer.marr.01",
+      "speaker": "marr",
+      "text": "She pleads to theft over, she repays two thousand dollars, and you join me in asking for a conditional discharge. Ms. Knelsen gets her ring back from Greyhorn, and nobody has to explain to Judge Lisle why her roommate isn't sitting next to her."
+    },
+    {
+      "id": "c2-09b.opening.marr.01",
+      "speaker": "marr",
+      "text": "Nine days passed between my client's visit and anyone noticing. In those nine days a clerk with keys, a rent problem and the run of the store handled that tray every night."
+    },
+    {
+      "id": "c2-09b.opening.marr.02",
+      "speaker": "marr",
+      "text": "The Crown's video shows a ring falling into a lap and three seconds of nothing. Three seconds, Your Honour, is not a sleight-of-hand act."
+    },
+    {
+      "id": "c2-09b.opening.marr.03",
+      "speaker": "marr",
+      "text": "The person who walked that ring into a pawnshop under her own name is the Crown's witness, with a promise she won't be charged. Ask yourself why."
+    },
+    {
+      "id": "c2-09b.opening.player.01",
+      "speaker": "player",
+      "text": "Four times she picked up that solitaire. Not the others. That one."
+    },
+    {
+      "id": "c2-09b.opening.player.02",
+      "speaker": "player",
+      "text": "The clerk turns, a ring drops into her lap, and her hands are under the counter for three seconds."
+    },
+    {
+      "id": "c2-09b.opening.player.03",
+      "speaker": "player",
+      "text": "A diamond solitaire worth nine thousand eight hundred dollars."
+    },
+    {
+      "id": "c2-09b.opening.player.04",
+      "speaker": "player",
+      "text": "Twelve days before she walked in, her email ordered a copy of that exact ring."
+    },
+    {
+      "id": "c2-09b.opening.player.05",
+      "speaker": "player",
+      "text": "She asked the clerk to let her photograph it from underneath. Nobody asks for underneath."
+    },
+    {
+      "id": "c2-09b.opening.player.06",
+      "speaker": "player",
+      "text": "Inside the fake's shank, nearly polished away: C W. Castwell's mark."
+    },
+    {
+      "id": "c2-09b.opening.player.07",
+      "speaker": "player",
+      "text": "Three days after the visit, the real ring was in a pawnshop in Greyhorn."
+    },
+    {
+      "id": "c2-09b.opening.player.08",
+      "speaker": "player",
+      "text": "Not a ring like it. That ring, with its own laser inscription."
+    },
+    {
+      "id": "c2-09b.opening.player.09",
+      "speaker": "player",
+      "text": "She told her roommate it was her grandmother's, and sent her to a town where nobody would know her face."
+    },
+    {
+      "id": "c2-09b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Knelsen, what was the solitaire worth?"
+    },
+    {
+      "id": "c2-09b.direct.knelsen.01",
+      "speaker": "knelsen",
+      "text": "A one-and-a-half-carat round diamond, G colour, VS1, in platinum. Nine thousand eight hundred dollars retail. It has a laser inscription on the girdle; I have its certificate."
+    },
+    {
+      "id": "c2-09b.direct.player.02",
+      "speaker": "player",
+      "text": "How did you discover it had been switched?"
+    },
+    {
+      "id": "c2-09b.direct.knelsen.02",
+      "speaker": "knelsen",
+      "text": "A customer asked to see it. I put my loupe on it out of habit. No inscription, and the stone was too lively. Cubic zirconia has more fire than a diamond. It's a show-off."
+    },
+    {
+      "id": "c2-09b.direct.player.03",
+      "speaker": "player",
+      "text": "What is the fake?"
+    },
+    {
+      "id": "c2-09b.direct.knelsen.03",
+      "speaker": "knelsen",
+      "text": "Cubic zirconia in rhodium-plated silver, cast from a computer model of my ring. Inside the shank there's a maker's mark, C W, polished nearly away."
+    },
+    {
+      "id": "c2-09b.bench.player.01",
+      "speaker": "player",
+      "text": "What did other jewellers in the city tell you after this happened?"
+    },
+    {
+      "id": "c2-09b.bench.knelsen.01",
+      "speaker": "knelsen",
+      "text": "That a woman matching her description had been in two other stores asking for measurements."
+    },
+    {
+      "id": "c2-09b.cross.marr.01",
+      "speaker": "marr",
+      "text": "Your store counts the trays every night by number, not by stone. For nine days, nobody looked at that ring with a loupe."
+    },
+    {
+      "id": "c2-09b.cross.knelsen.01",
+      "speaker": "knelsen",
+      "text": "Nobody looks at every stone every night. Nobody could."
+    },
+    {
+      "id": "c2-09b.cross.marr.02",
+      "speaker": "marr",
+      "text": "Ms. Gagne has keys to every case in your store, and she's behind on her rent?"
+    },
+    {
+      "id": "c2-09b.cross.knelsen.02",
+      "speaker": "knelsen",
+      "text": "She has keys. I didn't know about her rent until your letter."
+    },
+    {
+      "id": "c2-09b.cross.marr.03",
+      "speaker": "marr",
+      "text": "Four years ago you claimed eleven thousand dollars from your insurer for a ring lost in the mail, Ms. Knelsen. Rings do have a way of disappearing around you, don't they?"
+    },
+    {
+      "id": "c2-09b.cross.knelsen.03",
+      "speaker": "knelsen",
+      "text": "Canada Post lost a parcel. My insurer paid. Nobody called it anything but a lost parcel.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-09b.cross.knelsen.04",
+      "speaker": "knelsen",
+      "text": "I won't dignify that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09b.broken.knelsen.01",
+      "speaker": "knelsen",
+      "text": "Nine days is a long time in a busy store. I'd like to say I know exactly when. I don't."
+    },
+    {
+      "id": "c2-09b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Gagne, what did the accused ask you about the solitaire?"
+    },
+    {
+      "id": "c2-09b.direct.gagne.01",
+      "speaker": "gagne",
+      "text": "The exact width of the band, in millimetres. Then could she take photos for her sister: top, side and underneath. Nobody asks for underneath."
+    },
+    {
+      "id": "c2-09b.direct.player.05",
+      "speaker": "player",
+      "text": "What happened at 2:41?"
+    },
+    {
+      "id": "c2-09b.direct.gagne.02",
+      "speaker": "gagne",
+      "text": "She asked to see a pair of earrings from the back case. I turned round. When I turned back she was holding a ring up, saying sorry, it slipped."
+    },
+    {
+      "id": "c2-09b.bench.player.02",
+      "speaker": "player",
+      "text": "What was the accused planning when she asked for the earrings?"
+    },
+    {
+      "id": "c2-09b.bench.gagne.01",
+      "speaker": "gagne",
+      "text": "To get me to turn round. I see that now."
+    },
+    {
+      "id": "c2-09b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You're two months behind on your rent, Ms. Gagne, and you have keys to every case in the store?"
+    },
+    {
+      "id": "c2-09b.cross.gagne.01",
+      "speaker": "gagne",
+      "text": "Yes. And I've never taken so much as a pen.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.cross.marr.05",
+      "speaker": "marr",
+      "text": "You count the trays at night. You count rings, not diamonds?"
+    },
+    {
+      "id": "c2-09b.cross.gagne.02",
+      "speaker": "gagne",
+      "text": "Rings. By number."
+    },
+    {
+      "id": "c2-09b.bench.marr.01",
+      "speaker": "marr",
+      "text": "Ms. Knelsen suspected you first, didn't she? Before anyone mentioned Ms. Wasylyshen?"
+    },
+    {
+      "id": "c2-09b.bench.gagne.02",
+      "speaker": "gagne",
+      "text": "You'd have to ask her."
+    },
+    {
+      "id": "c2-09b.broken.gagne.01",
+      "speaker": "gagne",
+      "text": "I don't know when it was switched. I didn't look. I've been sick about it. I should have looked.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09b.direct.player.06",
+      "speaker": "player",
+      "text": "Detective Constable, where did the real ring turn up?"
+    },
+    {
+      "id": "c2-09b.direct.xiong.01",
+      "speaker": "xiong",
+      "text": "Greyhorn Pawn and Gold, three days after the accused's visit. Fourteen hundred dollars. The laser inscription matches the store's certificate. The seller's ID was Pippa Vandenberg, the accused's roommate."
+    },
+    {
+      "id": "c2-09b.direct.player.07",
+      "speaker": "player",
+      "text": "What did the production order to Castwell show?"
+    },
+    {
+      "id": "c2-09b.direct.xiong.02",
+      "speaker": "xiong",
+      "text": "Twelve days before the visit, an account using the accused's email ordered a cast of a one-and-a-half-carat solitaire in rhodium-plated silver with a cubic zirconia, built from photographs. Shipped to her address."
+    },
+    {
+      "id": "c2-09b.direct.player.08",
+      "speaker": "player",
+      "text": "Who else handled the solitaire in those nine days?"
+    },
+    {
+      "id": "c2-09b.direct.xiong.03",
+      "speaker": "xiong",
+      "text": "Two customers, each with Ms. Knelsen beside them. Neither alone with it."
+    },
+    {
+      "id": "c2-09b.bench.player.03",
+      "speaker": "player",
+      "text": "You're satisfied the accused switched the ring, aren't you?"
+    },
+    {
+      "id": "c2-09b.bench.xiong.01",
+      "speaker": "xiong",
+      "text": "Yes."
+    },
+    {
+      "id": "c2-09b.cross.marr.06",
+      "speaker": "marr",
+      "text": "Ms. Vandenberg pawned a stolen ring under her own name, and you told her she wouldn't be charged before she gave her statement?"
+    },
+    {
+      "id": "c2-09b.cross.xiong.01",
+      "speaker": "xiong",
+      "text": "I told her the Crown wasn't charging her. Yes. Before."
+    },
+    {
+      "id": "c2-09b.cross.marr.07",
+      "speaker": "marr",
+      "text": "You never searched Ms. Gagne's home or looked at her bank account?"
+    },
+    {
+      "id": "c2-09b.cross.xiong.02",
+      "speaker": "xiong",
+      "text": "No. Nothing pointed to her."
+    },
+    {
+      "id": "c2-09b.cross.marr.08",
+      "speaker": "marr",
+      "text": "Anyone who knows an email address can open an account with it, Detective Constable. Castwell doesn't check ID."
+    },
+    {
+      "id": "c2-09b.cross.xiong.03",
+      "speaker": "xiong",
+      "text": "They don't. It shipped to her door."
+    },
+    {
+      "id": "c2-09b.broken.xiong.01",
+      "speaker": "xiong",
+      "text": "We didn't look at the clerk. We had the accused on video and the pawn. Maybe we should have."
+    },
+    {
+      "id": "c2-09b.direct.player.09",
+      "speaker": "player",
+      "text": "Ms. Vandenberg, how did you come to pawn the ring?"
+    },
+    {
+      "id": "c2-09b.direct.vandenberg.01",
+      "speaker": "vandenberg",
+      "text": "Larissa asked me to. She said it was her grandmother's and she couldn't bear to walk it in herself. Greyhorn, so nobody would know her."
+    },
+    {
+      "id": "c2-09b.direct.player.10",
+      "speaker": "player",
+      "text": "What happened to the fourteen hundred dollars?"
+    },
+    {
+      "id": "c2-09b.direct.vandenberg.02",
+      "speaker": "vandenberg",
+      "text": "I gave it to her in the car. She gave me a hundred back for gas and lunch."
+    },
+    {
+      "id": "c2-09b.bench.player.04",
+      "speaker": "player",
+      "text": "Did Larissa ever have a grandmother's ring?"
+    },
+    {
+      "id": "c2-09b.bench.vandenberg.01",
+      "speaker": "vandenberg",
+      "text": "Her mom says her grandmother left her nothing but a sewing machine."
+    },
+    {
+      "id": "c2-09b.cross.marr.09",
+      "speaker": "marr",
+      "text": "You pawned a stolen ring under your own name, Ms. Vandenberg. The police told you that you wouldn't be charged, and then you gave this statement."
+    },
+    {
+      "id": "c2-09b.cross.vandenberg.01",
+      "speaker": "vandenberg",
+      "text": "They told me. I'd have told the truth anyway.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.cross.marr.10",
+      "speaker": "marr",
+      "text": "It was your car, your ID, your trip to Greyhorn. Isn't it true it was your idea?"
+    },
+    {
+      "id": "c2-09b.cross.vandenberg.02",
+      "speaker": "vandenberg",
+      "text": "I didn't even know where Greyhorn Pawn was. She had the address in her phone.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-09b.cross.marr.11",
+      "speaker": "marr",
+      "text": "You and Larissa argue about money all the time, don't you?"
+    },
+    {
+      "id": "c2-09b.cross.vandenberg.03",
+      "speaker": "vandenberg",
+      "text": "About the internet bill. Not about diamond rings."
+    },
+    {
+      "id": "c2-09b.broken.vandenberg.01",
+      "speaker": "vandenberg",
+      "text": "Maybe she said grandmother and maybe I didn't want to ask. Maybe I knew. I just wanted it over.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Ms. Wasylyshen, why were you at Halcyon Jewellers?"
+    },
+    {
+      "id": "c2-09b.direct.wasylyshen.01",
+      "speaker": "wasylyshen",
+      "text": "I'm proposing to my partner. Women do that now. I tried on everything I liked and I couldn't afford any of it."
+    },
+    {
+      "id": "c2-09b.direct.marr.02",
+      "speaker": "marr",
+      "text": "What happened when the ring fell?"
+    },
+    {
+      "id": "c2-09b.direct.wasylyshen.02",
+      "speaker": "wasylyshen",
+      "text": "It slipped off the pad into my lap. I picked it up and put it back. I was embarrassed. That's it."
+    },
+    {
+      "id": "c2-09b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Why did you photograph the ring?"
+    },
+    {
+      "id": "c2-09b.direct.wasylyshen.03",
+      "speaker": "wasylyshen",
+      "text": "For my sister. She's getting married. She wanted to see one like it."
+    },
+    {
+      "id": "c2-09b.cross.player.01",
+      "speaker": "player",
+      "text": "Twelve days before you walked in, your email ordered a copy of that exact ring from Castwell, built from photographs, shipped to your address. Was that for your sister too?"
+    },
+    {
+      "id": "c2-09b.cross.wasylyshen.01",
+      "speaker": "wasylyshen",
+      "text": "I don't know anything about Castwell.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.cross.player.02",
+      "speaker": "player",
+      "text": "Three days after your visit, your roommate pawned the real ring in Greyhorn and handed you fourteen hundred dollars in her car. Where did the ring come from?"
+    },
+    {
+      "id": "c2-09b.cross.wasylyshen.02",
+      "speaker": "wasylyshen",
+      "text": "Pippa's lying. She's the one who pawned it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.cross.player.03",
+      "speaker": "player",
+      "text": "Top, side and underneath. Nobody asks to photograph a ring from underneath, Ms. Wasylyshen. Unless they need to copy it."
+    },
+    {
+      "id": "c2-09b.cross.wasylyshen.03",
+      "speaker": "wasylyshen",
+      "text": "I take a lot of pictures. Ask anyone.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-09b.cross.wasylyshen.04",
+      "speaker": "wasylyshen",
+      "text": "I've answered that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09b.cross.player.04",
+      "speaker": "player",
+      "text": "Right before the ring fell, you asked to see earrings from the back case, so the clerk had to turn round. Did you buy earrings?"
+    },
+    {
+      "id": "c2-09b.cross.wasylyshen.05",
+      "speaker": "wasylyshen",
+      "text": "No. I didn't like them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.broken.wasylyshen.01",
+      "speaker": "wasylyshen",
+      "text": "I lost my job in August. My partner doesn't know. I saw a video about it and I thought, three seconds. I thought nobody gets hurt, the insurance pays. I'm so sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The counter camera video from that Saturday."
+    },
+    {
+      "id": "c2-09b.exhibit.gagne.01",
+      "speaker": "gagne",
+      "text": "That's me turning to the back case. That's her."
+    },
+    {
+      "id": "c2-09b.exhibit.knelsen.01",
+      "speaker": "knelsen",
+      "text": "That's my counter. There, two-forty-one. Watch her hands go."
+    },
+    {
+      "id": "c2-09b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The ring Ms. Knelsen found in her case nine days later."
+    },
+    {
+      "id": "c2-09b.exhibit.knelsen.02",
+      "speaker": "knelsen",
+      "text": "That's the fake. Look inside the shank. C W."
+    },
+    {
+      "id": "c2-09b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The pawn record from Greyhorn Pawn and Gold."
+    },
+    {
+      "id": "c2-09b.exhibit.xiong.01",
+      "speaker": "xiong",
+      "text": "The inscription matches the certificate. The seller is Ms. Vandenberg."
+    },
+    {
+      "id": "c2-09b.exhibit.vandenberg.01",
+      "speaker": "vandenberg",
+      "text": "That's my signature. That's the day.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-09b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The order records from Castwell, obtained by production order."
+    },
+    {
+      "id": "c2-09b.exhibit.xiong.02",
+      "speaker": "xiong",
+      "text": "Her email, her address, twelve days before."
+    },
+    {
+      "id": "c2-09b.closing.player.01",
+      "speaker": "player",
+      "text": "The clerk turned, a ring fell into her lap, and for three seconds her hands were below the counter."
+    },
+    {
+      "id": "c2-09b.closing.player.02",
+      "speaker": "player",
+      "text": "She asked for the band's width in millimetres and photos from underneath. That's a shopping list for a copy."
+    },
+    {
+      "id": "c2-09b.closing.player.03",
+      "speaker": "player",
+      "text": "The fake was cast from a computer model of that ring. Somebody had very good photographs."
+    },
+    {
+      "id": "c2-09b.closing.player.04",
+      "speaker": "player",
+      "text": "Twelve days before she walked in, her email ordered the copy and it shipped to her door."
+    },
+    {
+      "id": "c2-09b.closing.player.05",
+      "speaker": "player",
+      "text": "Three days later the real ring, its own inscription on it, was in a pawnshop in Greyhorn."
+    },
+    {
+      "id": "c2-09b.closing.player.06",
+      "speaker": "player",
+      "text": "She sent her roommate to Greyhorn with a story about a grandmother, and took the money in the car."
+    },
+    {
+      "id": "c2-09b.closing.player.07",
+      "speaker": "player",
+      "text": "In nine days, two other customers touched it, never alone."
+    },
+    {
+      "id": "c2-09b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Ms. Wasylyshen told you herself: three seconds, and she thought nobody would get hurt."
+    },
+    {
+      "id": "c2-09b.closing.marr.01",
+      "speaker": "marr",
+      "text": "For nine days nobody looked at that stone. Rings were counted, not diamonds."
+    },
+    {
+      "id": "c2-09b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The clerk had keys to every case and two months of rent owing. Nobody searched her home."
+    },
+    {
+      "id": "c2-09b.closing.marr.03",
+      "speaker": "marr",
+      "text": "The woman who pawned it under her own name was promised she wouldn't be charged, and then she gave a statement."
+    },
+    {
+      "id": "c2-09b.closing.marr.04",
+      "speaker": "marr",
+      "text": "Anyone who knows an email address can open an account. Castwell checks nothing."
+    },
+    {
+      "id": "c2-09b.closing.marr.05",
+      "speaker": "marr",
+      "text": "The police never looked at the clerk. They had a video and stopped."
+    },
+    {
+      "id": "c2-09b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember a witness you treated roughly. You'll have a frightened roommate in that box today. Treat her properly.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Good morning, Counsel. You were efficient last time. One ring shouldn't take us past lunch."
+    },
+    {
+      "id": "c2-09b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. I've read the file. I'd like to finish before the afternoon list, and I suspect you know why I'm saying so."
+    },
+    {
+      "id": "c2-09b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I've counted every hand that touched that tray in nine days. I suggest you have too."
+    },
+    {
+      "id": "c2-09b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Morning. Three seconds of video. I'll be generous and call it four."
+    },
+    {
+      "id": "c2-09b.recall.marr.03",
+      "speaker": "marr",
+      "text": "We were reasonable with each other last time. A joint submission is very reasonable."
+    },
+    {
+      "id": "c2-09b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "A copy ordered twelve days before, photographs from underneath, three seconds below the counter, and the real ring in Greyhorn three days later on her roommate's trip. Nine days and a clerk's keys don't explain any of that. Guilty."
+    },
+    {
+      "id": "c2-09b.outcome.knelsen.01",
+      "speaker": "knelsen",
+      "text": "It's back in my case. I've had it reset. I check every stone every night now, with a loupe, like a fool. Thank you.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-09b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "You found both ends: where the fake came from and where the real one went. Marr had nothing left in the middle."
+    },
+    {
+      "id": "c2-09b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea, a conditional discharge, two years' probation, and two thousand dollars to Halcyon Jewellers."
+    },
+    {
+      "id": "c2-09b.outcome.knelsen.02",
+      "speaker": "knelsen",
+      "text": "My ring's back and she has no record if she behaves. I suppose I'll have to live with that."
+    },
+    {
+      "id": "c2-09b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Restitution and probation. Make sure you'd have taken it even if the trial looked easy."
+    },
+    {
+      "id": "c2-09b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "Three seconds of video, nine days of nobody looking, a clerk with keys, and a roommate with a promise. Someone switched that ring. I'm not sure it was Ms. Wasylyshen. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-09b.outcome.knelsen.03",
+      "speaker": "knelsen",
+      "text": "So the ring switched itself, and my clerk will spend the rest of her life with people wondering.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-09b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Three seconds is never a case. Next time, find where the fake was made before you stand up."
+    },
+    {
+      "id": "c2-09b.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Ms. Wasylyshen, you're free to go."
+    },
+    {
+      "id": "c2-09b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Ms. Knelsen yourself. And her clerk. One of them is going to think it means the other did it."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-09b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-09b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "c2-09b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-09b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-09b.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-09b.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "halcyon-loupe",
+    "name": "A jeweller's loupe",
+    "description": "From Graziella Knelsen, a ten-power loupe in a leather case, engraved: \"For looking closer.\" Her card says: \"Everyone should own one. Look at everything.\""
+  }
+}

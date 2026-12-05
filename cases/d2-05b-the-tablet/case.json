@@ -1,0 +1,1985 @@
+{
+  "id": "d2-05b-the-tablet",
+  "title": "R. v. Babiuk",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000 (a tablet left on a bus)",
+    "summary": "At 1:10 a.m. at the end of the number 9 line, Halyna Babiuk found a tablet on the seat behind her and took it home. Thirteen days later, police followed its location to her apartment in the Flats. The owner, a graduate student, had her thesis notes on it. Halyna says she meant to hand it in on her day off. In between, someone phoned a pawn shop from her phone asking whether they buy locked tablets.",
+    "client": "babiuk",
+    "prepDays": 4,
+    "lines": [
+      "d2-05b.intake.amadi.01",
+      "d2-05b.intake.amadi.02",
+      "d2-05b.intake.player.01",
+      "d2-05b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-05b.outcome.bergeron.01",
+      "d2-05b.outcome.babiuk.01",
+      "d2-05b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-05b.outcome.bergeron.02",
+      "d2-05b.outcome.babiuk.02",
+      "d2-05b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-05b.outcome.bergeron.03",
+      "d2-05b.outcome.babiuk.03",
+      "d2-05b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "babiuk",
+      "name": "Halyna Babiuk",
+      "role": "your client, 52, night cleaner at the Westbank campus"
+    },
+    {
+      "id": "danylo",
+      "name": "Danylo Babiuk",
+      "role": "her son, 15"
+    },
+    {
+      "id": "ngo",
+      "name": "Wen Ngo",
+      "role": "the complainant, 24, graduate student"
+    },
+    {
+      "id": "dmytruk",
+      "name": "Stepan Dmytruk",
+      "role": "clerk, Quarter Street Cash and Pawn"
+    },
+    {
+      "id": "ewanchuk",
+      "name": "Constable Daisuke Ewanchuk",
+      "role": "Carrow Police Service, patrol"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:thirteen-days",
+      "fact:pawn-call",
+      "fact:lost-mode",
+      "fact:record"
+    ],
+    "themes": [
+      {
+        "id": "thirteen",
+        "label": "Thirteen days",
+        "issues": [
+          "owner",
+          "intent"
+        ],
+        "lines": [
+          "d2-05b.opening.crake.01"
+        ]
+      },
+      {
+        "id": "pawn",
+        "label": "The pawn shop",
+        "issues": [
+          "intent"
+        ],
+        "lines": [
+          "d2-05b.opening.crake.02"
+        ]
+      },
+      {
+        "id": "lost-message",
+        "label": "A message with a phone number",
+        "issues": [
+          "owner"
+        ],
+        "lines": [
+          "d2-05b.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "had",
+      "name": "She had it",
+      "question": "Did Halyna take and keep the tablet?",
+      "start": 97
+    },
+    {
+      "id": "owner",
+      "name": "An owner to find",
+      "question": "Did she fail to take the steps an honest finder would?",
+      "start": 84
+    },
+    {
+      "id": "intent",
+      "name": "Meant to keep it",
+      "question": "Did she mean to keep it from its owner?",
+      "start": 80
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:record"
+    ],
+    "leads": [
+      {
+        "id": "meet-halyna",
+        "label": "Meet Halyna at her kitchen table in the Flats",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She has made you tea and written everything down on the back of a calendar page.",
+        "summary": "Halyna found the tablet at the end of the line; the driver had gone and the transit lost and found was shut. She posted about it in a Flats lost and found group the next morning. The battery died that day and she had no charger that fit. Her son found one at a friend's on day nine. She meant to take it downtown on Saturday, her day off; police came on Thursday.",
+        "reveals": [
+          "fact:posted-claim",
+          "fact:battery",
+          "fact:saturday"
+        ],
+        "lines": [
+          "d2-05b.lead.babiuk.01",
+          "d2-05b.lead.babiuk.02",
+          "d2-05b.lead.player.01",
+          "d2-05b.lead.babiuk.03"
+        ]
+      },
+      {
+        "id": "group-post",
+        "label": "Find her post in the Flats lost and found group",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Neighbourhood groups keep everything, forever, including the typos.",
+        "summary": "The post, at 7:52 a.m. the morning after: \"Found black tablet on #9 bus last night. Message me and tell me what's on the lock screen and it's yours.\" Thirty-one people saw it. Nobody answered. The owner wasn't in the group.",
+        "reveals": [
+          "ev:post",
+          "fact:posted"
+        ],
+        "lines": [
+          "d2-05b.lead.player.02"
+        ]
+      },
+      {
+        "id": "transit",
+        "label": "Ask Carrow Transit's lost and found about the tablet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A woman behind a counter downtown with forty umbrellas and a ledger.",
+        "summary": "The lost and found counter is open 9 to 4, weekdays only. The owner reported the tablet lost there the first morning. If anyone had handed it in, it would have gone back to her that day.",
+        "reveals": [
+          "fact:office-hours",
+          "fact:wen-reported"
+        ],
+        "lines": [
+          "d2-05b.lead.player.03"
+        ]
+      },
+      {
+        "id": "read-file",
+        "label": "Read the police file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Crake's disclosure: the officer's notes, the owner's statement, the pawn shop.",
+        "summary": "The owner turned on Lost Mode the first morning: a message on the lock screen with her phone number. The tablet was dead, so it only showed once it was charged, on day nine. On day ten, a call from Halyna's phone to Quarter Street Cash and Pawn asked whether they buy locked tablets. When police came, Halyna said: \"I was bringing it Saturday.\"",
+        "reveals": [
+          "fact:lost-mode",
+          "fact:pawn-call",
+          "fact:saturday-said"
+        ],
+        "lines": [
+          "d2-05b.lead.player.04"
+        ]
+      },
+      {
+        "id": "talk-danylo",
+        "label": "Talk to her son, Danylo",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's fifteen and he goes very quiet when the tablet comes up.",
+        "summary": "Danylo borrowed a charger from a friend on day nine and saw the lost message. The next day, he phoned the pawn shop from his mother's phone: he wanted hockey registration money and thought the owner would never know. His mother found out that night and told him it was going downtown Saturday.",
+        "reveals": [
+          "fact:son-called"
+        ],
+        "lines": [
+          "d2-05b.lead.danylo.01",
+          "d2-05b.lead.danylo.02",
+          "d2-05b.lead.danylo.03"
+        ]
+      },
+      {
+        "id": "ask-clerk",
+        "label": "Ask the pawn shop clerk about the call",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Pawn shop clerks remember voices. It's half the job.",
+        "summary": "Stepan Dmytruk remembers the call: \"Sounded like a kid. Voice cracking. I told him we don't touch locked ones and to hand it in.\"",
+        "requires": [
+          "fact:pawn-call"
+        ],
+        "reveals": [
+          "fact:kid-voice"
+        ],
+        "lines": [
+          "d2-05b.lead.dmytruk.01"
+        ]
+      },
+      {
+        "id": "call-ngo",
+        "label": "Ask the owner, Wen Ngo, if she will talk to you",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Complainants don't have to talk to the defence. Some do.",
+        "summary": "Wen got her tablet back with the thesis notes intact. She isn't in the Flats group. She says she mostly wanted it back, and she didn't want a cleaner's son to get a record.",
+        "reveals": [
+          "fact:wen-forgives"
+        ],
+        "lines": [
+          "d2-05b.lead.ngo.01",
+          "d2-05b.lead.ngo.02"
+        ]
+      },
+      {
+        "id": "driver",
+        "label": "Find the number 9 driver from that night",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Transit can tell you who drove the last 9. Whether he remembers anything is another matter.",
+        "summary": "The driver remembers nothing about that night, or any other night. \"It's the last nine. Everyone's asleep, including me.\"",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-05b.lead.player.05"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "corbett",
+      "label": "Keep Halyna's old conviction out of cross-examination",
+      "argument": "If Halyna testifies, the Crown can usually ask about her criminal record. Hers is one theft from 2011: baby formula, from a grocery store, when Danylo was an infant. Ask the judge to keep it out (a Corbett application): it's fifteen years old, it's the same kind of offence, and it would do far more harm than good. Needs the record, which came with the disclosure.",
+      "requires": [
+        "fact:record"
+      ],
+      "grantedLines": [
+        "d2-05b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d2-05b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Alternative measures: an apology and the charge withdrawn",
+    "result": "Alternative measures; the charge withdrawn",
+    "terms": "Halyna writes Ms. Ngo an apology and does twenty hours of community service through the alternative measures program. Crake withdraws the charge. No plea, no record. But she has to accept responsibility for keeping it.",
+    "pressure": {
+      "ids": [
+        "ev:post",
+        "fact:son-called",
+        "fact:kid-voice",
+        "fact:wen-forgives"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-05b.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "honest-finder",
+      "label": "An honest finder with a bad schedule",
+      "summary": "Halyna took the tablet so nobody else would, posted it the next morning, and planned to hand it in on her day off. The battery died, the office was shut when she was awake, and she meant to return it. That isn't theft.",
+      "themes": [
+        {
+          "id": "took",
+          "label": "So nobody else would take it",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.01"
+          ]
+        },
+        {
+          "id": "posted",
+          "label": "She posted it the next morning",
+          "issues": [
+            "owner",
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.02"
+          ]
+        },
+        {
+          "id": "saturday",
+          "label": "Saturday",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-son",
+      "label": "The call was her son",
+      "requires": [
+        "fact:son-called"
+      ],
+      "shift": {
+        "intent": -5
+      },
+      "summary": "The pawn shop call came from a fifteen-year-old who wanted hockey money. His mother found out and told him it was going back Saturday. Her son's bad idea isn't her intent.",
+      "themes": [
+        {
+          "id": "kid",
+          "label": "A voice cracking",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.04"
+          ]
+        },
+        {
+          "id": "danylo",
+          "label": "Danylo",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.05"
+          ]
+        },
+        {
+          "id": "mother",
+          "label": "She said Saturday",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-post",
+      "label": "She told everyone",
+      "requires": [
+        "ev:post"
+      ],
+      "shift": {
+        "owner": -3,
+        "intent": -2
+      },
+      "summary": "The morning after, Halyna posted that she had the tablet and asked the owner to get in touch. People who mean to keep something don't announce it to thirty-one neighbours.",
+      "themes": [
+        {
+          "id": "post",
+          "label": "Seven fifty-two the next morning",
+          "issues": [
+            "owner",
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.07"
+          ]
+        },
+        {
+          "id": "views",
+          "label": "Thirty-one neighbours",
+          "issues": [
+            "intent"
+          ],
+          "lines": [
+            "d2-05b.opening.player.08"
+          ]
+        },
+        {
+          "id": "battery",
+          "label": "A dead battery",
+          "issues": [
+            "owner"
+          ],
+          "lines": [
+            "d2-05b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "ngo",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "ngo-lost",
+          "topic": "Losing it",
+          "lines": [
+            "d2-05b.direct.crake.01",
+            "d2-05b.direct.ngo.01"
+          ],
+          "effects": {
+            "had": 3,
+            "owner": 3
+          }
+        },
+        {
+          "id": "ngo-lostmode",
+          "topic": "Lost Mode",
+          "lines": [
+            "d2-05b.direct.crake.02",
+            "d2-05b.direct.ngo.02"
+          ],
+          "effects": {
+            "owner": 5
+          }
+        },
+        {
+          "id": "ngo-thirteen",
+          "topic": "Thirteen days",
+          "lines": [
+            "d2-05b.direct.crake.03",
+            "d2-05b.direct.ngo.03"
+          ],
+          "effects": {
+            "intent": 4
+          }
+        },
+        {
+          "id": "ngo-bench-type",
+          "topic": "What kind of person keeps a tablet",
+          "lines": [
+            "d2-05b.bench.crake.01",
+            "d2-05b.bench.ngo.01"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ngo-group",
+          "kind": "question",
+          "topic": "The Flats group",
+          "lines": [
+            "d2-05b.cross.player.01",
+            "d2-05b.cross.ngo.01"
+          ],
+          "effects": {
+            "owner": -5,
+            "intent": -2
+          },
+          "requires": [
+            "ev:post"
+          ]
+        },
+        {
+          "id": "ngo-dead",
+          "kind": "question",
+          "topic": "When the message could show",
+          "lines": [
+            "d2-05b.cross.player.02",
+            "d2-05b.cross.ngo.02"
+          ],
+          "effects": {
+            "owner": -5
+          },
+          "requires": [
+            "fact:battery"
+          ]
+        },
+        {
+          "id": "ngo-office",
+          "kind": "question",
+          "topic": "The lost and found counter",
+          "lines": [
+            "d2-05b.cross.player.03",
+            "d2-05b.cross.ngo.03"
+          ],
+          "effects": {
+            "owner": -3
+          },
+          "requires": [
+            "fact:office-hours"
+          ]
+        },
+        {
+          "id": "ngo-wanted",
+          "kind": "question",
+          "topic": "What she wanted",
+          "lines": [
+            "d2-05b.cross.player.04",
+            "d2-05b.cross.ngo.04"
+          ],
+          "effects": {
+            "intent": -3
+          },
+          "requires": [
+            "fact:wen-forgives"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": -3
+        },
+        "lines": [
+          "d2-05b.broken.ngo.01"
+        ]
+      }
+    },
+    {
+      "id": "dmytruk",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "dmy-call",
+          "topic": "The call",
+          "lines": [
+            "d2-05b.direct.crake.04",
+            "d2-05b.direct.dmytruk.01"
+          ],
+          "effects": {
+            "intent": 6
+          }
+        },
+        {
+          "id": "dmy-number",
+          "topic": "The number",
+          "lines": [
+            "d2-05b.direct.crake.05",
+            "d2-05b.direct.dmytruk.02"
+          ],
+          "effects": {
+            "intent": 4
+          },
+          "objection": "hearsay"
+        },
+        {
+          "id": "dmy-bench-often",
+          "topic": "People who call about locked tablets",
+          "lines": [
+            "d2-05b.bench.crake.02",
+            "d2-05b.bench.dmytruk.01"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "dmy-kid",
+          "kind": "question",
+          "topic": "The voice",
+          "lines": [
+            "d2-05b.cross.player.05",
+            "d2-05b.cross.dmytruk.01"
+          ],
+          "effects": {
+            "intent": -7
+          },
+          "requires": [
+            "fact:kid-voice"
+          ]
+        },
+        {
+          "id": "dmy-hand-in",
+          "kind": "question",
+          "topic": "His advice",
+          "lines": [
+            "d2-05b.cross.player.06",
+            "d2-05b.cross.dmytruk.02"
+          ],
+          "effects": {
+            "intent": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": -3
+        },
+        "lines": [
+          "d2-05b.broken.dmytruk.01"
+        ]
+      }
+    },
+    {
+      "id": "ewanchuk",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "ewa-found",
+          "topic": "Where he found it",
+          "lines": [
+            "d2-05b.direct.crake.06",
+            "d2-05b.direct.ewanchuk.01"
+          ],
+          "effects": {
+            "had": 5
+          }
+        },
+        {
+          "id": "ewa-said",
+          "topic": "What she said",
+          "lines": [
+            "d2-05b.direct.crake.07",
+            "d2-05b.direct.ewanchuk.02"
+          ],
+          "effects": {
+            "intent": 3
+          }
+        },
+        {
+          "id": "ewa-bench-sorry",
+          "topic": "How she seemed",
+          "lines": [
+            "d2-05b.bench.crake.03",
+            "d2-05b.bench.ewanchuk.01"
+          ],
+          "effects": {
+            "intent": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ewa-calendar",
+          "kind": "question",
+          "topic": "The calendar",
+          "lines": [
+            "d2-05b.cross.player.07",
+            "d2-05b.cross.ewanchuk.01"
+          ],
+          "effects": {
+            "intent": -6
+          },
+          "requires": [
+            "fact:saturday"
+          ]
+        },
+        {
+          "id": "ewa-post",
+          "kind": "question",
+          "topic": "Whether he checked",
+          "lines": [
+            "d2-05b.cross.player.08",
+            "d2-05b.cross.ewanchuk.02"
+          ],
+          "effects": {
+            "owner": -3,
+            "intent": -2
+          },
+          "requires": [
+            "ev:post"
+          ]
+        },
+        {
+          "id": "ewa-kid",
+          "kind": "question",
+          "topic": "The son",
+          "lines": [
+            "d2-05b.cross.player.09",
+            "d2-05b.cross.ewanchuk.03"
+          ],
+          "effects": {
+            "intent": -3
+          },
+          "requires": [
+            "fact:son-called"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": -3
+        },
+        "lines": [
+          "d2-05b.broken.ewanchuk.01"
+        ]
+      }
+    },
+    {
+      "id": "babiuk",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "bab-took",
+          "topic": "Why she took it",
+          "lines": [
+            "d2-05b.direct.player.01",
+            "d2-05b.direct.babiuk.01"
+          ],
+          "effects": {
+            "intent": -6
+          }
+        },
+        {
+          "id": "bab-post",
+          "topic": "Her post",
+          "lines": [
+            "d2-05b.direct.player.02",
+            "d2-05b.direct.babiuk.02"
+          ],
+          "effects": {
+            "owner": -6,
+            "intent": -3
+          }
+        },
+        {
+          "id": "bab-saturday",
+          "topic": "Saturday",
+          "lines": [
+            "d2-05b.direct.player.03",
+            "d2-05b.direct.babiuk.03"
+          ],
+          "effects": {
+            "intent": -7
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "bab-thirteen",
+          "kind": "question",
+          "topic": "Thirteen days",
+          "lines": [
+            "d2-05b.cross.crake.01",
+            "d2-05b.cross.babiuk.01"
+          ],
+          "effects": {
+            "owner": 5,
+            "intent": 3
+          },
+          "requires": [
+            "fact:thirteen-days"
+          ]
+        },
+        {
+          "id": "bab-pawn",
+          "kind": "press",
+          "topic": "The pawn shop",
+          "lines": [
+            "d2-05b.cross.crake.02",
+            "d2-05b.cross.babiuk.02"
+          ],
+          "effects": {
+            "intent": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:pawn-call"
+          ],
+          "holdLines": [
+            "d2-05b.cross.babiuk.03"
+          ]
+        },
+        {
+          "id": "bab-message",
+          "kind": "question",
+          "topic": "The lost message",
+          "lines": [
+            "d2-05b.cross.crake.03",
+            "d2-05b.cross.babiuk.04"
+          ],
+          "effects": {
+            "owner": 4
+          },
+          "requires": [
+            "fact:lost-mode"
+          ]
+        },
+        {
+          "id": "bab-record",
+          "kind": "question",
+          "topic": "Her old conviction",
+          "lines": [
+            "d2-05b.cross.crake.04",
+            "d2-05b.cross.babiuk.05"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "requires": [
+            "fact:record"
+          ],
+          "excludedBy": "corbett"
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": 5,
+          "owner": 3
+        },
+        "lines": [
+          "d2-05b.broken.babiuk.01"
+        ]
+      }
+    },
+    {
+      "id": "danylo",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 40,
+      "credibility": 65,
+      "requires": [
+        "lead:talk-danylo"
+      ],
+      "direct": [
+        {
+          "id": "dan-call",
+          "topic": "The call",
+          "lines": [
+            "d2-05b.direct.player.04",
+            "d2-05b.direct.danylo.01"
+          ],
+          "effects": {
+            "intent": -8
+          }
+        },
+        {
+          "id": "dan-mom",
+          "topic": "What his mother did",
+          "lines": [
+            "d2-05b.direct.player.05",
+            "d2-05b.direct.danylo.02"
+          ],
+          "effects": {
+            "intent": -6
+          }
+        },
+        {
+          "id": "dan-bench-mom",
+          "topic": "What his mother is like",
+          "lines": [
+            "d2-05b.bench.player.01",
+            "d2-05b.bench.danylo.01"
+          ],
+          "effects": {
+            "intent": -5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "dan-protect",
+          "kind": "press",
+          "topic": "Covering for her",
+          "lines": [
+            "d2-05b.cross.crake.05",
+            "d2-05b.cross.danylo.01"
+          ],
+          "effects": {
+            "intent": 5
+          },
+          "composure": 30,
+          "holdLines": [
+            "d2-05b.cross.danylo.02"
+          ]
+        },
+        {
+          "id": "dan-charged",
+          "kind": "question",
+          "topic": "The charger",
+          "lines": [
+            "d2-05b.cross.crake.06",
+            "d2-05b.cross.danylo.03"
+          ],
+          "effects": {
+            "owner": 3
+          },
+          "requires": [
+            "fact:lost-mode"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "intent": 2
+        },
+        "lines": [
+          "d2-05b.broken.danylo.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "post",
+      "name": "the lost and found post",
+      "description": "Halyna's post in the Flats lost and found group, 7:52 a.m. the morning after: \"Found black tablet on #9 bus last night. Message me and tell me what's on the lock screen and it's yours.\" 31 views, no replies.",
+      "side": "defence",
+      "through": [
+        "babiuk",
+        "ngo",
+        "ewanchuk"
+      ],
+      "effects": {
+        "owner": -6,
+        "intent": -5
+      },
+      "requires": [
+        "ev:post"
+      ],
+      "lines": [
+        "d2-05b.exhibit.player.01",
+        "d2-05b.exhibit.babiuk.01",
+        "d2-05b.exhibit.ngo.01",
+        "d2-05b.exhibit.ewanchuk.01"
+      ]
+    },
+    {
+      "id": "location",
+      "name": "the location history",
+      "description": "Wen Ngo's location history for the tablet: offline from 2:40 p.m. on day one until day nine; then the Babiuk apartment in the Flats until day thirteen.",
+      "side": "claim",
+      "through": [
+        "ngo",
+        "ewanchuk"
+      ],
+      "effects": {
+        "had": 4,
+        "intent": 2
+      },
+      "lines": [
+        "d2-05b.exhibit.crake.01",
+        "d2-05b.exhibit.ngo.02",
+        "d2-05b.exhibit.ewanchuk.02"
+      ]
+    },
+    {
+      "id": "call-log",
+      "name": "the pawn shop call log",
+      "description": "Quarter Street Cash and Pawn's call log: a two-minute call on day ten from the number registered to Halyna Babiuk.",
+      "side": "claim",
+      "through": [
+        "dmytruk",
+        "ewanchuk"
+      ],
+      "effects": {
+        "intent": 5
+      },
+      "lines": [
+        "d2-05b.exhibit.crake.02",
+        "d2-05b.exhibit.dmytruk.01",
+        "d2-05b.exhibit.ewanchuk.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-post",
+      "party": "defence",
+      "label": "She told the neighbourhood",
+      "issue": "intent",
+      "delta": -7,
+      "needs": [
+        "exhibit:post"
+      ],
+      "lines": [
+        "d2-05b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-hours",
+      "party": "defence",
+      "label": "Nine to four, and she works nights",
+      "issue": "owner",
+      "delta": -6,
+      "needs": [
+        "said:bab-saturday"
+      ],
+      "lines": [
+        "d2-05b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-calendar",
+      "party": "defence",
+      "label": "Tablet downtown, Saturday",
+      "issue": "intent",
+      "delta": -6,
+      "needs": [
+        "said:ewa-calendar"
+      ],
+      "lines": [
+        "d2-05b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-son",
+      "party": "defence",
+      "label": "Her son made the call",
+      "issue": "intent",
+      "delta": -8,
+      "needs": [
+        "said:dan-call"
+      ],
+      "lines": [
+        "d2-05b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-kid",
+      "party": "defence",
+      "label": "A voice cracking",
+      "issue": "intent",
+      "delta": -6,
+      "needs": [
+        "said:dmy-kid"
+      ],
+      "lines": [
+        "d2-05b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-dead",
+      "party": "defence",
+      "label": "A dead battery",
+      "issue": "owner",
+      "delta": -5,
+      "needs": [
+        "said:ngo-dead"
+      ],
+      "lines": [
+        "d2-05b.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-thirteen",
+      "party": "claim",
+      "label": "Thirteen days",
+      "issue": "owner",
+      "delta": 5,
+      "needs": [
+        "said:ngo-thirteen"
+      ],
+      "lines": [
+        "d2-05b.closing.crake.01"
+      ]
+    },
+    {
+      "id": "c-pawn",
+      "party": "claim",
+      "label": "Do you buy locked tablets",
+      "issue": "intent",
+      "delta": 6,
+      "needs": [
+        "exhibit:call-log"
+      ],
+      "lines": [
+        "d2-05b.closing.crake.02"
+      ]
+    },
+    {
+      "id": "c-message",
+      "party": "claim",
+      "label": "Lost, call this number",
+      "issue": "owner",
+      "delta": 5,
+      "needs": [
+        "said:ngo-lostmode"
+      ],
+      "lines": [
+        "d2-05b.closing.crake.03"
+      ]
+    },
+    {
+      "id": "c-found",
+      "party": "claim",
+      "label": "On her counter",
+      "issue": "had",
+      "delta": 4,
+      "needs": [
+        "said:ewa-found"
+      ],
+      "lines": [
+        "d2-05b.closing.crake.04"
+      ]
+    },
+    {
+      "id": "c-record",
+      "party": "claim",
+      "label": "She has stolen before",
+      "issue": "intent",
+      "delta": 3,
+      "needs": [
+        "said:bab-record"
+      ],
+      "lines": [
+        "d2-05b.closing.crake.05"
+      ]
+    },
+    {
+      "id": "c-admitted",
+      "party": "claim",
+      "label": "Maybe next Saturday",
+      "issue": "intent",
+      "delta": 7,
+      "needs": [
+        "broken:babiuk"
+      ],
+      "lines": [
+        "d2-05b.closing.crake.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-05b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Theft under five thousand. Our client found a tablet on a bus and kept it for thirteen days. Finding isn't stealing. Keeping can be."
+    },
+    {
+      "id": "d2-05b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Halyna Babiuk. Fifty-two, cleans the science buildings at the university overnight, rides the last bus home. She says she was going to hand it in."
+    },
+    {
+      "id": "d2-05b.intake.player.01",
+      "speaker": "player",
+      "text": "Why didn't she?"
+    },
+    {
+      "id": "d2-05b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "That's the case. Crake has thirteen days and a phone call to a pawn shop. The Crown has to prove she meant to keep it. Find out what she did in those thirteen days, and who made that call."
+    },
+    {
+      "id": "d2-05b.lead.babiuk.01",
+      "speaker": "babiuk",
+      "text": "One in the morning, end of the line. The driver is already in his little building with his coffee. Lost and found, closed. I put it in my bag so nobody else takes it."
+    },
+    {
+      "id": "d2-05b.lead.babiuk.02",
+      "speaker": "babiuk",
+      "text": "In the morning I put a post on the Flats lost and found page. Then the battery dies. My charger is the wrong shape. Everything is the wrong shape now."
+    },
+    {
+      "id": "d2-05b.lead.player.01",
+      "speaker": "player",
+      "text": "Why not take it downtown?"
+    },
+    {
+      "id": "d2-05b.lead.babiuk.03",
+      "speaker": "babiuk",
+      "text": "I work nights, I sleep days, the office is open nine to four. Saturday is my day off. I was going Saturday. They came Thursday.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05b.lead.player.02",
+      "speaker": "player",
+      "text": "Seven fifty-two the next morning. Found a black tablet on the number nine bus, tell me what's on the lock screen and it's yours. Thirty-one views. No answer."
+    },
+    {
+      "id": "d2-05b.lead.player.03",
+      "speaker": "player",
+      "text": "Nine to four, weekdays. The owner reported it the first morning. Anyone who'd brought it in would have had her back together with her thesis by lunch."
+    },
+    {
+      "id": "d2-05b.lead.player.04",
+      "speaker": "player",
+      "text": "Lost Mode on the first morning, with her number. It only showed once the thing was charged, day nine. Day ten, a call from Halyna's phone to the pawn shop: do you buy locked tablets? And at the door: I was bringing it Saturday."
+    },
+    {
+      "id": "d2-05b.lead.danylo.01",
+      "speaker": "danylo",
+      "text": "I charged it. It said it was lost and to call somebody. I didn't. I phoned the pawn shop instead. On Mom's phone. Mine's got no minutes.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05b.lead.danylo.02",
+      "speaker": "danylo",
+      "text": "Registration's three-forty. I thought, some rich student, she'll just buy another one. Mom found out at supper. She was so mad she went quiet. That's worse than yelling."
+    },
+    {
+      "id": "d2-05b.lead.danylo.03",
+      "speaker": "danylo",
+      "text": "She said Saturday, downtown, you're coming with me and you'll say sorry. Then the police came Thursday."
+    },
+    {
+      "id": "d2-05b.lead.dmytruk.01",
+      "speaker": "dmytruk",
+      "text": "Kid. Voice cracking every second word. Do you buy locked tablets. I said, we don't, and if you found it, hand it in, son. He hung up."
+    },
+    {
+      "id": "d2-05b.lead.ngo.01",
+      "speaker": "ngo",
+      "text": "I have my notes. That's all I wanted. Eighteen months of fieldwork on that thing and no backup, which I know, I know."
+    },
+    {
+      "id": "d2-05b.lead.ngo.02",
+      "speaker": "ngo",
+      "text": "I'm not in any Flats group. I live in Westbank. If I'd seen that post I'd have gone over in my pyjamas."
+    },
+    {
+      "id": "d2-05b.lead.player.05",
+      "speaker": "player",
+      "text": "The driver remembers that it was dark. That's the whole statement."
+    },
+    {
+      "id": "d2-05b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Fifteen years and a can of formula. Its only use would be to tell me she's the kind of person who steals. The Crown won't ask about it."
+    },
+    {
+      "id": "d2-05b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Her credibility is in issue and the record goes to it. The Crown may ask. Denied."
+    },
+    {
+      "id": "d2-05b.offer.crake.01",
+      "speaker": "crake",
+      "text": "Alternative measures. A letter to Ms. Ngo and twenty hours of service, and I withdraw. She has to own that she kept it, that's all. Thirteen days, Counsel. I'd take it."
+    },
+    {
+      "id": "d2-05b.opening.crake.01",
+      "speaker": "crake",
+      "text": "Thirteen days, Your Honour. Lost and found is a twenty-minute bus ride from her apartment. She never went."
+    },
+    {
+      "id": "d2-05b.opening.crake.02",
+      "speaker": "crake",
+      "text": "On day ten, someone phoned a pawn shop from her phone asking whether they buy locked tablets. Honest finders don't ask that."
+    },
+    {
+      "id": "d2-05b.opening.crake.03",
+      "speaker": "crake",
+      "text": "Once it was charged, the screen said lost, and gave a phone number. Nobody called it."
+    },
+    {
+      "id": "d2-05b.opening.player.01",
+      "speaker": "player",
+      "text": "At one in the morning, at the end of the line, she put it in her bag so nobody else would take it."
+    },
+    {
+      "id": "d2-05b.opening.player.02",
+      "speaker": "player",
+      "text": "By seven fifty-two the next morning, she'd told the whole neighbourhood she had it."
+    },
+    {
+      "id": "d2-05b.opening.player.03",
+      "speaker": "player",
+      "text": "She works nights and sleeps days. Saturday was her day off. She told the officer Saturday at the door."
+    },
+    {
+      "id": "d2-05b.opening.player.04",
+      "speaker": "player",
+      "text": "The clerk will tell you: the caller was a kid, voice cracking."
+    },
+    {
+      "id": "d2-05b.opening.player.05",
+      "speaker": "player",
+      "text": "Danylo made that call. He'll tell you so himself."
+    },
+    {
+      "id": "d2-05b.opening.player.06",
+      "speaker": "player",
+      "text": "And when his mother found out, she said Saturday, downtown, and you'll apologize."
+    },
+    {
+      "id": "d2-05b.opening.player.07",
+      "speaker": "player",
+      "text": "Seven fifty-two the next morning, in writing, with a time stamp."
+    },
+    {
+      "id": "d2-05b.opening.player.08",
+      "speaker": "player",
+      "text": "Thirty-one people saw it. Thieves don't advertise."
+    },
+    {
+      "id": "d2-05b.opening.player.09",
+      "speaker": "player",
+      "text": "The tablet died that day. The Lost Mode message didn't appear until a charger turned up on day nine."
+    },
+    {
+      "id": "d2-05b.direct.crake.01",
+      "speaker": "crake",
+      "text": "Ms. Ngo, what was on the tablet?"
+    },
+    {
+      "id": "d2-05b.direct.ngo.01",
+      "speaker": "ngo",
+      "text": "Eighteen months of thesis fieldwork. Interview notes, photographs. No backup. I cried in the transit office."
+    },
+    {
+      "id": "d2-05b.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you do to try to get it back?"
+    },
+    {
+      "id": "d2-05b.direct.ngo.02",
+      "speaker": "ngo",
+      "text": "Reported it to transit that morning and turned on Lost Mode. A message on the screen: this tablet is lost, please call, and my number."
+    },
+    {
+      "id": "d2-05b.direct.crake.03",
+      "speaker": "crake",
+      "text": "How long until you got it back?"
+    },
+    {
+      "id": "d2-05b.direct.ngo.03",
+      "speaker": "ngo",
+      "text": "Thirteen days. The police found it in an apartment in the Flats. Charged to a hundred percent."
+    },
+    {
+      "id": "d2-05b.bench.crake.01",
+      "speaker": "crake",
+      "text": "What kind of person keeps someone else's tablet for thirteen days?"
+    },
+    {
+      "id": "d2-05b.bench.ngo.01",
+      "speaker": "ngo",
+      "text": "A thief. Sorry. That's what it felt like."
+    },
+    {
+      "id": "d2-05b.cross.player.01",
+      "speaker": "player",
+      "text": "You're not in the Flats lost and found group, are you, Ms. Ngo?"
+    },
+    {
+      "id": "d2-05b.cross.ngo.01",
+      "speaker": "ngo",
+      "text": "No. I live in Westbank. I didn't know it existed."
+    },
+    {
+      "id": "d2-05b.cross.player.02",
+      "speaker": "player",
+      "text": "Your Lost Mode message could only appear once the tablet had battery. Your location history shows it was off from the first afternoon until day nine?"
+    },
+    {
+      "id": "d2-05b.cross.ngo.02",
+      "speaker": "ngo",
+      "text": "That's right. It just said offline, offline, offline. Then it popped up in the Flats."
+    },
+    {
+      "id": "d2-05b.cross.player.03",
+      "speaker": "player",
+      "text": "You went to the transit lost and found counter that first morning. It's open nine to four, weekdays only?"
+    },
+    {
+      "id": "d2-05b.cross.ngo.03",
+      "speaker": "ngo",
+      "text": "Nine to four. I was there at nine-oh-two. I went back three times."
+    },
+    {
+      "id": "d2-05b.cross.player.04",
+      "speaker": "player",
+      "text": "All you ever wanted was your notes back?"
+    },
+    {
+      "id": "d2-05b.cross.ngo.04",
+      "speaker": "ngo",
+      "text": "Yes. I have them. I didn't want anyone's kid getting a record."
+    },
+    {
+      "id": "d2-05b.broken.ngo.01",
+      "speaker": "ngo",
+      "text": "Honestly, if she'd said she was bringing it Saturday, I'd believe her. She sounded like my mother when the police described her."
+    },
+    {
+      "id": "d2-05b.direct.crake.04",
+      "speaker": "crake",
+      "text": "Mr. Dmytruk, what call did you get on the tenth day?"
+    },
+    {
+      "id": "d2-05b.direct.dmytruk.01",
+      "speaker": "dmytruk",
+      "text": "Somebody asking do we buy locked tablets. I said no, we don't touch locked ones. It came up on our call log."
+    },
+    {
+      "id": "d2-05b.direct.crake.05",
+      "speaker": "crake",
+      "text": "Whose phone was the call from?"
+    },
+    {
+      "id": "d2-05b.direct.dmytruk.02",
+      "speaker": "dmytruk",
+      "text": "The police traced it to the accused's number. That's what the officer told me."
+    },
+    {
+      "id": "d2-05b.bench.crake.02",
+      "speaker": "crake",
+      "text": "In your experience, who phones a pawn shop about a locked tablet?"
+    },
+    {
+      "id": "d2-05b.bench.dmytruk.01",
+      "speaker": "dmytruk",
+      "text": "People with somebody else's tablet. Every time."
+    },
+    {
+      "id": "d2-05b.cross.player.05",
+      "speaker": "player",
+      "text": "The caller sounded like a kid, didn't he? Voice cracking?"
+    },
+    {
+      "id": "d2-05b.cross.dmytruk.01",
+      "speaker": "dmytruk",
+      "text": "Yeah. Teenager, I'd say. I told him to hand it in, son. I said son."
+    },
+    {
+      "id": "d2-05b.cross.player.06",
+      "speaker": "player",
+      "text": "And you told him to hand it in?"
+    },
+    {
+      "id": "d2-05b.cross.dmytruk.02",
+      "speaker": "dmytruk",
+      "text": "I tell them all that. Some listen."
+    },
+    {
+      "id": "d2-05b.broken.dmytruk.01",
+      "speaker": "dmytruk",
+      "text": "It wasn't a woman. Not a fifty-year-old woman, anyway. I'd have said."
+    },
+    {
+      "id": "d2-05b.direct.crake.06",
+      "speaker": "crake",
+      "text": "Constable, where did you find the tablet?"
+    },
+    {
+      "id": "d2-05b.direct.ewanchuk.01",
+      "speaker": "ewanchuk",
+      "text": "On the accused's kitchen counter, plugged in, next to a calendar. Ms. Ngo's location history took us to the building."
+    },
+    {
+      "id": "d2-05b.direct.crake.07",
+      "speaker": "crake",
+      "text": "What did the accused say?"
+    },
+    {
+      "id": "d2-05b.direct.ewanchuk.02",
+      "speaker": "ewanchuk",
+      "text": "That she was bringing it Saturday. I've heard Saturday before. Thirteen days is a lot of Saturdays."
+    },
+    {
+      "id": "d2-05b.bench.crake.03",
+      "speaker": "crake",
+      "text": "How did the accused seem when you found it?"
+    },
+    {
+      "id": "d2-05b.bench.ewanchuk.01",
+      "speaker": "ewanchuk",
+      "text": "Guilty. She looked like someone who knew she'd been caught."
+    },
+    {
+      "id": "d2-05b.cross.player.07",
+      "speaker": "player",
+      "text": "The calendar beside the tablet. Saturday's square said, in pen, tablet downtown, didn't it?"
+    },
+    {
+      "id": "d2-05b.cross.ewanchuk.01",
+      "speaker": "ewanchuk",
+      "text": "There was writing on it. I noted the tablet. I didn't note the calendar.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05b.cross.player.08",
+      "speaker": "player",
+      "text": "You didn't look for any lost and found post before you charged her?"
+    },
+    {
+      "id": "d2-05b.cross.ewanchuk.02",
+      "speaker": "ewanchuk",
+      "text": "No. I had the tablet and her address. That's usually the end of it."
+    },
+    {
+      "id": "d2-05b.cross.player.09",
+      "speaker": "player",
+      "text": "A fifteen-year-old lives in that apartment, and you never asked who made the pawn shop call?"
+    },
+    {
+      "id": "d2-05b.cross.ewanchuk.03",
+      "speaker": "ewanchuk",
+      "text": "I assumed the phone's owner made the call. I didn't ask the boy."
+    },
+    {
+      "id": "d2-05b.broken.ewanchuk.01",
+      "speaker": "ewanchuk",
+      "text": "I'll be honest, the calendar did say tablet downtown on the Saturday. I took a photo of the tablet. I should have taken one of the calendar."
+    },
+    {
+      "id": "d2-05b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Babiuk, why did you take the tablet home?"
+    },
+    {
+      "id": "d2-05b.direct.babiuk.01",
+      "speaker": "babiuk",
+      "text": "One in the morning, the last bus. If I leave it, somebody takes it and it's gone. In my bag, at least it's safe."
+    },
+    {
+      "id": "d2-05b.direct.player.02",
+      "speaker": "player",
+      "text": "What did you do the next morning?"
+    },
+    {
+      "id": "d2-05b.direct.babiuk.02",
+      "speaker": "babiuk",
+      "text": "I put it on the Flats page. Found a tablet on the number nine. Tell me what's on the screen. I check it every day. Nobody."
+    },
+    {
+      "id": "d2-05b.direct.player.03",
+      "speaker": "player",
+      "text": "What was your plan?"
+    },
+    {
+      "id": "d2-05b.direct.babiuk.03",
+      "speaker": "babiuk",
+      "text": "Saturday. I wrote it on my calendar. Tablet downtown. I work nights, I sleep days, the office is nine to four. Saturday."
+    },
+    {
+      "id": "d2-05b.cross.crake.01",
+      "speaker": "crake",
+      "text": "Thirteen days, Ms. Babiuk. The lost and found office is a twenty-minute bus ride. You're on a bus every night."
+    },
+    {
+      "id": "d2-05b.cross.babiuk.01",
+      "speaker": "babiuk",
+      "text": "At one in the morning. It's closed at one in the morning. Everything is closed at one in the morning.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05b.cross.crake.02",
+      "speaker": "crake",
+      "text": "Someone phoned a pawn shop from your phone asking whether they buy locked tablets. That was you, wasn't it?"
+    },
+    {
+      "id": "d2-05b.cross.babiuk.02",
+      "speaker": "babiuk",
+      "text": "No. I didn't know about it until supper. Then I knew.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.cross.babiuk.03",
+      "speaker": "babiuk",
+      "text": "I don't sell things that aren't mine.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.cross.crake.03",
+      "speaker": "crake",
+      "text": "Once it was charged, the screen said lost, with a phone number. You didn't call it."
+    },
+    {
+      "id": "d2-05b.cross.babiuk.04",
+      "speaker": "babiuk",
+      "text": "I didn't see it. Danylo had it in his room. I saw it on Wednesday. I thought, Saturday is three days, I'll bring it to the office and they'll call."
+    },
+    {
+      "id": "d2-05b.cross.crake.04",
+      "speaker": "crake",
+      "text": "You have a conviction for theft, from 2011?"
+    },
+    {
+      "id": "d2-05b.cross.babiuk.05",
+      "speaker": "babiuk",
+      "text": "Baby formula. Danylo was four months old. I paid it back. I've never taken anything since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.broken.babiuk.01",
+      "speaker": "babiuk",
+      "text": "Maybe I didn't hurry. A tablet like that, I thought, a student, she has insurance, she has another one. I thought Saturday, maybe next Saturday. I'm tired all the time. I'm sorry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.direct.player.04",
+      "speaker": "player",
+      "text": "Danylo, who phoned the pawn shop?"
+    },
+    {
+      "id": "d2-05b.direct.danylo.01",
+      "speaker": "danylo",
+      "text": "Me. On Mom's phone. Mine's got no minutes. I wanted money for hockey registration. She didn't know.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05b.direct.player.05",
+      "speaker": "player",
+      "text": "What happened when your mother found out?"
+    },
+    {
+      "id": "d2-05b.direct.danylo.02",
+      "speaker": "danylo",
+      "text": "She went quiet. That's worse than yelling. She said Saturday, downtown, you're coming and you're saying sorry."
+    },
+    {
+      "id": "d2-05b.bench.player.01",
+      "speaker": "player",
+      "text": "What would people say about your mother's honesty?"
+    },
+    {
+      "id": "d2-05b.bench.danylo.01",
+      "speaker": "danylo",
+      "text": "Everybody in the building gives her their spare key. Everybody."
+    },
+    {
+      "id": "d2-05b.cross.crake.05",
+      "speaker": "crake",
+      "text": "You love your mother very much, Danylo. You'd say anything to keep her out of trouble, wouldn't you?"
+    },
+    {
+      "id": "d2-05b.cross.danylo.01",
+      "speaker": "danylo",
+      "text": "I'm saying it because I did it. I'd rather be in trouble than her.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.cross.danylo.02",
+      "speaker": "danylo",
+      "text": "It was me. I'm not making it up.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.cross.crake.06",
+      "speaker": "crake",
+      "text": "You had the tablet charged on day nine, with the lost message on it, and nobody called the number?"
+    },
+    {
+      "id": "d2-05b.cross.danylo.03",
+      "speaker": "danylo",
+      "text": "I saw it. I didn't tell Mom till the next night. That's on me."
+    },
+    {
+      "id": "d2-05b.broken.danylo.01",
+      "speaker": "danylo",
+      "text": "Maybe Mom said we'd see about Saturday. She was tired. But she said it."
+    },
+    {
+      "id": "d2-05b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Ms. Babiuk's post in the neighbourhood lost and found group, with its time stamp."
+    },
+    {
+      "id": "d2-05b.exhibit.babiuk.01",
+      "speaker": "babiuk",
+      "text": "My post. My spelling. Thirty-one people saw it."
+    },
+    {
+      "id": "d2-05b.exhibit.ngo.01",
+      "speaker": "ngo",
+      "text": "I never saw that. I wish I had."
+    },
+    {
+      "id": "d2-05b.exhibit.ewanchuk.01",
+      "speaker": "ewanchuk",
+      "text": "I didn't see that before I charged her.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-05b.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Ms. Ngo's location history for the tablet."
+    },
+    {
+      "id": "d2-05b.exhibit.ngo.02",
+      "speaker": "ngo",
+      "text": "Offline for eight days. Then the Flats."
+    },
+    {
+      "id": "d2-05b.exhibit.ewanchuk.02",
+      "speaker": "ewanchuk",
+      "text": "That's how we found the building."
+    },
+    {
+      "id": "d2-05b.exhibit.crake.02",
+      "speaker": "crake",
+      "text": "The pawn shop's call log for the tenth day."
+    },
+    {
+      "id": "d2-05b.exhibit.dmytruk.01",
+      "speaker": "dmytruk",
+      "text": "That's our log. Two minutes."
+    },
+    {
+      "id": "d2-05b.exhibit.ewanchuk.03",
+      "speaker": "ewanchuk",
+      "text": "That number comes back to the accused."
+    },
+    {
+      "id": "d2-05b.closing.player.01",
+      "speaker": "player",
+      "text": "Seven fifty-two the next morning, she told thirty-one neighbours she had it. Thieves don't advertise."
+    },
+    {
+      "id": "d2-05b.closing.player.02",
+      "speaker": "player",
+      "text": "She works nights and sleeps days. The office is open nine to four. Saturday was the first chance she had."
+    },
+    {
+      "id": "d2-05b.closing.player.03",
+      "speaker": "player",
+      "text": "The officer stood beside a calendar that said tablet downtown on Saturday's square."
+    },
+    {
+      "id": "d2-05b.closing.player.04",
+      "speaker": "player",
+      "text": "A fifteen-year-old who wanted hockey money made that call. His bad idea isn't his mother's intent."
+    },
+    {
+      "id": "d2-05b.closing.player.05",
+      "speaker": "player",
+      "text": "The clerk says the caller was a teenager. He said son."
+    },
+    {
+      "id": "d2-05b.closing.player.06",
+      "speaker": "player",
+      "text": "The lost message couldn't appear on a tablet with no battery. For eight days it couldn't tell anyone anything."
+    },
+    {
+      "id": "d2-05b.closing.crake.01",
+      "speaker": "crake",
+      "text": "Thirteen days. A twenty-minute bus ride. Not one trip."
+    },
+    {
+      "id": "d2-05b.closing.crake.02",
+      "speaker": "crake",
+      "text": "From her phone, to a pawn shop: do you buy locked tablets. That is a question about keeping it."
+    },
+    {
+      "id": "d2-05b.closing.crake.03",
+      "speaker": "crake",
+      "text": "The screen said lost and gave a number. Nobody in that apartment dialled it."
+    },
+    {
+      "id": "d2-05b.closing.crake.04",
+      "speaker": "crake",
+      "text": "Plugged in, charged, on her kitchen counter."
+    },
+    {
+      "id": "d2-05b.closing.crake.05",
+      "speaker": "crake",
+      "text": "And she has a theft conviction. You may weigh that in judging her word."
+    },
+    {
+      "id": "d2-05b.closing.crake.06",
+      "speaker": "crake",
+      "text": "In the end she told you: she thought the student had insurance, and maybe next Saturday. That's keeping it."
+    },
+    {
+      "id": "d2-05b.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember a witness who left here shaken. There's a fifteen-year-old on the list today. Mind yourself.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05b.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. You were patient with your witnesses the last time. I suspect today will need it."
+    },
+    {
+      "id": "d2-05b.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. Last time felt long. Let's not make a habit of it."
+    },
+    {
+      "id": "d2-05b.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I read your last transcript twice. The second time on purpose."
+    },
+    {
+      "id": "d2-05b.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I'm not out to make a cleaner a thief. I'm out to beat you. Those are separate projects."
+    },
+    {
+      "id": "d2-05b.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took my offer last time. That was wise. I keep track of wise."
+    },
+    {
+      "id": "d2-05b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "She posted it the next morning, the battery died, her son made the call, and Saturday was written on her calendar. I have a doubt that she meant to keep it from Ms. Ngo. Not guilty."
+    },
+    {
+      "id": "d2-05b.outcome.babiuk.01",
+      "speaker": "babiuk",
+      "text": "Danylo is doing her yard all summer. For free. He doesn't know yet.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-05b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "The calendar and the clerk. Nobody else asked either of them. Good work."
+    },
+    {
+      "id": "d2-05b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn on completion of alternative measures."
+    },
+    {
+      "id": "d2-05b.outcome.babiuk.02",
+      "speaker": "babiuk",
+      "text": "A letter and twenty hours. I'll write a good letter. Danylo will do the hours with me."
+    },
+    {
+      "id": "d2-05b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record. Ask yourself whether she should have had to say sorry for something her son did."
+    },
+    {
+      "id": "d2-05b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Thirteen days, a message with a phone number, and a call to a pawn shop. Whatever she told herself about Saturday, she kept it. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-05b.outcome.babiuk.03",
+      "speaker": "babiuk",
+      "text": "Twenty-six years in this country. Fifteen years clean. For Saturday.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-05b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "When the call isn't your client's, prove whose it was. Witnesses remember voices."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-05b.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-05b.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully",
+        "memory:bergeron:respect"
+      ],
+      "lines": [
+        "d2-05b.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-05b.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-05b.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:deal"
+      ],
+      "unless": [
+        "memory:crake:beaten",
+        "memory:crake:lost"
+      ],
+      "lines": [
+        "d2-05b.recall.crake.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "number-nine",
+    "name": "A number 9 bus transfer with a note on the back",
+    "description": "From Halyna and Danylo: \"Danylo found a job delivering flyers and paid his own hockey registration. I hand everything in now, even gloves. The lost and found lady knows my name.\""
+  }
+}

@@ -1161,6 +1161,15 @@
       ]
     },
     {
+      "at": "intake",
+      "requires": [
+        "past:c2-06b-the-glass"
+      ],
+      "lines": [
+        "c3-05a.recall.player.02"
+      ]
+    },
+    {
       "at": "trial",
       "requires": [
         "memory:marr:beaten"
@@ -1289,6 +1298,11 @@
       "id": "c3-05a.recall.player.01",
       "speaker": "player",
       "text": "Marr again. Last time it was \"a loose yard\". This time it'll be a loose handshake."
+    },
+    {
+      "id": "c3-05a.recall.player.02",
+      "speaker": "player",
+      "text": "Marr again. Last time it was nine hours in a van. This time it'll be a loose handshake."
     },
     {
       "id": "c3-05a.recall.marr.01",

@@ -1764,6 +1764,21 @@
       "text": "You took Marr's offer on Brennan. He'll offer again. Ask Mrs. Vold what she wants before you hear his number."
     },
     {
+      "id": "c2-09.recall.crake.04",
+      "speaker": "crake",
+      "text": "You beat Marr on Kuzma by looking at the edge of the glass. Here the edge is every text, every door, every Friday."
+    },
+    {
+      "id": "c2-09.recall.crake.05",
+      "speaker": "crake",
+      "text": "Marr beat you on Kuzma with nine hours in a van. The van here is what a young man knew. Fill it with paper."
+    },
+    {
+      "id": "c2-09.recall.crake.06",
+      "speaker": "crake",
+      "text": "You took Marr's offer on Kuzma. He'll offer again. Ask Mrs. Vold what she wants before you hear his number."
+    },
+    {
       "id": "c2-09.recall.purcell.01",
       "speaker": "purcell",
       "text": "Counsel. Leanne Purcell. We did the Sandvik bank records together. This one's quicker to read and much worse to look at."
@@ -1867,6 +1882,33 @@
       ],
       "lines": [
         "c2-09.recall.crake.03"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06b-the-glass:win"
+      ],
+      "lines": [
+        "c2-09.recall.crake.04"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06b-the-glass:loss"
+      ],
+      "lines": [
+        "c2-09.recall.crake.05"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-06b-the-glass:partial"
+      ],
+      "lines": [
+        "c2-09.recall.crake.06"
       ]
     },
     {

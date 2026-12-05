@@ -1880,6 +1880,21 @@
       "text": "You took Marr's offer on Sandvik. He'll offer again here, lower. Know your number before he says his."
     },
     {
+      "id": "c2-06.recall.crake.04",
+      "speaker": "crake",
+      "text": "You beat Marr on Eberle by making a four a.m. statement do the work. Make every litre do the same."
+    },
+    {
+      "id": "c2-06.recall.crake.05",
+      "speaker": "crake",
+      "text": "Marr beat you on Eberle. He found the soft spot in your witness. There will be one here too; find it first."
+    },
+    {
+      "id": "c2-06.recall.crake.06",
+      "speaker": "crake",
+      "text": "You took Marr's offer on Eberle. He'll offer again here, lower. Know your number before he says his."
+    },
+    {
       "id": "c2-06.recall.okafor.01",
       "speaker": "okafor",
       "text": "Crown, I remember a witness you pushed too hard. Mr. Ostergaard is a farmer who bought cheap diesel, not a gang boss.",
@@ -1978,6 +1993,33 @@
       ],
       "lines": [
         "c2-06.recall.crake.03"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-03b-the-recant:win"
+      ],
+      "lines": [
+        "c2-06.recall.crake.04"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-03b-the-recant:loss"
+      ],
+      "lines": [
+        "c2-06.recall.crake.05"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-03b-the-recant:partial"
+      ],
+      "lines": [
+        "c2-06.recall.crake.06"
       ]
     },
     {

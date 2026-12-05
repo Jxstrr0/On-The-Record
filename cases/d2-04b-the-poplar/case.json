@@ -1,0 +1,2106 @@
+{
+  "id": "d2-04b-the-poplar",
+  "title": "Grewal v. Gerwing",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $10,000 for a fallen tree",
+    "summary": "On a June night, a thirty-metre poplar in Greta Gerwing's back yard snapped in a windstorm and came down across Navdeep Grewal's garage and the car inside it. He sues her for the garage roof, his insurance deductible and the cleanup: $10,000. Her insurer has hired Pamela Strand. The defence: a freak storm that brought down trees all over Calder Heights, and nobody could have known. Each part of the claim is decided on the balance of probabilities.",
+    "client": "grewal",
+    "prepDays": 4,
+    "lines": [
+      "d2-04b.intake.amadi.01",
+      "d2-04b.intake.amadi.02",
+      "d2-04b.intake.player.01",
+      "d2-04b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-04b.outcome.okafor.01",
+      "d2-04b.outcome.grewal.01",
+      "d2-04b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-04b.outcome.okafor.02",
+      "d2-04b.outcome.grewal.02",
+      "d2-04b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-04b.outcome.okafor.03",
+      "d2-04b.outcome.grewal.03",
+      "d2-04b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Strand Property Law, for the neighbour (hired by her insurer)",
+      "recurring": true
+    },
+    {
+      "id": "grewal",
+      "name": "Navdeep Grewal",
+      "role": "your client, 46, transit dispatcher, Calder Heights"
+    },
+    {
+      "id": "gerwing",
+      "name": "Greta Gerwing",
+      "role": "the defendant, 74, his next-door neighbour"
+    },
+    {
+      "id": "kimani",
+      "name": "Wanjiru Kimani",
+      "role": "consulting arborist, certified tree risk assessor"
+    },
+    {
+      "id": "ilnicki",
+      "name": "Torvald Ilnicki",
+      "role": "owner, Ilnicki Tree Care"
+    },
+    {
+      "id": "mirasty",
+      "name": "Leon Mirasty",
+      "role": "arborist hired by Mrs. Gerwing's insurer"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.05
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:storm",
+      "fact:fence-trench",
+      "fact:old-garage",
+      "fact:old-garage-letter"
+    ],
+    "themes": [
+      {
+        "id": "act-of-god",
+        "label": "An act of God",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d2-04b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "looked-fine",
+        "label": "A healthy-looking tree",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d2-04b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "trench",
+        "label": "His own trench",
+        "issues": [
+          "cause",
+          "damages"
+        ],
+        "lines": [
+          "d2-04b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "knew",
+      "name": "She knew",
+      "question": "Did Mrs. Gerwing know, or should she have known, the tree was dangerous?",
+      "start": 44
+    },
+    {
+      "id": "cause",
+      "name": "The rot, not just the wind",
+      "question": "Did the rot bring it down, rather than a storm no tree could stand?",
+      "start": 44
+    },
+    {
+      "id": "damages",
+      "name": "The damages",
+      "question": "Is Navdeep owed the full $10,000?",
+      "start": 50
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:old-garage-letter"
+    ],
+    "leads": [
+      {
+        "id": "meet-navdeep",
+        "label": "Meet Navdeep in what is left of his garage",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He has a tarp, a chainsaw he does not know how to use, and two years of grievances.",
+        "summary": "Navdeep left a note and photos in Mrs. Gerwing's mailbox in the fall of 2024: big shelf mushrooms at the base of the poplar. He phoned the city, who said private trees are private. Last spring he dug a trench along the lot line for a new fence. The tree snapped about a metre up and fell onto his garage at 1:30 a.m.",
+        "reveals": [
+          "fact:note",
+          "fact:snapped",
+          "fact:fence-trench"
+        ],
+        "lines": [
+          "d2-04b.lead.grewal.01",
+          "d2-04b.lead.grewal.02",
+          "d2-04b.lead.player.01",
+          "d2-04b.lead.grewal.03"
+        ]
+      },
+      {
+        "id": "stump",
+        "label": "Hire an arborist to look at the stump",
+        "kind": "expert",
+        "days": 1,
+        "teaser": "Wanjiru Kimani assesses tree risk for the city's school board. A day, a drill and a tape measure.",
+        "summary": "The tree didn't uproot: it snapped about a metre up, through a column of decay. Wanjiru's resistance drill shows the trunk was about 65% hollow at the break, and the conks on the bark are a heart-rot fungus that takes years to do that. A sound poplar that size should have survived those gusts. The trench roots were on the downwind side, which didn't fail.",
+        "reveals": [
+          "ev:stump-report",
+          "fact:hollow",
+          "fact:downwind"
+        ],
+        "lines": [
+          "d2-04b.lead.kimani.01",
+          "d2-04b.lead.kimani.02",
+          "d2-04b.lead.player.02",
+          "d2-04b.lead.kimani.03"
+        ]
+      },
+      {
+        "id": "tree-service",
+        "label": "Call the tree services in Calder Heights",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A rotten tree that size gets quoted at least once. Someone in a bucket truck has seen it.",
+        "summary": "Torvald Ilnicki of Ilnicki Tree Care quoted the poplar for Mrs. Gerwing in May 2025: \"Large poplar, heart rot at base, conks present. Recommend removal this season. $1,900.\" She said she'd think about it.",
+        "reveals": [
+          "fact:quoted",
+          "ev:quote"
+        ],
+        "lines": [
+          "d2-04b.lead.ilnicki.01",
+          "d2-04b.lead.ilnicki.02"
+        ]
+      },
+      {
+        "id": "mailbox-note",
+        "label": "Find Navdeep's note and photos",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He keeps copies of everything. He kept a copy of his note to the neighbour.",
+        "summary": "The note, dated October 2024, with three photos of the conks: \"Greta, I'm worried about this tree. Could you have someone look at it? Happy to share the cost. Navdeep.\" Mrs. Gerwing's son later replied by text: \"Mom got your note. We'll deal with it.\"",
+        "reveals": [
+          "ev:note",
+          "fact:son-text"
+        ],
+        "lines": [
+          "d2-04b.lead.player.03"
+        ]
+      },
+      {
+        "id": "get-weather",
+        "label": "Get the weather record for the night",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Environment Canada keeps the airport's gusts to the kilometre.",
+        "summary": "Peak gust 91 km/h at Carrow airport at 1:20 a.m. Strong, but Carrow sees gusts over 90 most summers. The city logged 14 trees down across Calder Heights that night: eleven were poplars or willows, most already marked as hazards.",
+        "reveals": [
+          "ev:weather",
+          "fact:ordinary-storm"
+        ],
+        "lines": [
+          "d2-04b.lead.player.04"
+        ]
+      },
+      {
+        "id": "garage-quotes",
+        "label": "Get the garage repair quotes and the insurance file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Damages need receipts. Strand will want every one.",
+        "summary": "Two roofing quotes for the 1974 garage: $8,400 and $8,900, to rebuild the roof as it was. His car insurer paid the car less his $1,000 deductible. The tree removal from his yard: $600.",
+        "reveals": [
+          "ev:quotes",
+          "fact:like-for-like"
+        ],
+        "lines": [
+          "d2-04b.lead.player.05"
+        ]
+      },
+      {
+        "id": "city-311",
+        "label": "Ask the city for its 311 file on the tree",
+        "kind": "records",
+        "days": 1,
+        "teaser": "If Navdeep phoned the city, there's a call record.",
+        "summary": "The city's 311 file: one call from Navdeep, closed the same day as \"private property, advised caller\". Nobody from the city ever looked at the tree.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-04b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-letter",
+      "label": "Keep out the contractor's letter about the old garage",
+      "argument": "The insurer wants to file a letter from a contractor saying the 1974 garage was \"at end of life\" before the tree fell, so it was worth almost nothing. The contractor never saw the garage before the storm and isn't coming to court to be asked. Needs the letter, which came with Ms. Strand's disclosure.",
+      "requires": [
+        "fact:old-garage-letter"
+      ],
+      "grantedLines": [
+        "d2-04b.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d2-04b.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle: the insurer pays $4,000",
+    "result": "Settled for $4,000",
+    "terms": "Mrs. Gerwing's insurer pays Navdeep $4,000 in full settlement. He's out $6,000, and the tree is still in pieces in his yard.",
+    "pressure": {
+      "ids": [
+        "ev:quote",
+        "ev:stump-report",
+        "ev:note",
+        "ev:weather"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-04b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "she-was-told",
+      "label": "She was told, twice",
+      "summary": "Navdeep warned her in writing with photos, and her own tree service told her the poplar had heart rot and should come down that season. She knew, and chose to wait.",
+      "themes": [
+        {
+          "id": "note",
+          "label": "A note with photos",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "quote",
+          "label": "Her own tree service",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-04b.opening.player.02"
+          ]
+        },
+        {
+          "id": "waited",
+          "label": "She chose to wait",
+          "issues": [
+            "knew",
+            "damages"
+          ],
+          "lines": [
+            "d2-04b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rot",
+      "label": "It snapped through the rot",
+      "requires": [
+        "ev:stump-report"
+      ],
+      "shift": {
+        "cause": 5
+      },
+      "summary": "The tree didn't blow over; it snapped where it was hollow. Gusts like that come most summers. A sound poplar would still be standing.",
+      "themes": [
+        {
+          "id": "snapped",
+          "label": "Snapped, not uprooted",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04b.opening.player.04"
+          ]
+        },
+        {
+          "id": "hollow",
+          "label": "Sixty-five percent hollow",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "summer",
+          "label": "An ordinary storm",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-04b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-quote",
+      "label": "Nineteen hundred dollars",
+      "requires": [
+        "fact:quoted"
+      ],
+      "shift": {
+        "knew": 4,
+        "damages": 3
+      },
+      "summary": "Her tree service gave her a written quote: heart rot, remove this season, $1,900. Her son texted that they'd deal with it. Nobody did.",
+      "themes": [
+        {
+          "id": "written",
+          "label": "In writing",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-04b.opening.player.07"
+          ]
+        },
+        {
+          "id": "son",
+          "label": "We will deal with it",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-04b.opening.player.08"
+          ]
+        },
+        {
+          "id": "cost",
+          "label": "The cost of waiting",
+          "issues": [
+            "damages"
+          ],
+          "lines": [
+            "d2-04b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "grewal",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "gre-note",
+          "topic": "The note",
+          "lines": [
+            "d2-04b.direct.player.01",
+            "d2-04b.direct.grewal.01"
+          ],
+          "effects": {
+            "knew": 6
+          }
+        },
+        {
+          "id": "gre-night",
+          "topic": "The night it fell",
+          "lines": [
+            "d2-04b.direct.player.02",
+            "d2-04b.direct.grewal.02"
+          ],
+          "effects": {
+            "cause": 5,
+            "damages": 5
+          }
+        },
+        {
+          "id": "gre-cost",
+          "topic": "What it cost",
+          "lines": [
+            "d2-04b.direct.player.03",
+            "d2-04b.direct.grewal.03"
+          ],
+          "effects": {
+            "damages": 8
+          }
+        },
+        {
+          "id": "gre-bench-son",
+          "topic": "What the neighbours say",
+          "lines": [
+            "d2-04b.bench.player.01",
+            "d2-04b.bench.grewal.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "gre-trench",
+          "kind": "question",
+          "topic": "His fence trench",
+          "lines": [
+            "d2-04b.cross.strand.01",
+            "d2-04b.cross.grewal.01"
+          ],
+          "effects": {
+            "cause": -4
+          },
+          "requires": [
+            "fact:fence-trench"
+          ]
+        },
+        {
+          "id": "gre-storm",
+          "kind": "question",
+          "topic": "The storm",
+          "lines": [
+            "d2-04b.cross.strand.02",
+            "d2-04b.cross.grewal.02"
+          ],
+          "effects": {
+            "cause": -3
+          },
+          "requires": [
+            "fact:storm"
+          ]
+        },
+        {
+          "id": "gre-old",
+          "kind": "press",
+          "topic": "His old garage",
+          "lines": [
+            "d2-04b.cross.strand.03",
+            "d2-04b.cross.grewal.03"
+          ],
+          "effects": {
+            "damages": -5
+          },
+          "composure": 40,
+          "requires": [
+            "fact:old-garage"
+          ],
+          "holdLines": [
+            "d2-04b.cross.grewal.04"
+          ]
+        },
+        {
+          "id": "gre-bench-feel",
+          "kind": "question",
+          "topic": "What he thinks of her",
+          "lines": [
+            "d2-04b.bench.strand.01",
+            "d2-04b.bench.grewal.02"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": -2,
+          "damages": -3
+        },
+        "lines": [
+          "d2-04b.broken.grewal.01"
+        ]
+      }
+    },
+    {
+      "id": "kimani",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:stump"
+      ],
+      "direct": [
+        {
+          "id": "kim-snap",
+          "topic": "How it failed",
+          "lines": [
+            "d2-04b.direct.player.04",
+            "d2-04b.direct.kimani.01"
+          ],
+          "effects": {
+            "cause": 9
+          }
+        },
+        {
+          "id": "kim-hollow",
+          "topic": "How rotten it was",
+          "lines": [
+            "d2-04b.direct.player.05",
+            "d2-04b.direct.kimani.02"
+          ],
+          "effects": {
+            "cause": 8,
+            "knew": 2
+          }
+        },
+        {
+          "id": "kim-storm",
+          "topic": "Whether a sound tree would have stood",
+          "lines": [
+            "d2-04b.direct.player.06",
+            "d2-04b.direct.kimani.03"
+          ],
+          "effects": {
+            "cause": 8
+          }
+        },
+        {
+          "id": "kim-visible",
+          "topic": "Whether the rot could be seen",
+          "lines": [
+            "d2-04b.direct.player.07",
+            "d2-04b.direct.kimani.04"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "kim-bench-gerwing",
+          "topic": "What Mrs. Gerwing thought",
+          "lines": [
+            "d2-04b.bench.player.02",
+            "d2-04b.bench.kimani.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kim-trench",
+          "kind": "question",
+          "topic": "The fence trench",
+          "lines": [
+            "d2-04b.cross.strand.04",
+            "d2-04b.cross.kimani.01"
+          ],
+          "effects": {
+            "cause": -3
+          },
+          "requires": [
+            "fact:fence-trench"
+          ]
+        },
+        {
+          "id": "kim-paid",
+          "kind": "question",
+          "topic": "Her fee",
+          "lines": [
+            "d2-04b.cross.strand.05",
+            "d2-04b.cross.kimani.02"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": -2
+        },
+        "lines": [
+          "d2-04b.broken.kimani.01"
+        ]
+      }
+    },
+    {
+      "id": "ilnicki",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:tree-service"
+      ],
+      "direct": [
+        {
+          "id": "iln-quote",
+          "topic": "His quote",
+          "lines": [
+            "d2-04b.direct.player.08",
+            "d2-04b.direct.ilnicki.01"
+          ],
+          "effects": {
+            "knew": 7
+          }
+        },
+        {
+          "id": "iln-told",
+          "topic": "What he told her",
+          "lines": [
+            "d2-04b.direct.player.09",
+            "d2-04b.direct.ilnicki.02"
+          ],
+          "effects": {
+            "knew": 5,
+            "cause": 5
+          }
+        },
+        {
+          "id": "iln-bench-cheap",
+          "topic": "Why she didn't do it",
+          "lines": [
+            "d2-04b.bench.player.03",
+            "d2-04b.bench.ilnicki.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "iln-sales",
+          "kind": "question",
+          "topic": "Selling removals",
+          "lines": [
+            "d2-04b.cross.strand.06",
+            "d2-04b.cross.ilnicki.01"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "iln-memory",
+          "kind": "question",
+          "topic": "A year and a half ago",
+          "lines": [
+            "d2-04b.cross.strand.07",
+            "d2-04b.cross.ilnicki.02"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -2
+        },
+        "lines": [
+          "d2-04b.broken.ilnicki.01"
+        ]
+      }
+    },
+    {
+      "id": "gerwing",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "ger-green",
+          "topic": "The tree as she saw it",
+          "lines": [
+            "d2-04b.direct.strand.01",
+            "d2-04b.direct.gerwing.01"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "ger-storm",
+          "topic": "The storm",
+          "lines": [
+            "d2-04b.direct.strand.02",
+            "d2-04b.direct.gerwing.02"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "ger-trench",
+          "topic": "His trench",
+          "lines": [
+            "d2-04b.direct.strand.03",
+            "d2-04b.direct.gerwing.03"
+          ],
+          "effects": {
+            "cause": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ger-note",
+          "kind": "question",
+          "topic": "The note",
+          "lines": [
+            "d2-04b.cross.player.01",
+            "d2-04b.cross.gerwing.01"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "requires": [
+            "ev:note"
+          ]
+        },
+        {
+          "id": "ger-quote",
+          "kind": "press",
+          "topic": "The quote",
+          "lines": [
+            "d2-04b.cross.player.02",
+            "d2-04b.cross.gerwing.02"
+          ],
+          "effects": {
+            "knew": 7,
+            "damages": 5
+          },
+          "composure": 35,
+          "requires": [
+            "fact:quoted"
+          ],
+          "holdLines": [
+            "d2-04b.cross.gerwing.03"
+          ]
+        },
+        {
+          "id": "ger-son",
+          "kind": "question",
+          "topic": "Her son's text",
+          "lines": [
+            "d2-04b.cross.player.03",
+            "d2-04b.cross.gerwing.04"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "requires": [
+            "fact:son-text"
+          ]
+        },
+        {
+          "id": "ger-bench-freezies",
+          "kind": "question",
+          "topic": "The neighbours",
+          "lines": [
+            "d2-04b.bench.player.04",
+            "d2-04b.bench.gerwing.01"
+          ],
+          "effects": {
+            "knew": -1
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 6
+        },
+        "lines": [
+          "d2-04b.broken.gerwing.01"
+        ]
+      }
+    },
+    {
+      "id": "mirasty",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "mir-storm",
+          "topic": "The storm",
+          "lines": [
+            "d2-04b.direct.strand.04",
+            "d2-04b.direct.mirasty.01"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        },
+        {
+          "id": "mir-trench",
+          "topic": "The trench",
+          "lines": [
+            "d2-04b.direct.strand.05",
+            "d2-04b.direct.mirasty.02"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "mir-garage",
+          "topic": "The garage",
+          "lines": [
+            "d2-04b.direct.strand.06",
+            "d2-04b.direct.mirasty.03"
+          ],
+          "effects": {
+            "damages": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "mir-snap",
+          "kind": "question",
+          "topic": "Snapped, not uprooted",
+          "lines": [
+            "d2-04b.cross.player.04",
+            "d2-04b.cross.mirasty.01"
+          ],
+          "effects": {
+            "cause": 6
+          },
+          "requires": [
+            "fact:hollow"
+          ]
+        },
+        {
+          "id": "mir-saw",
+          "kind": "question",
+          "topic": "When he saw it",
+          "lines": [
+            "d2-04b.cross.player.05",
+            "d2-04b.cross.mirasty.02"
+          ],
+          "effects": {
+            "cause": 5
+          },
+          "requires": [
+            "ev:stump-report"
+          ]
+        },
+        {
+          "id": "mir-others",
+          "kind": "question",
+          "topic": "The other trees",
+          "lines": [
+            "d2-04b.cross.player.06",
+            "d2-04b.cross.mirasty.03"
+          ],
+          "effects": {
+            "cause": 5
+          },
+          "requires": [
+            "fact:ordinary-storm"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": 5
+        },
+        "lines": [
+          "d2-04b.broken.mirasty.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "note",
+      "name": "Navdeep's note",
+      "description": "Navdeep's note to Mrs. Gerwing, October 2024, with three photos of large conks on the poplar's trunk: \"I'm worried about this tree... Happy to share the cost.\" And her son's text reply: \"Mom got your note. We'll deal with it.\"",
+      "side": "claim",
+      "through": [
+        "grewal",
+        "gerwing"
+      ],
+      "effects": {
+        "knew": 6
+      },
+      "requires": [
+        "ev:note"
+      ],
+      "lines": [
+        "d2-04b.exhibit.player.01",
+        "d2-04b.exhibit.grewal.01",
+        "d2-04b.exhibit.gerwing.01"
+      ]
+    },
+    {
+      "id": "quote",
+      "name": "Ilnicki Tree Care's quote",
+      "description": "Ilnicki Tree Care quote to R. Gerwing, May 2025: \"Large poplar, heart rot at base, conks present. Recommend removal this season. $1,900.\"",
+      "side": "claim",
+      "through": [
+        "ilnicki",
+        "gerwing"
+      ],
+      "effects": {
+        "knew": 7,
+        "cause": 3
+      },
+      "requires": [
+        "ev:quote"
+      ],
+      "lines": [
+        "d2-04b.exhibit.player.02",
+        "d2-04b.exhibit.ilnicki.01",
+        "d2-04b.exhibit.gerwing.02"
+      ]
+    },
+    {
+      "id": "stump-report",
+      "name": "Ms. Kimani's report",
+      "description": "Ms. Kimani's report: stem failure about one metre up through a decay column; 65% hollow at the break by resistance drill; heart-rot conks; root plate intact.",
+      "side": "claim",
+      "through": [
+        "kimani",
+        "mirasty"
+      ],
+      "effects": {
+        "cause": 8
+      },
+      "requires": [
+        "ev:stump-report"
+      ],
+      "lines": [
+        "d2-04b.exhibit.player.03",
+        "d2-04b.exhibit.kimani.01",
+        "d2-04b.exhibit.mirasty.01"
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "the weather record",
+      "description": "Environment Canada, Carrow airport: peak gust 91 km/h at 1:20 a.m. City log: 14 trees down in Calder Heights, eleven poplars or willows, most previously marked as hazards.",
+      "side": "claim",
+      "through": [
+        "kimani",
+        "mirasty"
+      ],
+      "effects": {
+        "cause": 4
+      },
+      "requires": [
+        "ev:weather"
+      ],
+      "lines": [
+        "d2-04b.exhibit.player.04",
+        "d2-04b.exhibit.kimani.02",
+        "d2-04b.exhibit.mirasty.02"
+      ]
+    },
+    {
+      "id": "quotes",
+      "name": "the repair quotes",
+      "description": "Two quotes to rebuild the garage roof as it was ($8,400 and $8,900); the car insurer's letter showing a $1,000 deductible; the $600 removal invoice.",
+      "side": "claim",
+      "through": [
+        "grewal"
+      ],
+      "effects": {
+        "damages": 8
+      },
+      "requires": [
+        "ev:quotes"
+      ],
+      "lines": [
+        "d2-04b.exhibit.player.05",
+        "d2-04b.exhibit.grewal.02"
+      ]
+    },
+    {
+      "id": "contractor-letter",
+      "name": "the contractor's letter",
+      "description": "A letter from a contractor hired by the insurer: the 1974 garage was \"at end of life\" before the storm.",
+      "side": "defence",
+      "through": [
+        "mirasty",
+        "grewal"
+      ],
+      "effects": {
+        "damages": -5
+      },
+      "requires": [
+        "fact:old-garage-letter"
+      ],
+      "excludedBy": "exclude-letter",
+      "lines": [
+        "d2-04b.exhibit.strand.01",
+        "d2-04b.exhibit.mirasty.03",
+        "d2-04b.exhibit.grewal.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-note",
+      "party": "claim",
+      "label": "A note with photographs",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "exhibit:note"
+      ],
+      "lines": [
+        "d2-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-quote",
+      "party": "claim",
+      "label": "Her own tree service said remove it",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "exhibit:quote"
+      ],
+      "lines": [
+        "d2-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-hollow",
+      "party": "claim",
+      "label": "Two-thirds rot",
+      "issue": "cause",
+      "delta": 8,
+      "needs": [
+        "exhibit:stump-report"
+      ],
+      "lines": [
+        "d2-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-sound",
+      "party": "claim",
+      "label": "A sound tree would have stood",
+      "issue": "cause",
+      "delta": 6,
+      "needs": [
+        "said:kim-storm"
+      ],
+      "lines": [
+        "d2-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-roots",
+      "party": "claim",
+      "label": "The roots held",
+      "issue": "cause",
+      "delta": 5,
+      "needs": [
+        "said:mir-snap"
+      ],
+      "lines": [
+        "d2-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-cost",
+      "party": "claim",
+      "label": "What it costs to put it back",
+      "issue": "damages",
+      "delta": 8,
+      "needs": [
+        "exhibit:quotes"
+      ],
+      "lines": [
+        "d2-04b.closing.player.06"
+      ]
+    },
+    {
+      "id": "p-admit",
+      "party": "claim",
+      "label": "She knew",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "broken:gerwing"
+      ],
+      "lines": [
+        "d2-04b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-green",
+      "party": "defence",
+      "label": "Green every summer",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:ger-green"
+      ],
+      "lines": [
+        "d2-04b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-storm",
+      "party": "defence",
+      "label": "Fourteen trees that night",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "said:mir-storm"
+      ],
+      "lines": [
+        "d2-04b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-trench",
+      "party": "defence",
+      "label": "His own trench",
+      "issue": "cause",
+      "delta": -3,
+      "needs": [
+        "said:gre-trench"
+      ],
+      "lines": [
+        "d2-04b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-old",
+      "party": "defence",
+      "label": "Betterment",
+      "issue": "damages",
+      "delta": -5,
+      "needs": [
+        "said:mir-garage"
+      ],
+      "lines": [
+        "d2-04b.closing.strand.04"
+      ]
+    },
+    {
+      "id": "d-letter",
+      "party": "defence",
+      "label": "The garage was finished",
+      "issue": "damages",
+      "delta": -4,
+      "needs": [
+        "exhibit:contractor-letter"
+      ],
+      "lines": [
+        "d2-04b.closing.strand.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-04b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "A tree fell on a garage, and we act for the garage. Small claims, ten thousand dollars, Judge Okafor."
+    },
+    {
+      "id": "d2-04b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Navdeep Grewal. He's been telling his neighbour that poplar was going to come down for two years. Now it has, and she says it was an act of God."
+    },
+    {
+      "id": "d2-04b.intake.player.01",
+      "speaker": "player",
+      "text": "Was it?"
+    },
+    {
+      "id": "d2-04b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Ninety-kilometre gusts that night, so God was certainly involved. The question is whether she knew the tree was rotten and left it. Strand acts for her insurer. Insurers keep their paperwork; so should you."
+    },
+    {
+      "id": "d2-04b.lead.grewal.01",
+      "speaker": "grewal",
+      "text": "Mushrooms. Big ones, like dinner plates, on the trunk. I took pictures and put them in her mailbox with a note. Please have someone look at this tree."
+    },
+    {
+      "id": "d2-04b.lead.grewal.02",
+      "speaker": "grewal",
+      "text": "She never answered. I phoned the city. Private tree, they said, private problem. Well. Now it's my problem, on my car."
+    },
+    {
+      "id": "d2-04b.lead.player.01",
+      "speaker": "player",
+      "text": "Did you ever dig near it?"
+    },
+    {
+      "id": "d2-04b.lead.grewal.03",
+      "speaker": "grewal",
+      "text": "Last May, for the new fence. A trench along the line. Her lawyer already asked me that in a letter, so I suppose it matters.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04b.lead.kimani.01",
+      "speaker": "kimani",
+      "text": "It didn't tip. It snapped, here, a metre up. Look at the break. That brown, crumbly ring is rot, and there's a lot more of it than tree."
+    },
+    {
+      "id": "d2-04b.lead.kimani.02",
+      "speaker": "kimani",
+      "text": "Sixty-five percent hollow at the break, on the drill. These conks are a heart-rot fungus. You don't get this in a summer. You get this over years."
+    },
+    {
+      "id": "d2-04b.lead.player.02",
+      "speaker": "player",
+      "text": "Could the fence trench have done it?"
+    },
+    {
+      "id": "d2-04b.lead.kimani.03",
+      "speaker": "kimani",
+      "text": "The trench cut roots on the downwind side, the side the tree fell toward. Those roots were being pushed, not pulled. And the roots didn't fail anyway. The trunk did."
+    },
+    {
+      "id": "d2-04b.lead.ilnicki.01",
+      "speaker": "ilnicki",
+      "text": "Oh, I remember that poplar. Conks on the trunk the size of a hubcap. I wrote her a quote. Remove this season, nineteen hundred."
+    },
+    {
+      "id": "d2-04b.lead.ilnicki.02",
+      "speaker": "ilnicki",
+      "text": "She said she'd think about it. People think about it a lot with poplars. Then I get the call at two in the morning."
+    },
+    {
+      "id": "d2-04b.lead.player.03",
+      "speaker": "player",
+      "text": "October 2024. I'm worried about this tree, happy to share the cost. And a text from her son: Mom got your note. We'll deal with it."
+    },
+    {
+      "id": "d2-04b.lead.player.04",
+      "speaker": "player",
+      "text": "Ninety-one at the airport. Carrow gets that most summers. Fourteen trees down in Calder Heights, and most of them were already marked as hazards."
+    },
+    {
+      "id": "d2-04b.lead.player.05",
+      "speaker": "player",
+      "text": "Eighty-four hundred to put the roof back the way it was, the lower of two quotes. A thousand-dollar deductible. Six hundred to cut the tree off his car. Ten thousand on the nose."
+    },
+    {
+      "id": "d2-04b.lead.player.06",
+      "speaker": "player",
+      "text": "One call, closed the same afternoon. Private property, caller advised. Nobody ever looked at it. Nothing we can use."
+    },
+    {
+      "id": "d2-04b.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "A man who never saw the garage writing about its life expectancy is not evidence, Ms. Strand. It stays out."
+    },
+    {
+      "id": "d2-04b.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I'll read it and give it the weight it deserves. Denied."
+    },
+    {
+      "id": "d2-04b.offer.strand.01",
+      "speaker": "strand",
+      "text": "The insurer will pay four thousand dollars, which is very generous for an act of God. God doesn't usually settle."
+    },
+    {
+      "id": "d2-04b.opening.strand.01",
+      "speaker": "strand",
+      "text": "Ninety-kilometre winds took down fourteen trees in Calder Heights that night. Mrs. Gerwing's was one of them. Nobody is to blame for weather."
+    },
+    {
+      "id": "d2-04b.opening.strand.02",
+      "speaker": "strand",
+      "text": "Mrs. Gerwing is seventy-four years old and not an arborist. To her, that poplar was green every summer for forty years."
+    },
+    {
+      "id": "d2-04b.opening.strand.03",
+      "speaker": "strand",
+      "text": "And last spring Mr. Grewal dug a trench right along that tree's roots for his new fence."
+    },
+    {
+      "id": "d2-04b.opening.player.01",
+      "speaker": "player",
+      "text": "In October 2024, Mr. Grewal put a note and three photographs in Mrs. Gerwing's mailbox."
+    },
+    {
+      "id": "d2-04b.opening.player.02",
+      "speaker": "player",
+      "text": "In May 2025, the tree service she called wrote it down: heart rot, remove this season."
+    },
+    {
+      "id": "d2-04b.opening.player.03",
+      "speaker": "player",
+      "text": "Nineteen hundred dollars to take it down. She waited, and it cost ten thousand."
+    },
+    {
+      "id": "d2-04b.opening.player.04",
+      "speaker": "player",
+      "text": "It didn't tip over. It snapped a metre up."
+    },
+    {
+      "id": "d2-04b.opening.player.05",
+      "speaker": "player",
+      "text": "At the break, the trunk was two-thirds rot."
+    },
+    {
+      "id": "d2-04b.opening.player.06",
+      "speaker": "player",
+      "text": "Carrow gets ninety-kilometre gusts most summers. Healthy trees stand through them."
+    },
+    {
+      "id": "d2-04b.opening.player.07",
+      "speaker": "player",
+      "text": "Remove this season. It's on a quote with her name on it."
+    },
+    {
+      "id": "d2-04b.opening.player.08",
+      "speaker": "player",
+      "text": "Her son wrote to Mr. Grewal: Mom got your note, we'll deal with it."
+    },
+    {
+      "id": "d2-04b.opening.player.09",
+      "speaker": "player",
+      "text": "Nineteen hundred dollars then, ten thousand now."
+    },
+    {
+      "id": "d2-04b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Grewal, did you ever raise the tree with Mrs. Gerwing?"
+    },
+    {
+      "id": "d2-04b.direct.grewal.01",
+      "speaker": "grewal",
+      "text": "October 2024. A note and three photographs of the mushrooms, in her mailbox. Please have someone look at this tree. Happy to share the cost."
+    },
+    {
+      "id": "d2-04b.direct.player.02",
+      "speaker": "player",
+      "text": "What happened in June?"
+    },
+    {
+      "id": "d2-04b.direct.grewal.02",
+      "speaker": "grewal",
+      "text": "A crack like a rifle at half past one. I went out in my slippers. It had snapped clean off a metre up, like a carrot. The whole top was on my garage and my car was underneath it."
+    },
+    {
+      "id": "d2-04b.direct.player.03",
+      "speaker": "player",
+      "text": "What has it cost you?"
+    },
+    {
+      "id": "d2-04b.direct.grewal.03",
+      "speaker": "grewal",
+      "text": "Eighty-four hundred for the roof, the cheaper quote. My thousand-dollar deductible. Six hundred to cut it off my car. Ten thousand."
+    },
+    {
+      "id": "d2-04b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the other neighbours say about the tree?"
+    },
+    {
+      "id": "d2-04b.bench.grewal.01",
+      "speaker": "grewal",
+      "text": "Everybody on the lane said that tree was rotten and she was too cheap to cut it."
+    },
+    {
+      "id": "d2-04b.cross.strand.01",
+      "speaker": "strand",
+      "text": "Last May you dug a trench along the lot line for your fence, right through that tree's roots, didn't you?"
+    },
+    {
+      "id": "d2-04b.cross.grewal.01",
+      "speaker": "grewal",
+      "text": "Along my side. I cut what was on my side. Everybody's allowed to dig on their own side."
+    },
+    {
+      "id": "d2-04b.cross.strand.02",
+      "speaker": "strand",
+      "text": "Fourteen trees came down in Calder Heights that night, Mr. Grewal?"
+    },
+    {
+      "id": "d2-04b.cross.grewal.02",
+      "speaker": "grewal",
+      "text": "So I'm told. Most of them were rotten too, I hear."
+    },
+    {
+      "id": "d2-04b.cross.strand.03",
+      "speaker": "strand",
+      "text": "Your garage was built in 1974. You'll get a brand new roof out of this, paid for by a seventy-four-year-old widow."
+    },
+    {
+      "id": "d2-04b.cross.grewal.03",
+      "speaker": "grewal",
+      "text": "I'll get the roof I had, put back. I didn't ask for her tree.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04b.cross.grewal.04",
+      "speaker": "grewal",
+      "text": "I'm asking for what it costs to fix what her tree broke.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What do you think of Mrs. Gerwing?"
+    },
+    {
+      "id": "d2-04b.bench.grewal.02",
+      "speaker": "grewal",
+      "text": "She's a nice lady. She gave my kids freezies every summer. I wish she'd answered my note."
+    },
+    {
+      "id": "d2-04b.broken.grewal.01",
+      "speaker": "grewal",
+      "text": "Maybe the trench didn't help. I don't know about roots. And maybe the old roof was going to need doing in a few years. I just wanted somebody to say it was her tree.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Kimani, how did the tree fail?"
+    },
+    {
+      "id": "d2-04b.direct.kimani.01",
+      "speaker": "kimani",
+      "text": "It snapped about a metre up, through a column of decay. It didn't uproot. The roots held. The trunk didn't."
+    },
+    {
+      "id": "d2-04b.direct.player.05",
+      "speaker": "player",
+      "text": "How much of the trunk was sound?"
+    },
+    {
+      "id": "d2-04b.direct.kimani.02",
+      "speaker": "kimani",
+      "text": "About a third. Sixty-five percent hollow at the break on the resistance drill. The conks are heart-rot fungus. That takes years, not months."
+    },
+    {
+      "id": "d2-04b.direct.player.06",
+      "speaker": "player",
+      "text": "Would a sound poplar of that size have survived those gusts?"
+    },
+    {
+      "id": "d2-04b.direct.kimani.03",
+      "speaker": "kimani",
+      "text": "Almost certainly. Ninety-one is a strong summer storm in Carrow, not a tornado. I've got healthy poplars on that same street still standing."
+    },
+    {
+      "id": "d2-04b.direct.player.07",
+      "speaker": "player",
+      "text": "Could a homeowner have seen something was wrong?"
+    },
+    {
+      "id": "d2-04b.direct.kimani.04",
+      "speaker": "kimani",
+      "text": "Shelf mushrooms the size of dinner plates on the trunk? Anybody who looked. That's the whole point of a conk. It's the tree waving a flag."
+    },
+    {
+      "id": "d2-04b.bench.player.02",
+      "speaker": "player",
+      "text": "Did Mrs. Gerwing understand the tree was dangerous?"
+    },
+    {
+      "id": "d2-04b.bench.kimani.01",
+      "speaker": "kimani",
+      "text": "She must have. Everybody understands mushrooms on a tree."
+    },
+    {
+      "id": "d2-04b.cross.strand.04",
+      "speaker": "strand",
+      "text": "Cutting a tree's roots weakens it, doesn't it, Ms. Kimani?"
+    },
+    {
+      "id": "d2-04b.cross.kimani.01",
+      "speaker": "kimani",
+      "text": "Usually. Here the roots didn't fail, and the cut ones were on the downwind side, in compression. The trench is a story about a different way to fall."
+    },
+    {
+      "id": "d2-04b.cross.strand.05",
+      "speaker": "strand",
+      "text": "Mr. Grewal is paying you?"
+    },
+    {
+      "id": "d2-04b.cross.kimani.02",
+      "speaker": "kimani",
+      "text": "For my time. I'd write the same report for the insurer. I've written plenty for insurers."
+    },
+    {
+      "id": "d2-04b.broken.kimani.01",
+      "speaker": "kimani",
+      "text": "I can't tell you a sound tree would certainly have stood. Almost certainly. Trees aren't certain."
+    },
+    {
+      "id": "d2-04b.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Ilnicki, did you ever see Mrs. Gerwing's poplar?"
+    },
+    {
+      "id": "d2-04b.direct.ilnicki.01",
+      "speaker": "ilnicki",
+      "text": "May 2025. I wrote her a quote. Large poplar, heart rot at base, conks present. Recommend removal this season. Nineteen hundred dollars."
+    },
+    {
+      "id": "d2-04b.direct.player.09",
+      "speaker": "player",
+      "text": "What did you tell her in person?"
+    },
+    {
+      "id": "d2-04b.direct.ilnicki.02",
+      "speaker": "ilnicki",
+      "text": "That it would come down in a storm one day, and better on my schedule than God's. She said she'd think about it."
+    },
+    {
+      "id": "d2-04b.bench.player.03",
+      "speaker": "player",
+      "text": "Why didn't Mrs. Gerwing take it down?"
+    },
+    {
+      "id": "d2-04b.bench.ilnicki.01",
+      "speaker": "ilnicki",
+      "text": "Money. They never want to spend it on a tree that's still green."
+    },
+    {
+      "id": "d2-04b.cross.strand.06",
+      "speaker": "strand",
+      "text": "You sell tree removals for a living, Mr. Ilnicki. Every quote you write says remove this season, doesn't it?"
+    },
+    {
+      "id": "d2-04b.cross.ilnicki.01",
+      "speaker": "ilnicki",
+      "text": "Not every one. I've told plenty of people to keep their tree. I make more on pruning than removals, if you want the truth."
+    },
+    {
+      "id": "d2-04b.cross.strand.07",
+      "speaker": "strand",
+      "text": "You see dozens of trees a week. You can't be sure what you said to one elderly woman in May 2025."
+    },
+    {
+      "id": "d2-04b.cross.ilnicki.02",
+      "speaker": "ilnicki",
+      "text": "I remember the conks. You don't forget conks like that. And I've got the quote."
+    },
+    {
+      "id": "d2-04b.broken.ilnicki.01",
+      "speaker": "ilnicki",
+      "text": "Maybe I said it should come down soon. Soon, this season. It's on the quote, whatever I said."
+    },
+    {
+      "id": "d2-04b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Mrs. Gerwing, how did the poplar look to you?"
+    },
+    {
+      "id": "d2-04b.direct.gerwing.01",
+      "speaker": "gerwing",
+      "text": "Green. Every summer for forty-one years. My husband planted it the year we moved in. I'm not an expert on trees. I'm an expert on that tree, and it was green."
+    },
+    {
+      "id": "d2-04b.direct.strand.02",
+      "speaker": "strand",
+      "text": "What do you remember of the night it fell?"
+    },
+    {
+      "id": "d2-04b.direct.gerwing.02",
+      "speaker": "gerwing",
+      "text": "The whole house shook. The power went out. In the morning there were trees down all over the Heights. It wasn't only mine."
+    },
+    {
+      "id": "d2-04b.direct.strand.03",
+      "speaker": "strand",
+      "text": "Did you see anything happen near the tree's roots last spring?"
+    },
+    {
+      "id": "d2-04b.direct.gerwing.03",
+      "speaker": "gerwing",
+      "text": "Mr. Grewal had a machine digging all along the fence. I didn't say anything. It's his yard."
+    },
+    {
+      "id": "d2-04b.cross.player.01",
+      "speaker": "player",
+      "text": "You received Mr. Grewal's note in October 2024, with three photographs of mushrooms on your tree?"
+    },
+    {
+      "id": "d2-04b.cross.gerwing.01",
+      "speaker": "gerwing",
+      "text": "I got a note. I don't remember photographs. My son handles that sort of thing.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04b.cross.player.02",
+      "speaker": "player",
+      "text": "In May 2025, Ilnicki Tree Care gave you a written quote. Heart rot at base, recommend removal this season, nineteen hundred dollars. And you put it in a drawer."
+    },
+    {
+      "id": "d2-04b.cross.gerwing.02",
+      "speaker": "gerwing",
+      "text": "Nineteen hundred dollars is a lot of money on a pension. And my husband planted that tree.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04b.cross.gerwing.03",
+      "speaker": "gerwing",
+      "text": "I was going to do it. I was going to do it this fall.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04b.cross.player.03",
+      "speaker": "player",
+      "text": "Your son texted Mr. Grewal, Mom got your note, we'll deal with it?"
+    },
+    {
+      "id": "d2-04b.cross.gerwing.04",
+      "speaker": "gerwing",
+      "text": "That sounds like him. He's in Pellam. He means well.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04b.bench.player.04",
+      "speaker": "player",
+      "text": "How did you get on with Mr. Grewal's family before all this?"
+    },
+    {
+      "id": "d2-04b.bench.gerwing.01",
+      "speaker": "gerwing",
+      "text": "Lovely. I gave the children freezies. They used to wave at me from the trampoline."
+    },
+    {
+      "id": "d2-04b.broken.gerwing.01",
+      "speaker": "gerwing",
+      "text": "I knew it should come down. Torvald told me. I couldn't bear to call him back. Emil planted it. It was the last thing in the yard that was his.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04b.direct.strand.04",
+      "speaker": "strand",
+      "text": "Mr. Mirasty, what brought the tree down?"
+    },
+    {
+      "id": "d2-04b.direct.mirasty.01",
+      "speaker": "mirasty",
+      "text": "A ninety-one kilometre gust on a thirty-metre poplar in full leaf. Poplars are brittle. In that wind, I'd expect plenty of them to fail, sound or not."
+    },
+    {
+      "id": "d2-04b.direct.strand.05",
+      "speaker": "strand",
+      "text": "Did the fence trench play a part?"
+    },
+    {
+      "id": "d2-04b.direct.mirasty.02",
+      "speaker": "mirasty",
+      "text": "Cutting roots along one side destabilizes any tree. I'd call it a contributing factor."
+    },
+    {
+      "id": "d2-04b.direct.strand.06",
+      "speaker": "strand",
+      "text": "What was the garage worth?"
+    },
+    {
+      "id": "d2-04b.direct.mirasty.03",
+      "speaker": "mirasty",
+      "text": "A 1974 frame garage with its original roof is near the end of its life. A new roof is betterment. He's better off than before the storm."
+    },
+    {
+      "id": "d2-04b.cross.player.04",
+      "speaker": "player",
+      "text": "The tree didn't uproot. It snapped a metre up, through the decay. Roots had nothing to do with it, did they?"
+    },
+    {
+      "id": "d2-04b.cross.mirasty.01",
+      "speaker": "mirasty",
+      "text": "The stem failed, yes. The root plate held.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04b.cross.player.05",
+      "speaker": "player",
+      "text": "You first saw this tree three weeks after it fell, once it had been cut into rounds and stacked?"
+    },
+    {
+      "id": "d2-04b.cross.mirasty.02",
+      "speaker": "mirasty",
+      "text": "I saw photographs and the stump. That's the usual way, after."
+    },
+    {
+      "id": "d2-04b.cross.player.06",
+      "speaker": "player",
+      "text": "Most of the fourteen trees down in Calder Heights that night were already marked as hazards by the city, weren't they?"
+    },
+    {
+      "id": "d2-04b.cross.mirasty.03",
+      "speaker": "mirasty",
+      "text": "So I understand. I didn't examine them."
+    },
+    {
+      "id": "d2-04b.broken.mirasty.01",
+      "speaker": "mirasty",
+      "text": "A hollow trunk fails sooner. Sixty-five percent is a lot. I'll give you that a sound one would have had a better chance."
+    },
+    {
+      "id": "d2-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Mr. Grewal's note and photographs, and the reply he got."
+    },
+    {
+      "id": "d2-04b.exhibit.grewal.01",
+      "speaker": "grewal",
+      "text": "My note. My pictures. And her son's text."
+    },
+    {
+      "id": "d2-04b.exhibit.gerwing.01",
+      "speaker": "gerwing",
+      "text": "That's Mr. Grewal's writing.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The tree service's written quote to Mrs. Gerwing."
+    },
+    {
+      "id": "d2-04b.exhibit.ilnicki.01",
+      "speaker": "ilnicki",
+      "text": "My quote. My spelling, I'm afraid."
+    },
+    {
+      "id": "d2-04b.exhibit.gerwing.02",
+      "speaker": "gerwing",
+      "text": "Yes. That's the quote.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Ms. Kimani's report on the stump and the break."
+    },
+    {
+      "id": "d2-04b.exhibit.kimani.01",
+      "speaker": "kimani",
+      "text": "The drill trace is page three. Every dip is rot."
+    },
+    {
+      "id": "d2-04b.exhibit.mirasty.01",
+      "speaker": "mirasty",
+      "text": "It's a competent report."
+    },
+    {
+      "id": "d2-04b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The weather record for the night, and the city's log of fallen trees."
+    },
+    {
+      "id": "d2-04b.exhibit.kimani.02",
+      "speaker": "kimani",
+      "text": "Ninety-one. A good summer storm. Not a freak."
+    },
+    {
+      "id": "d2-04b.exhibit.mirasty.02",
+      "speaker": "mirasty",
+      "text": "Ninety-one is a serious gust."
+    },
+    {
+      "id": "d2-04b.exhibit.player.05",
+      "speaker": "player",
+      "text": "The repair quotes and receipts."
+    },
+    {
+      "id": "d2-04b.exhibit.grewal.02",
+      "speaker": "grewal",
+      "text": "The cheaper one. And my deductible, and the tree guy."
+    },
+    {
+      "id": "d2-04b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "A contractor's letter on the age of the garage."
+    },
+    {
+      "id": "d2-04b.exhibit.mirasty.03",
+      "speaker": "mirasty",
+      "text": "That matches what I saw in the photographs."
+    },
+    {
+      "id": "d2-04b.exhibit.grewal.03",
+      "speaker": "grewal",
+      "text": "He never set foot in my garage.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-04b.closing.player.01",
+      "speaker": "player",
+      "text": "Mr. Grewal warned her in writing, with pictures, a year and a half before it fell."
+    },
+    {
+      "id": "d2-04b.closing.player.02",
+      "speaker": "player",
+      "text": "Her own tree service wrote it down: heart rot, remove this season. She put it in a drawer."
+    },
+    {
+      "id": "d2-04b.closing.player.03",
+      "speaker": "player",
+      "text": "It snapped where it was sixty-five percent hollow. Wind finds rot. That's all wind does."
+    },
+    {
+      "id": "d2-04b.closing.player.04",
+      "speaker": "player",
+      "text": "Healthy poplars on that street are still standing. Ninety-one kilometres is a Carrow summer."
+    },
+    {
+      "id": "d2-04b.closing.player.05",
+      "speaker": "player",
+      "text": "Even the insurer's arborist agrees: the roots held. The trench is beside the point."
+    },
+    {
+      "id": "d2-04b.closing.player.06",
+      "speaker": "player",
+      "text": "He claims the cheaper quote to put back the roof he had. Not a new garage. His roof."
+    },
+    {
+      "id": "d2-04b.closing.player.07",
+      "speaker": "player",
+      "text": "Mrs. Gerwing told you herself: she knew it should come down."
+    },
+    {
+      "id": "d2-04b.closing.strand.01",
+      "speaker": "strand",
+      "text": "To a seventy-four-year-old widow, a green tree is a healthy tree."
+    },
+    {
+      "id": "d2-04b.closing.strand.02",
+      "speaker": "strand",
+      "text": "Fourteen trees fell in Calder Heights in one storm. That isn't negligence. It's weather."
+    },
+    {
+      "id": "d2-04b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Mr. Grewal cut the roots himself last spring."
+    },
+    {
+      "id": "d2-04b.closing.strand.04",
+      "speaker": "strand",
+      "text": "He had a roof from 1974. He'll have a new one. That's betterment, not loss."
+    },
+    {
+      "id": "d2-04b.closing.strand.05",
+      "speaker": "strand",
+      "text": "The garage was at the end of its life before a single leaf fell on it."
+    },
+    {
+      "id": "d2-04b.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel. My notes from your last trial say a witness was badgered. I'd prefer my notes from this one say nothing of the kind.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04b.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. Your last exhibit book was in order. I've come to expect it."
+    },
+    {
+      "id": "d2-04b.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. Last time we spent a good deal of my afternoon on objections. Let's spend this one on the evidence."
+    },
+    {
+      "id": "d2-04b.recall.strand.01",
+      "speaker": "strand",
+      "text": "You. My insurer asked for you by name. Not in a good way."
+    },
+    {
+      "id": "d2-04b.recall.strand.02",
+      "speaker": "strand",
+      "text": "We meet again. I've won before and I'll win today. Insurers love a pattern."
+    },
+    {
+      "id": "d2-04b.recall.strand.03",
+      "speaker": "strand",
+      "text": "You took my number last time. I've brought a smaller one."
+    },
+    {
+      "id": "d2-04b.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "Mrs. Gerwing had a written warning from her neighbour and a written quote from her own tree service. The tree failed through rot she was told about, in a storm a sound tree would have stood. Judgment for Mr. Grewal for ten thousand dollars, and his costs."
+    },
+    {
+      "id": "d2-04b.outcome.grewal.01",
+      "speaker": "grewal",
+      "text": "I'm going to plant her a new tree. A small one. A spruce. Spruce don't get conks, do they?",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-04b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "The tree service quote won it. Somebody always quoted the tree. Remember that."
+    },
+    {
+      "id": "d2-04b.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "Judgment for Mr. Grewal in part. I'm not satisfied of every dollar he claims."
+    },
+    {
+      "id": "d2-04b.outcome.grewal.02",
+      "speaker": "grewal",
+      "text": "Part of a roof. Well. I'll put a tarp on the rest."
+    },
+    {
+      "id": "d2-04b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Strand will tell her insurer that's a win. Make sure it isn't, next time."
+    },
+    {
+      "id": "d2-04b.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Fourteen trees came down that night, and I'm not satisfied this one would have stood. The claim is dismissed.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-04b.outcome.grewal.03",
+      "speaker": "grewal",
+      "text": "An act of God. On my car. God should pay my deductible, then.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-04b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The question was whether she knew. Find the paper that proves it before you file."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-04b.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-04b.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully",
+        "memory:okafor:respect"
+      ],
+      "lines": [
+        "d2-04b.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-04b.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-04b.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:deal"
+      ],
+      "unless": [
+        "memory:strand:beaten",
+        "memory:strand:lost"
+      ],
+      "lines": [
+        "d2-04b.recall.strand.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "poplar-round",
+    "name": "A sanded slice of the poplar, with a note on the back",
+    "description": "From Navdeep, a round off the top of the tree, sanded and varnished: \"Count the rings: 41. Count the brown ones in the middle: too many. We planted Greta a spruce. She brings the kids freezies again.\""
+  }
+}

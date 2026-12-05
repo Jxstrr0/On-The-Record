@@ -1161,6 +1161,15 @@
       ]
     },
     {
+      "at": "intake",
+      "requires": [
+        "past:c2-08b-the-plow"
+      ],
+      "lines": [
+        "c3-03b.recall.player.02"
+      ]
+    },
+    {
       "at": "trial",
       "requires": [
         "memory:haldane:beaten"
@@ -1233,6 +1242,11 @@
       "id": "c3-03b.recall.player.01",
       "speaker": "player",
       "text": "Delorme had an app to blame. Penfold has dust, a blind corner and thirty years of driving that road. Harder to put on trial than an app."
+    },
+    {
+      "id": "c3-03b.recall.player.02",
+      "speaker": "player",
+      "text": "Teichroeb had ear defenders to blame. Penfold has dust, a blind corner and thirty years of driving that road. Harder to put on trial than a pair of ear defenders."
     },
     {
       "id": "c3-03b.recall.haldane.01",
