@@ -87,7 +87,7 @@
     },
     {
       "id": "fehr",
-      "name": "Lana Fehr",
+      "name": "Lana Hnatiuk",
       "role": "tool mark examiner, Northmark Forensic Laboratory"
     },
     {
@@ -230,7 +230,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "A tool mark examiner can try to fit sawn metal back together. There have been three on Willow Street this winter, so the lab will rush it.",
-        "summary": "Lana Fehr at the Northmark Forensic Laboratory fitted the stubs of exhaust pipe still bolted under Ms. Nakamura's Prius against the sawn ends of the converter. The front cut is a physical match: the saw's stop-start marks and a burr run straight across the join. The rear cut is consistent but not a match on its own. Under the ground patch, the lab raised two characters: the start of her plate.",
+        "summary": "Lana Hnatiuk at the Northmark Forensic Laboratory fitted the stubs of exhaust pipe still bolted under Ms. Nakamura's Prius against the sawn ends of the converter. The front cut is a physical match: the saw's stop-start marks and a burr run straight across the join. The rear cut is consistent but not a match on its own. Under the ground patch, the lab raised two characters: the start of her plate.",
         "requires": [
           "ev:scrap-log"
         ],
@@ -243,7 +243,7 @@
             "fact:rear-only",
             "fact:raised"
           ],
-          "note": "Ms. Fehr's report, including the two raised characters and that the rear cut is consistent with the stub but not a physical match on its own."
+          "note": "Ms. Hnatiuk's report, including the two raised characters and that the rear cut is consistent with the stub but not a physical match on its own."
         },
         "lines": [
           "c2-02b.lead.player.04"
@@ -1301,7 +1301,7 @@
     },
     {
       "id": "lab-match",
-      "name": "Ms. Fehr's report",
+      "name": "Ms. Hnatiuk's report",
       "description": "The tool mark report: the converter's front cut is a physical match to the pipe stub under Ms. Nakamura's Prius; the rear cut is consistent; two characters, C and 7, raised under the ground patch.",
       "side": "claim",
       "through": [
@@ -1685,7 +1685,7 @@
     {
       "id": "c2-02b.opening.player.07",
       "speaker": "player",
-      "text": "Ms. Fehr fitted the sawn end to the stub left on Ms. Nakamura's car. The marks run straight across the join. That is her converter."
+      "text": "Ms. Hnatiuk fitted the sawn end to the stub left on Ms. Nakamura's car. The marks run straight across the join. That is her converter."
     },
     {
       "id": "c2-02b.opening.player.08",
@@ -1951,7 +1951,7 @@
     {
       "id": "c2-02b.direct.player.10",
       "speaker": "player",
-      "text": "Ms. Fehr, what did you find when you compared the converter to the pipe left on Ms. Nakamura's car?"
+      "text": "Ms. Hnatiuk, what did you find when you compared the converter to the pipe left on Ms. Nakamura's car?"
     },
     {
       "id": "c2-02b.direct.fehr.01",
@@ -1991,7 +1991,7 @@
     {
       "id": "c2-02b.cross.haldane.08",
       "speaker": "haldane",
-      "text": "The rear cut, Ms. Fehr, is only consistent with the stub. You couldn't call it a match?"
+      "text": "The rear cut, Ms. Hnatiuk, is only consistent with the stub. You couldn't call it a match?"
     },
     {
       "id": "c2-02b.cross.fehr.01",
@@ -2267,7 +2267,7 @@
     {
       "id": "c2-02b.exhibit.player.03",
       "speaker": "player",
-      "text": "The report of Ms. Fehr's comparison."
+      "text": "The report of Ms. Hnatiuk's comparison."
     },
     {
       "id": "c2-02b.exhibit.fehr.02",

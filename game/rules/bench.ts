@@ -70,6 +70,8 @@ export interface ChargeError {
   instruction: InstructionId;
   /** The side the error hurt. */
   against: Party;
+  /** That side raised it at the pre-charge conference, and the judge charged the jury this way anyway. */
+  raised?: boolean;
 }
 
 /**
@@ -209,6 +211,8 @@ export interface SittingState {
   findings?: Finding[] | null;
   /** A jury trial: the instructions the judge gave the jury, once charged. */
   charge?: InstructionId[] | null;
+  /** A jury trial: the pre-charge conference, once held (counsel on the draft charge). */
+  conference?: Conference | null;
   appeal: BenchAppeal | null;
   score: BenchScore | null;
 }
@@ -441,6 +445,22 @@ export class BenchSitting {
   }
 
   /**
+   * A jury trial: hold the pre-charge conference on this draft (ids from
+   * `instructions()`). Counsel say what they'd add or take out; the judge
+   * then charges the jury with whatever they decide. Held once a sitting.
+   */
+  conference(draft: InstructionId[]): Submission[] {
+    const t = this.trial;
+    if (t.prompt !== 'charge') throw new Error('No jury to charge now');
+    if (this.state.conference) return this.state.conference.submissions;
+    const offered = new Set(this.instructions().map((i) => i.id));
+    for (const id of draft) if (!offered.has(id)) throw new Error(`"${id}" isn't an instruction on offer`);
+    const submissions = precharge(this.c, t.state, draft, this.state.seed);
+    this.state.conference = { draft: [...draft], submissions };
+    return submissions;
+  }
+
+  /**
    * A jury trial: charge the jury with these instructions (ids from
    * `instructions()`). An instruction the trial needed that is left out, or
    * a wrong one given, is an error; the jury then decides under the charge
@@ -453,7 +473,10 @@ export class BenchSitting {
     for (const id of ids) if (!offered.has(id)) throw new Error(`"${id}" isn't an instruction on offer`);
     if (new Set(ids).size !== ids.length) throw new Error('Give each instruction once');
     this.state.charge = [...ids];
-    this.state.errors.push(...chargeErrors(this.c, t.state, ids));
+    // An error the side it hurt raised at the conference was put to the judge, and the judge went on anyway.
+    const said = this.state.conference?.submissions ?? [];
+    const raised = (e: ChargeError): boolean => said.some((x) => x.party === e.against && x.instruction === e.instruction && x.ask === (e.kind === 'charge-missing' ? 'add' : 'remove'));
+    this.state.errors.push(...chargeErrors(this.c, t.state, ids).map((e) => (raised(e) ? { ...e, raised: true } : e)));
     t.charge(ids);
     this.update();
   }
@@ -686,6 +709,117 @@ export function chargeErrors(c: CaseFile, trial: TrialState, given: readonly Ins
 }
 
 // -----------------------------------------------------------------------------
+// The pre-charge conference
+
+/**
+ * What one side says about the judge's draft charge at the pre-charge
+ * conference: add an instruction, or take one out. Counsel are usually right
+ * and sometimes not: a side may ask for what suits it rather than what the
+ * law needs, so the judge still decides.
+ */
+export interface Submission {
+  party: Party;
+  instruction: InstructionId;
+  ask: 'add' | 'remove';
+  /** What counsel say, in one or two sentences. */
+  text: string;
+}
+
+/** The conference, once held: the draft counsel saw and what they said. */
+export interface Conference {
+  draft: InstructionId[];
+  submissions: Submission[];
+}
+
+/** Is a submission right in law: an instruction this trial needs added, or a wrong one taken out? */
+export function soundSubmission(c: CaseFile, trial: TrialState, s: Submission): boolean {
+  if (s.ask === 'remove') return WRONG.includes(s.instruction);
+  return needed(c, trial).has(s.instruction);
+}
+
+const SIDE = (c: CaseFile, p: Party): string => (p === 'claim' ? (c.kind === 'criminal' ? 'The Crown' : 'The plaintiff') : c.kind === 'criminal' ? 'The defence' : 'The defendant');
+
+/** What counsel say for each submission (the side's name goes first). */
+function submissionText(c: CaseFile, s: Omit<Submission, 'text'>): string {
+  const side = SIDE(c, s.party);
+  const theirs = s.party === 'claim' ? "the defence's" : "the Crown's";
+  if (s.ask === 'add') {
+    switch (s.instruction) {
+      case 'burden':
+        return `${side} asks for the presumption of innocence and proof beyond a reasonable doubt. No jury should retire without it.`;
+      case 'elements':
+        return `${side} asks you to tell the jury what the Crown has to prove, one element at a time.`;
+      case 'lesser':
+        return `${side} asks you to leave the lesser offence to the jury: ${c.lesser?.label.toLowerCase() ?? 'the included offence'}. The evidence leaves room for it.`;
+      case 'not-evidence':
+        return `${side} asks you to remind the jury that closing addresses are not evidence. Parts of ${theirs} closing went further than any witness did.`;
+      case 'prior':
+        return `${side} asks for a limiting instruction on the earlier statement put to our witness. It goes to whether to believe the witness, not to what happened.`;
+      case 'silence':
+        return `${side} asks you to tell the jury the accused had every right not to testify, and that it can't count against them.`;
+      case 'account':
+        return `${side} asks for the instruction on the accused's evidence: if they believe it, or it leaves them in doubt, they must acquit.`;
+      case 'wrong-prefer':
+        return `${side} asks you to put it plainly: this comes down to whose account the jury prefers, the accused's or the Crown witnesses'.`;
+      case 'wrong-silence':
+        return `${side} asks you to tell the jury they can consider that the accused never offered an explanation.`;
+      case 'wrong-likely':
+        return `${side} asks you to tell the jury they may convict if they think it likely the accused did it.`;
+    }
+  }
+  switch (s.instruction) {
+    case 'wrong-likely':
+      return `${side} objects to telling the jury they may convict if guilt is likely. Likely is not beyond a reasonable doubt.`;
+    case 'wrong-silence':
+      return `${side} objects to inviting the jury to ask why the accused didn't explain. The accused had the right to stay silent, and the jury can't hold it against them.`;
+    case 'wrong-prefer':
+      return `${side} objects to asking the jury which story they prefer. A criminal trial isn't a contest between two accounts: the question is reasonable doubt.`;
+    case 'account':
+      return `${side} asks you to leave out the instruction on the accused's evidence. The jury heard the accused like any other witness and can weigh that evidence the same way.`;
+    case 'prior':
+      return `${side} asks you to leave out the instruction on the earlier statement. The jury watched the witness change the story and can draw their own conclusions.`;
+    case 'not-evidence':
+      return `${side} asks you not to single out the closings. The jury knows the difference between argument and evidence.`;
+    default:
+      return `${side} asks you to leave out the instruction on ${s.instruction}.`;
+  }
+}
+
+/**
+ * The pre-charge conference (docs/BENCH.md section 15): counsel see the
+ * judge's draft before the jury does, as a judge holds one before charging
+ * in a real trial. The side an instruction helps asks for it when it's
+ * missing (`askMissing`); the defence objects to a wrong one in the draft
+ * (`objectWrong`); and now and then (`misguided`) one side asks for what
+ * suits it instead: to take out an instruction the trial needs, or to add
+ * one that misstates the law. Seeded, so the same draft hears the same
+ * submissions.
+ */
+export function precharge(c: CaseFile, trial: TrialState, draft: readonly InstructionId[], seed: string): Submission[] {
+  const k = TUNING.bench.precharge;
+  const rng = stream(seed, 'bench-precharge');
+  const has = new Set(draft);
+  const need = needed(c, trial);
+  const out: Omit<Submission, 'text'>[] = [];
+  for (const id of need) if (!has.has(id) && rng.chance(k.askMissing)) out.push({ party: chargeLean(c, trial, id), instruction: id, ask: 'add' });
+  for (const id of WRONG) if (has.has(id) && rng.chance(k.objectWrong)) out.push({ party: 'defence', instruction: id, ask: 'remove' });
+  if (rng.chance(k.misguided)) {
+    const model = new Set(modelCharge(c));
+    const testified = need.has('account');
+    const misguided: Omit<Submission, 'text'>[] = [
+      // the side an instruction doesn't help asks for it to go
+      ...[...need].filter((id) => has.has(id) && !model.has(id)).map((id) => ({ party: other(chargeLean(c, trial, id)), instruction: id, ask: 'remove' as const })),
+      // the Crown asks for a wrong one that suits it
+      ...(testified ? (['wrong-prefer'] as const) : (['wrong-silence'] as const)).filter((id) => !has.has(id)).map((id) => ({ party: 'claim' as Party, instruction: id, ask: 'add' as const })),
+    ].filter((m) => !out.some((o) => o.instruction === m.instruction));
+    if (misguided.length) out.push(rng.pick(misguided));
+  }
+  // The Crown speaks first, then the defence.
+  out.sort((a, b) => (a.party === b.party ? 0 : a.party === 'claim' ? -1 : 1));
+  return out.map((s) => ({ ...s, text: submissionText(c, s) }));
+}
+
+// -----------------------------------------------------------------------------
 // Running the courtroom
 
 /** Step-ins the judge made against each side. */
@@ -721,7 +855,8 @@ export function stepInErrors(trial: TrialState): StepInError[] {
 
 /** The words for a step-in error's ground of appeal. */
 function stepInTitle(c: CaseFile, e: StepInError): string {
-  const who = counselFor(c, e.against);
+  // mid-sentence: "the plaintiff's counsel", "defence counsel" (the Crown keeps its capital)
+  const who = counselFor(c, e.against).replace(/^The /, 'the ').replace(/^Defence/, 'defence');
   const name = e.witness ? castName(c, e.witness) : 'the witness';
   switch (e.kind) {
     case 'cut-off':
@@ -740,7 +875,7 @@ function stepInTitle(c: CaseFile, e: StepInError): string {
 /** The words for a charge error's ground of appeal. */
 function chargeTitle(c: CaseFile, e: ChargeError): string {
   const ins = instructions(c, '').find((i) => i.id === e.instruction);
-  if (e.kind === 'charge-wrong') return `The jury was wrongly told: "${ins?.text ?? e.instruction}"`;
+  if (e.kind === 'charge-wrong') return `The jury was wrongly told: “${ins?.text ?? e.instruction}”`;
   const label = ins ? ins.label.charAt(0).toLowerCase() + ins.label.slice(1) : e.instruction;
   return `The charge to the jury left out ${label}`;
 }
@@ -857,7 +992,8 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
       const was = trial.verdict.jury?.votes ?? {};
       const shift = Object.entries(again.jury?.votes ?? {}).some(([b, v]) => voteRank(appellant, v) > voteRank(appellant, was[b] ?? v));
       // A misdirection on reasonable doubt goes to the heart of a criminal trial: never only slight.
-      const core = charge.some((e) => e.instruction === 'burden' || e.instruction === 'wrong-likely');
+      // Nor is an error counsel raised at the conference and the judge let stand: the judge was told.
+      const core = charge.some((e) => e.instruction === 'burden' || e.instruction === 'wrong-likely' || e.raised);
       if (rank(appellant, again) > rank(appellant, trial.verdict)) return 'decisive';
       if (shift || core || material) return 'material';
       return 'slight';
@@ -1068,7 +1204,18 @@ export function judgeSittingAt(sitting: BenchSitting, accuracy: number, name: st
       continue;
     }
     if (t.prompt === 'charge') {
-      sitting.charge(botCharge(sitting, rng, accuracy));
+      // A draft, then counsel on it, then the charge: each submission taken
+      // up when it's right with the judge's chance (its own stream, so every
+      // other call stays the same).
+      const draft = new Set(botCharge(sitting, rng, accuracy));
+      const heed = new Rng(`${seed}::conference::${name}`);
+      for (const sub of sitting.conference([...draft])) {
+        const follow = heed.chance(accuracy) ? soundSubmission(sitting.c, t.state, sub) : !soundSubmission(sitting.c, t.state, sub);
+        if (!follow) continue;
+        if (sub.ask === 'add') draft.add(sub.instruction);
+        else draft.delete(sub.instruction);
+      }
+      sitting.charge([...draft]);
       continue;
     }
     if (t.prompt === 'step-in') {

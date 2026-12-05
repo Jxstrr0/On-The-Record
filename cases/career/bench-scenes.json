@@ -1,0 +1,86 @@
+{
+  "about": "Scenes for the bench career (docs/BENCH.md section 9; game/rules/benchcareer.ts): the appointment once the lawyer's career is over (the old mentor, then the Chief Judge who swears the player in), each court's review (promoted, passed over, promoted late after the second-chance files, or on time after both held up: `cleared`), the end of the bench career, a word from the player's own court when a judgment is overturned, and a line from the Court of Appeal for each kind of error, from the justice who writes for the court on it. Text only: nothing here is recorded (docs/VOICE.md). Nobody says the player's name.",
+  "appointment": {
+    "defence": ["bench.appoint.amadi.01", "bench.appoint.amadi.02", "bench.appoint.pellerin.01", "bench.appoint.pellerin.02", "bench.appoint.pellerin.03"],
+    "crown": ["bench.appoint.vance.01", "bench.appoint.vance.02", "bench.appoint.pellerin.01", "bench.appoint.pellerin.02", "bench.appoint.pellerin.03"]
+  },
+  "reviews": {
+    "1": {
+      "promoted": ["bench.r1.pellerin.01", "bench.r1.venn.01"],
+      "passed-over": ["bench.r1.pellerin.02", "bench.r1.pellerin.03"],
+      "late": ["bench.r1.pellerin.04", "bench.r1.venn.01"],
+      "cleared": ["bench.r1.pellerin.05", "bench.r1.venn.01"]
+    },
+    "2": {
+      "promoted": ["bench.r2.venn.01", "bench.r2.strathearn.01"],
+      "passed-over": ["bench.r2.venn.02", "bench.r2.venn.03"],
+      "late": ["bench.r2.venn.04", "bench.r2.strathearn.01"],
+      "cleared": ["bench.r2.venn.05", "bench.r2.strathearn.01"]
+    }
+  },
+  "complete": ["bench.end.strathearn.01", "bench.end.strathearn.02"],
+  "overturned": {
+    "1": "bench.overturned.pellerin.01",
+    "2": "bench.overturned.venn.01",
+    "3": "bench.overturned.strathearn.01"
+  },
+  "appeal": {
+    "good-objection-overruled": "bench.appeal.ivanova.overruled",
+    "bad-objection-sustained": "bench.appeal.ivanova.sustained",
+    "motion-granted-without-basis": "bench.appeal.ivanova.granted",
+    "motion-denied-with-basis": "bench.appeal.ivanova.denied",
+    "unreasonable-finding": "bench.appeal.strathearn.finding",
+    "reason-not-evidence": "bench.appeal.strathearn.reason",
+    "charge-missing": "bench.appeal.holmgren.missing",
+    "charge-wrong": "bench.appeal.holmgren.wrong",
+    "cut-off": "bench.appeal.kalsi.cutoff",
+    "recess-refused": "bench.appeal.kalsi.refused",
+    "recess-granted": "bench.appeal.kalsi.granted",
+    "warned-without-cause": "bench.appeal.kalsi.warned",
+    "unfair-trial": "bench.appeal.kalsi.unfair"
+  },
+  "lines": [
+    { "id": "bench.appoint.amadi.01", "speaker": "Celeste Amadi", "text": "So they're making you a judge. Hugh says he saw it coming. Hugh hasn't seen anything coming in forty years." },
+    { "id": "bench.appoint.amadi.02", "speaker": "Celeste Amadi", "text": "One more lesson, and then you can't take my calls about files. You don't get to want anyone to win now. Only to get it right." },
+    { "id": "bench.appoint.vance.01", "speaker": "Margot Vance", "text": "The Chief Judge called me for a reference. I told her you disclosed what hurt you when nobody could have made you. She wrote that down." },
+    { "id": "bench.appoint.vance.02", "speaker": "Margot Vance", "text": "My prosecutors will be in front of you on Monday. Don't do them any favours. They'd never forgive either of us." },
+    { "id": "bench.appoint.pellerin.01", "speaker": "Chief Judge Claudette Pellerin", "text": "Claudette Pellerin. I've been Chief Judge long enough to have sworn in most of the judges you ever argued in front of. Raise your right hand." },
+    { "id": "bench.appoint.pellerin.02", "speaker": "Chief Judge Claudette Pellerin", "text": "You'll do the work of a judge faithfully and impartially, without fear or favour, according to the law. Say \"I will\"." },
+    { "id": "bench.appoint.pellerin.03", "speaker": "Chief Judge Claudette Pellerin", "text": "Welcome to the Provincial Court. Our files are small and our days are long, and for most people in Northmark we're the only court they'll ever see. Don't make them wait." },
+
+    { "id": "bench.r1.pellerin.01", "speaker": "Chief Judge Claudette Pellerin", "text": "King's Bench asked for you by name. Your judgments held up, and the last one held up best. I hate losing the good ones." },
+    { "id": "bench.r1.venn.01", "speaker": "Justice Harold Venn", "text": "Harold Venn. Welcome to King's Bench. Your robe is on the stand in chambers, and the clerk will show you the tabs once. Juries now: they'll take every word you say as the law, so choose your words with care." },
+    { "id": "bench.r1.pellerin.02", "speaker": "Chief Judge Claudette Pellerin", "text": "The King's Bench seat went to someone else this round. Too many of your judgments came back from the Court of Appeal with notes in the margin." },
+    { "id": "bench.r1.pellerin.03", "speaker": "Chief Judge Claudette Pellerin", "text": "Two more files, here, and I'll read every page of both. Then we'll ask again.", "emotion": "stern" },
+    { "id": "bench.r1.pellerin.04", "speaker": "Chief Judge Claudette Pellerin", "text": "King's Bench, later than I'd have liked. Nobody on that court will ask when you got there. They'll only read what you write." },
+    { "id": "bench.r1.pellerin.05", "speaker": "Chief Judge Claudette Pellerin", "text": "Both files held up, every page. King's Bench, and nobody needs to know it was ever in doubt." },
+
+    { "id": "bench.r2.venn.01", "speaker": "Justice Harold Venn", "text": "The Chief Justice wants you on her court. I told her your charges read like the law and sound like English. That's rarer than it ought to be." },
+    { "id": "bench.r2.strathearn.01", "speaker": "Chief Justice Margaret Strathearn", "text": "Margaret Strathearn. Welcome to the Court of Appeal. We sit in threes, we read everything, and we disagree politely. When you think a colleague is wrong, say so in writing. That's what a dissent is for." },
+    { "id": "bench.r2.venn.02", "speaker": "Justice Harold Venn", "text": "The Court of Appeal is filling the seat with someone else for now. Your juries were charged on the law, mostly. \"Mostly\" is the trouble." },
+    { "id": "bench.r2.venn.03", "speaker": "Justice Harold Venn", "text": "Two more files. I'll be reading every word myself, and I read slowly.", "emotion": "stern" },
+    { "id": "bench.r2.venn.04", "speaker": "Justice Harold Venn", "text": "The Court of Appeal, after all. You took the long way round. Most of the judges I'd trust with my own appeal took it too." },
+    { "id": "bench.r2.venn.05", "speaker": "Justice Harold Venn", "text": "Both files clean. The Court of Appeal, and the wait is forgotten. Mind the stairs: that court sits on the top floor, and it never lets the rest of us forget it." },
+
+    { "id": "bench.end.strathearn.01", "speaker": "Chief Justice Margaret Strathearn", "text": "That's the end of the term. Your judgments will be cited by people who never met you, which is the only kind of fame this job allows." },
+    { "id": "bench.end.strathearn.02", "speaker": "Chief Justice Margaret Strathearn", "text": "Go home. Read something that isn't a transcript. The court sits again in September." },
+
+    { "id": "bench.overturned.pellerin.01", "speaker": "Chief Judge Claudette Pellerin", "text": "Everyone on this court has had one sent back. Read the appeal judgment twice, once angry and once properly. Then sit the next case." },
+    { "id": "bench.overturned.venn.01", "speaker": "Justice Harold Venn", "text": "Overturned. It happens to all of us, and it stings exactly as much as it should. Read what they said, and keep it in the drawer where you'll see it." },
+    { "id": "bench.overturned.strathearn.01", "speaker": "Chief Justice Margaret Strathearn", "text": "The hearing pointed the other way from your vote. Read the transcript again before the next one. I still do." },
+
+    { "id": "bench.appeal.ivanova.overruled", "speaker": "Justice Irina Ivanova", "text": "An objection is a question of law, and this one had an answer. The evidence should never have been heard." },
+    { "id": "bench.appeal.ivanova.sustained", "speaker": "Justice Irina Ivanova", "text": "The question was a proper one. Keeping the answer out kept part of the case from the court." },
+    { "id": "bench.appeal.ivanova.granted", "speaker": "Justice Irina Ivanova", "text": "A motion stands on what counsel can show the judge. This one stood on nothing, and evidence the court was entitled to hear went out with it." },
+    { "id": "bench.appeal.ivanova.denied", "speaker": "Justice Irina Ivanova", "text": "The basis for the motion was there on the record. It should have been granted, and the evidence kept out." },
+    { "id": "bench.appeal.strathearn.finding", "speaker": "Chief Justice Margaret Strathearn", "text": "We don't retry cases, and a trial judge's findings deserve our respect. But a finding has to rest on the evidence, and this one doesn't." },
+    { "id": "bench.appeal.strathearn.reason", "speaker": "Chief Justice Margaret Strathearn", "text": "A judge may rely only on what was proved in court. Reasons that lean on anything else are an error, even beside the right result." },
+    { "id": "bench.appeal.holmgren.missing", "speaker": "Justice Anders Holmgren", "text": "I have read the charge as the jury heard it. What it leaves out, the jury had no way of knowing." },
+    { "id": "bench.appeal.holmgren.wrong", "speaker": "Justice Anders Holmgren", "text": "I have read the charge as the jury heard it, word for word. A jury follows the law it's given, and this part of it was wrong." },
+    { "id": "bench.appeal.kalsi.cutoff", "speaker": "Justice Ravi Kalsi", "text": "A trial judge is entitled to keep a trial moving, and we give that a lot of room. But counsel were stopped before a line of questions that mattered." },
+    { "id": "bench.appeal.kalsi.refused", "speaker": "Justice Ravi Kalsi", "text": "The rules give each side a short recess for a rattled witness. This side asked for its one, and was refused." },
+    { "id": "bench.appeal.kalsi.granted", "speaker": "Justice Ravi Kalsi", "text": "The rules give each side one recess for its witness. A second one steadied the witness at the other side's expense." },
+    { "id": "bench.appeal.kalsi.warned", "speaker": "Justice Ravi Kalsi", "text": "A rebuke from the bench carries weight in the room, and this one wasn't earned. Counsel had done nothing to deserve it." },
+    { "id": "bench.appeal.kalsi.unfair", "speaker": "Justice Ravi Kalsi", "text": "No single intervention was wrong on its own. Together they put the judge in the arena, and a trial has to look fair as well as be fair." }
+  ]
+}

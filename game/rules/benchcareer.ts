@@ -43,6 +43,8 @@ export interface BenchCareer {
   sitting: { caseId: string; seed: string; state: SittingState } | null;
   /** Sittings started, for each new sitting's seed. */
   sat: number;
+  /** The bench's scenes already played (`benchMoments`), so each plays once. */
+  seen?: string[];
 }
 
 /** The three courts, by number (the "stage" in the promotion rules). */
@@ -186,6 +188,46 @@ function asCareer(bench: BenchCareer): Career {
 /** The bench career's courts, with what's open, done and locked, and the reviews between. `stage` is the court reached. */
 export function benchProgress(bench: BenchCareer, plans: StagePlan[]): Progress {
   return progress(asCareer(bench), plans, TUNING.bench.promotionShare);
+}
+
+/** A scene in the bench career: the appointment, a court's review, the end. */
+export interface BenchMoment {
+  /** "appointed", "review-1:promoted", "complete" (kept in `seen` once played). */
+  key: string;
+  kind: 'appointed' | 'review' | 'complete';
+  /** The court it happens in (a review: the court reviewed). */
+  court: number;
+  /** A review: how it went (as cases/career/bench-scenes.json names the scenes). */
+  outcome?: 'promoted' | 'passed-over' | 'late' | 'cleared';
+}
+
+/** Every key a bench scene can have (for tidying a save). */
+export const MOMENT_KEY = /^(appointed|complete|review-[12]:(promoted|passed-over|late|cleared))$/;
+
+/**
+ * The bench's scenes that are due and not yet played, in order: the
+ * appointment when the bench opens, each court's review as it happens (and
+ * again once the second-chance files settle a judge who was passed over),
+ * and the end of the bench career.
+ */
+export function benchMoments(bench: BenchCareer, prog: Progress): BenchMoment[] {
+  const seen = new Set(bench.seen ?? []);
+  const out: BenchMoment[] = [{ key: 'appointed', kind: 'appointed', court: 1 }];
+  for (const s of prog.sections) {
+    if (s.kind === 'review' && s.review.stage < COURTS.length) {
+      const st = s.review.stage;
+      const outcome = s.review.promoted ? 'promoted' : prog.cleared.includes(st) ? 'cleared' : prog.late.includes(st) ? 'late' : 'passed-over';
+      out.push({ key: `review-${st}:${outcome}`, kind: 'review', court: st, outcome });
+    } else if (s.kind === 'ending') {
+      out.push({ key: 'complete', kind: 'complete', court: COURTS.length });
+    }
+  }
+  return out.filter((m) => !seen.has(m.key));
+}
+
+/** Mark scenes played. */
+export function sawMoments(bench: BenchCareer, moments: BenchMoment[]): void {
+  bench.seen = [...new Set([...(bench.seen ?? []), ...moments.map((m) => m.key)])];
 }
 
 /** The court a case is sat in, by number. */

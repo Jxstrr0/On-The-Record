@@ -38,7 +38,8 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Player experience suggestions 1, 3, 5 | Done (0.99.1.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
 | Player experience suggestion 4 (buttons that say what they do) | Done (0.99.4.0): opening themes name the issues they strengthen, each issue shows its plain question (on the issue strip through the openings, always on the Board), a press says its odds in words and warns on a sympathetic witness, and everyone's role shows under their name on their first line, on "Call" buttons and in a Who's who list (case board File tab, the Board) |
 | Player looks (how you look in court) | Done (0.99.6.0): twelve looks (two Rocketbox, ten MakeHuman) with hair colour, skin tone and beard on top; the look follows the player to the counsel table, the bench and every scene. `game/looks.ts` |
-| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), finished with the reason for each ruling and tuning (0.99.8.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Bench mode (build stage 8: the player as judge) | Step 1 in the engine (0.90.0.0), bench-only questions for every trial (stages 1 to 4, 0.90.2.0 to 0.90.7.0), step 2 judge-alone findings with reasons and the bench book (0.92.0.0), step 3 the jury charge (0.93.0.0), step 4 running the courtroom (0.94.0.0), step 5 the bench career and saves (0.95.0.0), step 6 the Court of Appeal seat: the written appeals (0.96.0.0) and appeals from other judges' trials (0.97.0.0); step 7 the screens, first pass (0.98.0.0), step 8 part one the bench view from the judge's chair and the player in the judge's seat (0.99.0.0), step 8 part two chambers, the room (0.99.5.0), finished with the reason for each ruling and tuning (0.99.8.0), step 9 the writing pass and the pre-charge conference (0.99.10.0), from "The bench" on the home menu: `game/rules/bench.ts`, rulings on objections and motions, the appeal and the score, judge bots in `tools/bench.ts`. Plan `docs/BENCH.md`. Kelbo's choices: a judge's career from Provincial Court up, rulings plus running the courtroom, the issues board hidden in judge-alone trials with a bench book, improper questions written for the bench only |
+| Story and continuity pass (1.0 prep) | First pass done (0.99.9.2, 5 December 2026): every case on both paths checked by script for names, judges, rivals, file-pair references, path-only references in shared files, "again" and "first" claims that depend on an earlier pick, dates and places, and the recurring cast's lines in the 24 new pairs read through. Text fixes made; the calendar the cases imply is in `docs/continuity.md` ("Dates and the calendar"). Five recorded lines that need a fix are waiting on a re-record quote: c1-04b.intake.crake.03 ("Walter Feist"), c2-03.outcome.okafor.03, c2-03.outcome.quintero.02 and c2-03.outcome.crake.04 (they assume Sandvik walked free last time), d3-05b.intake.amadi.01 ("Duquette again", when Duquette may be new) |
 
 ## Environment (checked 3 December 2026)
 
@@ -49,7 +50,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **5 December 2026, 0.99.10.0.** Faster loading on phones (1.0 prep). The
+- **5 December 2026, 0.99.11.0.** Faster loading on phones (1.0 prep). The
   game's first download carried every case's full script (about 1.3 MB
   compressed, 5 MB to unpack), so a phone on a slow connection waited about
   7.6 seconds for the menu. Now it carries a short card per case
@@ -66,6 +67,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   or slower, like Save-Data. Measured on an emulated mid-range phone: menu
   in about 2 seconds on a slow connection (was 7.6) and 0.6 on 4G (was
   2 to 2.7). A file that fails to download says so, with Try again.
+
+- **5 December 2026, 0.99.10.0.** Bench mode's writing pass and last
+  tuning (Kelbo: finish Bench mode). New scenes, text only
+  (`cases/career/bench-scenes.json`), each played once over chambers: the
+  appointment (the old mentor, then Chief Judge Claudette Pellerin swears the
+  judge in), every court's review (promoted, passed over, late or
+  cleared), the end of the term, a word from the judge's own court when a
+  judgment is overturned, and a line from the Court of Appeal on the lead
+  ground for each of the 13 kinds of error. Every bench line reread for
+  legal sense; six fixes. The charge screen gains a pre-charge conference:
+  counsel see the draft and say what they'd add or take out (usually
+  right, sometimes arguing for their own side), and an error counsel
+  raised that the judge let stand is never only slight. A careful judge's
+  judgments now stand 90% of the time (was 88%), a random judge's 36%.
+  `docs/BENCH.md` section 15.
 
 - **5 December 2026, 0.99.9.1.** Voices for the 24 file pairs of stages 1
   and 2. 754 files through the Voice recorder (job
@@ -110,7 +126,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   32% (targets 9 and 3 in 10). The bench's promotion bar is now 70% of the
   points, so a guessing judge no longer moves up on time. Appeals from
   other judges whose errors only add up together are scored at the
-  strength of the whole. `docs/BENCH.md` section 13.
+  strength of the whole. `docs/BENCH.md` section 14.
 
 - **4 December 2026, 0.99.7.0.** Stage 1 file pairs (Kelbo: alternate
   cases so replays stay fresh). Slots 2 to 5 of stage 1 now offer two files

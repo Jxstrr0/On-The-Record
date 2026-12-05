@@ -250,7 +250,7 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
 
 const INTRO = [
   'every stage 1 and 2 case, judge alone. Rule on the motions and objections, run the courtroom, and decide each issue with reasons.',
-  'every stage 3 and 4 trial. Juries now: charge them on the law, and they decide.',
+  'every stage 3 and 4 trial. Juries now, for most of them: charge them on the law, and they decide. The rest are still yours alone.',
   'the written appeals, presiding, and appeals from other judges’ trials. Your vote is one of three.',
 ];
 

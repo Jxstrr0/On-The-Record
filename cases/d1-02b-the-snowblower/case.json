@@ -85,7 +85,7 @@
     },
     {
       "id": "petrenko",
-      "name": "Arlo Petrenko",
+      "name": "Arlo Brezden",
       "role": "small engine mechanic, Ironbridge"
     },
     {
@@ -260,7 +260,7 @@
         "kind": "expert",
         "days": 1,
         "teaser": "Somebody in Ironbridge fixes these for a living and knows what they go for.",
-        "summary": "Arlo Petrenko: new, $1,650. Six winters old, $700 to $900 in the fall, but private sellers in a hurry take less. $450 is a good deal, not an impossible one. And $1,100 in March is what everyone asks and nobody gets.",
+        "summary": "Arlo Brezden: new, $1,650. Six winters old, $700 to $900 in the fall, but private sellers in a hurry take less. $450 is a good deal, not an impossible one. And $1,100 in March is what everyone asks and nobody gets.",
         "reveals": [
           "fact:used-value"
         ],
@@ -1971,7 +1971,7 @@
     {
       "id": "d1-02b.direct.player.09",
       "speaker": "player",
-      "text": "Mr. Petrenko, what do you do?"
+      "text": "Mr. Brezden, what do you do?"
     },
     {
       "id": "d1-02b.direct.petrenko.01",
@@ -2021,7 +2021,7 @@
     {
       "id": "d1-02b.cross.achterberg.07",
       "speaker": "achterberg",
-      "text": "The defence asked you here, Mr. Petrenko?"
+      "text": "The defence asked you here, Mr. Brezden?"
     },
     {
       "id": "d1-02b.cross.petrenko.02",
