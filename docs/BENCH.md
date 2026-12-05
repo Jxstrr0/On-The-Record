@@ -89,7 +89,7 @@ Voicing them would be a separate quote and a separate yes from Kelbo
 - Promotion to the next court comes from a record that holds up on appeal,
   using the same promotion rules as the career (`game/rules/promotion.ts`):
   70% of the points on offer (raised from the career’s half in 0.99.8.0,
-  section 13), and the last case of the court upheld.
+  section 14), and the last case of the court upheld.
 - Once a court is reached, every case in it can be sat again for practice,
   as career cases can.
 - **Appeals from other judges.** The Court of Appeal tier has only 5 written
@@ -421,7 +421,7 @@ Each step is its own pull request, merged on green:
    versions (`art/office/chambers.py`), with a bound volume on the shelves
    for each judgment.
 9. Writing pass: the scenes in section 9, read for legal sense and
-   continuity.
+   continuity. **Done (0.99.10.0)**: see section 15.
 
 ## 13. Left out, on purpose (ask later)
 
@@ -431,7 +431,7 @@ Each step is its own pull request, merged on green:
 - **Writing cases for judges.** Bench mode reuses the 94 cases; none are
   written only for it.
 
-## 13. Finishing touches (0.99.8.0)
+## 14. Finishing touches (0.99.8.0)
 
 Kelbo's call (4 December 2026): finish Bench mode before the writing pass.
 
@@ -480,3 +480,56 @@ Kelbo's call (4 December 2026): finish Bench mode before the writing pass.
   says so. Most of what's left for a careful judge are material errors
   near the bar, which an appeal court would rightly hear; worth checking
   with real players.
+
+## 15. The writing pass and the pre-charge conference (0.99.10.0)
+
+Kelbo's call (5 December 2026): finish Bench mode with the writing pass
+(step 9) and tune a careful judge to about 9 in 10.
+
+- **The scenes** (section 9), in `cases/career/bench-scenes.json`, text
+  only, each played once as a scene over chambers before the docket
+  (`benchMoments` in `game/rules/benchcareer.ts`, saved as `bench.seen`):
+  - the appointment: the old mentor (Celeste Amadi on the defence path,
+    Margot Vance on the Crown's), then **Chief Judge Claudette Pellerin** of the
+    Provincial Court swears the judge in (new; `docs/bible/CAST.md`);
+  - each court's review, promoted, passed over, late or cleared:
+    Pellerin, then Justice Venn welcoming the judge to King's Bench; Venn,
+    then Chief Justice Strathearn welcoming them to the Court of Appeal;
+  - the end of the term: Strathearn;
+  - a judgment overturned: a word on the result page from the judge's own
+    court (Pellerin, Venn, or Strathearn for a vote the hearing didn't
+    bear out);
+  - a line from the Court of Appeal on the lead ground, one for each kind
+    of error, from the justice who writes for the court on it: Ivanova on
+    evidence rulings and motions, Holmgren on the charge, Kalsi on running
+    the courtroom, Strathearn on findings and reasons.
+- **Who takes the empty chair** (section 9): no table needed. Since
+  0.99.2.0 the player's old chair is an unnamed counsel for that side with
+  its own voice (`bench.crown` and `bench.defence`, docs/VOICE.md), in one
+  of the three styles; the file now calls them "counsel in your old chair".
+- **Read for legal sense and continuity.** Fixed on the read: the ruling
+  reason for relevance spoke as if the judge decides (in a jury trial the
+  jury does); the elements instruction now says "proved beyond a
+  reasonable doubt" rather than "be sure"; a cut-off ground no longer reads
+  "cut off The plaintiff's counsel"; the result page no longer says an
+  unappealed error was "none against the side that lost" when it was
+  against them but too slight to appeal; an appeal from another judge
+  names the party appealing, not its counsel; chambers no longer says
+  every King's Bench trial has a jury (35 of 59 do).
+- **The pre-charge conference.** A careful judge's misses were mostly in
+  the charge (a wrong instruction ticked among eight to ten) and in
+  cutting counsel off. Real judges hold a pre-charge conference: counsel
+  see the draft and say what they'd change before the jury hears it, and
+  an appeal court weighs whether counsel raised it. So the charge screen
+  now has a step in the middle: "Hear counsel on the draft" (rules in
+  `docs/TRIAL-RULES.md`, "A jury: the charge"). Counsel argue for their
+  own side and aren't always right, so the judge still decides. Over 40
+  sittings of every case: a careful judge stands 90% (was 88%), jury
+  trials 92% (was 87%), charges without a slip 91% (was 75%); a random
+  judge 36%, an average one 58%. The bench career is unchanged: a careful
+  judge leaves Provincial Court on time 9 careers in 10 and King's Bench
+  10, a random one never.
+- Considered and left out: letting counsel answer "Move on, Counsel"
+  before the judge's last word. It's real courtroom practice and would
+  lift a careful judge further (cut-offs are now its biggest miss), but
+  it lifts a random judge too, and 90% is the target.

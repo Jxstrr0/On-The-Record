@@ -34,14 +34,14 @@ export const REASON = {
   /** Sustained on the right ground. */
   sustained: {
     hearsay: "The witness is repeating what someone said outside this court. That's hearsay.",
-    relevance: "That has nothing to do with the issues I have to decide.",
+    relevance: "That has nothing to do with the issues in this trial.",
     leading: "Counsel is putting the answer in the witness's mouth. Ask it properly.",
     speculation: "The witness can't know that. It asks for a guess.",
   } satisfies Record<Ground, string>,
   /** Overruled: the question was fine on the ground given. */
   wrongGround: {
     hearsay: "The witness is telling us what they saw and heard themselves. That isn't hearsay.",
-    relevance: 'It goes to the issues before me. It is relevant.',
+    relevance: 'It goes to the issues in this trial. It is relevant.',
     leading: "The question doesn't suggest its answer. It isn't leading.",
     speculation: "The witness can answer that from what they know. It isn't a guess.",
   } satisfies Record<Ground, string>,

@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { judgeSitting } from '../game/rules/bench.ts';
-import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, finishReview, finishSitting, newBench, REVIEW_PREFIX, reviewDocket, REVIEWS_PER_APPEAL, resumeSitting, startReview, startSitting, type BenchCareer, type BenchEntry } from '../game/rules/benchcareer.ts';
+import { benchMoments, benchOpen, benchPlans, benchProgress, sawMoments, benchTally, courtOf, finishReview, finishSitting, newBench, REVIEW_PREFIX, reviewDocket, REVIEWS_PER_APPEAL, resumeSitting, startReview, startSitting, type BenchCareer, type BenchEntry } from '../game/rules/benchcareer.ts';
 import { botVote, PLAYER, Review, reviewable } from '../game/rules/review.ts';
 import { Rng } from '../game/rules/rng.ts';
 import { Catalog, type DocketManifest } from '../game/rules/catalog.ts';
@@ -107,6 +107,54 @@ describe('the bench career', () => {
     expect(p.sections.at(-1)?.kind).toBe('ending');
   });
 
+  it('plays each scene once: the appointment, every review as it happens, and the end', () => {
+    const bench = newBench();
+    const keys = (): string[] => benchMoments(bench, benchProgress(bench, plans)).map((m) => m.key);
+    expect(keys()).toEqual(['appointed']);
+    sawMoments(bench, benchMoments(bench, benchProgress(bench, plans)));
+    expect(keys()).toEqual([]);
+    // Passed over at Provincial Court: that scene now, and the late one once the second-chance files are sat.
+    for (const c of provincial.cases) bench.record.push(entry(c.id, c === provincial.cases.at(-1) ? 'overturned' : 'standing', full(c.id)));
+    expect(keys()).toEqual(['review-1:passed-over']);
+    sawMoments(bench, benchMoments(bench, benchProgress(bench, plans)));
+    for (const c of provincial.secondChance) bench.record.push(entry(c.id, c.id === 'sc1-01-parkade' ? 'overturned' : 'standing', full(c.id)));
+    expect(keys()).toEqual(['review-1:late']);
+    sawMoments(bench, benchMoments(bench, benchProgress(bench, plans)));
+    for (const c of kingsBench.cases) bench.record.push(entry(c.id, 'standing', full(c.id)));
+    expect(keys()).toEqual(['review-2:promoted']);
+    sawMoments(bench, benchMoments(bench, benchProgress(bench, plans)));
+    for (const c of appeal.cases) bench.record.push(entry(c.id, 'standing', full(c.id)));
+    expect(keys()).toEqual(['complete']);
+    sawMoments(bench, benchMoments(bench, benchProgress(bench, plans)));
+    expect(keys()).toEqual([]);
+    expect(bench.seen).toEqual(['appointed', 'review-1:passed-over', 'review-1:late', 'review-2:promoted', 'complete']);
+  });
+
+  it('every bench scene has its lines, and none says the player\'s name', () => {
+    const scenes = read<{ appointment: Record<string, string[]>; reviews: Record<string, Record<string, string[]>>; complete: string[]; overturned: Record<string, string>; appeal: Record<string, string>; lines: { id: string; speaker: string; text: string }[] }>('cases/career/bench-scenes.json');
+    const ids = new Set(scenes.lines.map((l) => l.id));
+    expect(ids.size).toBe(scenes.lines.length);
+    const used = [
+      ...Object.values(scenes.appointment).flat(),
+      ...Object.values(scenes.reviews).flatMap((r) => Object.values(r).flat()),
+      ...scenes.complete,
+      ...Object.values(scenes.overturned),
+      ...Object.values(scenes.appeal),
+    ];
+    for (const id of used) expect(ids.has(id), id).toBe(true);
+    for (const id of ids) expect(used, id).toContain(id);
+    expect(Object.keys(scenes.appointment).sort()).toEqual(['crown', 'defence']);
+    for (const court of ['1', '2']) expect(Object.keys(scenes.reviews[court]!).sort()).toEqual(['cleared', 'late', 'passed-over', 'promoted']);
+    expect(Object.keys(scenes.overturned).sort()).toEqual(['1', '2', '3']);
+    // a line from the appeal court for every kind of error a judge can make
+    const kinds = ['good-objection-overruled', 'bad-objection-sustained', 'motion-granted-without-basis', 'motion-denied-with-basis', 'unreasonable-finding', 'reason-not-evidence', 'charge-missing', 'charge-wrong', 'cut-off', 'recess-refused', 'recess-granted', 'warned-without-cause', 'unfair-trial'];
+    expect(Object.keys(scenes.appeal).sort()).toEqual([...kinds].sort());
+    for (const l of scenes.lines) {
+      expect(l.text, l.id).not.toMatch(/\{|\bplayer\b/i);
+      expect(l.text, l.id).not.toMatch(/—/);
+    }
+  });
+
   it('records the first sitting of a case; later sittings are practice', () => {
     const bench = newBench();
     const c = get('d1-01-porch-light');
@@ -162,6 +210,13 @@ describe('bench career save safety', () => {
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
   });
 
+  it('keeps the scenes already played, by name, once each, and nothing else', () => {
+    const b = { ...real(), seen: ['appointed', 'review-1:promoted', 'appointed', 'review-9:promoted', '<script>', 42, 'complete'] };
+    expect(tidyCareer(withBench(b))!.bench!.seen).toBeUndefined();
+    const ok = { ...real(), seen: ['appointed', 'review-1:promoted', 'appointed', 'review-9:promoted', '<script>', 'complete'] };
+    expect(tidyCareer(withBench(ok))!.bench!.seen).toEqual(['appointed', 'review-1:promoted', 'complete']);
+  });
+
   it('drops a sitting in progress that is broken or names another case, and keeps the record', () => {
     const c = get('d1-01-porch-light');
     const bench = newBench();
@@ -175,6 +230,8 @@ describe('bench career save safety', () => {
       { ...ok, state: { ...ok.state, motions: 'x' } },
       { ...ok, state: { ...ok.state, stage: 'trial', trial: null } },
       { ...ok, state: { ...ok.state, trial: { caseId: c.id } } },
+      { ...ok, state: { ...ok.state, conference: { draft: 'burden', submissions: [] } } },
+      { ...ok, state: { ...ok.state, conference: { draft: ['burden'], submissions: [{ party: 'judge', ask: 'add', instruction: 'x', text: 'y' }] } } },
     ];
     for (const sitting of broken) {
       const out = tidyCareer(withBench({ ...real(), sitting }))!.bench!;

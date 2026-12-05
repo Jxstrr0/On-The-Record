@@ -4,6 +4,7 @@
 // the record and saves screen hang off both (see docs/STATUS.md).
 import stages from '../cases/career/stages.json';
 import endings from '../cases/career/endings.json';
+import benchScenes from '../cases/career/bench-scenes.json';
 import { endingFor, endingLines, type EndingScenes } from './rules/ending.ts';
 import { progress, type Progress, type Review } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
@@ -23,7 +24,7 @@ import { loadRecorded } from './voice/player.ts';
 import { setChatterPeople } from './sound/chatter.ts';
 import { renderOffice } from './ui/office-screen.ts';
 import { setScene } from './ui/scene.ts';
-import { benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
+import { benchMoments, benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, sawMoments, type BenchCareer, type BenchMoment, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
 import { renderChambers, type BenchBrief } from './ui/chambers.ts';
 import { BenchScreen } from './ui/bench-screen.ts';
 import { renderReview } from './ui/review-screen.ts';
@@ -455,6 +456,99 @@ function benchBrief(id: string): BenchBrief | null {
   };
 }
 
+/** The bench's scenes as cases/career/bench-scenes.json stores them. */
+type BenchScenes = {
+  appointment: Record<CareerPath, string[]>;
+  reviews: Record<string, Record<string, string[]>>;
+  complete: string[];
+  overturned: Record<string, string>;
+  appeal: Record<string, string>;
+  lines: { id: string; speaker: string; text: string }[];
+};
+const BENCH_SCENES = benchScenes as BenchScenes;
+const benchLines = (ids: string[]): MomentLine[] => ids.flatMap((id) => BENCH_SCENES.lines.filter((l) => l.id === id).map((l) => ({ speaker: l.speaker, text: l.text })));
+
+/** The intro to each court, for the card that opens it. */
+const COURT_OPENS = [
+  'Every case judge alone: rule on the motions and objections, run the courtroom, and decide each issue with reasons.',
+  'Juries now, for most trials: charge them on the law, and they decide. The rest you still decide alone.',
+  'The written appeals, presiding, and appeals from other judges’ trials. Your vote is one of three.',
+];
+
+/**
+ * The bench's scenes that are due, played as one moment before chambers: the
+ * appointment (the old mentor, then the Chief Judge swears the judge in),
+ * each court's review, and the end of the bench career.
+ */
+function benchMomentSteps(moments: BenchMoment[], path: CareerPath, b: BenchCareer, prog: Progress, scene: (court: number, shot: string) => MomentStep['scene']): MomentStep[] {
+  const steps: MomentStep[] = [];
+  for (const m of moments) {
+    const court = COURTS[m.court - 1] ?? COURTS[0];
+    if (m.kind === 'appointed') {
+      const kicker = 'Your appointment';
+      steps.push(
+        { kind: 'talk', kicker, lines: benchLines(BENCH_SCENES.appointment[path] ?? []), scene: scene(1, 'room'), music: 'music.bench' },
+        {
+          kind: 'card',
+          kicker,
+          title: COURTS[0].title,
+          text: `Your firm carries on without you, and your name comes off the door. ${BENCH_PLANS[0]?.planned ?? 0} cases wait on your docket, every one judge alone: rule on the motions and objections, run the courtroom, and decide each issue with reasons. A judgment is only as good as how it holds up on appeal.`,
+          secs: 12,
+          scene: scene(1, 'desk'),
+          sfx: [{ id: 'shot.gavel', delay: 0.6 }],
+        },
+      );
+      continue;
+    }
+    if (m.kind === 'complete') {
+      const t = benchTally(b);
+      const kicker = 'The end of the term';
+      steps.push(
+        { kind: 'talk', kicker, lines: benchLines(BENCH_SCENES.complete), scene: scene(3, 'room'), music: 'music.bench' },
+        {
+          kind: 'card',
+          kicker,
+          title: 'The bench career is complete',
+          text: `${t.sittings} judgments: ${t.standing} stand, ${t.harmless} with a harmless error, ${t.overturned} overturned. Every one is bound on your shelves, and every case can still be sat for practice.`,
+          secs: 12,
+          scene: scene(3, 'record'),
+          sfx: [{ id: 'shot.frame', delay: 1 }],
+        },
+      );
+      continue;
+    }
+    // A court's review.
+    const sec = prog.sections.find((x) => x.kind === 'review' && x.review.stage === m.court);
+    const r = sec && sec.kind === 'review' ? sec.review : null;
+    const kicker = `${court.name}: your review`;
+    steps.push({ kind: 'talk', kicker, lines: benchLines(BENCH_SCENES.reviews[String(m.court)]?.[m.outcome ?? 'promoted'] ?? []), scene: scene(m.court, 'room'), music: 'music.bench' });
+    const score = r ? `${r.points} of ${r.max} points (${r.threshold} needed), and the last judgment ${r.lostMakeOrBreak ? 'was overturned' : 'held up'}.` : '';
+    if (m.outcome === 'passed-over') {
+      steps.push({ kind: 'card', kicker, title: 'Passed over', text: `${score} Two second-chance files come next. If both hold up, the appointment isn't marked late.`, secs: 10, scene: scene(m.court, 'desk') });
+      continue;
+    }
+    const next = COURTS[m.court] ?? court;
+    steps.push(
+      {
+        kind: 'card',
+        kicker,
+        title: `${m.outcome === 'late' ? 'Appointed late' : 'Appointed'}: ${next.title}`,
+        text: m.outcome === 'cleared' ? 'Both second-chance files held up: the appointment is not marked late.' : m.outcome === 'late' ? 'Both second-chance files holding up would have cleared the late mark.' : score,
+        secs: 8,
+        scene: scene(m.court, 'record'),
+        sting: `music.promotion.${Math.min(4, m.court + 2)}` as MusicId,
+        sfx: [
+          { id: 'shot.stamp', delay: 0.6 },
+          { id: 'shot.applause', delay: 1.4 },
+        ],
+      },
+      { kind: 'look', kicker: 'Your new chambers', secs: 4, scene: scene(next.court, 'room'), sfx: [{ id: 'shot.door.open' }] },
+      { kind: 'card', kicker: 'Your new chambers', title: next.name, text: COURT_OPENS[next.court - 1] ?? '', secs: 8, scene: scene(next.court, 'desk'), music: 'music.bench' },
+    );
+  }
+  return steps;
+}
+
 /** Chambers: the bench career's home. Only open once the lawyer's career is over. */
 function bench(): void {
   if (!app) return;
@@ -462,6 +556,19 @@ function bench(): void {
   if (!benchOpen(progress(career, CATALOG.plans(career)))) return home();
   const b = (career.bench ??= newBench());
   const ALL = all(career.path);
+  const mementos = career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento?.id ?? e.memento);
+  const judgments = b.record.map((e) => ({ court: e.caseId.startsWith(REVIEW_PREFIX) ? 3 : (courtOf(BENCH_PLANS, e.caseId) ?? 1) }));
+  // Scenes first: the appointment, a court's review, the end of the bench career. Each plays once.
+  const prog = benchProgress(b, BENCH_PLANS);
+  const due = benchMoments(b, prog);
+  if (due.length) {
+    sawMoments(b, due);
+    saveCareer(career);
+    const scene = (court: number, shot: string): MomentStep['scene'] => ({ room: 'chambers', shot, path: career.path, stage: court, sound: false, tallFocus: 0.2, wideFocus: 0.3, mementos, judgments });
+    const label = due[0]?.kind === 'appointed' ? 'Your appointment to the bench' : due[0]?.kind === 'complete' ? 'The end of the bench career' : 'Your review';
+    playMoment(app, { label, steps: benchMomentSteps(due, career.path, b, prog, scene), onDone: bench });
+    return;
+  }
   renderChambers(app, {
     bench: b,
     progress: benchProgress(b, BENCH_PLANS),
@@ -470,9 +577,9 @@ function bench(): void {
     onBack: home,
     path: career.path,
     // the lawyer's mementos come along to chambers, on their own shelf
-    mementos: career.record.map((e) => ALL.find((c) => c.id === e.caseId)?.memento?.id ?? e.memento),
+    mementos,
     // a bound volume for each judgment, in its court's binding
-    judgments: b.record.map((e) => (e.caseId.startsWith(REVIEW_PREFIX) ? 3 : (courtOf(BENCH_PLANS, e.caseId) ?? 1))),
+    judgments: judgments.map((j) => j.court),
   });
 }
 

@@ -44,6 +44,7 @@ The Court of Appeal sits in panels of three from these four (docs/bible/STAGE4.m
 | **Judge Miriam Okafor** | Provincial | 60 | 0.6 | Hates hearsay dressed up as evidence; dry one-liners; remembers who wasted her time. |
 | **Judge Theodore Lisle** | Provincial | 45 | 0.8 | Impatient, wants it done by lunch; punishes theatrics. |
 | **Judge Annette Bergeron** | Provincial | 70 | 0.4 | Warm with witnesses, sharp with counsel who bully them. |
+| **Chief Judge Claudette Pellerin** | Provincial (Chief Judge) | – | – | Bench mode only, text only: swears the player in, gives the Provincial Court review. Has sworn in most of the judges the player argued in front of. Plain-spoken, protective of her court: "for most people in Northmark we're the only court they'll ever see." |
 | **Justice Harold Venn** | King's Bench | 55 | 0.7 | Old school, robes just so, slow and exact. |
 | **Justice Sunita Rao** | King's Bench | 60 | 0.5 | Modern, efficient, likes clean exhibits. |
 | **Justice Colm Fairweather** | King's Bench | 65 | 0.5 | Folksy jury instructions; secretly the strictest on disclosure. |

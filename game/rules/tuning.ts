@@ -309,6 +309,14 @@ export const TUNING = {
      */
     stepIn: { trivial: 1, decoy: 0.1, secondRecess: 0.5, warnAfter: 2 },
     /**
+     * The pre-charge conference (docs/BENCH.md section 15): counsel see the
+     * draft charge first. The side a missing instruction helps asks for it
+     * this often (`askMissing`); the defence objects to a wrong one this
+     * often (`objectWrong`); and this often one side asks for something that
+     * suits it rather than the law (`misguided`).
+     */
+    precharge: { askMissing: 0.6, objectWrong: 0.85, misguided: 0.35 },
+    /**
      * The fairness count: `many` step-ins against one side, and `gap` more
      * than against the other, make "the judge's interventions made the trial
      * unfair" a ground of appeal, however right each one was.

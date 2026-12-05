@@ -285,6 +285,10 @@ function tidyBenchEntry(x: unknown): BenchEntry | null {
   };
 }
 
+/** What one side said at the pre-charge conference (game/rules/bench.ts `Submission`). */
+const submissionOk = (x: Record<string, unknown>): boolean =>
+  (x.party === 'claim' || x.party === 'defence') && (x.ask === 'add' || x.ask === 'remove') && typeof x.instruction === 'string' && typeof x.text === 'string' && x.text.length <= 400;
+
 /** A sitting in progress is kept only when its state has the shape the bench reads straight away (as `runShapeOk` does for a case). */
 function tidySitting(x: unknown): BenchCareer['sitting'] {
   if (!isObj(x) || !isObj(x.state)) return null;
@@ -297,8 +301,13 @@ function tidySitting(x: unknown): BenchCareer['sitting'] {
   if (!objList(st.motions) || !objList(st.errors)) return null;
   if (!(st.trial === null || (isObj(st.trial) && st.trial.caseId === caseId && isObj(st.trial.rng) && isObj(st.trial.proof) && strList(st.trial.record)))) return null;
   if (st.stage !== 'motions' && st.trial === null) return null;
+  // The pre-charge conference, once held: the draft and what counsel said, as lists.
+  if (st.conference != null && !(isObj(st.conference) && strList(st.conference.draft) && objList(st.conference.submissions) && (st.conference.submissions as Record<string, unknown>[]).every(submissionOk))) return null;
   return { caseId, seed, state: st as unknown as NonNullable<BenchCareer['sitting']>['state'] };
 }
+
+/** The bench's scene names (MOMENT_KEY in game/rules/benchcareer.ts, kept here so the save code needs nothing from the bench at load). */
+const BENCH_MOMENT = /^(appointed|complete|review-[12]:(promoted|passed-over|late|cleared))$/;
 
 function tidyBench(x: unknown): BenchCareer | undefined {
   if (!isObj(x)) return undefined;
@@ -310,7 +319,9 @@ function tidyBench(x: unknown): BenchCareer | undefined {
     seen.add(e.caseId);
     record.push(e);
   }
-  return { record, sitting: tidySitting(x.sitting), sat: Math.round(num(x.sat, 0, 1e9) ?? record.length) };
+  // The scenes already played: only names the bench knows, each once.
+  const scenes = strList(x.seen) ? [...new Set((x.seen as string[]).filter((k) => BENCH_MOMENT.test(k)))].slice(0, 16) : undefined;
+  return { record, sitting: tidySitting(x.sitting), sat: Math.round(num(x.sat, 0, 1e9) ?? record.length), ...(scenes ? { seen: scenes } : {}) };
 }
 
 /** Rebuild a career read from storage or a save code. Returns null when it
