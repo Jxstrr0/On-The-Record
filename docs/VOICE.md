@@ -136,7 +136,13 @@ Never spend credits without Kelbo's yes and a quote (see `CLAUDE.md`).
    with the timings, credits and sheets.
 
 To change a line that's already recorded, regenerate that one line, never a
-whole case, and give the new file a new name if browsers may have the old one.
+whole case. Import it as usual: `voice-import` sees the key is already timed,
+adds `"rev": 2` (then 3, ...) to its entry in `public/voice/timings.json` and
+copies the take to the asset repo as `<key>.r2.mp3`. The game asks for that
+name (`voiceFile` in `game/voice/lines.ts`; the build puts the revisions in
+`voice/recorded.json`), so browsers that kept the old take fetch the new one,
+and the asset host never overwrites a file. Import each re-recording once:
+a second import of the same take would bump the revision again.
 
 ## Adding the player's voice later
 

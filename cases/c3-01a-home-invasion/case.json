@@ -87,7 +87,7 @@
     },
     {
       "id": "breck",
-      "name": "Hollis Breck",
+      "name": "Rhett Breck",
       "role": "owner, Breck Coin & Stamp, Old Market"
     },
     {
@@ -227,7 +227,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "One sale, or more?",
-        "summary": "Hollis Breck photographs every seller and writes down every coin. Dylan Prokop sold three silver dollars on the Saturday, nine days after the break-in, for $210. Each was in a flip with a date in pencil in an old man's hand. He came back the next Thursday with four more; Breck had seen the police bulletin by then, told him to come back tomorrow, and called the police. Prokop didn't come back.",
+        "summary": "Rhett Breck photographs every seller and writes down every coin. Dylan Prokop sold three silver dollars on the Saturday, nine days after the break-in, for $210. Each was in a flip with a date in pencil in an old man's hand. He came back the next Thursday with four more; Breck had seen the police bulletin by then, told him to come back tomorrow, and called the police. Prokop didn't come back.",
         "reveals": [
           "ev:sale"
         ],

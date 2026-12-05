@@ -356,7 +356,7 @@
       "direct": [
         {
           "id": "dm-funeral",
-          "topic": "Kestrel",
+          "topic": "Sedgewell",
           "effects": {
             "care": -2,
             "wilful": -2
@@ -772,7 +772,7 @@
       },
       "intake": {
         "charge": "Causing unnecessary suffering to an animal (a dog left on a balcony)",
-        "summary": "In January Dmitri Boychuk, 31, drove five hours west to Kestrel for his grandmother's funeral and left his dog Ruby, a four-year-old husky-shepherd cross, with a paid sitter at his seventh-floor apartment in the Whitlock, in Westbank. On the third night the sitter's car wouldn't start. It fell to minus thirty-eight with the wind. At 3:40 a.m. an animal protection officer found Ruby on the balcony with frostbite and her water frozen. Dmitri is charged with wilfully causing an animal unnecessary suffering.",
+        "summary": "In January Dmitri Boychuk, 31, drove five hours west to Sedgewell for his grandmother's funeral and left his dog Ruby, a four-year-old husky-shepherd cross, with a paid sitter at his seventh-floor apartment in the Whitlock, in Westbank. On the third night the sitter's car wouldn't start. It fell to minus thirty-eight with the wind. At 3:40 a.m. an animal protection officer found Ruby on the balcony with frostbite and her water frozen. Dmitri is charged with wilfully causing an animal unnecessary suffering.",
         "client": "dmitri",
         "prepDays": 4,
         "lines": [
@@ -1103,7 +1103,7 @@
       },
       "intake": {
         "charge": "Causing unnecessary suffering to an animal (a dog left on a balcony)",
-        "summary": "In January Dmitri Boychuk, 31, drove five hours west to Kestrel for his grandmother's funeral and left his dog Ruby, a four-year-old husky-shepherd cross, with a paid sitter at his seventh-floor apartment in the Whitlock, in Westbank. On the third night the sitter's car wouldn't start. It fell to minus thirty-eight with the wind. At 3:40 a.m. an animal protection officer found Ruby on the balcony with frostbite and her water frozen. Dmitri is charged with wilfully causing an animal unnecessary suffering.",
+        "summary": "In January Dmitri Boychuk, 31, drove five hours west to Sedgewell for his grandmother's funeral and left his dog Ruby, a four-year-old husky-shepherd cross, with a paid sitter at his seventh-floor apartment in the Whitlock, in Westbank. On the third night the sitter's car wouldn't start. It fell to minus thirty-eight with the wind. At 3:40 a.m. an animal protection officer found Ruby on the balcony with frostbite and her water frozen. Dmitri is charged with wilfully causing an animal unnecessary suffering.",
         "client": "haverly",
         "prepDays": 4,
         "lines": [
@@ -1601,7 +1601,7 @@
     {
       "id": "sc2-02.direct.dmitri.01",
       "speaker": "dmitri",
-      "text": "My baba's funeral in Kestrel. Five hours west. Three nights. I hired Shayla, I wrote the note, I left her a key, I stocked the food. I planned it the way I plan a job."
+      "text": "My baba's funeral in Sedgewell. Five hours west. Three nights. I hired Shayla, I wrote the note, I left her a key, I stocked the food. I planned it the way I plan a job."
     },
     {
       "id": "sc2-02.direct.defence.05",

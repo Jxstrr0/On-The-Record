@@ -14,7 +14,7 @@ import type { Emotion } from '../rules/types.ts';
 import { Person, type Look, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack } from './visemes.ts';
-import { isRecorded, loadGroup, loadWords, wordsOf, wordsReady } from '../voice/timings.ts';
+import { fileOf, isRecorded, loadGroup, loadWords, wordsOf, wordsReady } from '../voice/timings.ts';
 import { frameShot, screenWindow, type ScreenGap } from './framing.ts';
 
 /** Recorded lines live on the studio's asset host, named by line ID
@@ -268,7 +268,7 @@ export class CourtView {
       return new Promise((done) => window.setTimeout(done, ms));
     }
     // Voices off in Settings: the mouth still follows the recorded timing, silently.
-    const url = words && voice && voiceVolume() > 0 ? `${VOICE_HOST}${voice}.mp3` : undefined;
+    const url = words && voice && voiceVolume() > 0 ? `${VOICE_HOST}${fileOf(voice)}.mp3` : undefined;
     return new Promise((done) => {
       person.say(text, words, url, opts.emotion);
       person.onDone = done;

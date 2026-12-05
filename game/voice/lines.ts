@@ -7,6 +7,7 @@
 // player has two voices (one per preset), so a player line has two files,
 // `<line ID>.p1.mp3` and `<line ID>.p2.mp3`. Word timings in
 // public/voice/timings.json use the same keys (the file name without .mp3).
+// A line recorded again is served under a new name: see voiceFile.
 
 import { GROUNDS, STOCK, STOCK_KEY, stockId } from '../rules/stock.ts';
 import type { CaseFile, Emotion, Party } from '../rules/types.ts';
@@ -26,6 +27,16 @@ export interface VoiceLine {
   emotion?: Emotion;
   /** Where it's heard, for the script sheet: "intake", "cross", "stock", ... */
   scene: string;
+}
+
+/**
+ * The file name (without .mp3) a recorded key is served under. A line that
+ * was recorded again gets a new name, `<key>.r<rev>`, so browsers that kept
+ * the old take fetch the new one (the asset host never overwrites a file).
+ * `rev` comes from the line's entry in public/voice/timings.json.
+ */
+export function voiceFile(key: string, rev?: number): string {
+  return rev && rev > 1 ? `${key}.r${rev}` : key;
 }
 
 /** The file key (name without .mp3) for a line said by a speaker. */

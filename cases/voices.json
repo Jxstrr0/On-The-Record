@@ -676,7 +676,7 @@
       "voice_id": "FQ5UEodLrlDPFJ74R9xh"
     },
     "halvorsen": {
-      "name": "Mitch Halvorsen",
+      "name": "Mitch Lofgren",
       "direction": "Roofer, fired from Ostby Roofing in July.",
       "status": "cast",
       "voice": "Brad - Phone Memos",
@@ -1852,14 +1852,14 @@
       "voice_id": "bzJeEp3MF2SS8KECamtH"
     },
     "fenwick": {
-      "name": "Walt Fenwick",
+      "name": "Walt Kinnear",
       "direction": "Shelter resident, 72. Plain-spoken, grateful, a little shaky.",
       "status": "cast",
       "voice": "Dusty Miller",
       "voice_id": "iZ6BlQ9w8LYVdZKD58my"
     },
     "sandhu": {
-      "name": "Priya Sandhu",
+      "name": "Priya Sekhon",
       "direction": "Shelter support worker. Honest, haunted, defensive when pushed.",
       "status": "cast",
       "voice": "Ash",
@@ -1929,7 +1929,7 @@
       "voice_id": "oWrodqVzuce4T1h9q677"
     },
     "lindqvist": {
-      "name": "Dawn Lindqvist",
+      "name": "Dawn Ekdahl",
       "direction": "The victim's mother. Worn by grief, scrupulously fair.",
       "status": "cast",
       "voice": "Simone",
@@ -2013,7 +2013,7 @@
       "voice_id": "V2bPluzT7MuirpucVAKH"
     },
     "breck": {
-      "name": "Hollis Breck",
+      "name": "Rhett Breck",
       "direction": "Sixties. Coin shop owner in Old Market. Dry, unimpressed, has seen every kind of seller.",
       "status": "cast",
       "voice": "Rick - Raspy Narrator",
@@ -2076,7 +2076,7 @@
       "voice_id": "vChnJZ1Cu89g2XXumPfT"
     },
     "okonkwo": {
-      "name": "Marcy Okonkwo",
+      "name": "Marcy Owusu",
       "direction": "Electrician in her forties; dry, blunt, furious about her tools",
       "status": "cast",
       "voice": "Hazel X",
@@ -2328,14 +2328,14 @@
       "voice_id": "ZPQIhmOU6dxcnhcAjNkS"
     },
     "ainsley": {
-      "name": "Ainsley Brandt",
+      "name": "Ainsley Rowntree",
       "direction": "39, piano teacher; gentle, tired, brave about the walker",
       "status": "cast",
       "voice": "Pixie - soft, natural, expressive",
       "voice_id": "NtG1l6Rz3id7jdKO8IIf"
     },
     "theo": {
-      "name": "Theo Brandt",
+      "name": "Theo Rowntree",
       "direction": "41, city arborist; steady until he talks about the rider looking back",
       "status": "cast",
       "voice": "Nate - Natural, Warm, Podcast Voice",
@@ -2419,7 +2419,7 @@
       "voice_id": "9rDVEB1kFor5yQ8AOjMo"
     },
     "ferris": {
-      "name": "Det. Cst. Lise Ferris",
+      "name": "Det. Cst. Lise Theriault",
       "direction": "surveillance officer; flat, exact, says only what she saw",
       "status": "cast",
       "voice": "Kiora - Authentic, Natural Conversation",
@@ -2503,7 +2503,7 @@
       "voice_id": "2clQal1n7cysOIoRt0KL"
     },
     "siobhan": {
-      "name": "Siobhan Kowalchuk",
+      "name": "Siobhan Wasylyk",
       "direction": "Early forties, Northmark (Canadian) English. A mother holding herself together by being angry; breaks on what Mila asks her at night.",
       "status": "cast",
       "voice": "Michele D",
@@ -2538,7 +2538,7 @@
       "voice_id": "97MUwI5fHRUgXQsT9gD2"
     },
     "ashgrove": {
-      "name": "Neville Ashgrove",
+      "name": "Neville Pemberton",
       "direction": "Fifties, Northmark (Canadian) English. Dog behaviour consultant for the defence; confident and calm, rattled when he learns what he was not told.",
       "status": "cast",
       "voice": "Ozan HQ",
@@ -3714,7 +3714,7 @@
       "voice_id": "dPah2VEoifKnZT37774q"
     },
     "nakamura": {
-      "name": "Agatha Nakamura",
+      "name": "Agatha Morimoto",
       "direction": "Owner of the car, 71, a retired piano teacher.",
       "status": "cast",
       "voice": "Jazzy Larroy PVC",
@@ -3854,7 +3854,7 @@
       "voice_id": "SGeMH8lkRkYmOcfqsiqy"
     },
     "brekke": {
-      "name": "Solveig Brekke",
+      "name": "Solveig Aasland",
       "direction": "Your client, 52, rural mail carrier out of Greyhorn.",
       "status": "cast",
       "voice": "Lauren B - Friendly & Comforting",
@@ -4239,7 +4239,7 @@
       "voice_id": "AiVXo6AkAsMPEX0qNgmP"
     },
     "wiens": {
-      "name": "Brayden Wiens",
+      "name": "Brayden Enns",
       "direction": "The accused, 29, a mobile mechanic.",
       "status": "cast",
       "voice": "Ryan – Real-Talk UGC Product Reviewer Voice",

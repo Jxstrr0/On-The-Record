@@ -73,12 +73,12 @@
     },
     {
       "id": "fenwick",
-      "name": "Walt Fenwick",
+      "name": "Walt Kinnear",
       "role": "resident of Lantern House, 72"
     },
     {
       "id": "sandhu",
-      "name": "Priya Sandhu",
+      "name": "Priya Sekhon",
       "role": "support worker at Lantern House"
     },
     {
@@ -193,7 +193,7 @@
         "kind": "interview",
         "days": 1,
         "teaser": "He's on unpaid leave.",
-        "summary": "Curtis was the only worker on the floor; the second overnight shift had been cut in October. Priya Sandhu was on her break in the office and came running. In 2025, when Terrence was last at Lantern House, he went limp during a hold, and when the worker eased off, he bit him through the forearm. Curtis read it in the log and heard it from the worker. He also mentions, before you ask, that he was written up in 2024 for \"unnecessary force\" walking a drunk resident out the front door.",
+        "summary": "Curtis was the only worker on the floor; the second overnight shift had been cut in October. Priya Sekhon was on her break in the office and came running. In 2025, when Terrence was last at Lantern House, he went limp during a hold, and when the worker eased off, he bit him through the forearm. Curtis read it in the log and heard it from the worker. He also mentions, before you ask, that he was written up in 2024 for \"unnecessary force\" walking a drunk resident out the front door.",
         "reveals": [
           "fact:bite",
           "fact:alone",
@@ -237,7 +237,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "Who else was on?",
-        "summary": "Lantern House sleeps 64. Its own policy says two support workers on the floor overnight. In October, after a funding cut, the board approved one worker plus \"the office\". On the night Terrence died, Priya Sandhu was in the office doing intake paperwork and Curtis was alone on the floor.",
+        "summary": "Lantern House sleeps 64. Its own policy says two support workers on the floor overnight. In October, after a funding cut, the board approved one worker plus \"the office\". On the night Terrence died, Priya Sekhon was in the office doing intake paperwork and Curtis was alone on the floor.",
         "reveals": [
           "ev:roster"
         ],
@@ -261,7 +261,7 @@
       },
       {
         "id": "walt",
-        "label": "Visit Walt Fenwick",
+        "label": "Visit Walt Kinnear",
         "kind": "interview",
         "days": 1,
         "teaser": "The man Curtis protected.",
@@ -899,7 +899,7 @@
     {
       "id": "call-ex",
       "name": "the 911 recording",
-      "description": "2:15:02 call connects. 2:17:40 Sandhu: \"He's not moving, Curtis.\" 2:18:15 Sandhu: \"Curtis, he's not moving.\" Wiebe: \"He did this last time.\" 2:19:05 Sandhu: \"He's not breathing!\" Wiebe: \"Okay, okay, rolling him.\" 2:20:11 police at the door.",
+      "description": "2:15:02 call connects. 2:17:40 Sekhon: \"He's not moving, Curtis.\" 2:18:15 Sekhon: \"Curtis, he's not moving.\" Wiebe: \"He did this last time.\" 2:19:05 Sekhon: \"He's not breathing!\" Wiebe: \"Okay, okay, rolling him.\" 2:20:11 police at the door.",
       "side": "claim",
       "through": [
         "sandhu",
@@ -1364,7 +1364,7 @@
     {
       "id": "d3-09a.direct.duquette.01",
       "speaker": "duquette",
-      "text": "Ms. Sandhu, what did you see when you came out of the office?"
+      "text": "Ms. Sekhon, what did you see when you came out of the office?"
     },
     {
       "id": "d3-09a.direct.sandhu.01",
@@ -1384,7 +1384,7 @@
     {
       "id": "d3-09a.cross.player.01",
       "speaker": "player",
-      "text": "Ms. Sandhu, where were you when Terrence swung the extinguisher?"
+      "text": "Ms. Sekhon, where were you when Terrence swung the extinguisher?"
     },
     {
       "id": "d3-09a.cross.sandhu.01",
@@ -1426,7 +1426,7 @@
     {
       "id": "d3-09a.direct.duquette.03",
       "speaker": "duquette",
-      "text": "Mr. Fenwick, what woke you?"
+      "text": "Mr. Kinnear, what woke you?"
     },
     {
       "id": "d3-09a.direct.fenwick.01",
@@ -1447,7 +1447,7 @@
     {
       "id": "d3-09a.cross.player.04",
       "speaker": "player",
-      "text": "Mr. Fenwick, did Terrence swing the extinguisher at you?"
+      "text": "Mr. Kinnear, did Terrence swing the extinguisher at you?"
     },
     {
       "id": "d3-09a.cross.fenwick.01",
@@ -1644,7 +1644,7 @@
     {
       "id": "d3-09a.cross.duquette.03",
       "speaker": "duquette",
-      "text": "Ms. Sandhu told you twice, Mr. Wiebe. You kept your knee where it was."
+      "text": "Ms. Sekhon told you twice, Mr. Wiebe. You kept your knee where it was."
     },
     {
       "id": "d3-09a.cross.wiebe.01",

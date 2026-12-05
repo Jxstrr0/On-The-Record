@@ -10,7 +10,7 @@
   "verdictBy": "jury",
   "intake": {
     "charge": "Impaired operation causing bodily harm",
-    "summary": "At 9:20 on a Tuesday night in February, a snowmobile came up the frozen Sallow River and hit Ainsley Brandt where the groomed ski track runs beside the sled lane, a few hundred metres below the Ferry Street landing. Her pelvis and her thigh bone broke. It slowed, then went on. Eleven minutes later Kurtis Mazur, 36, walked into the Ferry Street Tavern at the top of the landing and drank a double rye in one go, \"for the shock\". At 10:25 Cst. Reyes found his sled in the tavern lot with a ski-pole basket jammed in the bumper. His breath read 100 and 90, about an hour and a half after the crash. Mazur says that was the rye. Twelve jurors will decide.",
+    "summary": "At 9:20 on a Tuesday night in February, a snowmobile came up the frozen Sallow River and hit Ainsley Rowntree where the groomed ski track runs beside the sled lane, a few hundred metres below the Ferry Street landing. Her pelvis and her thigh bone broke. It slowed, then went on. Eleven minutes later Kurtis Mazur, 36, walked into the Ferry Street Tavern at the top of the landing and drank a double rye in one go, \"for the shock\". At 10:25 Cst. Reyes found his sled in the tavern lot with a ski-pole basket jammed in the bumper. His breath read 100 and 90, about an hour and a half after the crash. Mazur says that was the rye. Twelve jurors will decide.",
     "client": "ainsley",
     "prepDays": 7,
     "lines": [
@@ -73,12 +73,12 @@
     },
     {
       "id": "ainsley",
-      "name": "Ainsley Brandt",
+      "name": "Ainsley Rowntree",
       "role": "the complainant, 39, piano teacher"
     },
     {
       "id": "theo",
-      "name": "Theo Brandt",
+      "name": "Theo Rowntree",
       "role": "her husband, 41, city arborist"
     },
     {
@@ -187,7 +187,7 @@
     {
       "id": "sled",
       "name": "His sled",
-      "question": "Was it Mazur's snowmobile that hit Ainsley Brandt?",
+      "question": "Was it Mazur's snowmobile that hit Ainsley Rowntree?",
       "start": 60
     },
     {
@@ -321,8 +321,8 @@
   "motions": [
     {
       "id": "admit-911",
-      "label": "Admit Theo Brandt's 911 call as a spontaneous statement",
-      "argument": "Theo Brandt called 911 at 9:21, a minute after the crash, with his wife unconscious in the snow. The recording is not offered to bolster him, but for what he said in the moment, under the pressure of what had just happened, before there was any chance to reflect or invent: the blue light bar, and the sled heading for the Ferry Street landing.",
+      "label": "Admit Theo Rowntree's 911 call as a spontaneous statement",
+      "argument": "Theo Rowntree called 911 at 9:21, a minute after the crash, with his wife unconscious in the snow. The recording is not offered to bolster him, but for what he said in the moment, under the pressure of what had just happened, before there was any chance to reflect or invent: the blue light bar, and the sled heading for the Ferry Street landing.",
       "requires": [
         "ev:911"
       ],
@@ -419,7 +419,7 @@
     {
       "id": "basket",
       "label": "Her pole basket",
-      "summary": "Whatever Mazur thinks he hit, he hit Ainsley Brandt: her ski-pole basket was in his bumper and her jacket was in his cowl.",
+      "summary": "Whatever Mazur thinks he hit, he hit Ainsley Rowntree: her ski-pole basket was in his bumper and her jacket was in his cowl.",
       "shift": {
         "sled": 4
       },
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "911-ex",
-      "name": "Theo Brandt's 911 call",
+      "name": "Theo Rowntree's 911 call",
       "description": "9:21 p.m., 1 min 48 s. \"A sled hit my wife on the river, below Ferry Street. She's not moving. It had blue lights across the front. He slowed down and looked and then he took off toward the Ferry Street landing.\"",
       "side": "claim",
       "through": [
@@ -1358,7 +1358,7 @@
   },
   "memento": {
     "id": "the-headlamp",
-    "name": "Ainsley Brandt's headlamp",
+    "name": "Ainsley Rowntree's headlamp",
     "description": "A scuffed blue headlamp with a cracked strap, still working. The note with it, in careful handwriting: \"Theo says you should have it. It was on.\""
   },
   "lines": [
@@ -1473,12 +1473,12 @@
     {
       "id": "c3-05b.motion.venn.02",
       "speaker": "venn",
-      "text": "Mr. Brandt is here and will testify. I see no need for the jury to hear him twice, once at his most distressing. The recording stays out."
+      "text": "Mr. Rowntree is here and will testify. I see no need for the jury to hear him twice, once at his most distressing. The recording stays out."
     },
     {
       "id": "c3-05b.offer.haldane.01",
       "speaker": "haldane",
-      "text": "Ninety-six kilometres an hour by a ski track is dangerous. I'll give you that, and so will he. What I won't give you is a drunk. Take the dangerous operation, and Mrs. Brandt doesn't have to come to court on a walker."
+      "text": "Ninety-six kilometres an hour by a ski track is dangerous. I'll give you that, and so will he. What I won't give you is a drunk. Take the dangerous operation, and Mrs. Rowntree doesn't have to come to court on a walker."
     },
     {
       "id": "c3-05b.opening.player.01",
@@ -1503,7 +1503,7 @@
     {
       "id": "c3-05b.opening.player.05",
       "speaker": "player",
-      "text": "Police found Ainsley Brandt's ski-pole basket jammed in his bumper."
+      "text": "Police found Ainsley Rowntree's ski-pole basket jammed in his bumper."
     },
     {
       "id": "c3-05b.opening.player.06",
@@ -1513,7 +1513,7 @@
     {
       "id": "c3-05b.direct.player.01",
       "speaker": "player",
-      "text": "Mr. Brandt, what did you see?"
+      "text": "Mr. Rowntree, what did you see?"
     },
     {
       "id": "c3-05b.direct.theo.01",
@@ -1544,7 +1544,7 @@
     {
       "id": "c3-05b.cross.haldane.01",
       "speaker": "haldane",
-      "text": "Mr. Brandt, you were twenty metres ahead, facing away, at night. You turned after the impact."
+      "text": "Mr. Rowntree, you were twenty metres ahead, facing away, at night. You turned after the impact."
     },
     {
       "id": "c3-05b.cross.theo.01",
@@ -1564,7 +1564,7 @@
     {
       "id": "c3-05b.direct.player.04",
       "speaker": "player",
-      "text": "Mrs. Brandt, what were your injuries?"
+      "text": "Mrs. Rowntree, what were your injuries?"
     },
     {
       "id": "c3-05b.direct.ainsley.01",
@@ -1585,7 +1585,7 @@
     {
       "id": "c3-05b.cross.haldane.03",
       "speaker": "haldane",
-      "text": "Mrs. Brandt, I'm so sorry. You don't remember the moment itself, do you?"
+      "text": "Mrs. Rowntree, I'm so sorry. You don't remember the moment itself, do you?"
     },
     {
       "id": "c3-05b.cross.ainsley.01",
@@ -1788,7 +1788,7 @@
     {
       "id": "c3-05b.cross.player.01",
       "speaker": "player",
-      "text": "Mrs. Brandt was hit a few hundred metres below the landing. Not at the crossing."
+      "text": "Mrs. Rowntree was hit a few hundred metres below the landing. Not at the crossing."
     },
     {
       "id": "c3-05b.cross.lavoie.01",

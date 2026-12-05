@@ -9,7 +9,7 @@ import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
 import { LIBRARY_TAKES, takeKeys } from './plan.ts';
 import { voiceVolume } from '../settings.ts';
 import { watchVoice } from '../sound/engine.ts';
-import { isRecorded } from './timings.ts';
+import { fileOf, isRecorded } from './timings.ts';
 
 export { loadRecorded } from './timings.ts';
 
@@ -31,7 +31,7 @@ export function preset(): PlayerPreset {
  */
 export function playVoice(key: string, onEnd?: (played: boolean) => void, level = 1): HTMLAudioElement {
   current?.pause();
-  const audio = new Audio(`${VOICE_HOST}${key}.mp3`);
+  const audio = new Audio(`${VOICE_HOST}${fileOf(key)}.mp3`);
   audio.volume = voiceVolume() * level;
   watchVoice(audio);
   current = audio;

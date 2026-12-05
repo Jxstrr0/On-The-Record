@@ -1,6 +1,6 @@
 {
   "id": "c2-02b-the-converter",
-  "title": "R. v. Wiens",
+  "title": "R. v. Enns",
   "kind": "criminal",
   "court": "provincial",
   "playerParty": "claim",
@@ -10,7 +10,7 @@
   "verdictBy": "judge",
   "intake": {
     "charge": "Theft under $5,000 (a catalytic converter)",
-    "summary": "At about 3:05 on a February morning, someone slid under Agatha Nakamura's 2009 Prius in the lot behind her Willow Street fourplex and sawed off the catalytic converter. At 8:20 the same morning, Brayden Wiens, 29, a mobile mechanic, sold one Prius converter to Kessock Metals in Ironbridge for $610. He says it came off a customer's car and selling old converters is half his trade.",
+    "summary": "At about 3:05 on a February morning, someone slid under Agatha Morimoto's 2009 Prius in the lot behind her Willow Street fourplex and sawed off the catalytic converter. At 8:20 the same morning, Brayden Enns, 29, a mobile mechanic, sold one Prius converter to Kessock Metals in Ironbridge for $610. He says it came off a customer's car and selling old converters is half his trade.",
     "client": "wiens",
     "prepDays": 4,
     "lines": [
@@ -67,12 +67,12 @@
     },
     {
       "id": "wiens",
-      "name": "Brayden Wiens",
+      "name": "Brayden Enns",
       "role": "the accused, 29, a mobile mechanic"
     },
     {
       "id": "nakamura",
-      "name": "Agatha Nakamura",
+      "name": "Agatha Morimoto",
       "role": "owner of the car, 71, a retired piano teacher"
     },
     {
@@ -156,19 +156,19 @@
     {
       "id": "taken",
       "name": "The theft",
-      "question": "Was the converter cut from Ms. Nakamura's car without her consent?",
+      "question": "Was the converter cut from Ms. Morimoto's car without her consent?",
       "start": 88
     },
     {
       "id": "same",
       "name": "Her converter",
-      "question": "Was the converter Brayden Wiens sold the one from her car?",
+      "question": "Was the converter Brayden Enns sold the one from her car?",
       "start": 54
     },
     {
       "id": "identity",
       "name": "His hands",
-      "question": "Was it Brayden Wiens who took it?",
+      "question": "Was it Brayden Enns who took it?",
       "start": 70
     }
   ],
@@ -183,7 +183,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "Northmark's scrap rules make a yard scan the seller's ID and photograph anything it buys for its metal.",
-        "summary": "At 8:20 a.m. the yard bought one Toyota converter from Brayden Wiens for $610, with his licence scanned and two photos taken. Both pipe ends are freshly sawn, and a patch the size of a playing card on the shell has been ground bright. He showed the clerk an invoice on his phone: a converter job for a Cyril Zayac's 2008 Prius. He has sold eleven converters at Kessock since November.",
+        "summary": "At 8:20 a.m. the yard bought one Toyota converter from Brayden Enns for $610, with his licence scanned and two photos taken. Both pipe ends are freshly sawn, and a patch the size of a playing card on the shell has been ground bright. He showed the clerk an invoice on his phone: a converter job for a Cyril Zayac's 2008 Prius. He has sold eleven converters at Kessock since November.",
         "reveals": [
           "ev:scrap-log",
           "fact:ground",
@@ -194,7 +194,7 @@
           "ids": [
             "fact:eleven"
           ],
-          "note": "Kessock Metals' purchase log, including the eleven converters Mr. Wiens has sold there since November."
+          "note": "Kessock Metals' purchase log, including the eleven converters Mr. Enns has sold there since November."
         },
         "lines": [
           "c2-02b.lead.player.01",
@@ -207,7 +207,7 @@
         "kind": "interview",
         "days": 1,
         "teaser": "She came off a night shift at three and was still in her scrubs when she phoned.",
-        "summary": "Brigid Dziedzic heard a saw at about 3:05 and saw a grey pickup with a ladder rack and amber cab lights pull out of the lot, its plate starting with C H. Brayden Wiens drives a grey Silverado with a ladder rack and amber cab lights, plate CHL 482. On the 911 call, before anyone asked her twice, she said she thought it was a Dodge.",
+        "summary": "Brigid Dziedzic heard a saw at about 3:05 and saw a grey pickup with a ladder rack and amber cab lights pull out of the lot, its plate starting with C H. Brayden Enns drives a grey Silverado with a ladder rack and amber cab lights, plate CHL 482. On the 911 call, before anyone asked her twice, she said she thought it was a Dodge.",
         "reveals": [
           "fact:truck"
         ],
@@ -230,7 +230,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "A tool mark examiner can try to fit sawn metal back together. There have been three on Willow Street this winter, so the lab will rush it.",
-        "summary": "Lana Hnatiuk at the Northmark Forensic Laboratory fitted the stubs of exhaust pipe still bolted under Ms. Nakamura's Prius against the sawn ends of the converter. The front cut is a physical match: the saw's stop-start marks and a burr run straight across the join. The rear cut is consistent but not a match on its own. Under the ground patch, the lab raised two characters: the start of her plate.",
+        "summary": "Lana Hnatiuk at the Northmark Forensic Laboratory fitted the stubs of exhaust pipe still bolted under Ms. Morimoto's Prius against the sawn ends of the converter. The front cut is a physical match: the saw's stop-start marks and a burr run straight across the join. The rear cut is consistent but not a match on its own. Under the ground patch, the lab raised two characters: the start of her plate.",
         "requires": [
           "ev:scrap-log"
         ],
@@ -255,7 +255,7 @@
         "kind": "interview",
         "days": 1,
         "teaser": "If the converter came off his car, he'll remember. People remember paying for a converter.",
-        "summary": "Cyril Zayac's converter was replaced by Brayden Wiens in October, four months before the sale, not that week. Mr. Zayac watched him do it and says the old one came off with the bolts, not a saw; Brayden made a point of how clean the bolts came out.",
+        "summary": "Cyril Zayac's converter was replaced by Brayden Enns in October, four months before the sale, not that week. Mr. Zayac watched him do it and says the old one came off with the bolts, not a saw; Brayden made a point of how clean the bolts came out.",
         "requires": [
           "fact:invoice"
         ],
@@ -272,11 +272,11 @@
       },
       {
         "id": "meet-nakamura",
-        "label": "Visit Ms. Nakamura on Willow Street",
+        "label": "Visit Ms. Morimoto on Willow Street",
         "kind": "interview",
         "days": 1,
         "teaser": "She'll offer you tea. Accept. She has been waiting three weeks for someone to ask.",
-        "summary": "Last spring Ms. Nakamura had her licence plate number etched onto the converter at a free Carrow Police etching day in the Ashdown Hardware lot, and she still has the card with a photo of the etching. Her insurance claim came to $4,600 with a rental car and a tow; Haldane already has it.",
+        "summary": "Last spring Ms. Morimoto had her licence plate number etched onto the converter at a free Carrow Police etching day in the Ashdown Hardware lot, and she still has the card with a photo of the etching. Her insurance claim came to $4,600 with a rental car and a tow; Haldane already has it.",
         "reveals": [
           "fact:etched",
           "ev:etch-card",
@@ -307,8 +307,8 @@
   "motions": [
     {
       "id": "exclude-insurance",
-      "label": "Keep out Ms. Nakamura's insurance claim",
-      "argument": "The defence wants to ask Ms. Nakamura about her $4,600 insurance claim, to suggest she's padding a loss. What her insurer paid for a tow and a rental tells the court nothing about who sawed off the converter. Needs to know about the claim before the defence uses it.",
+      "label": "Keep out Ms. Morimoto's insurance claim",
+      "argument": "The defence wants to ask Ms. Morimoto about her $4,600 insurance claim, to suggest she's padding a loss. What her insurer paid for a tow and a rental tells the court nothing about who sawed off the converter. Needs to know about the claim before the defence uses it.",
       "requires": [
         "fact:insurance"
       ],
@@ -323,7 +323,7 @@
   "offer": {
     "label": "Take a plea to possessing stolen property",
     "result": "Plea to possession under $5,000, with restitution",
-    "terms": "Brayden pleads guilty to possessing property obtained by crime under $5,000, pays Ms. Nakamura $2,900 for the converter, and serves a year's probation. The theft charge is withdrawn.",
+    "terms": "Brayden pleads guilty to possessing property obtained by crime under $5,000, pays Ms. Morimoto $2,900 for the converter, and serves a year's probation. The theft charge is withdrawn.",
     "pressure": {
       "ids": [
         "ev:scrap-log",
@@ -431,7 +431,7 @@
         "same": 3,
         "identity": 6
       },
-      "summary": "The front end of the converter Brayden sold fits the pipe still bolted under Ms. Nakamura's Prius like a key in a lock, and under the ground patch the lab raised the start of her plate. It is her converter, and he sold it five hours after it was taken.",
+      "summary": "The front end of the converter Brayden sold fits the pipe still bolted under Ms. Morimoto's Prius like a key in a lock, and under the ground patch the lab raised the start of her plate. It is her converter, and he sold it five hours after it was taken.",
       "themes": [
         {
           "id": "match",
@@ -1261,7 +1261,7 @@
     {
       "id": "scrap-log",
       "name": "the Kessock Metals log",
-      "description": "Kessock Metals' purchase log for that morning: 8:20 a.m., one Toyota converter, $610, Brayden Wiens's licence scanned, two photos showing both ends freshly sawn and a ground patch on the shell.",
+      "description": "Kessock Metals' purchase log for that morning: 8:20 a.m., one Toyota converter, $610, Brayden Enns's licence scanned, two photos showing both ends freshly sawn and a ground patch on the shell.",
       "side": "claim",
       "through": [
         "jankowski"
@@ -1281,7 +1281,7 @@
     {
       "id": "etch-card",
       "name": "the etching card",
-      "description": "The card from the Carrow Police etching day: Ms. Nakamura's plate, beginning C 7, etched on her converter, with a photo.",
+      "description": "The card from the Carrow Police etching day: Ms. Morimoto's plate, beginning C 7, etched on her converter, with a photo.",
       "side": "claim",
       "through": [
         "nakamura",
@@ -1302,7 +1302,7 @@
     {
       "id": "lab-match",
       "name": "Ms. Hnatiuk's report",
-      "description": "The tool mark report: the converter's front cut is a physical match to the pipe stub under Ms. Nakamura's Prius; the rear cut is consistent; two characters, C and 7, raised under the ground patch.",
+      "description": "The tool mark report: the converter's front cut is a physical match to the pipe stub under Ms. Morimoto's Prius; the rear cut is consistent; two characters, C and 7, raised under the ground patch.",
       "side": "claim",
       "through": [
         "fehr"
@@ -1321,7 +1321,7 @@
     {
       "id": "invoice",
       "name": "Mr. Zayac's receipt",
-      "description": "Brayden Wiens's invoice to Cyril Zayac: replace converter, 2008 Prius, dated October 14.",
+      "description": "Brayden Enns's invoice to Cyril Zayac: replace converter, 2008 Prius, dated October 14.",
       "side": "claim",
       "through": [
         "zayac",
@@ -1630,17 +1630,17 @@
     {
       "id": "c2-02b.motion.lisle.02",
       "speaker": "lisle",
-      "text": "I'll let Ms. Haldane ask a question or two, and I'll stop her if it's a tour of Ms. Nakamura's finances. Denied."
+      "text": "I'll let Ms. Haldane ask a question or two, and I'll stop her if it's a tour of Ms. Morimoto's finances. Denied."
     },
     {
       "id": "c2-02b.offer.haldane.01",
       "speaker": "haldane",
-      "text": "He pleads to possession, he pays Ms. Nakamura every dollar of the new converter, and he's on probation for a year. Theft goes away. She's made whole by spring, and nobody has to stand up and explain saw marks to Judge Lisle."
+      "text": "He pleads to possession, he pays Ms. Morimoto every dollar of the new converter, and he's on probation for a year. Theft goes away. She's made whole by spring, and nobody has to stand up and explain saw marks to Judge Lisle."
     },
     {
       "id": "c2-02b.opening.haldane.01",
       "speaker": "haldane",
-      "text": "Brayden Wiens replaces converters for a living, Your Honour. Selling the old ones is how a mobile mechanic pays for his gas. Eleven sales in three months isn't a crime wave. It's a Tuesday."
+      "text": "Brayden Enns replaces converters for a living, Your Honour. Selling the old ones is how a mobile mechanic pays for his gas. Eleven sales in three months isn't a crime wave. It's a Tuesday."
     },
     {
       "id": "c2-02b.opening.haldane.02",
@@ -1655,7 +1655,7 @@
     {
       "id": "c2-02b.opening.player.01",
       "speaker": "player",
-      "text": "At three in the morning a Prius converter is sawn off on Willow Street. Five hours later Mr. Wiens is at the scale with one."
+      "text": "At three in the morning a Prius converter is sawn off on Willow Street. Five hours later Mr. Enns is at the scale with one."
     },
     {
       "id": "c2-02b.opening.player.02",
@@ -1685,12 +1685,12 @@
     {
       "id": "c2-02b.opening.player.07",
       "speaker": "player",
-      "text": "Ms. Hnatiuk fitted the sawn end to the stub left on Ms. Nakamura's car. The marks run straight across the join. That is her converter."
+      "text": "Ms. Hnatiuk fitted the sawn end to the stub left on Ms. Morimoto's car. The marks run straight across the join. That is her converter."
     },
     {
       "id": "c2-02b.opening.player.08",
       "speaker": "player",
-      "text": "Her converter, sawn off at three, was in Mr. Wiens's hands and on a scrapyard scale by eight-twenty."
+      "text": "Her converter, sawn off at three, was in Mr. Enns's hands and on a scrapyard scale by eight-twenty."
     },
     {
       "id": "c2-02b.opening.player.09",
@@ -1700,7 +1700,7 @@
     {
       "id": "c2-02b.direct.player.01",
       "speaker": "player",
-      "text": "Ms. Nakamura, what happened when you started your car that morning?"
+      "text": "Ms. Morimoto, what happened when you started your car that morning?"
     },
     {
       "id": "c2-02b.direct.nakamura.01",
@@ -1740,7 +1740,7 @@
     {
       "id": "c2-02b.cross.haldane.01",
       "speaker": "haldane",
-      "text": "You didn't see who took it, Ms. Nakamura. You were asleep, quite properly?"
+      "text": "You didn't see who took it, Ms. Morimoto. You were asleep, quite properly?"
     },
     {
       "id": "c2-02b.cross.nakamura.01",
@@ -1750,7 +1750,7 @@
     {
       "id": "c2-02b.cross.haldane.02",
       "speaker": "haldane",
-      "text": "Your insurance claim came to forty-six hundred dollars, Ms. Nakamura. For a part that sells at the scrapyard for six hundred. Quite a markup, isn't it?"
+      "text": "Your insurance claim came to forty-six hundred dollars, Ms. Morimoto. For a part that sells at the scrapyard for six hundred. Quite a markup, isn't it?"
     },
     {
       "id": "c2-02b.cross.nakamura.02",
@@ -1916,7 +1916,7 @@
     {
       "id": "c2-02b.cross.haldane.06",
       "speaker": "haldane",
-      "text": "Mr. Wiens has sold you eleven converters since November, every one with his own licence scanned. A thief doesn't usually hand you his licence eleven times, does he?"
+      "text": "Mr. Enns has sold you eleven converters since November, every one with his own licence scanned. A thief doesn't usually hand you his licence eleven times, does he?"
     },
     {
       "id": "c2-02b.cross.jankowski.01",
@@ -1936,7 +1936,7 @@
     {
       "id": "c2-02b.bench.haldane.03",
       "speaker": "haldane",
-      "text": "Your boss told you Mr. Wiens was one of your most honest sellers, didn't he?"
+      "text": "Your boss told you Mr. Enns was one of your most honest sellers, didn't he?"
     },
     {
       "id": "c2-02b.bench.jankowski.02",
@@ -1951,7 +1951,7 @@
     {
       "id": "c2-02b.direct.player.10",
       "speaker": "player",
-      "text": "Ms. Hnatiuk, what did you find when you compared the converter to the pipe left on Ms. Nakamura's car?"
+      "text": "Ms. Hnatiuk, what did you find when you compared the converter to the pipe left on Ms. Morimoto's car?"
     },
     {
       "id": "c2-02b.direct.fehr.01",
@@ -2016,7 +2016,7 @@
     {
       "id": "c2-02b.cross.fehr.03",
       "speaker": "fehr",
-      "text": "It's the start of one. Ms. Nakamura's plate starts C 7. I can't tell you how many others do."
+      "text": "It's the start of one. Ms. Morimoto's plate starts C 7. I can't tell you how many others do."
     },
     {
       "id": "c2-02b.broken.fehr.01",
@@ -2056,7 +2056,7 @@
     {
       "id": "c2-02b.cross.haldane.11",
       "speaker": "haldane",
-      "text": "You don't know what Mr. Wiens did with your old converter after he drove away, do you?"
+      "text": "You don't know what Mr. Enns did with your old converter after he drove away, do you?"
     },
     {
       "id": "c2-02b.cross.zayac.01",
@@ -2091,7 +2091,7 @@
     {
       "id": "c2-02b.direct.haldane.01",
       "speaker": "haldane",
-      "text": "Mr. Wiens, what do you do for a living?"
+      "text": "Mr. Enns, what do you do for a living?"
     },
     {
       "id": "c2-02b.direct.wiens.01",
@@ -2143,7 +2143,7 @@
     {
       "id": "c2-02b.cross.player.03",
       "speaker": "player",
-      "text": "You took a grinder to a patch on that shell the size of a playing card. What were you grinding off, Mr. Wiens?"
+      "text": "You took a grinder to a patch on that shell the size of a playing card. What were you grinding off, Mr. Enns?"
     },
     {
       "id": "c2-02b.cross.wiens.03",
@@ -2252,7 +2252,7 @@
     {
       "id": "c2-02b.exhibit.player.02",
       "speaker": "player",
-      "text": "The card Ms. Nakamura was given at the police etching day last spring."
+      "text": "The card Ms. Morimoto was given at the police etching day last spring."
     },
     {
       "id": "c2-02b.exhibit.nakamura.01",
@@ -2277,7 +2277,7 @@
     {
       "id": "c2-02b.exhibit.player.04",
       "speaker": "player",
-      "text": "The receipt Mr. Wiens gave Mr. Zayac for the converter job."
+      "text": "The receipt Mr. Enns gave Mr. Zayac for the converter job."
     },
     {
       "id": "c2-02b.exhibit.zayac.01",
@@ -2322,12 +2322,12 @@
     {
       "id": "c2-02b.closing.player.07",
       "speaker": "player",
-      "text": "Ms. Nakamura did everything she was told to do. She had it marked. The mark was ground off."
+      "text": "Ms. Morimoto did everything she was told to do. She had it marked. The mark was ground off."
     },
     {
       "id": "c2-02b.closing.player.08",
       "speaker": "player",
-      "text": "In the end Mr. Wiens told you himself the invoice was a story. He chose to tell it to a scrapyard and then to this court."
+      "text": "In the end Mr. Enns told you himself the invoice was a story. He chose to tell it to a scrapyard and then to this court."
     },
     {
       "id": "c2-02b.closing.haldane.01",
@@ -2362,7 +2362,7 @@
     {
       "id": "c2-02b.recall.lisle.01",
       "speaker": "lisle",
-      "text": "Counsel, I remember a witness who left my courtroom shaking. Ms. Nakamura is seventy-one. Bear that in mind.",
+      "text": "Counsel, I remember a witness who left my courtroom shaking. Ms. Morimoto is seventy-one. Bear that in mind.",
       "emotion": "stern"
     },
     {
@@ -2393,7 +2393,7 @@
     {
       "id": "c2-02b.outcome.lisle.01",
       "speaker": "lisle",
-      "text": "The front cut fits the stub under Ms. Nakamura's car, the etching was ground off, and the invoice is four months and a wrench away from a saw. It was her converter, and Mr. Wiens took it. Guilty."
+      "text": "The front cut fits the stub under Ms. Morimoto's car, the etching was ground off, and the invoice is four months and a wrench away from a saw. It was her converter, and Mr. Enns took it. Guilty."
     },
     {
       "id": "c2-02b.outcome.nakamura.01",
@@ -2409,7 +2409,7 @@
     {
       "id": "c2-02b.outcome.lisle.02",
       "speaker": "lisle",
-      "text": "On the plea to possession, a year's probation and twenty-nine hundred dollars to Ms. Nakamura within four months."
+      "text": "On the plea to possession, a year's probation and twenty-nine hundred dollars to Ms. Morimoto within four months."
     },
     {
       "id": "c2-02b.outcome.nakamura.02",
@@ -2441,12 +2441,12 @@
     {
       "id": "c2-02b.outcome.lisle.04",
       "speaker": "lisle",
-      "text": "The charge is withdrawn. Mr. Wiens, you're free to go."
+      "text": "The charge is withdrawn. Mr. Enns, you're free to go."
     },
     {
       "id": "c2-02b.outcome.crake.04",
       "speaker": "crake",
-      "text": "Phone Ms. Nakamura yourself and tell her why. She'll offer you tea. Have the tea."
+      "text": "Phone Ms. Morimoto yourself and tell her why. She'll offer you tea. Have the tea."
     }
   ],
   "recall": [
@@ -2521,7 +2521,7 @@
   ],
   "memento": {
     "id": "etching-card",
-    "name": "Ms. Nakamura's new etching card",
+    "name": "Ms. Morimoto's new etching card",
     "description": "Mailed with a card in a piano teacher's careful hand: \"Twice, as promised. Once where they can see it. Thank you for asking about the fridge.\""
   }
 }

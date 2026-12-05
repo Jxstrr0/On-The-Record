@@ -33,9 +33,9 @@ scenes in `career/stages.json`, the career's endings in `career/endings.json`. E
 | `d2-01-swallow` | Defence, 2 | R. v. Lusk | Fraud under $5,000 (two forged cheques) |
 | `c2-01-bike-shop` | Crown, 2 | R. v. Pruden | Break and enter (a bike shop) |
 | `d2-02-cold-room` | Defence, 2 | Abernathy v. Rennick Holdings | Small claim: $4,400 for a dead cooler |
-| `d2-02b-the-sled` | Defence, 2 (pair) | Brekke v. Hrabok Powersports | Small claim: $8,050 for a used snowmobile |
+| `d2-02b-the-sled` | Defence, 2 (pair) | Aasland v. Hrabok Powersports | Small claim: $8,050 for a used snowmobile |
 | `c2-02-mouthwash` | Crown, 2 | R. v. Ashby | Driving over 80 (breath) |
-| `c2-02b-the-converter` | Crown, 2 (pair) | R. v. Wiens | Theft under $5,000 (a catalytic converter) |
+| `c2-02b-the-converter` | Crown, 2 (pair) | R. v. Enns | Theft under $5,000 (a catalytic converter) |
 | `d2-03-group-chat` | Defence, 2 | R. v. Mwangi | Break and enter with intent (a garage) |
 | `d2-03b-the-slash` | Defence, 2 (pair) | R. v. Kachur | Assault with a weapon causing bodily harm (a hockey stick) |
 | `c2-03-new-name` | Crown, 2 | R. v. Sandvik | Fraud over $5,000 (three renovation deposits) |

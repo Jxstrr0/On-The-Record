@@ -169,8 +169,9 @@ yes (docs/HANDOFF.md section 9). From 3 December 2026 the "key moments"
 plan (`game/voice/plan.ts`) was recorded in batches on Kelbo's go-ahead to
 spend that month's credits. Library lines have three takes (`.t2`, `.t3`).
 The audio lives outside this repo, in `Jxstrr0/longlight-assets` under `files/ontherecord/voice/`, served from
-`https://assets.longlight.games/ontherecord/voice/<line ID>.mp3`. Only the
-word timings are here, in `public/voice/timings.json`.
+`https://assets.longlight.games/ontherecord/voice/<line ID>.mp3` (a line
+recorded again is `<line ID>.r2.mp3`). Only the word timings are here, in
+`public/voice/timings.json`.
 
 | Line | Voice | Made | Notes |
 | --- | --- | --- | --- |
@@ -4665,6 +4666,39 @@ word timings are here, in `public/voice/timings.json`.
 | stock.zayac.hold (zayac) | ElevenLabs voice "Brian Hale", eleven_v4 | 5 December 2026, 26 credits | |
 | stock.zielinski.hold (zielinski) | ElevenLabs voice "Bill - Health Nutrition Videos", eleven_v4 | 5 December 2026, 26 credits | |
 | stock.zurowski.hold (zurowski) | ElevenLabs voice "Kerrigan", eleven_v4 | 5 December 2026, 26 credits | |
+| c1-04b.intake.crake.03.r2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 5 December 2026, 175 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-02b.motion.lisle.02.r2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 5 December 2026, 112 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-02b.opening.haldane.01.r2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 5 December 2026, 188 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-02b.outcome.crake.04.r2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 5 December 2026, 81 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-02b.outcome.lisle.01.r2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 5 December 2026, 194 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-02b.outcome.lisle.02.r2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 5 December 2026, 113 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-02b.outcome.lisle.04.r2 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 5 December 2026, 53 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-03.outcome.crake.04.r2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 5 December 2026, 74 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-03.outcome.okafor.03.r2 (okafor) | ElevenLabs voice "Cheryl - Older & Polished", eleven_v4 | 5 December 2026, 119 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c2-03.outcome.quintero.02.r2 (quintero) | ElevenLabs voice "Yan- Enthusiastic mom", eleven_v4 | 5 December 2026, 67 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c3-02a.outcome.crake.03.r2 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 5 December 2026, 106 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c3-02a.outcome.fairweather.02.r2 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 5 December 2026, 162 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c3-05a.outcome.fairweather.01.r2 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 5 December 2026, 230 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c3-05a.outcome.fairweather.02.r2 (fairweather) | ElevenLabs voice "Bestfield", eleven_v4 | 5 December 2026, 225 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| c3-05b.motion.venn.02.r2 (venn) | ElevenLabs voice "Tucker Thomas", eleven_v4 | 5 December 2026, 139 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| d2-02b.intake.amadi.02.r2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 5 December 2026, 164 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| d2-02b.opening.strand.01.r2 (strand) | ElevenLabs voice "Moriana - Dark, Seductive, Dangerous", eleven_v4 | 5 December 2026, 149 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| d2-02b.outcome.bergeron.01.r2 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 5 December 2026, 206 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| d2-02b.outcome.bergeron.02.r2 (bergeron) | ElevenLabs voice "Nan - Warm Vintage Storyteller", eleven_v4 | 5 December 2026, 134 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| d3-05b.intake.amadi.01.r2 (amadi) | ElevenLabs voice "Abby - Conversational, Warm, Funny", eleven_v4 | 5 December 2026, 194 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| d3-10a.opening.duquette.01.r2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 5 December 2026, 103 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| stock.duquette.call.fenwick.r2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 5 December 2026, 20 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| stock.duquette.call.lindqvist.r2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 5 December 2026, 19 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| stock.duquette.call.sandhu.r2 (duquette) | ElevenLabs voice "Jae", eleven_v4 | 5 December 2026, 20 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| stock.haldane.call.wiens.r2 (haldane) | ElevenLabs voice "Hollie Sue - Expressive, Warm, & Witty", eleven_v4 | 5 December 2026, 20 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| stock.marr.call.ashgrove.r2 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 5 December 2026, 25 credits | Re-recorded (continuity pass: story fix or renamed character) |
+| bench.crown.call.ainsley.r2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 5 December 2026, 24 credits | Re-recorded (continuity pass: renamed character) |
+| bench.crown.call.breck.r2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 5 December 2026, 19 credits | Re-recorded (continuity pass: renamed character) |
+| bench.crown.call.ferris.r2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 5 December 2026, 42 credits | Re-recorded (continuity pass: renamed character) |
+| bench.crown.call.okonkwo.r2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 5 December 2026, 19 credits | Re-recorded (continuity pass: renamed character) |
+| bench.crown.call.siobhan.r2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 5 December 2026, 23 credits | Re-recorded (continuity pass: renamed character) |
+| bench.crown.call.theo.r2 (bench.crown) | ElevenLabs voice "Jennifer - Calm & Professional", eleven_v4 | 5 December 2026, 21 credits | Re-recorded (continuity pass: renamed character) |
+| bench.defence.call.halvorsen.r2 (bench.defence) | ElevenLabs voice "Joseph - The Persuasive Closer", eleven_v4 | 5 December 2026, 21 credits | Re-recorded (continuity pass: renamed character) |
 
 ## Code
 

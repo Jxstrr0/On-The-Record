@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { playTrial } from '../game/rules/bots.ts';
 import { expand } from '../game/rules/shared.ts';
 import type { CaseFile, SharedCaseFile } from '../game/rules/types.ts';
-import { caseVoiceLines, lineIdOf, PLAYER_PRESETS, voiceKey, voiceTexts } from '../game/voice/lines.ts';
+import { caseVoiceLines, lineIdOf, PLAYER_PRESETS, voiceFile, voiceKey, voiceTexts } from '../game/voice/lines.ts';
 import { baseKeyOf, planCase, takeKeys, takesFor } from '../game/voice/plan.ts';
 import { extraLines } from '../game/voice/extras.ts';
 
@@ -59,6 +59,12 @@ describe('voice lines', () => {
       expect(line.words.map((w) => w.word).join(' ')).toBe(line.text);
       for (const w of line.words) expect(w.end).toBeGreaterThanOrEqual(w.start);
     }
+  });
+
+  it('gives a line recorded again a new file name', () => {
+    expect(voiceFile('c2-03.outcome.crake.04')).toBe('c2-03.outcome.crake.04');
+    expect(voiceFile('c2-03.outcome.crake.04', 1)).toBe('c2-03.outcome.crake.04');
+    expect(voiceFile('c2-03.outcome.crake.04', 2)).toBe('c2-03.outcome.crake.04.r2');
   });
 
   it('names library takes and maps them back', () => {

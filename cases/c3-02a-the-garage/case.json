@@ -10,7 +10,7 @@
   "verdictBy": "judge",
   "intake": {
     "charge": "Possession of property obtained by crime over $5,000 (three vehicles)",
-    "summary": "At 2:20 on a Sunday morning in October, Marcy Okonkwo woke to her truck alarm and watched her grey work pickup, with fourteen thousand dollars of tools in the box, leave her driveway in Calder Heights. At 2:51 a night guard at the Northline Grain Terminal called 911: a grey pickup with no plates had just backed into bay 6 of the shop strip across Coupler Road in Ironbridge, and a flatbed was idling at the back. Cst. Paolo Ferreira and his partner got there at 2:58. The bay door was down, the lights were on, and a grinder was running inside. They knocked and shouted \"Police\". The grinder stopped, started again, and a back door banged. At 3:02 they went in without a warrant. Inside were Marcy's truck with its windshield out and the frame number half ground away, a stripped white SUV, the cab of a one-ton farm truck, and Darren Garnet, 38, holding the grinder. The flatbed and whoever left by the back door were gone.",
+    "summary": "At 2:20 on a Sunday morning in October, Marcy Owusu woke to her truck alarm and watched her grey work pickup, with fourteen thousand dollars of tools in the box, leave her driveway in Calder Heights. At 2:51 a night guard at the Northline Grain Terminal called 911: a grey pickup with no plates had just backed into bay 6 of the shop strip across Coupler Road in Ironbridge, and a flatbed was idling at the back. Cst. Paolo Ferreira and his partner got there at 2:58. The bay door was down, the lights were on, and a grinder was running inside. They knocked and shouted \"Police\". The grinder stopped, started again, and a back door banged. At 3:02 they went in without a warrant. Inside were Marcy's truck with its windshield out and the frame number half ground away, a stripped white SUV, the cab of a one-ton farm truck, and Darren Garnet, 38, holding the grinder. The flatbed and whoever left by the back door were gone.",
     "client": "okonkwo",
     "prepDays": 6,
     "lines": [
@@ -87,7 +87,7 @@
     },
     {
       "id": "okonkwo",
-      "name": "Marcy Okonkwo",
+      "name": "Marcy Owusu",
       "role": "the owner of the grey pickup, an electrician"
     },
     {
@@ -240,11 +240,11 @@
       },
       {
         "id": "okonkwo",
-        "label": "Meet Marcy Okonkwo",
+        "label": "Meet Marcy Owusu",
         "kind": "interview",
         "days": 1,
         "teaser": "She wants her truck back, and her tools.",
-        "summary": "Marcy runs Okonkwo Electric out of her garage: one truck, two apprentices. Every tool in the box is engraved OKONKWO ELEC. The tools were on the floor of bay 6 in milk crates, sorted by kind, with a price written on masking tape on each crate. She reported the truck stolen at 2:20, with the plate and \"a crack across the passenger mirror\".",
+        "summary": "Marcy runs Owusu Electric out of her garage: one truck, two apprentices. Every tool in the box is engraved OWUSU ELEC. The tools were on the floor of bay 6 in milk crates, sorted by kind, with a price written on masking tape on each crate. She reported the truck stolen at 2:20, with the plate and \"a crack across the passenger mirror\".",
         "reveals": [
           "fact:sorted"
         ],
@@ -341,7 +341,7 @@
   ],
   "offer": {
     "label": "Take a plea to one truck",
-    "terms": "Garnet pleads guilty to possession of Marcy Okonkwo's truck and tools, over $5,000, and pays her back for the tools that weren't recovered. The SUV and the one-ton are withdrawn. He doesn't have to say who \"Kurt\" is.",
+    "terms": "Garnet pleads guilty to possession of Marcy Owusu's truck and tools, over $5,000, and pays her back for the tools that weren't recovered. The SUV and the one-ton are withdrawn. He doesn't have to say who \"Kurt\" is.",
     "pressure": {
       "ids": [
         "ev:bodycam",
@@ -1365,7 +1365,7 @@
   "memento": {
     "id": "engraved-driver",
     "name": "An engraved screwdriver",
-    "description": "A screwdriver from Marcy Okonkwo's recovered tools, OKONKWO ELEC engraved on the shank and a bit of masking tape still on the handle: \"$2\". Her note: \"For your desk. Worth more than two dollars.\""
+    "description": "A screwdriver from Marcy Owusu's recovered tools, OWUSU ELEC engraved on the shank and a bit of masking tape still on the handle: \"$2\". Her note: \"For your desk. Worth more than two dollars.\""
   },
   "lines": [
     {
@@ -1488,7 +1488,7 @@
     {
       "id": "c3-02a.offer.haldane.01",
       "speaker": "haldane",
-      "text": "One truck, a plea, and Ms. Okonkwo is paid for her tools. And nobody has to find out what Justice Fairweather thinks about that door. That's a gift, counsel."
+      "text": "One truck, a plea, and Ms. Owusu is paid for her tools. And nobody has to find out what Justice Fairweather thinks about that door. That's a gift, counsel."
     },
     {
       "id": "c3-02a.opening.player.01",
@@ -1513,7 +1513,7 @@
     {
       "id": "c3-02a.opening.player.05",
       "speaker": "player",
-      "text": "Marcy Okonkwo's truck was stolen at 2:20. At 3:02 the accused was grinding its number off."
+      "text": "Marcy Owusu's truck was stolen at 2:20. At 3:02 the accused was grinding its number off."
     },
     {
       "id": "c3-02a.opening.player.06",
@@ -1669,7 +1669,7 @@
     {
       "id": "c3-02a.direct.player.09",
       "speaker": "player",
-      "text": "Ms. Okonkwo, when did you last see your truck?"
+      "text": "Ms. Owusu, when did you last see your truck?"
     },
     {
       "id": "c3-02a.direct.okonkwo.01",
@@ -1701,7 +1701,7 @@
     {
       "id": "c3-02a.cross.haldane.08",
       "speaker": "haldane",
-      "text": "Anyone could have priced those tools, Ms. Okonkwo. The man who ran out the back, for instance."
+      "text": "Anyone could have priced those tools, Ms. Owusu. The man who ran out the back, for instance."
     },
     {
       "id": "c3-02a.cross.okonkwo.02",
@@ -1752,7 +1752,7 @@
     {
       "id": "c3-02a.direct.shaw.01",
       "speaker": "shaw",
-      "text": "Ms. Okonkwo's pickup, stolen forty minutes before. A white SUV from a Westbank driveway, nineteen days earlier. A one-ton from a farmyard outside Greyhorn, eleven days earlier. All three reported stolen."
+      "text": "Ms. Owusu's pickup, stolen forty minutes before. A white SUV from a Westbank driveway, nineteen days earlier. A one-ton from a farmyard outside Greyhorn, eleven days earlier. All three reported stolen."
     },
     {
       "id": "c3-02a.direct.player.14",
@@ -2004,7 +2004,7 @@
     {
       "id": "c3-02a.outcome.fairweather.02",
       "speaker": "fairweather",
-      "text": "On the accused's plea, guilty of possession of property obtained by crime over five thousand dollars: Ms. Okonkwo's truck and tools. The other counts are withdrawn."
+      "text": "On the accused's plea, guilty of possession of property obtained by crime over five thousand dollars: Ms. Owusu's truck and tools. The other counts are withdrawn."
     },
     {
       "id": "c3-02a.outcome.okonkwo.02",
@@ -2031,7 +2031,7 @@
     {
       "id": "c3-02a.outcome.crake.03",
       "speaker": "crake",
-      "text": "If you couldn't defend the door, you couldn't. Call Ms. Okonkwo yourself, and call the other two owners too."
+      "text": "If you couldn't defend the door, you couldn't. Call Ms. Owusu yourself, and call the other two owners too."
     },
     {
       "id": "c3-02a.outcome.fairweather.04",
