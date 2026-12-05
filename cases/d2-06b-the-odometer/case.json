@@ -1,0 +1,2133 @@
+{
+  "id": "d2-06b-the-odometer",
+  "title": "R. v. Hiltz",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud over $5,000 (a pickup with the wrong kilometres)",
+    "summary": "Fergus Hiltz bought a 2016 pickup at the Ironbridge Auto Auction for $9,200 and sold it four months later on Prairie Trader for $18,500, advertised at 142,000 km. The buyer's mechanic found service records at 268,000 km. The Crown says he rolled the odometer back, or sold it knowing the reading was false. Fergus says the dash read 142,000 when he bought it and he never touched it.",
+    "client": "hiltz",
+    "prepDays": 4,
+    "lines": [
+      "d2-06b.intake.amadi.01",
+      "d2-06b.intake.amadi.02",
+      "d2-06b.intake.player.01",
+      "d2-06b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-06b.outcome.lisle.01",
+      "d2-06b.outcome.hiltz.01",
+      "d2-06b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-06b.outcome.lisle.02",
+      "d2-06b.outcome.hiltz.02",
+      "d2-06b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-06b.outcome.lisle.03",
+      "d2-06b.outcome.hiltz.03",
+      "d2-06b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "achterberg",
+      "name": "Desmond Achterberg",
+      "role": "senior Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "hiltz",
+      "name": "Fergus Hiltz",
+      "role": "your client, 44, city bus mechanic who flips used trucks on the side"
+    },
+    {
+      "id": "vasquez",
+      "name": "Paloma Vasquez",
+      "role": "the complainant, 38, owns a landscaping company"
+    },
+    {
+      "id": "isbister",
+      "name": "Maude Isbister",
+      "role": "manager, Ironbridge Auto Auction"
+    },
+    {
+      "id": "paquette",
+      "name": "Constable Thierry Paquette",
+      "role": "Carrow Police Service, fraud unit"
+    },
+    {
+      "id": "kirkness",
+      "name": "Barney Kirkness",
+      "role": "the truck's previous owner, a framing contractor"
+    },
+    {
+      "id": "loewen",
+      "name": "Simran Loewen",
+      "role": "service technician, a Carrow truck dealership"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "achterberg"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "achterberg",
+    "style": "technician",
+    "knows": [
+      "fact:flipper",
+      "fact:honest-km",
+      "fact:tmu-online"
+    ],
+    "themes": [
+      {
+        "id": "flipper",
+        "label": "A man who flips trucks",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d2-06b.opening.achterberg.01"
+        ]
+      },
+      {
+        "id": "honest-km",
+        "label": "Honest kilometres",
+        "issues": [
+          "knew",
+          "sold"
+        ],
+        "lines": [
+          "d2-06b.opening.achterberg.02"
+        ]
+      },
+      {
+        "id": "tmu",
+        "label": "True mileage unknown",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d2-06b.opening.achterberg.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "sold",
+      "name": "The sale",
+      "question": "Did Fergus sell the truck as a 142,000 km truck?",
+      "start": 97
+    },
+    {
+      "id": "false",
+      "name": "The false reading",
+      "question": "Was the odometer reading false?",
+      "start": 90
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did Fergus know the reading was false, or shut his eyes to it?",
+      "start": 88
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:history",
+      "fact:vintrace-only"
+    ],
+    "leads": [
+      {
+        "id": "meet-arlen",
+        "label": "Meet Fergus at the city works yard after his shift",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He smells of diesel and coffee, in that order.",
+        "summary": "Fergus bid on the truck by phone through his cousin, who was standing in the auction lane. He drove it four months to work and back, then sold it. He says the dash read 142,000 the day he bought it, and he doesn't own any tool that can change a digital odometer. He wrote \"honest km\" in a message to the buyer because, he says, he thought they were.",
+        "reveals": [
+          "fact:phone-bid",
+          "fact:no-tool",
+          "fact:honest-km"
+        ],
+        "lines": [
+          "d2-06b.lead.hiltz.01",
+          "d2-06b.lead.hiltz.02",
+          "d2-06b.lead.player.01",
+          "d2-06b.lead.hiltz.03"
+        ]
+      },
+      {
+        "id": "auction-records",
+        "label": "Get the auction's paperwork for the truck",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Auctions are fast and loud, and the paperwork is not.",
+        "summary": "The printed bill of sale Fergus got says nothing about mileage. But the auction's online listing for the truck, archived, carries a small flag: \"TMU\" (true mileage unknown). The manager says the auctioneer reads every announcement aloud before the bidding starts.",
+        "reveals": [
+          "ev:auction-bill",
+          "fact:tmu-online",
+          "fact:bill-silent"
+        ],
+        "lines": [
+          "d2-06b.lead.player.02"
+        ]
+      },
+      {
+        "id": "ask-cousin",
+        "label": "Phone his cousin who stood in the lane",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He relayed the bidding by phone. Whatever he heard, Fergus heard second-hand.",
+        "summary": "The cousin says the lane was roaring, with a loader starting up behind him; he heard the lot number and the price, nothing about mileage, and he never passed anything on but numbers.",
+        "reveals": [
+          "fact:cousin-heard-nothing"
+        ],
+        "lines": [
+          "d2-06b.lead.player.03"
+        ]
+      },
+      {
+        "id": "call-kirkness",
+        "label": "Trace and phone the truck's owner before the auction",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The history report Achterberg disclosed has a registration line. If anyone knows what happened to that dash, it's the man who drove it before Fergus.",
+        "summary": "The owner before the auction was Barney Kirkness, a framing contractor in Calder Heights. Barney's original dash cluster died in 2024 at about 255,000 km. He bolted in a used one from a scrapyard truck himself, reading 128,000, and never told anyone. When he consigned it, the auction asked him to declare it TMU, and he did. He never met Fergus.",
+        "requires": [
+          "fact:history"
+        ],
+        "reveals": [
+          "fact:cluster-swap",
+          "fact:kirkness"
+        ],
+        "lines": [
+          "d2-06b.lead.kirkness.01",
+          "d2-06b.lead.kirkness.02"
+        ]
+      },
+      {
+        "id": "scan",
+        "label": "Have a dealer technician read the truck's computers",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "The engine computer keeps its own count. Reading it takes the dealer's software and a technician who knows where to look.",
+        "summary": "The engine computer logged 269,400 km, which matches Barney's dash swap almost exactly. The dash cluster has no record of ever being reprogrammed. Simran Loewen says only dealer software reads the engine computer's distance; the basic scanners most backyard mechanics own can't.",
+        "reveals": [
+          "ev:ecm-report",
+          "fact:never-reprogrammed",
+          "fact:dealer-only"
+        ],
+        "lines": [
+          "d2-06b.lead.loewen.01",
+          "d2-06b.lead.loewen.02"
+        ]
+      },
+      {
+        "id": "past-buyers",
+        "label": "Phone the people Fergus sold his other trucks to",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Six trucks in two years. If he's a crook, someone else got burned.",
+        "summary": "Five happy buyers, one of whom sends Fergus a Christmas card. None of them wants to come to court.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-06b.lead.player.04"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-history",
+      "label": "Exclude the VinTrace history report",
+      "argument": "The Crown's proof of 268,000 km is a printout from VinTrace, a website that collects service records from garages. Nobody from the garage that wrote down 268,000 is coming to testify, and the website can't vouch for it. Ask the judge to keep it out as hearsay. Needs the disclosure, which shows the Crown is relying on the printout alone.",
+      "requires": [
+        "fact:vintrace-only"
+      ],
+      "grantedLines": [
+        "d2-06b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d2-06b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to fraud under $5,000 and repay Ms. Vasquez",
+    "result": "Plea to fraud under $5,000; a conditional discharge",
+    "terms": "Fergus pleads guilty to fraud under $5,000, repays Paloma Vasquez $5,500 (about what the extra kilometres were worth), and gets a conditional discharge with a year's probation. No record once probation ends, but he admits he defrauded her.",
+    "pressure": {
+      "ids": [
+        "ev:ecm-report",
+        "fact:cluster-swap",
+        "fact:bill-silent",
+        "fact:cousin-heard-nothing"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-06b.offer.achterberg.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "ordinary",
+      "label": "He drove it to work",
+      "summary": "Fergus drove that truck four months to the city yard and back. He believed the dash because there was nothing to make him doubt it.",
+      "themes": [
+        {
+          "id": "drove",
+          "label": "Four months to work",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.01"
+          ]
+        },
+        {
+          "id": "honest",
+          "label": "Honest, as far as he knew",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.02"
+          ]
+        },
+        {
+          "id": "no-tool",
+          "label": "No tool to change it",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swapped",
+      "label": "Swapped, not rolled back",
+      "requires": [
+        "fact:cluster-swap"
+      ],
+      "shift": {
+        "knew": -4
+      },
+      "summary": "Nobody rolled this odometer back. The owner before Fergus bolted in a scrapyard dash reading 128,000 and never told a soul. Fergus bought a truck whose dash was already wrong.",
+      "themes": [
+        {
+          "id": "scrapyard",
+          "label": "A ninety-dollar dash from a scrapyard",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.04"
+          ]
+        },
+        {
+          "id": "never",
+          "label": "Never reprogrammed",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.05"
+          ]
+        },
+        {
+          "id": "he-never-met",
+          "label": "They never met",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nobody-told",
+      "label": "Nobody told him",
+      "requires": [
+        "ev:auction-bill"
+      ],
+      "shift": {
+        "knew": -2
+      },
+      "summary": "The bill of sale Fergus signed says nothing about mileage. He bid by phone from a cousin in a roaring lane who heard only numbers. TMU was three grey letters on a website he never opened.",
+      "themes": [
+        {
+          "id": "bill",
+          "label": "The bill says nothing",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.07"
+          ]
+        },
+        {
+          "id": "phone",
+          "label": "By phone, in a roaring lane",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.08"
+          ]
+        },
+        {
+          "id": "grey",
+          "label": "Three grey letters",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-06b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "vasquez",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "vas-ad",
+          "topic": "The ad",
+          "lines": [
+            "d2-06b.direct.achterberg.01",
+            "d2-06b.direct.vasquez.01"
+          ],
+          "effects": {
+            "sold": 4,
+            "knew": 3
+          }
+        },
+        {
+          "id": "vas-found",
+          "topic": "What her mechanic found",
+          "lines": [
+            "d2-06b.direct.achterberg.02",
+            "d2-06b.direct.vasquez.02"
+          ],
+          "effects": {
+            "false": 5
+          }
+        },
+        {
+          "id": "vas-wear",
+          "topic": "The wear",
+          "lines": [
+            "d2-06b.direct.achterberg.03",
+            "d2-06b.direct.vasquez.03"
+          ],
+          "effects": {
+            "knew": 4,
+            "false": 2
+          }
+        },
+        {
+          "id": "vas-bench-him",
+          "topic": "What she thinks of the accused",
+          "lines": [
+            "d2-06b.bench.achterberg.01",
+            "d2-06b.bench.vasquez.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "vas-drove",
+          "kind": "question",
+          "topic": "Four months",
+          "lines": [
+            "d2-06b.cross.player.01",
+            "d2-06b.cross.vasquez.01"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:phone-bid"
+          ]
+        },
+        {
+          "id": "vas-history",
+          "kind": "question",
+          "topic": "Where the number came from",
+          "lines": [
+            "d2-06b.cross.player.02",
+            "d2-06b.cross.vasquez.02"
+          ],
+          "effects": {
+            "false": -4
+          },
+          "requires": [
+            "fact:vintrace-only"
+          ]
+        },
+        {
+          "id": "vas-bench-money",
+          "kind": "question",
+          "topic": "Whether she wants her money back",
+          "lines": [
+            "d2-06b.bench.player.01",
+            "d2-06b.bench.vasquez.02"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "d2-06b.broken.vasquez.01"
+        ]
+      }
+    },
+    {
+      "id": "isbister",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "isb-tmu",
+          "topic": "The TMU flag",
+          "lines": [
+            "d2-06b.direct.achterberg.04",
+            "d2-06b.direct.isbister.01"
+          ],
+          "effects": {
+            "knew": 6,
+            "false": 3
+          }
+        },
+        {
+          "id": "isb-price",
+          "topic": "What TMU does to the price",
+          "lines": [
+            "d2-06b.direct.achterberg.05",
+            "d2-06b.direct.isbister.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "isb-bench-flippers",
+          "topic": "People who buy TMU trucks",
+          "lines": [
+            "d2-06b.bench.achterberg.02",
+            "d2-06b.bench.isbister.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "isb-bill",
+          "kind": "question",
+          "topic": "The printed bill",
+          "lines": [
+            "d2-06b.cross.player.03",
+            "d2-06b.cross.isbister.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:bill-silent"
+          ]
+        },
+        {
+          "id": "isb-noise",
+          "kind": "question",
+          "topic": "The lane",
+          "lines": [
+            "d2-06b.cross.player.04",
+            "d2-06b.cross.isbister.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "isb-phone",
+          "kind": "question",
+          "topic": "Phone bidders",
+          "lines": [
+            "d2-06b.cross.player.05",
+            "d2-06b.cross.isbister.03"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:phone-bid"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "d2-06b.broken.isbister.01"
+        ]
+      }
+    },
+    {
+      "id": "paquette",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "paq-history",
+          "topic": "The history report",
+          "lines": [
+            "d2-06b.direct.achterberg.06",
+            "d2-06b.direct.paquette.01"
+          ],
+          "effects": {
+            "false": 6
+          },
+          "excludedBy": "exclude-history"
+        },
+        {
+          "id": "paq-flips",
+          "topic": "His other sales",
+          "lines": [
+            "d2-06b.direct.achterberg.07",
+            "d2-06b.direct.paquette.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "paq-said",
+          "topic": "What the accused said",
+          "lines": [
+            "d2-06b.direct.achterberg.08",
+            "d2-06b.direct.paquette.03"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "paq-scan",
+          "kind": "question",
+          "topic": "Whether he checked the computers",
+          "lines": [
+            "d2-06b.cross.player.06",
+            "d2-06b.cross.paquette.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "ev:ecm-report"
+          ]
+        },
+        {
+          "id": "paq-kirkness",
+          "kind": "question",
+          "topic": "The previous owner",
+          "lines": [
+            "d2-06b.cross.player.07",
+            "d2-06b.cross.paquette.02"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:kirkness"
+          ]
+        },
+        {
+          "id": "paq-tool",
+          "kind": "question",
+          "topic": "A tool",
+          "lines": [
+            "d2-06b.cross.player.08",
+            "d2-06b.cross.paquette.03"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:no-tool"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "d2-06b.broken.paquette.01"
+        ]
+      }
+    },
+    {
+      "id": "hiltz",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "hil-dash",
+          "topic": "The dash",
+          "lines": [
+            "d2-06b.direct.player.01",
+            "d2-06b.direct.hiltz.01"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "hil-auction",
+          "topic": "The auction",
+          "lines": [
+            "d2-06b.direct.player.02",
+            "d2-06b.direct.hiltz.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "hil-tool",
+          "topic": "The tools",
+          "lines": [
+            "d2-06b.direct.player.03",
+            "d2-06b.direct.hiltz.03"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hil-flip",
+          "kind": "question",
+          "topic": "Six trucks",
+          "lines": [
+            "d2-06b.cross.achterberg.01",
+            "d2-06b.cross.hiltz.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "requires": [
+            "fact:flipper"
+          ]
+        },
+        {
+          "id": "hil-honest",
+          "kind": "press",
+          "topic": "Honest kilometres",
+          "lines": [
+            "d2-06b.cross.achterberg.02",
+            "d2-06b.cross.hiltz.02"
+          ],
+          "effects": {
+            "knew": 6,
+            "sold": 2
+          },
+          "composure": 35,
+          "requires": [
+            "fact:honest-km"
+          ],
+          "holdLines": [
+            "d2-06b.cross.hiltz.03"
+          ]
+        },
+        {
+          "id": "hil-cheap",
+          "kind": "question",
+          "topic": "Why so cheap",
+          "lines": [
+            "d2-06b.cross.achterberg.03",
+            "d2-06b.cross.hiltz.04"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "hil-seat",
+          "kind": "question",
+          "topic": "The seat",
+          "lines": [
+            "d2-06b.cross.achterberg.04",
+            "d2-06b.cross.hiltz.05"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 6
+        },
+        "lines": [
+          "d2-06b.broken.hiltz.01"
+        ]
+      }
+    },
+    {
+      "id": "kirkness",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "requires": [
+        "lead:call-kirkness"
+      ],
+      "direct": [
+        {
+          "id": "kir-swap",
+          "topic": "The swap",
+          "lines": [
+            "d2-06b.direct.player.04",
+            "d2-06b.direct.kirkness.01"
+          ],
+          "effects": {
+            "knew": -8,
+            "false": 3
+          }
+        },
+        {
+          "id": "kir-told",
+          "topic": "Who he told",
+          "lines": [
+            "d2-06b.direct.player.05",
+            "d2-06b.direct.kirkness.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "kir-bench-common",
+          "topic": "How common it is",
+          "lines": [
+            "d2-06b.bench.player.02",
+            "d2-06b.bench.kirkness.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kir-fraud",
+          "kind": "question",
+          "topic": "His own swap",
+          "lines": [
+            "d2-06b.cross.achterberg.05",
+            "d2-06b.cross.kirkness.01"
+          ],
+          "effects": {
+            "knew": 3
+          }
+        },
+        {
+          "id": "kir-mates",
+          "kind": "question",
+          "topic": "Whether he knows Mr. Hiltz",
+          "lines": [
+            "d2-06b.cross.achterberg.06",
+            "d2-06b.cross.kirkness.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 2
+        },
+        "lines": [
+          "d2-06b.broken.kirkness.01"
+        ]
+      }
+    },
+    {
+      "id": "loewen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:scan"
+      ],
+      "direct": [
+        {
+          "id": "loe-ecm",
+          "topic": "The engine computer",
+          "lines": [
+            "d2-06b.direct.player.06",
+            "d2-06b.direct.loewen.01"
+          ],
+          "effects": {
+            "knew": -5,
+            "false": 4
+          }
+        },
+        {
+          "id": "loe-never",
+          "topic": "Rolled back or swapped",
+          "lines": [
+            "d2-06b.direct.player.07",
+            "d2-06b.direct.loewen.02"
+          ],
+          "effects": {
+            "knew": -7
+          }
+        },
+        {
+          "id": "loe-dealer",
+          "topic": "Who could know",
+          "lines": [
+            "d2-06b.direct.player.08",
+            "d2-06b.direct.loewen.03"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "loe-wear",
+          "kind": "question",
+          "topic": "The wear",
+          "lines": [
+            "d2-06b.cross.achterberg.07",
+            "d2-06b.cross.loewen.01"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "loe-paid",
+          "kind": "question",
+          "topic": "Her fee",
+          "lines": [
+            "d2-06b.cross.achterberg.08",
+            "d2-06b.cross.loewen.02"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 2
+        },
+        "lines": [
+          "d2-06b.broken.loewen.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ad",
+      "name": "the ad and messages",
+      "description": "Fergus's Prairie Trader ad (\"2016, 142,000 km\") and his message to Paloma Vasquez: \"honest km, drove it to work all summer\".",
+      "side": "claim",
+      "through": [
+        "vasquez",
+        "hiltz"
+      ],
+      "effects": {
+        "sold": 5,
+        "knew": 2
+      },
+      "lines": [
+        "d2-06b.exhibit.achterberg.01",
+        "d2-06b.exhibit.vasquez.01",
+        "d2-06b.exhibit.hiltz.01"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "the VinTrace report",
+      "description": "VinTrace history report: an oil change recorded at 268,000 km, eighteen months before the sale.",
+      "side": "claim",
+      "through": [
+        "paquette",
+        "vasquez"
+      ],
+      "effects": {
+        "false": 5
+      },
+      "excludedBy": "exclude-history",
+      "lines": [
+        "d2-06b.exhibit.achterberg.02",
+        "d2-06b.exhibit.paquette.01",
+        "d2-06b.exhibit.vasquez.02"
+      ]
+    },
+    {
+      "id": "listing",
+      "name": "the auction listing",
+      "description": "The auction's archived online listing for the truck, with \"TMU\" in grey under the photo.",
+      "side": "claim",
+      "through": [
+        "isbister",
+        "hiltz"
+      ],
+      "effects": {
+        "knew": 5
+      },
+      "lines": [
+        "d2-06b.exhibit.achterberg.03",
+        "d2-06b.exhibit.isbister.01",
+        "d2-06b.exhibit.hiltz.02"
+      ]
+    },
+    {
+      "id": "auction-bill",
+      "name": "the auction bill of sale",
+      "description": "The bill of sale Fergus received from the auction: lot 41, $9,200; nothing about mileage or TMU.",
+      "side": "defence",
+      "through": [
+        "isbister",
+        "hiltz"
+      ],
+      "effects": {
+        "knew": -5
+      },
+      "requires": [
+        "ev:auction-bill"
+      ],
+      "lines": [
+        "d2-06b.exhibit.player.01",
+        "d2-06b.exhibit.isbister.02",
+        "d2-06b.exhibit.hiltz.03"
+      ]
+    },
+    {
+      "id": "ecm-report",
+      "name": "Ms. Loewen's scan",
+      "description": "The dealer scan: engine computer distance 269,400 km; dash cluster never reprogrammed; no tampering records.",
+      "side": "defence",
+      "through": [
+        "loewen",
+        "paquette"
+      ],
+      "effects": {
+        "knew": -7,
+        "false": 3
+      },
+      "requires": [
+        "ev:ecm-report"
+      ],
+      "lines": [
+        "d2-06b.exhibit.player.02",
+        "d2-06b.exhibit.loewen.01",
+        "d2-06b.exhibit.paquette.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-swap",
+      "party": "defence",
+      "label": "Swapped before he owned it",
+      "issue": "knew",
+      "delta": -8,
+      "needs": [
+        "said:kir-swap"
+      ],
+      "lines": [
+        "d2-06b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-never",
+      "party": "defence",
+      "label": "Never rolled back",
+      "issue": "knew",
+      "delta": -7,
+      "needs": [
+        "exhibit:ecm-report"
+      ],
+      "lines": [
+        "d2-06b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-bill",
+      "party": "defence",
+      "label": "The paper says nothing",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "exhibit:auction-bill"
+      ],
+      "lines": [
+        "d2-06b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-dealer",
+      "party": "defence",
+      "label": "Only a dealer could see it",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:loe-dealer"
+      ],
+      "lines": [
+        "d2-06b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-phone",
+      "party": "defence",
+      "label": "A phone bidder hears numbers",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:isb-phone"
+      ],
+      "lines": [
+        "d2-06b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-police",
+      "party": "defence",
+      "label": "Nobody looked back",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:paq-kirkness"
+      ],
+      "lines": [
+        "d2-06b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-believed",
+      "party": "defence",
+      "label": "He told you what he was told",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "said:hil-auction"
+      ],
+      "lines": [
+        "d2-06b.closing.player.07"
+      ]
+    },
+    {
+      "id": "c-tmu",
+      "party": "claim",
+      "label": "True mileage unknown",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:listing"
+      ],
+      "lines": [
+        "d2-06b.closing.achterberg.01"
+      ]
+    },
+    {
+      "id": "c-cheap",
+      "party": "claim",
+      "label": "Too cheap not to wonder",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:isb-price"
+      ],
+      "lines": [
+        "d2-06b.closing.achterberg.02"
+      ]
+    },
+    {
+      "id": "c-honest",
+      "party": "claim",
+      "label": "Honest kilometres",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "exhibit:ad"
+      ],
+      "lines": [
+        "d2-06b.closing.achterberg.03"
+      ]
+    },
+    {
+      "id": "c-false",
+      "party": "claim",
+      "label": "Two hundred sixty-eight thousand",
+      "issue": "false",
+      "delta": 5,
+      "needs": [
+        "said:paq-history"
+      ],
+      "lines": [
+        "d2-06b.closing.achterberg.04"
+      ]
+    },
+    {
+      "id": "c-wear",
+      "party": "claim",
+      "label": "Worn to the foam",
+      "issue": "knew",
+      "delta": 4,
+      "needs": [
+        "said:vas-wear"
+      ],
+      "lines": [
+        "d2-06b.closing.achterberg.05"
+      ]
+    },
+    {
+      "id": "c-blind",
+      "party": "claim",
+      "label": "He didn't want to know",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "broken:hiltz"
+      ],
+      "lines": [
+        "d2-06b.closing.achterberg.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-06b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Fraud over five thousand. A pickup advertised at a hundred and forty-two thousand kilometres that had actually done two hundred and sixty-eight."
+    },
+    {
+      "id": "d2-06b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Fergus Hiltz. Fixes city buses all week and flips trucks on the weekends. Six in two years. Achterberg will say that word, flips, the way other people say arson."
+    },
+    {
+      "id": "d2-06b.intake.player.01",
+      "speaker": "player",
+      "text": "Did he roll it back?"
+    },
+    {
+      "id": "d2-06b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "He says no, and the Crown doesn't have to prove he did. Selling it at a number he knew was false is enough. So the question is what he knew. Find out where that number came from."
+    },
+    {
+      "id": "d2-06b.lead.hiltz.01",
+      "speaker": "hiltz",
+      "text": "I buy them, I fix the little stuff, I sell them. Six in two years. It's not a business, it's a hobby that pays for my kid's braces."
+    },
+    {
+      "id": "d2-06b.lead.hiltz.02",
+      "speaker": "hiltz",
+      "text": "My cousin Petey stands in the lane with his phone, I tell him when to stop. A hundred and forty-two on the dash. I never touched that dash. I wouldn't know how."
+    },
+    {
+      "id": "d2-06b.lead.player.01",
+      "speaker": "player",
+      "text": "You told the buyer honest kilometres."
+    },
+    {
+      "id": "d2-06b.lead.hiltz.03",
+      "speaker": "hiltz",
+      "text": "Because I thought they were. You say honest kilometres when you think they're honest.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06b.lead.player.02",
+      "speaker": "player",
+      "text": "The bill he signed says nothing about mileage. The online listing has three letters in grey: TMU. True mileage unknown. And the auctioneer reads it out, apparently, at auctioneer speed."
+    },
+    {
+      "id": "d2-06b.lead.player.03",
+      "speaker": "player",
+      "text": "Loader starting behind him, two lanes running. He heard the lot number and the price. He passed on numbers. Nothing about mileage."
+    },
+    {
+      "id": "d2-06b.lead.kirkness.01",
+      "speaker": "kirkness",
+      "text": "Dash died on me in twenty twenty-four. Speedo, gas gauge, the lot. Dealer wanted eighteen hundred. I got one off a wreck at the scrapyard for ninety bucks and bolted it in."
+    },
+    {
+      "id": "d2-06b.lead.kirkness.02",
+      "speaker": "kirkness",
+      "text": "Read a hundred and twenty-eight thousand. Mine was at two fifty-five, give or take. When I took it to the auction the girl asked, any reason to think the miles are off? I said, well, yeah. She put TMU. I never met the guy who bought it."
+    },
+    {
+      "id": "d2-06b.lead.loewen.01",
+      "speaker": "loewen",
+      "text": "Engine computer says two sixty-nine four. The dash says one forty-six. The dash has never been reprogrammed. Nobody rolled this back. Somebody swapped it."
+    },
+    {
+      "id": "d2-06b.lead.loewen.02",
+      "speaker": "loewen",
+      "text": "And to read the engine's count you need our software. The forty-dollar scanner from Ashdown won't show it. I've had customers drive trucks for years not knowing."
+    },
+    {
+      "id": "d2-06b.lead.player.04",
+      "speaker": "player",
+      "text": "Five buyers, five happy trucks, one Christmas card. Nobody will testify, and Lisle wouldn't let them talk about his character anyway."
+    },
+    {
+      "id": "d2-06b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "A website's summary of what an unnamed garage typed eighteen months ago. That is hearsay with a logo on it. Excluded. Mr. Achterberg will have to prove the kilometres some other way."
+    },
+    {
+      "id": "d2-06b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "It's a commercial record, kept in the ordinary course. I'll admit it. Denied."
+    },
+    {
+      "id": "d2-06b.offer.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Fraud under, five thousand five hundred to Ms. Vasquez, and a conditional discharge. I'll even let him keep flipping trucks. Elsewhere."
+    },
+    {
+      "id": "d2-06b.opening.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The accused buys and sells trucks for profit. Six in two years. He knows what a truck with two hundred and sixty thousand kilometres looks like."
+    },
+    {
+      "id": "d2-06b.opening.achterberg.02",
+      "speaker": "achterberg",
+      "text": "He told the buyer in writing, honest kilometres. That was a promise he had no basis to make."
+    },
+    {
+      "id": "d2-06b.opening.achterberg.03",
+      "speaker": "achterberg",
+      "text": "The auction flagged this truck TMU: true mileage unknown. He bought it anyway, for half price, and sold it at full price as a hundred and forty-two thousand."
+    },
+    {
+      "id": "d2-06b.opening.player.01",
+      "speaker": "player",
+      "text": "He drove it to work every day for four months. He believed the dash."
+    },
+    {
+      "id": "d2-06b.opening.player.02",
+      "speaker": "player",
+      "text": "He wrote honest kilometres because he thought they were."
+    },
+    {
+      "id": "d2-06b.opening.player.03",
+      "speaker": "player",
+      "text": "He doesn't own a tool that could change a digital odometer. Nobody found one."
+    },
+    {
+      "id": "d2-06b.opening.player.04",
+      "speaker": "player",
+      "text": "Mr. Kirkness bought a dash off a wreck for ninety dollars and bolted it into this truck."
+    },
+    {
+      "id": "d2-06b.opening.player.05",
+      "speaker": "player",
+      "text": "The dealer's software shows the dash was never touched. Not rolled back. Swapped, before my client ever saw it."
+    },
+    {
+      "id": "d2-06b.opening.player.06",
+      "speaker": "player",
+      "text": "Mr. Kirkness never met my client and never told anyone but the auction."
+    },
+    {
+      "id": "d2-06b.opening.player.07",
+      "speaker": "player",
+      "text": "The only paper my client ever got from that auction says nothing about kilometres."
+    },
+    {
+      "id": "d2-06b.opening.player.08",
+      "speaker": "player",
+      "text": "He wasn't there. He was on the phone with a cousin standing next to a loader."
+    },
+    {
+      "id": "d2-06b.opening.player.09",
+      "speaker": "player",
+      "text": "TMU was three grey letters on a web page he never saw."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Ms. Vasquez, how was the truck advertised?"
+    },
+    {
+      "id": "d2-06b.direct.vasquez.01",
+      "speaker": "vasquez",
+      "text": "A hundred and forty-two thousand kilometres. And when I asked, he wrote, honest kilometres. I have the message."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.02",
+      "speaker": "achterberg",
+      "text": "What did your mechanic find?"
+    },
+    {
+      "id": "d2-06b.direct.vasquez.02",
+      "speaker": "vasquez",
+      "text": "Service records at two hundred and sixty-eight thousand. I paid eighteen-five for a truck worth maybe twelve."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.03",
+      "speaker": "achterberg",
+      "text": "Did anything about the truck look wrong to you?"
+    },
+    {
+      "id": "d2-06b.direct.vasquez.03",
+      "speaker": "vasquez",
+      "text": "The driver's seat was worn through to the foam and the brake pedal was smooth. I thought, he must have been rough on it. I believed the number."
+    },
+    {
+      "id": "d2-06b.bench.achterberg.01",
+      "speaker": "achterberg",
+      "text": "What did you think of the accused when you met him?"
+    },
+    {
+      "id": "d2-06b.bench.vasquez.01",
+      "speaker": "vasquez",
+      "text": "Slick. Too friendly. The kind of man who knows exactly what he's selling."
+    },
+    {
+      "id": "d2-06b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Hiltz drove the truck to his job for four months before selling it to you?"
+    },
+    {
+      "id": "d2-06b.cross.vasquez.01",
+      "speaker": "vasquez",
+      "text": "So he said. The transit yard sticker was still in the window."
+    },
+    {
+      "id": "d2-06b.cross.player.02",
+      "speaker": "player",
+      "text": "Your mechanic didn't see any garage's records. He printed a VinTrace report off a website?"
+    },
+    {
+      "id": "d2-06b.cross.vasquez.02",
+      "speaker": "vasquez",
+      "text": "He printed the report, yes. That's what everybody does."
+    },
+    {
+      "id": "d2-06b.bench.player.01",
+      "speaker": "player",
+      "text": "Is what you really want here your money back, Ms. Vasquez?"
+    },
+    {
+      "id": "d2-06b.bench.vasquez.02",
+      "speaker": "vasquez",
+      "text": "I want my money back and I want him to stop doing it to people."
+    },
+    {
+      "id": "d2-06b.broken.vasquez.01",
+      "speaker": "vasquez",
+      "text": "I suppose he seemed surprised when I phoned him. Surprised or good at seeming surprised. I couldn't tell you which."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.04",
+      "speaker": "achterberg",
+      "text": "Ms. Isbister, how was this truck listed?"
+    },
+    {
+      "id": "d2-06b.direct.isbister.01",
+      "speaker": "isbister",
+      "text": "TMU. True mileage unknown. The consignor declared it, so we flag it on the listing and the auctioneer announces it before the bidding."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.05",
+      "speaker": "achterberg",
+      "text": "What does a TMU flag do to the price?"
+    },
+    {
+      "id": "d2-06b.direct.isbister.02",
+      "speaker": "isbister",
+      "text": "Knocks off a third, easy. Dealers know what it means. That truck went cheap because of it."
+    },
+    {
+      "id": "d2-06b.bench.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Who buys TMU trucks at your auction?"
+    },
+    {
+      "id": "d2-06b.bench.isbister.01",
+      "speaker": "isbister",
+      "text": "Flippers, mostly. They know exactly what they're buying. That's the whole game."
+    },
+    {
+      "id": "d2-06b.cross.player.03",
+      "speaker": "player",
+      "text": "The bill of sale you printed for Mr. Hiltz says nothing at all about mileage or TMU, does it?"
+    },
+    {
+      "id": "d2-06b.cross.isbister.01",
+      "speaker": "isbister",
+      "text": "The bill doesn't carry the announcements. It's on the listing.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06b.cross.player.04",
+      "speaker": "player",
+      "text": "Your auctioneer reads announcements at speed, over a running lane, to a crowd with loaders starting behind it?"
+    },
+    {
+      "id": "d2-06b.cross.isbister.02",
+      "speaker": "isbister",
+      "text": "He reads them clear. Whether everybody's listening, I can't say."
+    },
+    {
+      "id": "d2-06b.cross.player.05",
+      "speaker": "player",
+      "text": "A phone bidder only hears what the person in the lane passes on?"
+    },
+    {
+      "id": "d2-06b.cross.isbister.03",
+      "speaker": "isbister",
+      "text": "That's right. We don't phone the phone bidders."
+    },
+    {
+      "id": "d2-06b.broken.isbister.01",
+      "speaker": "isbister",
+      "text": "No, it's not on the bill. I've asked them for years to put it on the bill. It's three letters. It wouldn't kill anybody."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.06",
+      "speaker": "achterberg",
+      "text": "Constable, what did your investigation show about the kilometres?"
+    },
+    {
+      "id": "d2-06b.direct.paquette.01",
+      "speaker": "paquette",
+      "text": "The VinTrace report shows an oil change at two hundred sixty-eight thousand, eighteen months before the sale."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.07",
+      "speaker": "achterberg",
+      "text": "What did you learn about the accused's other sales?"
+    },
+    {
+      "id": "d2-06b.direct.paquette.02",
+      "speaker": "paquette",
+      "text": "Six trucks in two years, bought at auction, sold privately. Each one at a profit."
+    },
+    {
+      "id": "d2-06b.direct.achterberg.08",
+      "speaker": "achterberg",
+      "text": "What did the accused tell you?"
+    },
+    {
+      "id": "d2-06b.direct.paquette.03",
+      "speaker": "paquette",
+      "text": "That he never touched the odometer and didn't know how. I'd say most people would say that."
+    },
+    {
+      "id": "d2-06b.cross.player.06",
+      "speaker": "player",
+      "text": "You never had the truck's engine computer read, did you, Constable?"
+    },
+    {
+      "id": "d2-06b.cross.paquette.01",
+      "speaker": "paquette",
+      "text": "No. I had the report."
+    },
+    {
+      "id": "d2-06b.cross.player.07",
+      "speaker": "player",
+      "text": "You never spoke to the previous owner, Mr. Kirkness?"
+    },
+    {
+      "id": "d2-06b.cross.paquette.02",
+      "speaker": "paquette",
+      "text": "He was on the report. I didn't get to him.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06b.cross.player.08",
+      "speaker": "player",
+      "text": "You searched Mr. Hiltz's garage and found no tool that could reprogram an odometer?"
+    },
+    {
+      "id": "d2-06b.cross.paquette.03",
+      "speaker": "paquette",
+      "text": "No such tool, no."
+    },
+    {
+      "id": "d2-06b.broken.paquette.01",
+      "speaker": "paquette",
+      "text": "I had a flipper and a number that didn't match. It looked like every odometer file I've ever done. I didn't look further back."
+    },
+    {
+      "id": "d2-06b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Hiltz, what did the odometer read when you bought the truck?"
+    },
+    {
+      "id": "d2-06b.direct.hiltz.01",
+      "speaker": "hiltz",
+      "text": "A hundred and forty-two thousand. Same as when I sold it, plus what I drove to the yard and back."
+    },
+    {
+      "id": "d2-06b.direct.player.02",
+      "speaker": "player",
+      "text": "Did anyone tell you the mileage was unknown?"
+    },
+    {
+      "id": "d2-06b.direct.hiltz.02",
+      "speaker": "hiltz",
+      "text": "No. My cousin gave me numbers. Lot forty-one, nine thousand, nine-two, you're in. The paper they gave me doesn't say anything about it."
+    },
+    {
+      "id": "d2-06b.direct.player.03",
+      "speaker": "player",
+      "text": "Do you know how to change a digital odometer?"
+    },
+    {
+      "id": "d2-06b.direct.hiltz.03",
+      "speaker": "hiltz",
+      "text": "No. I change oil and brakes and the odd alternator. The police went through my garage. They found a lot of socket sets."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Six trucks in two years, Mr. Hiltz, each bought at auction and sold for a profit. You know trucks."
+    },
+    {
+      "id": "d2-06b.cross.hiltz.01",
+      "speaker": "hiltz",
+      "text": "I know brakes and oil. I'm a bus mechanic. I'm not a dealer."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.02",
+      "speaker": "achterberg",
+      "text": "You wrote honest kilometres to Ms. Vasquez. You had no way to know that, did you?"
+    },
+    {
+      "id": "d2-06b.cross.hiltz.02",
+      "speaker": "hiltz",
+      "text": "The dash said one forty-two. I believed the dash.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06b.cross.hiltz.03",
+      "speaker": "hiltz",
+      "text": "I wrote what I believed.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06b.cross.achterberg.03",
+      "speaker": "achterberg",
+      "text": "A three-quarter-ton pickup at a hundred and forty thousand kilometres doesn't go for nine thousand at auction. You must have wondered why it was so cheap."
+    },
+    {
+      "id": "d2-06b.cross.hiltz.04",
+      "speaker": "hiltz",
+      "text": "I thought I got lucky. Sometimes you get lucky at auctions. That's why people go."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.04",
+      "speaker": "achterberg",
+      "text": "The driver's seat was worn through to the foam. You must have noticed."
+    },
+    {
+      "id": "d2-06b.cross.hiltz.05",
+      "speaker": "hiltz",
+      "text": "I put a seat cover on it. Lots of trucks have rough seats."
+    },
+    {
+      "id": "d2-06b.broken.hiltz.01",
+      "speaker": "hiltz",
+      "text": "Okay, I wondered. For nine thousand I wondered. I didn't want to know. I put a seat cover on it and I didn't want to know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Kirkness, what did you do to the truck's dash?"
+    },
+    {
+      "id": "d2-06b.direct.kirkness.01",
+      "speaker": "kirkness",
+      "text": "Dash died in twenty twenty-four at about two fifty-five. I bolted in one off a wreck from the scrapyard. It read a hundred and twenty-eight thousand. Ninety bucks."
+    },
+    {
+      "id": "d2-06b.direct.player.05",
+      "speaker": "player",
+      "text": "Who did you tell?"
+    },
+    {
+      "id": "d2-06b.direct.kirkness.02",
+      "speaker": "kirkness",
+      "text": "The girl at the auction, when she asked. Nobody else. I never met the guy who bought it."
+    },
+    {
+      "id": "d2-06b.bench.player.02",
+      "speaker": "player",
+      "text": "How common is a scrapyard dash in a work truck?"
+    },
+    {
+      "id": "d2-06b.bench.kirkness.01",
+      "speaker": "kirkness",
+      "text": "Half the trucks on my job sites have one. Everybody knows a guy."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.05",
+      "speaker": "achterberg",
+      "text": "You knew your truck's dash was wrong, and you sold it at auction anyway?"
+    },
+    {
+      "id": "d2-06b.cross.kirkness.01",
+      "speaker": "kirkness",
+      "text": "Sold it TMU. Told them straight. That's what TMU's for."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.06",
+      "speaker": "achterberg",
+      "text": "You and Mr. Hiltz both work around the city yards. You've never met him?"
+    },
+    {
+      "id": "d2-06b.cross.kirkness.02",
+      "speaker": "kirkness",
+      "text": "Never. I frame houses. He fixes buses. Different coffee shops."
+    },
+    {
+      "id": "d2-06b.broken.kirkness.01",
+      "speaker": "kirkness",
+      "text": "I might have told the auction the dash was replaced. Whether anybody wrote it on anything, I can't tell you."
+    },
+    {
+      "id": "d2-06b.direct.player.06",
+      "speaker": "player",
+      "text": "Ms. Loewen, what did the truck's engine computer show?"
+    },
+    {
+      "id": "d2-06b.direct.loewen.01",
+      "speaker": "loewen",
+      "text": "Two hundred sixty-nine thousand four hundred kilometres. That fits a dash swapped at two fifty-five reading one twenty-eight, almost to the kilometre."
+    },
+    {
+      "id": "d2-06b.direct.player.07",
+      "speaker": "player",
+      "text": "Was the dash ever rolled back?"
+    },
+    {
+      "id": "d2-06b.direct.loewen.02",
+      "speaker": "loewen",
+      "text": "Never reprogrammed. No tampering in its memory. Nobody rolled anything back. It was swapped, and the swap carried the other truck's number."
+    },
+    {
+      "id": "d2-06b.direct.player.08",
+      "speaker": "player",
+      "text": "Could an ordinary mechanic have seen the true distance?"
+    },
+    {
+      "id": "d2-06b.direct.loewen.03",
+      "speaker": "loewen",
+      "text": "Not without dealer software. The forty-dollar scanners don't read it. I've seen owners drive swapped trucks for years without a clue."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.07",
+      "speaker": "achterberg",
+      "text": "But an experienced eye might look at the seat and the pedals and think, this truck has done more than a hundred and forty?"
+    },
+    {
+      "id": "d2-06b.cross.loewen.01",
+      "speaker": "loewen",
+      "text": "An experienced eye might. Plenty of hundred-and-forty trucks are rough. Contractors are hard on seats."
+    },
+    {
+      "id": "d2-06b.cross.achterberg.08",
+      "speaker": "achterberg",
+      "text": "The defence paid the dealership for your time?"
+    },
+    {
+      "id": "d2-06b.cross.loewen.02",
+      "speaker": "loewen",
+      "text": "The dealership billed an hour and a half of diagnostics. Same as anybody."
+    },
+    {
+      "id": "d2-06b.broken.loewen.01",
+      "speaker": "loewen",
+      "text": "A guy who handles a lot of trucks, sure, he might get a feeling. A feeling isn't the engine computer."
+    },
+    {
+      "id": "d2-06b.exhibit.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The accused's ad and his messages with Ms. Vasquez."
+    },
+    {
+      "id": "d2-06b.exhibit.vasquez.01",
+      "speaker": "vasquez",
+      "text": "Honest kilometres. In writing."
+    },
+    {
+      "id": "d2-06b.exhibit.hiltz.01",
+      "speaker": "hiltz",
+      "text": "That's my ad. That's what I wrote."
+    },
+    {
+      "id": "d2-06b.exhibit.achterberg.02",
+      "speaker": "achterberg",
+      "text": "The vehicle history report."
+    },
+    {
+      "id": "d2-06b.exhibit.paquette.01",
+      "speaker": "paquette",
+      "text": "The oil change at two sixty-eight."
+    },
+    {
+      "id": "d2-06b.exhibit.vasquez.02",
+      "speaker": "vasquez",
+      "text": "That's what my mechanic printed."
+    },
+    {
+      "id": "d2-06b.exhibit.achterberg.03",
+      "speaker": "achterberg",
+      "text": "The auction's online listing for lot forty-one."
+    },
+    {
+      "id": "d2-06b.exhibit.isbister.01",
+      "speaker": "isbister",
+      "text": "There. TMU."
+    },
+    {
+      "id": "d2-06b.exhibit.hiltz.02",
+      "speaker": "hiltz",
+      "text": "I never saw that page.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The bill of sale my client received from the auction."
+    },
+    {
+      "id": "d2-06b.exhibit.isbister.02",
+      "speaker": "isbister",
+      "text": "That's our bill. The announcements aren't on it."
+    },
+    {
+      "id": "d2-06b.exhibit.hiltz.03",
+      "speaker": "hiltz",
+      "text": "That's all they gave me."
+    },
+    {
+      "id": "d2-06b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Ms. Loewen's scan of the truck's computers."
+    },
+    {
+      "id": "d2-06b.exhibit.loewen.01",
+      "speaker": "loewen",
+      "text": "Page one. Engine says two sixty-nine. Dash memory, clean."
+    },
+    {
+      "id": "d2-06b.exhibit.paquette.02",
+      "speaker": "paquette",
+      "text": "I hadn't seen that.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-06b.closing.player.01",
+      "speaker": "player",
+      "text": "The man before my client bolted in a scrapyard dash. The number was wrong before Mr. Hiltz ever saw the truck."
+    },
+    {
+      "id": "d2-06b.closing.player.02",
+      "speaker": "player",
+      "text": "The dealer's own software: never reprogrammed. Nobody rolled anything back."
+    },
+    {
+      "id": "d2-06b.closing.player.03",
+      "speaker": "player",
+      "text": "The only paper the auction gave him says nothing about kilometres."
+    },
+    {
+      "id": "d2-06b.closing.player.04",
+      "speaker": "player",
+      "text": "You need dealer software to see the true distance. My client has socket sets."
+    },
+    {
+      "id": "d2-06b.closing.player.05",
+      "speaker": "player",
+      "text": "He bid by phone. Phone bidders hear what the lane passes on, and the lane passed on numbers."
+    },
+    {
+      "id": "d2-06b.closing.player.06",
+      "speaker": "player",
+      "text": "The officer never asked the man who owned this truck before. We did."
+    },
+    {
+      "id": "d2-06b.closing.player.07",
+      "speaker": "player",
+      "text": "Mr. Hiltz told you himself: his cousin gave him numbers from the lane, and the paper said nothing. Nobody told him."
+    },
+    {
+      "id": "d2-06b.closing.achterberg.01",
+      "speaker": "achterberg",
+      "text": "The auction flagged it TMU. True mileage unknown. And he sold it as known."
+    },
+    {
+      "id": "d2-06b.closing.achterberg.02",
+      "speaker": "achterberg",
+      "text": "That truck went for a third off because of three letters. A man who buys trucks for a living knows why a truck is cheap."
+    },
+    {
+      "id": "d2-06b.closing.achterberg.03",
+      "speaker": "achterberg",
+      "text": "He promised honest kilometres. He had no basis on earth to promise it."
+    },
+    {
+      "id": "d2-06b.closing.achterberg.04",
+      "speaker": "achterberg",
+      "text": "The truck had done two hundred sixty-eight thousand kilometres. The buyer paid for a hundred and forty-two."
+    },
+    {
+      "id": "d2-06b.closing.achterberg.05",
+      "speaker": "achterberg",
+      "text": "A seat worn to the foam and a pedal worn smooth. He put a seat cover over it."
+    },
+    {
+      "id": "d2-06b.closing.achterberg.06",
+      "speaker": "achterberg",
+      "text": "He told you himself: for nine thousand dollars he wondered, and didn't want to know. That is wilful blindness, and it's enough."
+    },
+    {
+      "id": "d2-06b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel. I recall a witness you reduced to tears. Today, if you please, reduce the witnesses to facts.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. You were brisk last time. Brisk is my favourite thing in a lawyer."
+    },
+    {
+      "id": "d2-06b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. I have lunch at noon. Last time we didn't make it. Let's make it."
+    },
+    {
+      "id": "d2-06b.recall.achterberg.01",
+      "speaker": "achterberg",
+      "text": "Counsel. I've brought a chart. I learned last time that you dislike my charts, so I brought a larger one."
+    },
+    {
+      "id": "d2-06b.recall.achterberg.02",
+      "speaker": "achterberg",
+      "text": "Good morning. Odometers are numbers. I like a case made of numbers."
+    },
+    {
+      "id": "d2-06b.recall.achterberg.03",
+      "speaker": "achterberg",
+      "text": "You took my offer last time. This one has a number in it too. I'm consistent."
+    },
+    {
+      "id": "d2-06b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The dash was swapped before Mr. Hiltz owned the truck, it was never rolled back, and nothing the auction gave him said otherwise. I can't be sure he knew, and I'm not satisfied he shut his eyes to it. Not guilty."
+    },
+    {
+      "id": "d2-06b.outcome.hiltz.01",
+      "speaker": "hiltz",
+      "text": "I'm buying a dealer scanner. Eleven hundred dollars. Every truck, before I sell it. My wife says it's a hobby that now costs money.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-06b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You went back one owner further than the police did. That's where the answer was."
+    },
+    {
+      "id": "d2-06b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea to fraud under five thousand, a conditional discharge, a year's probation, and fifty-five hundred dollars to Ms. Vasquez."
+    },
+    {
+      "id": "d2-06b.outcome.hiltz.02",
+      "speaker": "hiltz",
+      "text": "Fifty-five hundred and a year. For a dash I never touched."
+    },
+    {
+      "id": "d2-06b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "No record at the end. Make sure you'd have chosen that knowing what the engine computer says."
+    },
+    {
+      "id": "d2-06b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "A man who buys trucks for profit bought this one cheap because its mileage was unknown, then promised it was honest. If he didn't know, it's because he chose not to. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-06b.outcome.hiltz.03",
+      "speaker": "hiltz",
+      "text": "The city's going to have something to say about this. I fix buses for the city.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-06b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "The truck had a history before your client. Find it before the Crown makes up one."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-06b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-06b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "d2-06b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-06b.recall.achterberg.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:lost"
+      ],
+      "unless": [
+        "memory:achterberg:beaten"
+      ],
+      "lines": [
+        "d2-06b.recall.achterberg.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:achterberg:deal"
+      ],
+      "unless": [
+        "memory:achterberg:beaten",
+        "memory:achterberg:lost"
+      ],
+      "lines": [
+        "d2-06b.recall.achterberg.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "scrap-cluster",
+    "name": "A cracked dash cluster from a scrapyard, reading 128,000",
+    "description": "From Fergus, Barney's old scrapyard dash, mounted on a plank: \"Every truck gets the scanner now. Every buyer gets a printout. Paloma bought her second truck from me. She checked the printout twice.\""
+  }
+}

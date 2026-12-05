@@ -1761,6 +1761,11 @@
       "text": "Remember Haddad: a summary spreadsheet, a log nobody read. Achterberg hasn't changed his habits. Neither should you."
     },
     {
+      "id": "d2-10.recall.amadi.02",
+      "speaker": "amadi",
+      "text": "Remember Hiltz: a report off a website, and a dashboard nobody opened. Achterberg hasn't changed his habits. Neither should you."
+    },
+    {
       "id": "d2-10.recall.okafor.01",
       "speaker": "okafor",
       "text": "Counsel, I remember you bullying a witness. Hospital staff are tired enough without that. I'll be watching.",
@@ -1867,6 +1872,15 @@
       ],
       "lines": [
         "d2-10.recall.amadi.01"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:d2-06b-the-odometer:win"
+      ],
+      "lines": [
+        "d2-10.recall.amadi.02"
       ]
     },
     {

@@ -1,0 +1,2219 @@
+{
+  "id": "c2-04b-the-fundraiser",
+  "title": "R. v. Goertzen",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 3,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Fraud over $5,000 (an online fundraiser)",
+    "summary": "In January, a space heater set fire to Delia Okimaw's house on Quarter Street. The next morning her neighbour, Robyn Goertzen, 38, started an online fundraiser, \"Every dollar goes straight to Delia and the kids,\" and raised $14,620 from 212 donors. The Okimaws got about $3,100 in motel nights, groceries and gift cards. Robyn says the rest went on real expenses and a loan to herself she always meant to pay back.",
+    "client": "goertzen",
+    "prepDays": 4,
+    "lines": [
+      "c2-04b.intake.crake.01",
+      "c2-04b.intake.crake.02",
+      "c2-04b.intake.player.01",
+      "c2-04b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-04b.outcome.bergeron.01",
+      "c2-04b.outcome.okimaw.01",
+      "c2-04b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-04b.outcome.bergeron.02",
+      "c2-04b.outcome.okimaw.02",
+      "c2-04b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-04b.outcome.bergeron.03",
+      "c2-04b.outcome.okimaw.03",
+      "c2-04b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-04b.outcome.bergeron.04",
+      "c2-04b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "goertzen",
+      "name": "Robyn Goertzen",
+      "role": "the accused, 38, a dental receptionist"
+    },
+    {
+      "id": "okimaw",
+      "name": "Delia Okimaw",
+      "role": "whose house burned, 41, a school bus driver"
+    },
+    {
+      "id": "purcell",
+      "name": "Detective Constable Leanne Purcell",
+      "role": "Carrow Police Service, property crimes",
+      "recurring": true
+    },
+    {
+      "id": "weber",
+      "name": "Edwina Weber",
+      "role": "a donor, 77, who runs a seniors' bridge club"
+    },
+    {
+      "id": "reimer",
+      "name": "Gunther Reimer",
+      "role": "manager of Bridgeview Storage"
+    },
+    {
+      "id": "lucyk",
+      "name": "Kiran Lucyk",
+      "role": "the accused's friend, who helped with the groceries"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:hardship",
+      "fact:fire-cause",
+      "fact:repaid"
+    ],
+    "themes": [
+      {
+        "id": "did-good",
+        "label": "She did a great deal of good",
+        "issues": [
+          "dishonest"
+        ],
+        "lines": [
+          "c2-04b.opening.feist.01"
+        ]
+      },
+      {
+        "id": "muddle",
+        "label": "A muddle, not a crime",
+        "issues": [
+          "dishonest",
+          "diverted"
+        ],
+        "lines": [
+          "c2-04b.opening.feist.02"
+        ]
+      },
+      {
+        "id": "permission",
+        "label": "Take something for your trouble",
+        "issues": [
+          "dishonest"
+        ],
+        "lines": [
+          "c2-04b.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "purpose",
+      "name": "Every dollar",
+      "question": "Did donors give because they were told the money was for the family?",
+      "start": 86
+    },
+    {
+      "id": "diverted",
+      "name": "Where it went",
+      "question": "Did Robyn spend the donors' money on herself?",
+      "start": 72
+    },
+    {
+      "id": "dishonest",
+      "name": "Dishonest, not muddled",
+      "question": "Was it dishonest, rather than a muddle or something the family allowed?",
+      "start": 72
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "meet-okimaw",
+        "label": "Visit Delia Okimaw at the rental she moved into",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Three kids, a rental with borrowed furniture, and a lot of questions she's been told to stop asking.",
+        "summary": "Delia got about $3,100: three weeks at the Ferry Motor Inn, groceries, and gift cards. When she asked about the rest in February, Robyn told her the site holds money for ninety days. She never told Robyn to keep any of it, though she once texted her to take something for gas. The fire marshal put the fire down to a space heater in the kids' room.",
+        "reveals": [
+          "fact:hold-lie",
+          "fact:got-3100",
+          "fact:fire-cause"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:gas-text"
+          ],
+          "note": "Ms. Okimaw's statement, including her text telling Robyn to take something for gas."
+        },
+        "lines": [
+          "c2-04b.lead.okimaw.01",
+          "c2-04b.lead.okimaw.02",
+          "c2-04b.lead.player.01",
+          "c2-04b.lead.okimaw.03"
+        ]
+      },
+      {
+        "id": "platform-records",
+        "label": "Get the fundraiser's records from GiveCircle",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The platform keeps every donation, every withdrawal and every change to the page.",
+        "summary": "212 donations, $14,620. GiveCircle paid out within days, never held anything: five withdrawals, $14,180 after fees, all to Robyn's own account. The page promised \"Every dollar goes straight to Delia and the kids.\" On March 9, two days after Delia asked again, Robyn edited it to add \"and the costs of organizing.\"",
+        "reveals": [
+          "ev:platform",
+          "fact:no-hold",
+          "fact:edit"
+        ],
+        "lines": [
+          "c2-04b.lead.player.02",
+          "c2-04b.lead.player.03"
+        ]
+      },
+      {
+        "id": "call-storage",
+        "label": "Check the $2,400 for storage on her expense sheet",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Robyn gave Purcell a spreadsheet of what she spent. The biggest line is storage and moving for the family.",
+        "summary": "Bridgeview Storage, the company named on the sheet, has never had an account for Robyn Goertzen or for anyone named Okimaw. Delia says she had nothing left to store.",
+        "reveals": [
+          "fact:no-storage"
+        ],
+        "lines": [
+          "c2-04b.lead.reimer.01",
+          "c2-04b.lead.player.04"
+        ]
+      },
+      {
+        "id": "find-donor",
+        "label": "Talk to a donor",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Two hundred and twelve people gave. Somebody should ask one of them why.",
+        "summary": "Edwina Weber's bridge club passed a hat for $640 after reading the page aloud at their Tuesday game. They gave because it said every dollar would go to the family. Mrs. Weber wouldn't have given a cent toward anybody's organizing costs.",
+        "reveals": [
+          "fact:donor-reason"
+        ],
+        "lines": [
+          "c2-04b.lead.weber.01",
+          "c2-04b.lead.weber.02"
+        ]
+      },
+      {
+        "id": "bank-records",
+        "label": "Get a production order for Robyn's bank account",
+        "kind": "records",
+        "days": 2,
+        "teaser": "A judge has to sign it and the bank takes its time. Two days.",
+        "summary": "Within a week of each withdrawal: $2,400 in overdue rent, $1,900 to bring her car loan current, a $1,250 phone, and $1,450 in smaller everyday spending. The $3,100 for the Okimaws is there too. So is a $500 payment back to the family, made two days after she was charged.",
+        "reveals": [
+          "ev:bank",
+          "fact:rent"
+        ],
+        "lines": [
+          "c2-04b.lead.player.05",
+          "c2-04b.lead.player.06"
+        ]
+      },
+      {
+        "id": "ask-givecircle",
+        "label": "Ask GiveCircle's fraud team for a statement",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The platform might explain what organizers are allowed to do.",
+        "summary": "GiveCircle's fraud team won't give a statement without a subpoena, and their terms say organizers alone are responsible for how funds are used.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-04b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-fire",
+      "label": "Keep out what caused the fire",
+      "argument": "The defence wants to put the fire marshal's report to Ms. Okimaw, that a space heater in the kids' room started the fire, to suggest the family brought it on themselves. How the fire started has nothing to do with where the donors' money went. Needs to know about the report before the defence uses it.",
+      "requires": [
+        "fact:fire-cause"
+      ],
+      "grantedLines": [
+        "c2-04b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c2-04b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to fraud under $5,000",
+    "result": "Plea to fraud under $5,000, with restitution",
+    "terms": "Robyn pleads guilty to fraud under $5,000, repays $8,200 to the Okimaws on a schedule, and serves two years' probation. The fraud over charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:platform",
+        "fact:hold-lie",
+        "fact:no-storage",
+        "ev:bank"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-04b.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-page",
+      "label": "Every dollar to the family",
+      "summary": "The page told 212 people that every dollar would go straight to Delia and the kids. They gave on that promise. About $3,100 reached the family. The rest went to Robyn's own account and stayed there.",
+      "themes": [
+        {
+          "id": "promise",
+          "label": "The promise on the page",
+          "issues": [
+            "purpose"
+          ],
+          "lines": [
+            "c2-04b.opening.player.01"
+          ]
+        },
+        {
+          "id": "reached",
+          "label": "Three thousand reached them",
+          "issues": [
+            "diverted"
+          ],
+          "lines": [
+            "c2-04b.opening.player.02"
+          ]
+        },
+        {
+          "id": "her-account",
+          "label": "Into her own account",
+          "issues": [
+            "diverted",
+            "dishonest"
+          ],
+          "lines": [
+            "c2-04b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-money",
+      "label": "Rent, a car loan and a phone",
+      "requires": [
+        "ev:bank"
+      ],
+      "shift": {
+        "diverted": 3
+      },
+      "summary": "The bank records follow the money: overdue rent the same day as the first withdrawal, the car loan, a new phone. The family's $3,100 is in there, and so is the rest of her life.",
+      "themes": [
+        {
+          "id": "rent",
+          "label": "Rent the same day",
+          "issues": [
+            "diverted"
+          ],
+          "lines": [
+            "c2-04b.opening.player.04"
+          ]
+        },
+        {
+          "id": "phone",
+          "label": "A phone",
+          "issues": [
+            "diverted",
+            "dishonest"
+          ],
+          "lines": [
+            "c2-04b.opening.player.05"
+          ]
+        },
+        {
+          "id": "after",
+          "label": "Paid back after the charge",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "c2-04b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-ninety-days",
+      "label": "The site holds it for ninety days",
+      "requires": [
+        "fact:hold-lie"
+      ],
+      "shift": {
+        "dishonest": 3
+      },
+      "summary": "When Delia asked where the money was, Robyn told her the site held it for ninety days. It never held a dollar. A muddle doesn't need a cover story.",
+      "themes": [
+        {
+          "id": "ninety",
+          "label": "Ninety days",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "c2-04b.opening.player.07"
+          ]
+        },
+        {
+          "id": "asked",
+          "label": "When the family asked",
+          "issues": [
+            "dishonest",
+            "diverted"
+          ],
+          "lines": [
+            "c2-04b.opening.player.08"
+          ]
+        },
+        {
+          "id": "page-promise",
+          "label": "What the page promised",
+          "issues": [
+            "purpose"
+          ],
+          "lines": [
+            "c2-04b.opening.player.09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cover",
+      "label": "A story for every question",
+      "requires": [
+        "fact:no-storage"
+      ],
+      "shift": {
+        "dishonest": 4,
+        "diverted": 2
+      },
+      "summary": "When the family asked, Robyn said the site held the money. When they asked again, she edited the page to add organizing costs. When the police asked, she gave them $2,400 of storage at a company that has never heard of her. Each answer covered the last.",
+      "themes": [
+        {
+          "id": "first-story",
+          "label": "The first story",
+          "issues": [
+            "dishonest"
+          ],
+          "lines": [
+            "c2-04b.opening.player.10"
+          ]
+        },
+        {
+          "id": "edit",
+          "label": "The page changes",
+          "issues": [
+            "dishonest",
+            "purpose"
+          ],
+          "lines": [
+            "c2-04b.opening.player.11"
+          ]
+        },
+        {
+          "id": "storage",
+          "label": "Storage that never was",
+          "issues": [
+            "diverted",
+            "dishonest"
+          ],
+          "lines": [
+            "c2-04b.opening.player.12"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "okimaw",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "oki-got",
+          "topic": "What reached the family",
+          "lines": [
+            "c2-04b.direct.player.01",
+            "c2-04b.direct.okimaw.01"
+          ],
+          "effects": {
+            "diverted": 5
+          }
+        },
+        {
+          "id": "oki-ninety",
+          "topic": "Ninety days",
+          "lines": [
+            "c2-04b.direct.player.02",
+            "c2-04b.direct.okimaw.02"
+          ],
+          "effects": {
+            "dishonest": 7
+          },
+          "requires": [
+            "fact:hold-lie"
+          ]
+        },
+        {
+          "id": "oki-never",
+          "topic": "Whether she let her keep any",
+          "lines": [
+            "c2-04b.direct.player.03",
+            "c2-04b.direct.okimaw.03"
+          ],
+          "effects": {
+            "dishonest": 5
+          }
+        },
+        {
+          "id": "oki-bench-neighbours",
+          "topic": "What the neighbours said",
+          "lines": [
+            "c2-04b.bench.player.01",
+            "c2-04b.bench.okimaw.01"
+          ],
+          "effects": {
+            "dishonest": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "oki-good",
+          "kind": "question",
+          "topic": "What Robyn did for her",
+          "lines": [
+            "c2-04b.cross.feist.01",
+            "c2-04b.cross.okimaw.01"
+          ],
+          "effects": {
+            "dishonest": -4
+          }
+        },
+        {
+          "id": "oki-gas",
+          "kind": "question",
+          "topic": "Take something for gas",
+          "lines": [
+            "c2-04b.cross.feist.02",
+            "c2-04b.cross.okimaw.02"
+          ],
+          "effects": {
+            "dishonest": -5
+          },
+          "requires": [
+            "fact:gas-text"
+          ]
+        },
+        {
+          "id": "oki-fire",
+          "kind": "press",
+          "topic": "The space heater",
+          "lines": [
+            "c2-04b.cross.feist.03",
+            "c2-04b.cross.okimaw.03"
+          ],
+          "effects": {
+            "purpose": -3
+          },
+          "composure": 40,
+          "requires": [
+            "fact:fire-cause"
+          ],
+          "excludedBy": "exclude-fire",
+          "holdLines": [
+            "c2-04b.cross.okimaw.04"
+          ]
+        },
+        {
+          "id": "oki-bench-sister",
+          "kind": "question",
+          "topic": "Her sister's opinion",
+          "lines": [
+            "c2-04b.bench.feist.01",
+            "c2-04b.bench.okimaw.02"
+          ],
+          "effects": {
+            "dishonest": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "dishonest": -3
+        },
+        "lines": [
+          "c2-04b.broken.okimaw.01"
+        ]
+      }
+    },
+    {
+      "id": "purcell",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "pur-withdrawals",
+          "topic": "Where the money went",
+          "lines": [
+            "c2-04b.direct.player.04",
+            "c2-04b.direct.purcell.01"
+          ],
+          "effects": {
+            "diverted": 6
+          },
+          "requires": [
+            "ev:platform"
+          ]
+        },
+        {
+          "id": "pur-spending",
+          "topic": "What it was spent on",
+          "lines": [
+            "c2-04b.direct.player.05",
+            "c2-04b.direct.purcell.02"
+          ],
+          "effects": {
+            "diverted": 7,
+            "dishonest": 3
+          },
+          "requires": [
+            "ev:bank"
+          ]
+        },
+        {
+          "id": "pur-sheet",
+          "topic": "The expense sheet",
+          "lines": [
+            "c2-04b.direct.player.06",
+            "c2-04b.direct.purcell.03"
+          ],
+          "effects": {
+            "diverted": 3
+          }
+        },
+        {
+          "id": "pur-bench-guilty",
+          "topic": "Whether it was fraud",
+          "lines": [
+            "c2-04b.bench.player.02",
+            "c2-04b.bench.purcell.01"
+          ],
+          "effects": {
+            "dishonest": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "pur-real",
+          "kind": "question",
+          "topic": "The real receipts",
+          "lines": [
+            "c2-04b.cross.feist.04",
+            "c2-04b.cross.purcell.01"
+          ],
+          "effects": {
+            "dishonest": -5
+          }
+        },
+        {
+          "id": "pur-repaid",
+          "kind": "question",
+          "topic": "Money paid back",
+          "lines": [
+            "c2-04b.cross.feist.05",
+            "c2-04b.cross.purcell.02"
+          ],
+          "effects": {
+            "dishonest": -4
+          },
+          "requires": [
+            "fact:repaid"
+          ]
+        },
+        {
+          "id": "pur-eviction",
+          "kind": "question",
+          "topic": "Her own eviction",
+          "lines": [
+            "c2-04b.cross.feist.06",
+            "c2-04b.cross.purcell.03"
+          ],
+          "effects": {
+            "dishonest": -3
+          },
+          "requires": [
+            "fact:hardship"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "dishonest": -3
+        },
+        "lines": [
+          "c2-04b.broken.purcell.01"
+        ]
+      }
+    },
+    {
+      "id": "weber",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:find-donor"
+      ],
+      "direct": [
+        {
+          "id": "web-why",
+          "topic": "Why the club gave",
+          "lines": [
+            "c2-04b.direct.player.07",
+            "c2-04b.direct.weber.01"
+          ],
+          "effects": {
+            "purpose": 6
+          },
+          "requires": [
+            "fact:donor-reason"
+          ]
+        },
+        {
+          "id": "web-organizing",
+          "topic": "Organizing costs",
+          "lines": [
+            "c2-04b.direct.player.08",
+            "c2-04b.direct.weber.02"
+          ],
+          "effects": {
+            "purpose": 4,
+            "dishonest": 3
+          },
+          "requires": [
+            "fact:edit"
+          ]
+        },
+        {
+          "id": "web-bench-feel",
+          "topic": "How the others feel",
+          "lines": [
+            "c2-04b.bench.player.03",
+            "c2-04b.bench.weber.01"
+          ],
+          "effects": {
+            "purpose": 3
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "web-reached",
+          "kind": "question",
+          "topic": "Some of it reached the family",
+          "lines": [
+            "c2-04b.cross.feist.07",
+            "c2-04b.cross.weber.01"
+          ],
+          "effects": {
+            "diverted": -3
+          }
+        },
+        {
+          "id": "web-never-met",
+          "kind": "question",
+          "topic": "She never met Robyn",
+          "lines": [
+            "c2-04b.cross.feist.08",
+            "c2-04b.cross.weber.02"
+          ],
+          "effects": {
+            "dishonest": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "purpose": -2
+        },
+        "lines": [
+          "c2-04b.broken.weber.01"
+        ]
+      }
+    },
+    {
+      "id": "reimer",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 75,
+      "requires": [
+        "lead:call-storage"
+      ],
+      "direct": [
+        {
+          "id": "rei-none",
+          "topic": "No account",
+          "lines": [
+            "c2-04b.direct.player.09",
+            "c2-04b.direct.reimer.01"
+          ],
+          "effects": {
+            "diverted": 5,
+            "dishonest": 5
+          },
+          "requires": [
+            "fact:no-storage"
+          ]
+        },
+        {
+          "id": "rei-cost",
+          "topic": "What storage costs",
+          "lines": [
+            "c2-04b.direct.player.10",
+            "c2-04b.direct.reimer.02"
+          ],
+          "effects": {
+            "diverted": 2
+          }
+        },
+        {
+          "id": "rei-bench-lie",
+          "topic": "Why she named his company",
+          "lines": [
+            "c2-04b.bench.player.04",
+            "c2-04b.bench.reimer.01"
+          ],
+          "effects": {
+            "dishonest": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "rei-other",
+          "kind": "question",
+          "topic": "Other storage companies",
+          "lines": [
+            "c2-04b.cross.feist.09",
+            "c2-04b.cross.reimer.01"
+          ],
+          "effects": {
+            "diverted": -3
+          }
+        },
+        {
+          "id": "rei-cash",
+          "kind": "question",
+          "topic": "Cash customers",
+          "lines": [
+            "c2-04b.cross.feist.10",
+            "c2-04b.cross.reimer.02"
+          ],
+          "effects": {
+            "diverted": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "diverted": -2
+        },
+        "lines": [
+          "c2-04b.broken.reimer.01"
+        ]
+      }
+    },
+    {
+      "id": "goertzen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "goe-morning",
+          "topic": "The morning after the fire",
+          "lines": [
+            "c2-04b.direct.feist.01",
+            "c2-04b.direct.goertzen.01"
+          ],
+          "effects": {
+            "dishonest": -6
+          }
+        },
+        {
+          "id": "goe-loan",
+          "topic": "Her own bills",
+          "lines": [
+            "c2-04b.direct.feist.02",
+            "c2-04b.direct.goertzen.02"
+          ],
+          "effects": {
+            "dishonest": -5,
+            "diverted": -2
+          }
+        },
+        {
+          "id": "goe-gas",
+          "topic": "What Delia told her",
+          "lines": [
+            "c2-04b.direct.feist.03",
+            "c2-04b.direct.goertzen.03"
+          ],
+          "effects": {
+            "dishonest": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "goe-ninety",
+          "kind": "question",
+          "topic": "Ninety days",
+          "lines": [
+            "c2-04b.cross.player.01",
+            "c2-04b.cross.goertzen.01"
+          ],
+          "effects": {
+            "dishonest": 7
+          },
+          "requires": [
+            "fact:hold-lie"
+          ]
+        },
+        {
+          "id": "goe-edit",
+          "kind": "question",
+          "topic": "The edit",
+          "lines": [
+            "c2-04b.cross.player.02",
+            "c2-04b.cross.goertzen.02"
+          ],
+          "effects": {
+            "dishonest": 6,
+            "purpose": 2
+          },
+          "requires": [
+            "fact:edit"
+          ]
+        },
+        {
+          "id": "goe-storage",
+          "kind": "press",
+          "topic": "The storage",
+          "lines": [
+            "c2-04b.cross.player.03",
+            "c2-04b.cross.goertzen.03"
+          ],
+          "effects": {
+            "dishonest": 6,
+            "diverted": 4
+          },
+          "composure": 35,
+          "requires": [
+            "fact:no-storage"
+          ],
+          "holdLines": [
+            "c2-04b.cross.goertzen.04"
+          ]
+        },
+        {
+          "id": "goe-phone",
+          "kind": "question",
+          "topic": "The phone",
+          "lines": [
+            "c2-04b.cross.player.04",
+            "c2-04b.cross.goertzen.05"
+          ],
+          "effects": {
+            "diverted": 5
+          },
+          "requires": [
+            "ev:bank"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "dishonest": 7,
+          "diverted": 4
+        },
+        "lines": [
+          "c2-04b.broken.goertzen.01"
+        ]
+      }
+    },
+    {
+      "id": "lucyk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "luc-groceries",
+          "topic": "The groceries",
+          "lines": [
+            "c2-04b.direct.feist.04",
+            "c2-04b.direct.lucyk.01"
+          ],
+          "effects": {
+            "dishonest": -5
+          }
+        },
+        {
+          "id": "luc-tired",
+          "topic": "How Robyn was",
+          "lines": [
+            "c2-04b.direct.feist.05",
+            "c2-04b.direct.lucyk.02"
+          ],
+          "effects": {
+            "dishonest": -3
+          },
+          "requires": [
+            "fact:hardship"
+          ]
+        },
+        {
+          "id": "luc-bench-delia",
+          "topic": "What Delia told her",
+          "lines": [
+            "c2-04b.bench.feist.02",
+            "c2-04b.bench.lucyk.01"
+          ],
+          "effects": {
+            "dishonest": -4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "luc-totals",
+          "kind": "question",
+          "topic": "How much the groceries came to",
+          "lines": [
+            "c2-04b.cross.player.05",
+            "c2-04b.cross.lucyk.01"
+          ],
+          "effects": {
+            "dishonest": 3,
+            "diverted": 3
+          }
+        },
+        {
+          "id": "luc-storage",
+          "kind": "question",
+          "topic": "The storage",
+          "lines": [
+            "c2-04b.cross.player.06",
+            "c2-04b.cross.lucyk.02"
+          ],
+          "effects": {
+            "dishonest": 4
+          },
+          "requires": [
+            "fact:no-storage"
+          ]
+        },
+        {
+          "id": "luc-friend",
+          "kind": "question",
+          "topic": "Her friendship",
+          "lines": [
+            "c2-04b.cross.player.07",
+            "c2-04b.cross.lucyk.03"
+          ],
+          "effects": {
+            "dishonest": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "dishonest": 3
+        },
+        "lines": [
+          "c2-04b.broken.lucyk.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "platform",
+      "name": "GiveCircle's records",
+      "description": "GiveCircle's records: 212 donations, $14,620; five withdrawals of $14,180 to Robyn Goertzen's own account within days; the page's history, edited on March 9 to add \"and the costs of organizing.\"",
+      "side": "claim",
+      "through": [
+        "purcell",
+        "goertzen"
+      ],
+      "effects": {
+        "diverted": 5,
+        "purpose": 3
+      },
+      "requires": [
+        "ev:platform"
+      ],
+      "lines": [
+        "c2-04b.exhibit.player.01",
+        "c2-04b.exhibit.purcell.01",
+        "c2-04b.exhibit.goertzen.01"
+      ]
+    },
+    {
+      "id": "bank",
+      "name": "her bank records",
+      "description": "Robyn Goertzen's bank records: overdue rent of $2,400 the day of the first withdrawal, $1,900 on her car loan, a $1,250 phone; about $3,100 to the Okimaws; $500 repaid two days after the charge.",
+      "side": "claim",
+      "through": [
+        "purcell"
+      ],
+      "effects": {
+        "diverted": 6
+      },
+      "requires": [
+        "ev:bank"
+      ],
+      "lines": [
+        "c2-04b.exhibit.player.02",
+        "c2-04b.exhibit.purcell.02"
+      ]
+    },
+    {
+      "id": "expense-sheet",
+      "name": "her expense sheet",
+      "description": "The spreadsheet Robyn gave police: motel, groceries, gift cards, gas, and $2,400 for \"storage and moving (Bridgeview).\"",
+      "side": "claim",
+      "through": [
+        "purcell",
+        "reimer"
+      ],
+      "effects": {
+        "dishonest": 4
+      },
+      "requires": [
+        "fact:no-storage"
+      ],
+      "lines": [
+        "c2-04b.exhibit.player.03",
+        "c2-04b.exhibit.purcell.03",
+        "c2-04b.exhibit.reimer.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-promise",
+      "party": "claim",
+      "label": "Every dollar to the family",
+      "issue": "purpose",
+      "delta": 5,
+      "needs": [
+        "said:web-why"
+      ],
+      "lines": [
+        "c2-04b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-account",
+      "party": "claim",
+      "label": "All of it into her account",
+      "issue": "diverted",
+      "delta": 5,
+      "needs": [
+        "said:pur-withdrawals"
+      ],
+      "lines": [
+        "c2-04b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-rent",
+      "party": "claim",
+      "label": "Rent, a car loan and a phone",
+      "issue": "diverted",
+      "delta": 6,
+      "needs": [
+        "said:pur-spending"
+      ],
+      "lines": [
+        "c2-04b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-ninety",
+      "party": "claim",
+      "label": "The site holds it for ninety days",
+      "issue": "dishonest",
+      "delta": 6,
+      "needs": [
+        "said:oki-ninety"
+      ],
+      "lines": [
+        "c2-04b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-edit",
+      "party": "claim",
+      "label": "The page changed when they asked",
+      "issue": "dishonest",
+      "delta": 5,
+      "needs": [
+        "exhibit:platform"
+      ],
+      "lines": [
+        "c2-04b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-storage",
+      "party": "claim",
+      "label": "Storage that never existed",
+      "issue": "dishonest",
+      "delta": 6,
+      "needs": [
+        "said:rei-none"
+      ],
+      "lines": [
+        "c2-04b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "She admitted she spent it",
+      "issue": "dishonest",
+      "delta": 7,
+      "needs": [
+        "broken:goertzen"
+      ],
+      "lines": [
+        "c2-04b.closing.player.07"
+      ]
+    },
+    {
+      "id": "d-good",
+      "party": "defence",
+      "label": "She did real good",
+      "issue": "dishonest",
+      "delta": -5,
+      "needs": [
+        "said:pur-real"
+      ],
+      "lines": [
+        "c2-04b.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-gas",
+      "party": "defence",
+      "label": "Take something for yourself",
+      "issue": "dishonest",
+      "delta": -5,
+      "needs": [
+        "said:oki-gas"
+      ],
+      "lines": [
+        "c2-04b.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-repaid",
+      "party": "defence",
+      "label": "She has started paying it back",
+      "issue": "dishonest",
+      "delta": -4,
+      "needs": [
+        "said:pur-repaid"
+      ],
+      "lines": [
+        "c2-04b.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-drowning",
+      "party": "defence",
+      "label": "A woman drowning",
+      "issue": "dishonest",
+      "delta": -4,
+      "needs": [
+        "said:luc-tired"
+      ],
+      "lines": [
+        "c2-04b.closing.feist.04"
+      ]
+    },
+    {
+      "id": "d-wrong-name",
+      "party": "defence",
+      "label": "The wrong storage company",
+      "issue": "diverted",
+      "delta": -3,
+      "needs": [
+        "said:rei-other"
+      ],
+      "lines": [
+        "c2-04b.closing.feist.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-04b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Fraud over five thousand. A house fire on Quarter Street, a neighbour with a fundraiser, two hundred and twelve donors and fourteen thousand dollars."
+    },
+    {
+      "id": "c2-04b.intake.crake.02",
+      "speaker": "crake",
+      "text": "The family got about three thousand of it. Lorna Feist is defending, and Lorna will spend the whole trial showing Judge Bergeron every motel receipt and every jar of peanut butter her client ever bought those kids."
+    },
+    {
+      "id": "c2-04b.intake.player.01",
+      "speaker": "player",
+      "text": "Some of that will be true."
+    },
+    {
+      "id": "c2-04b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Some of it will. Fraud isn't spending none of it on the family. It's telling two hundred people where their money is going and sending it somewhere else. Find out where it went, and what she told people while it was going."
+    },
+    {
+      "id": "c2-04b.lead.okimaw.01",
+      "speaker": "okimaw",
+      "text": "She was wonderful those first weeks. The motel, the groceries, gift cards for the kids' boots. I'll never say she wasn't."
+    },
+    {
+      "id": "c2-04b.lead.okimaw.02",
+      "speaker": "okimaw",
+      "text": "In February I asked how much was left. She said the site holds it for ninety days, for fraud reasons. I said okay. Why would I think anything else?",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04b.lead.player.01",
+      "speaker": "player",
+      "text": "Did you ever tell her she could keep some of it?"
+    },
+    {
+      "id": "c2-04b.lead.okimaw.03",
+      "speaker": "okimaw",
+      "text": "No. Well. I texted her once to take something for gas, because she was driving my kids to school. Gas. Not fourteen thousand dollars."
+    },
+    {
+      "id": "c2-04b.lead.player.02",
+      "speaker": "player",
+      "text": "Paid out within days. Five withdrawals, every one to her own account. The site never held a dollar for ninety days, or one."
+    },
+    {
+      "id": "c2-04b.lead.player.03",
+      "speaker": "player",
+      "text": "And on March the ninth, two days after Ms. Okimaw asked again, the page changes. Every dollar to Delia and the kids becomes, and the costs of organizing."
+    },
+    {
+      "id": "c2-04b.lead.reimer.01",
+      "speaker": "reimer",
+      "text": "Goertzen. Okimaw. Neither one. Not this year, not ever. I checked the old system too."
+    },
+    {
+      "id": "c2-04b.lead.player.04",
+      "speaker": "player",
+      "text": "Two thousand four hundred dollars for storage and moving, at a storage company that's never heard of her."
+    },
+    {
+      "id": "c2-04b.lead.weber.01",
+      "speaker": "weber",
+      "text": "I read it out at bridge. Every dollar goes straight to Delia and the kids. Twenty-two of us put in what we had. Six hundred and forty dollars."
+    },
+    {
+      "id": "c2-04b.lead.weber.02",
+      "speaker": "weber",
+      "text": "Organizing costs? Dear, I organize a bridge club. It costs a pot of coffee.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-04b.lead.player.05",
+      "speaker": "player",
+      "text": "Rent, twenty-four hundred, the same day as the first withdrawal. Nineteen hundred to catch up the car loan. A twelve-hundred-and-fifty-dollar phone. The family's three thousand is in there too."
+    },
+    {
+      "id": "c2-04b.lead.player.06",
+      "speaker": "player",
+      "text": "And five hundred back to Ms. Okimaw, two days after the charge."
+    },
+    {
+      "id": "c2-04b.lead.player.07",
+      "speaker": "player",
+      "text": "No statement without a subpoena. Organizers alone are responsible. Which is a long way of saying, not us."
+    },
+    {
+      "id": "c2-04b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Whatever started that fire, Ms. Feist, it didn't spend the money. We'll leave the space heater out of this."
+    },
+    {
+      "id": "c2-04b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I'll allow a question or two about the fire, Ms. Feist, and I'll be listening for where it goes. Denied."
+    },
+    {
+      "id": "c2-04b.offer.feist.01",
+      "speaker": "feist",
+      "text": "She pleads to fraud under, she repays eight thousand two hundred dollars to that family at three hundred a month, and she's on probation for two years. Ms. Okimaw gets money, Mrs. Weber gets an answer, and a woman who did a great deal of good in January doesn't go to jail for what she did in February."
+    },
+    {
+      "id": "c2-04b.opening.feist.01",
+      "speaker": "feist",
+      "text": "Robyn Goertzen was on Delia Okimaw's doorstep the morning after the fire. Motel nights, groceries, boots for three children. Thieves don't drive other people's kids to school."
+    },
+    {
+      "id": "c2-04b.opening.feist.02",
+      "speaker": "feist",
+      "text": "One account, a stack of receipts and a woman about to be evicted herself. She mixed it up. She has paid some back and she will pay the rest. That's a debt, Your Honour, not a fraud."
+    },
+    {
+      "id": "c2-04b.opening.feist.03",
+      "speaker": "feist",
+      "text": "Ms. Okimaw told my client in writing to take something for herself. What that meant is the whole case."
+    },
+    {
+      "id": "c2-04b.opening.player.01",
+      "speaker": "player",
+      "text": "Every dollar goes straight to Delia and the kids. Those were her words, and two hundred and twelve people believed them."
+    },
+    {
+      "id": "c2-04b.opening.player.02",
+      "speaker": "player",
+      "text": "Fourteen thousand dollars came in. About three thousand reached the family."
+    },
+    {
+      "id": "c2-04b.opening.player.03",
+      "speaker": "player",
+      "text": "Every withdrawal went into Ms. Goertzen's own account. None of it went to Ms. Okimaw directly. Not once."
+    },
+    {
+      "id": "c2-04b.opening.player.04",
+      "speaker": "player",
+      "text": "The same day the first withdrawal landed, twenty-four hundred dollars of overdue rent went out."
+    },
+    {
+      "id": "c2-04b.opening.player.05",
+      "speaker": "player",
+      "text": "A twelve-hundred-and-fifty-dollar phone isn't an expense of the Okimaw family."
+    },
+    {
+      "id": "c2-04b.opening.player.06",
+      "speaker": "player",
+      "text": "Five hundred dollars went back to the family. Two days after she was charged."
+    },
+    {
+      "id": "c2-04b.opening.player.07",
+      "speaker": "player",
+      "text": "The site holds it for ninety days, she told Ms. Okimaw. The site paid it out within a week."
+    },
+    {
+      "id": "c2-04b.opening.player.08",
+      "speaker": "player",
+      "text": "She had the money. The family asked for it. She told them it wasn't there yet."
+    },
+    {
+      "id": "c2-04b.opening.player.09",
+      "speaker": "player",
+      "text": "Every dollar goes straight to Delia and the kids."
+    },
+    {
+      "id": "c2-04b.opening.player.10",
+      "speaker": "player",
+      "text": "First, the site holds it for ninety days. It held nothing."
+    },
+    {
+      "id": "c2-04b.opening.player.11",
+      "speaker": "player",
+      "text": "Two days after Ms. Okimaw asked again, every dollar to the family became, and the costs of organizing."
+    },
+    {
+      "id": "c2-04b.opening.player.12",
+      "speaker": "player",
+      "text": "Then twenty-four hundred dollars of storage and moving, at a storage company that has never had her name on a single unit."
+    },
+    {
+      "id": "c2-04b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Okimaw, how much of the fundraiser reached you and your children?"
+    },
+    {
+      "id": "c2-04b.direct.okimaw.01",
+      "speaker": "okimaw",
+      "text": "About three thousand one hundred dollars. Three weeks at the Ferry Motor Inn, groceries, gift cards for boots. I kept every receipt she gave me."
+    },
+    {
+      "id": "c2-04b.direct.player.02",
+      "speaker": "player",
+      "text": "What did Ms. Goertzen tell you when you asked about the rest?"
+    },
+    {
+      "id": "c2-04b.direct.okimaw.02",
+      "speaker": "okimaw",
+      "text": "That the site holds the money for ninety days, for fraud reasons. I asked twice. She said it both times."
+    },
+    {
+      "id": "c2-04b.direct.player.03",
+      "speaker": "player",
+      "text": "Did you ever tell Ms. Goertzen she could keep money from the fundraiser for herself?"
+    },
+    {
+      "id": "c2-04b.direct.okimaw.03",
+      "speaker": "okimaw",
+      "text": "Never. I texted her once to take something for gas, because she was driving my kids. Gas money."
+    },
+    {
+      "id": "c2-04b.bench.player.01",
+      "speaker": "player",
+      "text": "What were people on Quarter Street saying about Ms. Goertzen by March?"
+    },
+    {
+      "id": "c2-04b.bench.okimaw.01",
+      "speaker": "okimaw",
+      "text": "That she'd got a new phone and caught up her rent. Everybody noticed. Nobody wanted to say it to me."
+    },
+    {
+      "id": "c2-04b.cross.feist.01",
+      "speaker": "feist",
+      "text": "Robyn was at your door the morning after the fire, wasn't she? She found the motel, bought the groceries, drove your children to school for six weeks."
+    },
+    {
+      "id": "c2-04b.cross.okimaw.01",
+      "speaker": "okimaw",
+      "text": "She did. I said so. I'll always say so."
+    },
+    {
+      "id": "c2-04b.cross.feist.02",
+      "speaker": "feist",
+      "text": "You wrote to Robyn, take something for yourself, you've done so much. Your words, Ms. Okimaw."
+    },
+    {
+      "id": "c2-04b.cross.okimaw.02",
+      "speaker": "okimaw",
+      "text": "For gas. I meant for gas.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04b.cross.feist.03",
+      "speaker": "feist",
+      "text": "The fire marshal found the fire started with a space heater in your children's room, didn't he? Left on all night?"
+    },
+    {
+      "id": "c2-04b.cross.okimaw.03",
+      "speaker": "okimaw",
+      "text": "It was minus thirty-four. The furnace was broken. Don't you dare.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04b.cross.okimaw.04",
+      "speaker": "okimaw",
+      "text": "I'm not talking about that night.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04b.bench.feist.01",
+      "speaker": "feist",
+      "text": "Your own sister told you Robyn was the most generous person on the street, didn't she?"
+    },
+    {
+      "id": "c2-04b.bench.okimaw.02",
+      "speaker": "okimaw",
+      "text": "My sister says a lot of things."
+    },
+    {
+      "id": "c2-04b.broken.okimaw.01",
+      "speaker": "okimaw",
+      "text": "Maybe she thought I meant more than gas. I was so grateful. I don't know what I wrote. I don't know what she thought.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04b.direct.player.04",
+      "speaker": "player",
+      "text": "Detective Constable, where did the fundraiser's money go?"
+    },
+    {
+      "id": "c2-04b.direct.purcell.01",
+      "speaker": "purcell",
+      "text": "Five withdrawals, fourteen thousand one hundred and eighty dollars, all to the accused's own bank account. None directly to Ms. Okimaw."
+    },
+    {
+      "id": "c2-04b.direct.player.05",
+      "speaker": "player",
+      "text": "What did the accused's bank records show after the withdrawals?"
+    },
+    {
+      "id": "c2-04b.direct.purcell.02",
+      "speaker": "purcell",
+      "text": "Overdue rent, twenty-four hundred, the same day as the first one. Nineteen hundred on the car loan. A phone for twelve hundred and fifty. About three thousand one hundred to the family."
+    },
+    {
+      "id": "c2-04b.direct.player.06",
+      "speaker": "player",
+      "text": "What did the accused give you to explain where it went?"
+    },
+    {
+      "id": "c2-04b.direct.purcell.03",
+      "speaker": "purcell",
+      "text": "A spreadsheet. Motel, groceries, gift cards, gas, and twenty-four hundred dollars of storage and moving for the family."
+    },
+    {
+      "id": "c2-04b.bench.player.02",
+      "speaker": "player",
+      "text": "You'd agree this was a deliberate fraud from the start, wouldn't you?"
+    },
+    {
+      "id": "c2-04b.bench.purcell.01",
+      "speaker": "purcell",
+      "text": "Yes."
+    },
+    {
+      "id": "c2-04b.cross.feist.04",
+      "speaker": "feist",
+      "text": "The motel, the groceries, the gift cards: every one of those receipts was real, wasn't it, Detective Constable?"
+    },
+    {
+      "id": "c2-04b.cross.purcell.01",
+      "speaker": "purcell",
+      "text": "The ones I checked were real. Those add up to about three thousand one hundred."
+    },
+    {
+      "id": "c2-04b.cross.feist.05",
+      "speaker": "feist",
+      "text": "Robyn has paid five hundred dollars back to the family?"
+    },
+    {
+      "id": "c2-04b.cross.purcell.02",
+      "speaker": "purcell",
+      "text": "She has. Two days after she was charged."
+    },
+    {
+      "id": "c2-04b.cross.feist.06",
+      "speaker": "feist",
+      "text": "When the fundraiser started, Robyn had an eviction notice on her own door?"
+    },
+    {
+      "id": "c2-04b.cross.purcell.03",
+      "speaker": "purcell",
+      "text": "She had a notice from her landlord, yes."
+    },
+    {
+      "id": "c2-04b.broken.purcell.01",
+      "speaker": "purcell",
+      "text": "I didn't ask her why. I had the bank records. I suppose there's a difference between a person who means to steal and a person who's drowning."
+    },
+    {
+      "id": "c2-04b.direct.player.07",
+      "speaker": "player",
+      "text": "Mrs. Weber, why did your bridge club give to the fundraiser?"
+    },
+    {
+      "id": "c2-04b.direct.weber.01",
+      "speaker": "weber",
+      "text": "Because it said every dollar would go straight to Delia and the kids. I read it aloud at our Tuesday game. Twenty-two of us put in six hundred and forty dollars."
+    },
+    {
+      "id": "c2-04b.direct.player.08",
+      "speaker": "player",
+      "text": "Would you have given toward the organizer's costs?"
+    },
+    {
+      "id": "c2-04b.direct.weber.02",
+      "speaker": "weber",
+      "text": "Not one cent. I organize a bridge club. It costs a pot of coffee."
+    },
+    {
+      "id": "c2-04b.bench.player.03",
+      "speaker": "player",
+      "text": "How do the other members of your club feel now?"
+    },
+    {
+      "id": "c2-04b.bench.weber.01",
+      "speaker": "weber",
+      "text": "Betrayed. Mrs. Alvarsson won't give to anything anymore. She says it's all crooks."
+    },
+    {
+      "id": "c2-04b.cross.feist.07",
+      "speaker": "feist",
+      "text": "Some of your club's money did go to the family, Mrs. Weber. Motel nights. Boots."
+    },
+    {
+      "id": "c2-04b.cross.weber.01",
+      "speaker": "weber",
+      "text": "Some of it. Not every dollar. Every dollar was the promise."
+    },
+    {
+      "id": "c2-04b.cross.feist.08",
+      "speaker": "feist",
+      "text": "You've never met Robyn Goertzen?"
+    },
+    {
+      "id": "c2-04b.cross.weber.02",
+      "speaker": "weber",
+      "text": "No. I met her page."
+    },
+    {
+      "id": "c2-04b.broken.weber.01",
+      "speaker": "weber",
+      "text": "I suppose if she spent it on the family's things, it doesn't matter whose account it went through. I just don't like being lied to."
+    },
+    {
+      "id": "c2-04b.direct.player.09",
+      "speaker": "player",
+      "text": "Mr. Reimer, has Bridgeview Storage ever had an account for Robyn Goertzen or for anyone named Okimaw?"
+    },
+    {
+      "id": "c2-04b.direct.reimer.01",
+      "speaker": "reimer",
+      "text": "Never. Not this year, not any year. I checked our old system back to twenty-nineteen."
+    },
+    {
+      "id": "c2-04b.direct.player.10",
+      "speaker": "player",
+      "text": "What would twenty-four hundred dollars buy at Bridgeview?"
+    },
+    {
+      "id": "c2-04b.direct.reimer.02",
+      "speaker": "reimer",
+      "text": "A big unit for about a year and a half. Or a truck and two guys for a week, if that's what she meant by moving. We don't do moving."
+    },
+    {
+      "id": "c2-04b.bench.player.04",
+      "speaker": "player",
+      "text": "Why would someone put your company on a list of expenses?"
+    },
+    {
+      "id": "c2-04b.bench.reimer.01",
+      "speaker": "reimer",
+      "text": "Because we're the big sign on Gault Street. Everybody's driven past us."
+    },
+    {
+      "id": "c2-04b.cross.feist.09",
+      "speaker": "feist",
+      "text": "There are five other storage companies in Carrow. Robyn may simply have written the wrong name."
+    },
+    {
+      "id": "c2-04b.cross.reimer.01",
+      "speaker": "reimer",
+      "text": "Could be. You'd have to ask the other five."
+    },
+    {
+      "id": "c2-04b.cross.feist.10",
+      "speaker": "feist",
+      "text": "Some of your customers pay cash, under a friend's name?"
+    },
+    {
+      "id": "c2-04b.cross.reimer.02",
+      "speaker": "reimer",
+      "text": "Some. We still need a name on the unit. Hers isn't on one."
+    },
+    {
+      "id": "c2-04b.broken.reimer.01",
+      "speaker": "reimer",
+      "text": "We're not the only storage in town. If she paid somebody's cousin for a garage, I wouldn't know about it."
+    },
+    {
+      "id": "c2-04b.direct.feist.01",
+      "speaker": "feist",
+      "text": "Ms. Goertzen, what did you do the morning after the fire?"
+    },
+    {
+      "id": "c2-04b.direct.goertzen.01",
+      "speaker": "goertzen",
+      "text": "Brought Delia and the kids into my kitchen, found them a motel by noon, and set up the page that night. I didn't sleep for a week."
+    },
+    {
+      "id": "c2-04b.direct.feist.02",
+      "speaker": "feist",
+      "text": "Why did some of the money go on your own bills?"
+    },
+    {
+      "id": "c2-04b.direct.goertzen.02",
+      "speaker": "goertzen",
+      "text": "I had an eviction notice the same week. I borrowed from it. I was going to put it back from my tax refund. I've already paid five hundred.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04b.direct.feist.03",
+      "speaker": "feist",
+      "text": "Did Ms. Okimaw ever say you could take anything for yourself?"
+    },
+    {
+      "id": "c2-04b.direct.goertzen.03",
+      "speaker": "goertzen",
+      "text": "She wrote, take something for yourself, you've done so much. I took her at her word. Maybe too much of her word."
+    },
+    {
+      "id": "c2-04b.cross.player.01",
+      "speaker": "player",
+      "text": "When Ms. Okimaw asked where the money was, you told her the site held it for ninety days. The site paid it out within a week. Why say that?"
+    },
+    {
+      "id": "c2-04b.cross.goertzen.01",
+      "speaker": "goertzen",
+      "text": "I panicked. I didn't want her to know I'd used it. I was going to fix it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04b.cross.player.02",
+      "speaker": "player",
+      "text": "Two days after Ms. Okimaw asked again, you edited the page to add the costs of organizing. Why then?"
+    },
+    {
+      "id": "c2-04b.cross.goertzen.02",
+      "speaker": "goertzen",
+      "text": "Because there were costs. Gas. My time.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04b.cross.player.03",
+      "speaker": "player",
+      "text": "Twenty-four hundred dollars of storage and moving, Ms. Goertzen, at a company that's never had your name on a unit. Where is that storage?"
+    },
+    {
+      "id": "c2-04b.cross.goertzen.03",
+      "speaker": "goertzen",
+      "text": "It was a friend's garage. I paid in cash. I called it storage because I didn't know what to call it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-04b.cross.goertzen.04",
+      "speaker": "goertzen",
+      "text": "I'm not answering any more about the storage.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04b.cross.player.04",
+      "speaker": "player",
+      "text": "A twelve-hundred-and-fifty-dollar phone, Ms. Goertzen. Was that for the Okimaw children too?"
+    },
+    {
+      "id": "c2-04b.cross.goertzen.05",
+      "speaker": "goertzen",
+      "text": "I needed a phone to run the fundraiser.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04b.broken.goertzen.01",
+      "speaker": "goertzen",
+      "text": "There's no storage. There's no friend's garage. I spent it. I was going to lose my apartment and the money was just sitting there, and every week I told myself next week I'd put it back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04b.direct.feist.04",
+      "speaker": "feist",
+      "text": "Ms. Lucyk, what did you see Robyn do for the Okimaws?"
+    },
+    {
+      "id": "c2-04b.direct.lucyk.01",
+      "speaker": "lucyk",
+      "text": "Groceries every Sunday for a month. I drove. She'd fill two carts and put them in Delia's motel fridge herself."
+    },
+    {
+      "id": "c2-04b.direct.feist.05",
+      "speaker": "feist",
+      "text": "How was Robyn coping that winter?"
+    },
+    {
+      "id": "c2-04b.direct.lucyk.02",
+      "speaker": "lucyk",
+      "text": "Badly. Her landlord was after her, her car was about to be taken, and she was running around for Delia's kids. She was falling apart."
+    },
+    {
+      "id": "c2-04b.bench.feist.02",
+      "speaker": "feist",
+      "text": "What did Ms. Okimaw say to you about Robyn?"
+    },
+    {
+      "id": "c2-04b.bench.lucyk.01",
+      "speaker": "lucyk",
+      "text": "That she'd never be able to repay her. Those words. Never be able to repay her."
+    },
+    {
+      "id": "c2-04b.cross.player.05",
+      "speaker": "player",
+      "text": "Four Sundays of groceries. Maybe eight hundred dollars, Ms. Lucyk?"
+    },
+    {
+      "id": "c2-04b.cross.lucyk.01",
+      "speaker": "lucyk",
+      "text": "About that. Maybe a bit more."
+    },
+    {
+      "id": "c2-04b.cross.player.06",
+      "speaker": "player",
+      "text": "Did you ever see any storage unit, or help move anything for the family?"
+    },
+    {
+      "id": "c2-04b.cross.lucyk.02",
+      "speaker": "lucyk",
+      "text": "No. They didn't have anything left to move."
+    },
+    {
+      "id": "c2-04b.cross.player.07",
+      "speaker": "player",
+      "text": "You've been friends with Robyn for twenty years?"
+    },
+    {
+      "id": "c2-04b.cross.lucyk.03",
+      "speaker": "lucyk",
+      "text": "Since grade six. That doesn't make me a liar."
+    },
+    {
+      "id": "c2-04b.broken.lucyk.01",
+      "speaker": "lucyk",
+      "text": "She told me she was keeping some back for herself. She said she'd earned it. I told her to be careful."
+    },
+    {
+      "id": "c2-04b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness the fundraiser's records from GiveCircle, with the page's history."
+    },
+    {
+      "id": "c2-04b.exhibit.purcell.01",
+      "speaker": "purcell",
+      "text": "Those are the platform records. Every withdrawal to her account."
+    },
+    {
+      "id": "c2-04b.exhibit.goertzen.01",
+      "speaker": "goertzen",
+      "text": "That's my page.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-04b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The accused's bank records, obtained under a production order."
+    },
+    {
+      "id": "c2-04b.exhibit.purcell.02",
+      "speaker": "purcell",
+      "text": "Rent the same day as the first withdrawal. The phone, the car loan. And the family's three thousand."
+    },
+    {
+      "id": "c2-04b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The expense sheet the accused gave Detective Constable Purcell."
+    },
+    {
+      "id": "c2-04b.exhibit.purcell.03",
+      "speaker": "purcell",
+      "text": "That's the sheet she gave me. Bridgeview, twenty-four hundred."
+    },
+    {
+      "id": "c2-04b.exhibit.reimer.01",
+      "speaker": "reimer",
+      "text": "That's our name. That's not our customer."
+    },
+    {
+      "id": "c2-04b.closing.player.01",
+      "speaker": "player",
+      "text": "Two hundred and twelve people gave because they were told every dollar would go straight to Delia and the kids."
+    },
+    {
+      "id": "c2-04b.closing.player.02",
+      "speaker": "player",
+      "text": "Every dollar went into Ms. Goertzen's own account. The family got what she chose to give them."
+    },
+    {
+      "id": "c2-04b.closing.player.03",
+      "speaker": "player",
+      "text": "Rent, the car loan and a new phone, paid from money given for three children who'd lost their house."
+    },
+    {
+      "id": "c2-04b.closing.player.04",
+      "speaker": "player",
+      "text": "When the family asked where their money was, she told them a story about ninety days."
+    },
+    {
+      "id": "c2-04b.closing.player.05",
+      "speaker": "player",
+      "text": "Two days after the family asked again, every dollar to the family became, and the costs of organizing."
+    },
+    {
+      "id": "c2-04b.closing.player.06",
+      "speaker": "player",
+      "text": "Twenty-four hundred dollars of storage, at a company that has never had her name on a unit."
+    },
+    {
+      "id": "c2-04b.closing.player.07",
+      "speaker": "player",
+      "text": "In the end Ms. Goertzen told you herself: there was no storage. She spent it, and told everyone something else."
+    },
+    {
+      "id": "c2-04b.closing.feist.01",
+      "speaker": "feist",
+      "text": "Every receipt for that family was real. Motel, groceries, boots. A fraudster doesn't buy boots."
+    },
+    {
+      "id": "c2-04b.closing.feist.02",
+      "speaker": "feist",
+      "text": "Ms. Okimaw wrote to my client: take something for yourself. My client did."
+    },
+    {
+      "id": "c2-04b.closing.feist.03",
+      "speaker": "feist",
+      "text": "She has paid back five hundred dollars and she will pay back the rest. That's a debt, not a crime."
+    },
+    {
+      "id": "c2-04b.closing.feist.04",
+      "speaker": "feist",
+      "text": "She was facing eviction herself and still filling grocery carts for someone else's children."
+    },
+    {
+      "id": "c2-04b.closing.feist.05",
+      "speaker": "feist",
+      "text": "Five other storage companies in Carrow. A wrong name on a spreadsheet is a mistake, not a fraud."
+    },
+    {
+      "id": "c2-04b.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember a witness who left here in tears. Ms. Okimaw has had a hard enough winter. Be gentle.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04b.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. You were patient last time. This one will be about receipts, so you'll need it again."
+    },
+    {
+      "id": "c2-04b.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. Last time felt long. Let's not make a habit of it."
+    },
+    {
+      "id": "c2-04b.recall.feist.01",
+      "speaker": "feist",
+      "text": "Morning. I've lost to you once. I've brought every receipt my client ever kept, so pack a lunch."
+    },
+    {
+      "id": "c2-04b.recall.feist.02",
+      "speaker": "feist",
+      "text": "Morning. My client bought those kids boots. I'm going to say that a lot today."
+    },
+    {
+      "id": "c2-04b.recall.feist.03",
+      "speaker": "feist",
+      "text": "We worked something out last time. Three hundred a month gets that family more than a conviction does. Think about it."
+    },
+    {
+      "id": "c2-04b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Goertzen did real good for that family in January. She also told two hundred people every dollar was theirs, and then told the family a story every time they asked. That isn't a muddle. Guilty."
+    },
+    {
+      "id": "c2-04b.outcome.okimaw.01",
+      "speaker": "okimaw",
+      "text": "I wanted to be wrong about her. I'll still tell people about the boots. I just won't tell them only that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Feist made it about the boots. You made it about the answers she gave when people asked. Well done."
+    },
+    {
+      "id": "c2-04b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "On the plea to fraud under five thousand, two years' probation and eight thousand two hundred dollars to the Okimaw family at three hundred a month."
+    },
+    {
+      "id": "c2-04b.outcome.okimaw.02",
+      "speaker": "okimaw",
+      "text": "Three hundred a month. The kids will be in high school before it's done. But it's something."
+    },
+    {
+      "id": "c2-04b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Restitution and a record. Make sure you'd have taken it even if the trial looked easy."
+    },
+    {
+      "id": "c2-04b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Real receipts, a family that wrote take something for yourself, and repayments already begun. I can't be sure this was more than a desperate woman's muddle. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-04b.outcome.okimaw.03",
+      "speaker": "okimaw",
+      "text": "So I said gas, and that's the end of it. Eleven thousand dollars of gas.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-04b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "A fraud is in the lies, not the spending. Next time, put her answers in front of the judge, one after another."
+    },
+    {
+      "id": "c2-04b.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn. Ms. Goertzen, you're free to go."
+    },
+    {
+      "id": "c2-04b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Ms. Okimaw yourself. And Mrs. Weber. She'll want to tell her bridge club something."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-04b.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-04b.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully",
+        "memory:bergeron:respect"
+      ],
+      "lines": [
+        "c2-04b.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-04b.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-04b.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c2-04b.recall.feist.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "bridge-tally",
+    "name": "A bridge club tally card",
+    "description": "From Mrs. Weber, the club's Tuesday tally card with \"$640, for Delia and the kids\" written across the top and twenty-two initials under it. On the back: \"We passed the hat again. This time we drove it over ourselves.\""
+  }
+}

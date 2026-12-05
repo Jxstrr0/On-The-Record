@@ -1,0 +1,2327 @@
+{
+  "id": "c2-06b-the-glass",
+  "title": "R. v. Kuzma",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Break and enter (a cannabis store)",
+    "summary": "At 3:14 on a Sunday morning in March, someone kicked in the lower pane of Tallgrass Cannabis's glass door on Gault Street, crawled through, and left seventy seconds later with $3,400 of product and the till drawer. Whoever it was bled on the broken glass and the floor. The blood is Jarrod Kuzma's, 31, a line cook who lives two blocks away. He says he cut his hand on Saturday night at his sister's, and he shops there.",
+    "client": "kuzma",
+    "prepDays": 4,
+    "lines": [
+      "c2-06b.intake.crake.01",
+      "c2-06b.intake.crake.02",
+      "c2-06b.intake.player.01",
+      "c2-06b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-06b.outcome.okafor.01",
+      "c2-06b.outcome.patel.01",
+      "c2-06b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-06b.outcome.okafor.02",
+      "c2-06b.outcome.patel.02",
+      "c2-06b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-06b.outcome.okafor.03",
+      "c2-06b.outcome.patel.03",
+      "c2-06b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-06b.outcome.okafor.04",
+      "c2-06b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "marr",
+      "name": "Gideon Marr",
+      "role": "defence counsel, a big downtown firm",
+      "recurring": true
+    },
+    {
+      "id": "kuzma",
+      "name": "Jarrod Kuzma",
+      "role": "the accused, 31, a line cook"
+    },
+    {
+      "id": "patel",
+      "name": "Rupinder Patel",
+      "role": "manager of Tallgrass Cannabis on Gault Street"
+    },
+    {
+      "id": "mazurek",
+      "name": "Constable Magda Mazurek",
+      "role": "Forensic Identification Section, Carrow Police Service"
+    },
+    {
+      "id": "oleksyn",
+      "name": "Reza Oleksyn",
+      "role": "forensic biologist, Northmark Forensic Laboratory"
+    },
+    {
+      "id": "stobbe",
+      "name": "Ervin Stobbe",
+      "role": "caretaker of a fourplex on Willow Street"
+    },
+    {
+      "id": "shawna",
+      "name": "Shawna Kuzma",
+      "role": "the accused's sister"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "marr"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "marr",
+    "style": "technician",
+    "knows": [
+      "fact:customer",
+      "fact:saturday-cut",
+      "fact:discipline"
+    ],
+    "themes": [
+      {
+        "id": "customer",
+        "label": "A regular customer",
+        "issues": [
+          "when"
+        ],
+        "lines": [
+          "c2-06b.opening.marr.01"
+        ]
+      },
+      {
+        "id": "van",
+        "label": "Nine hours in a van",
+        "issues": [
+          "blood"
+        ],
+        "lines": [
+          "c2-06b.opening.marr.02"
+        ]
+      },
+      {
+        "id": "saturday",
+        "label": "Saturday night at his sister's",
+        "issues": [
+          "when"
+        ],
+        "lines": [
+          "c2-06b.opening.marr.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "entry",
+      "name": "The break-in",
+      "question": "Was the store broken into and robbed?",
+      "start": 92
+    },
+    {
+      "id": "blood",
+      "name": "His blood",
+      "question": "Is the blood at the store Jarrod Kuzma's?",
+      "start": 68
+    },
+    {
+      "id": "when",
+      "name": "When it got there",
+      "question": "Was the blood left during the break-in, not some other time?",
+      "start": 64
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "read-ident",
+        "label": "Read Constable Mazurek's scene notes and photos",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Forensic identification writes down where every swab came from. Exactly where.",
+        "summary": "Constable Mazurek swabbed the blood from the fracture face of the broken lower pane: the raw edge of the glass, which only existed after the pane was kicked in. A trail of drops ran across the floor to the display case. Her notes also mention the disclosure package on her: a reprimand two years ago for missing a court date.",
+        "reveals": [
+          "ev:ident-photos",
+          "fact:fracture-face",
+          "fact:trail",
+          "fact:discipline"
+        ],
+        "lines": [
+          "c2-06b.lead.player.01",
+          "c2-06b.lead.player.02"
+        ]
+      },
+      {
+        "id": "read-lab",
+        "label": "Read the lab's DNA report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The national databank gave a name. The lab confirmed it with a warrant sample.",
+        "summary": "Reza Oleksyn's report: one male profile from the glass edge and the same profile from two floor drops. It matches Jarrod Kuzma's warrant sample; the chance of a random unrelated match is less than one in a trillion. The report also shows the glass swab sat in the ident van for nine hours before it was logged into the exhibit locker.",
+        "reveals": [
+          "ev:dna-report",
+          "fact:floor-match"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:van"
+          ],
+          "note": "The lab report and exhibit log, including the nine hours in the ident van."
+        },
+        "lines": [
+          "c2-06b.lead.player.03",
+          "c2-06b.lead.player.04"
+        ]
+      },
+      {
+        "id": "watch-store-video",
+        "label": "Watch the store's camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Seventy seconds of somebody in a hood. Watch the hands.",
+        "summary": "A man in a dark hoodie kicks the lower pane at 3:14, crawls through, and comes up clutching his right hand. He presses it into his stomach, leaves drops across the floor, sweeps jars into a bag left-handed, yanks the till drawer and crawls out. No face.",
+        "reveals": [
+          "ev:store-video",
+          "fact:right-hand"
+        ],
+        "lines": [
+          "c2-06b.lead.player.05"
+        ]
+      },
+      {
+        "id": "find-stobbe",
+        "label": "Find out who found the till drawer",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Patrol found Tallgrass's till drawer in a dumpster the next day. Somebody called it in.",
+        "summary": "Ervin Stobbe, a caretaker on Willow Street, found the till drawer in the dumpster behind his fourplex on Sunday afternoon, two doors down from Jarrod's building, with a bloody paper towel in it.",
+        "reveals": [
+          "fact:dumpster",
+          "fact:paper-towel"
+        ],
+        "lines": [
+          "c2-06b.lead.stobbe.01",
+          "c2-06b.lead.stobbe.02"
+        ]
+      },
+      {
+        "id": "get-er-record",
+        "label": "Get a production order for Westbank General's records",
+        "kind": "records",
+        "days": 2,
+        "teaser": "If he cut his hand that badly, somebody stitched it. Two days for the order and the hospital.",
+        "summary": "At 4:20 a.m. on the Sunday, an hour after the break-in, Jarrod checked into Westbank General's emergency department with a deep cut across his right palm. Triage note: \"states cut hand on broken bottle at home.\" Seven stitches. No visit on Saturday.",
+        "reveals": [
+          "ev:er-record",
+          "fact:four-twenty"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:er-bottle"
+          ],
+          "note": "The emergency record, in which Mr. Kuzma told triage he cut his hand on a broken bottle."
+        },
+        "lines": [
+          "c2-06b.lead.player.06",
+          "c2-06b.lead.player.07"
+        ]
+      },
+      {
+        "id": "canvass-gault",
+        "label": "Canvass Gault Street for witnesses",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Somebody on Gault Street is always awake at three in the morning.",
+        "summary": "Not on that block, not that night. The bakery doesn't start till five and the apartments above it face the back.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-06b.lead.player.08"
+        ]
+      },
+      {
+        "id": "phone-records",
+        "label": "Ask for his phone location records",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A tower dump might put his phone on Gault Street.",
+        "summary": "He lives two blocks away. Every ping from his phone is on Gault Street whether he's home in bed or kicking in a door. It proves nothing.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-06b.lead.player.09"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-discipline",
+      "label": "Keep out Constable Mazurek's old reprimand",
+      "argument": "The defence wants to ask Constable Mazurek about a reprimand from two years ago, for missing a court date. It was disclosed because the law says it must be, but it has nothing to do with her honesty or how she handled a swab. Needs to know about the reprimand before the defence uses it.",
+      "requires": [
+        "fact:discipline"
+      ],
+      "grantedLines": [
+        "c2-06b.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "c2-06b.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to theft and mischief",
+    "result": "Plea to theft and mischief, with restitution",
+    "terms": "Jarrod pleads guilty to theft under $5,000 and mischief, pays Tallgrass $6,900 for the door and the stock, and serves eighteen months' probation. Break and enter is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:dna-report",
+        "fact:fracture-face",
+        "ev:store-video",
+        "ev:er-record"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-06b.offer.marr.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-video",
+      "label": "Seventy seconds",
+      "summary": "At 3:14 someone kicked in the pane, crawled through, came up holding his right hand and dripped all the way to the display case. Whoever that was bled at Tallgrass that night.",
+      "themes": [
+        {
+          "id": "kick",
+          "label": "He kicked it in",
+          "issues": [
+            "entry"
+          ],
+          "lines": [
+            "c2-06b.opening.player.01"
+          ]
+        },
+        {
+          "id": "right-hand",
+          "label": "His right hand",
+          "issues": [
+            "when"
+          ],
+          "lines": [
+            "c2-06b.opening.player.02"
+          ]
+        },
+        {
+          "id": "drips",
+          "label": "The drips",
+          "issues": [
+            "when",
+            "blood"
+          ],
+          "lines": [
+            "c2-06b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-dna",
+      "label": "One in a trillion",
+      "requires": [
+        "ev:dna-report"
+      ],
+      "shift": {
+        "blood": 3
+      },
+      "summary": "The blood on the glass and on the floor is one man's, and the chance it's anyone but Jarrod Kuzma is less than one in a trillion. Nine hours in a van doesn't turn one man's DNA into another man's.",
+      "themes": [
+        {
+          "id": "trillion",
+          "label": "One in a trillion",
+          "issues": [
+            "blood"
+          ],
+          "lines": [
+            "c2-06b.opening.player.04"
+          ]
+        },
+        {
+          "id": "floor",
+          "label": "On the floor too",
+          "issues": [
+            "blood",
+            "when"
+          ],
+          "lines": [
+            "c2-06b.opening.player.05"
+          ]
+        },
+        {
+          "id": "what-a-van",
+          "label": "What a van can do",
+          "issues": [
+            "blood"
+          ],
+          "lines": [
+            "c2-06b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-er",
+      "label": "Stitched at 4:20 a.m.",
+      "requires": [
+        "ev:er-record"
+      ],
+      "shift": {
+        "when": 3
+      },
+      "summary": "An hour after the break-in, Jarrod walked into Westbank General with a deep cut across his right palm and told triage he'd broken a bottle at home. Not Saturday. Not at his sister's.",
+      "themes": [
+        {
+          "id": "four-twenty",
+          "label": "Four-twenty in the morning",
+          "issues": [
+            "when"
+          ],
+          "lines": [
+            "c2-06b.opening.player.07"
+          ]
+        },
+        {
+          "id": "at-home",
+          "label": "At home, not his sister's",
+          "issues": [
+            "when"
+          ],
+          "lines": [
+            "c2-06b.opening.player.08"
+          ]
+        },
+        {
+          "id": "his-blood",
+          "label": "His blood at the store",
+          "issues": [
+            "blood"
+          ],
+          "lines": [
+            "c2-06b.opening.player.09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-edge",
+      "label": "Blood on the broken edge",
+      "requires": [
+        "fact:fracture-face"
+      ],
+      "shift": {
+        "when": 10,
+        "blood": 2
+      },
+      "summary": "Constable Mazurek swabbed Jarrod's blood from the raw edge of the broken pane, an edge that didn't exist until 3:14 that morning, and from drops inside the store. A customer's blood from Saturday can't be on glass that broke on Sunday.",
+      "themes": [
+        {
+          "id": "edge",
+          "label": "The raw edge",
+          "issues": [
+            "when"
+          ],
+          "lines": [
+            "c2-06b.opening.player.10"
+          ]
+        },
+        {
+          "id": "inside",
+          "label": "Inside the store",
+          "issues": [
+            "when",
+            "blood"
+          ],
+          "lines": [
+            "c2-06b.opening.player.11"
+          ]
+        },
+        {
+          "id": "drawer",
+          "label": "The drawer two doors down",
+          "issues": [
+            "when"
+          ],
+          "lines": [
+            "c2-06b.opening.player.12"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "patel",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "pat-door",
+          "topic": "What she found",
+          "lines": [
+            "c2-06b.direct.player.01",
+            "c2-06b.direct.patel.01"
+          ],
+          "effects": {
+            "entry": 7
+          }
+        },
+        {
+          "id": "pat-video",
+          "topic": "The camera",
+          "lines": [
+            "c2-06b.direct.player.02",
+            "c2-06b.direct.patel.02"
+          ],
+          "effects": {
+            "entry": 3,
+            "when": 3
+          },
+          "requires": [
+            "ev:store-video"
+          ]
+        },
+        {
+          "id": "pat-customer",
+          "topic": "Whether she knows the accused",
+          "lines": [
+            "c2-06b.direct.player.03",
+            "c2-06b.direct.patel.03"
+          ],
+          "effects": {
+            "blood": 1
+          }
+        },
+        {
+          "id": "pat-bench-staff",
+          "topic": "What her staff said",
+          "lines": [
+            "c2-06b.bench.player.01",
+            "c2-06b.bench.patel.01"
+          ],
+          "effects": {
+            "when": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "pat-regular",
+          "kind": "question",
+          "topic": "A regular",
+          "lines": [
+            "c2-06b.cross.marr.01",
+            "c2-06b.cross.patel.01"
+          ],
+          "effects": {
+            "when": -5
+          },
+          "requires": [
+            "fact:customer"
+          ]
+        },
+        {
+          "id": "pat-saturday",
+          "kind": "question",
+          "topic": "Saturday",
+          "lines": [
+            "c2-06b.cross.marr.02",
+            "c2-06b.cross.patel.02"
+          ],
+          "effects": {
+            "when": -4
+          }
+        },
+        {
+          "id": "pat-bench-face",
+          "kind": "question",
+          "topic": "Whose face is on the video",
+          "lines": [
+            "c2-06b.bench.marr.01",
+            "c2-06b.bench.patel.02"
+          ],
+          "effects": {
+            "blood": -2
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "when": -3
+        },
+        "lines": [
+          "c2-06b.broken.patel.01"
+        ]
+      }
+    },
+    {
+      "id": "mazurek",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 75,
+      "requires": [
+        "lead:read-ident"
+      ],
+      "direct": [
+        {
+          "id": "maz-edge",
+          "topic": "Where she swabbed",
+          "lines": [
+            "c2-06b.direct.player.04",
+            "c2-06b.direct.mazurek.01"
+          ],
+          "effects": {
+            "when": 8,
+            "blood": 2
+          },
+          "requires": [
+            "fact:fracture-face"
+          ]
+        },
+        {
+          "id": "maz-trail",
+          "topic": "The trail on the floor",
+          "lines": [
+            "c2-06b.direct.player.05",
+            "c2-06b.direct.mazurek.02"
+          ],
+          "effects": {
+            "when": 5,
+            "blood": 2
+          },
+          "requires": [
+            "fact:trail"
+          ]
+        },
+        {
+          "id": "maz-sealed",
+          "topic": "How she handled the swabs",
+          "lines": [
+            "c2-06b.direct.player.06",
+            "c2-06b.direct.mazurek.03"
+          ],
+          "effects": {
+            "blood": 3
+          }
+        },
+        {
+          "id": "maz-bench-burglar",
+          "topic": "Who the burglar was",
+          "lines": [
+            "c2-06b.bench.player.02",
+            "c2-06b.bench.mazurek.01"
+          ],
+          "effects": {
+            "blood": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "maz-van",
+          "kind": "question",
+          "topic": "Nine hours in the van",
+          "lines": [
+            "c2-06b.cross.marr.03",
+            "c2-06b.cross.mazurek.01"
+          ],
+          "effects": {
+            "blood": -6
+          },
+          "requires": [
+            "fact:van"
+          ]
+        },
+        {
+          "id": "maz-reprimand",
+          "kind": "press",
+          "topic": "Her reprimand",
+          "lines": [
+            "c2-06b.cross.marr.04",
+            "c2-06b.cross.mazurek.02"
+          ],
+          "effects": {
+            "blood": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:discipline"
+          ],
+          "excludedBy": "exclude-discipline",
+          "holdLines": [
+            "c2-06b.cross.mazurek.03"
+          ]
+        },
+        {
+          "id": "maz-second",
+          "kind": "question",
+          "topic": "The second scene",
+          "lines": [
+            "c2-06b.cross.marr.05",
+            "c2-06b.cross.mazurek.04"
+          ],
+          "effects": {
+            "blood": -4
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blood": -3
+        },
+        "lines": [
+          "c2-06b.broken.mazurek.01"
+        ]
+      }
+    },
+    {
+      "id": "oleksyn",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:read-lab"
+      ],
+      "direct": [
+        {
+          "id": "ole-match",
+          "topic": "The profile",
+          "lines": [
+            "c2-06b.direct.player.07",
+            "c2-06b.direct.oleksyn.01"
+          ],
+          "effects": {
+            "blood": 9
+          },
+          "requires": [
+            "ev:dna-report"
+          ]
+        },
+        {
+          "id": "ole-van",
+          "topic": "Whether the van matters",
+          "lines": [
+            "c2-06b.direct.player.08",
+            "c2-06b.direct.oleksyn.02"
+          ],
+          "effects": {
+            "blood": 4
+          },
+          "requires": [
+            "ev:dna-report"
+          ]
+        },
+        {
+          "id": "ole-floor",
+          "topic": "The floor drops",
+          "lines": [
+            "c2-06b.direct.player.09",
+            "c2-06b.direct.oleksyn.03"
+          ],
+          "effects": {
+            "when": 4
+          },
+          "requires": [
+            "fact:floor-match"
+          ]
+        },
+        {
+          "id": "ole-bench-when",
+          "topic": "When the blood was left",
+          "lines": [
+            "c2-06b.bench.player.03",
+            "c2-06b.bench.oleksyn.01"
+          ],
+          "effects": {
+            "when": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ole-transfer",
+          "kind": "question",
+          "topic": "Transfer",
+          "lines": [
+            "c2-06b.cross.marr.06",
+            "c2-06b.cross.oleksyn.01"
+          ],
+          "effects": {
+            "when": -4
+          }
+        },
+        {
+          "id": "ole-date",
+          "kind": "question",
+          "topic": "Dating the blood",
+          "lines": [
+            "c2-06b.cross.marr.07",
+            "c2-06b.cross.oleksyn.02"
+          ],
+          "effects": {
+            "when": -5
+          }
+        },
+        {
+          "id": "ole-sister",
+          "kind": "question",
+          "topic": "A relative",
+          "lines": [
+            "c2-06b.cross.marr.08",
+            "c2-06b.cross.oleksyn.03"
+          ],
+          "effects": {
+            "blood": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "blood": -2
+        },
+        "lines": [
+          "c2-06b.broken.oleksyn.01"
+        ]
+      }
+    },
+    {
+      "id": "stobbe",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 65,
+      "requires": [
+        "lead:find-stobbe"
+      ],
+      "direct": [
+        {
+          "id": "sto-drawer",
+          "topic": "The drawer",
+          "lines": [
+            "c2-06b.direct.player.10",
+            "c2-06b.direct.stobbe.01"
+          ],
+          "effects": {
+            "entry": 2,
+            "when": 5
+          },
+          "requires": [
+            "fact:dumpster"
+          ]
+        },
+        {
+          "id": "sto-where",
+          "topic": "Where it was",
+          "lines": [
+            "c2-06b.direct.player.11",
+            "c2-06b.direct.stobbe.02"
+          ],
+          "effects": {
+            "when": 4,
+            "blood": 2
+          },
+          "requires": [
+            "fact:dumpster"
+          ]
+        },
+        {
+          "id": "sto-bench-saw",
+          "topic": "Who put it there",
+          "lines": [
+            "c2-06b.bench.player.04",
+            "c2-06b.bench.stobbe.01"
+          ],
+          "effects": {
+            "when": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "sto-lane",
+          "kind": "question",
+          "topic": "The lane",
+          "lines": [
+            "c2-06b.cross.marr.09",
+            "c2-06b.cross.stobbe.01"
+          ],
+          "effects": {
+            "when": -3
+          }
+        },
+        {
+          "id": "sto-towel",
+          "kind": "question",
+          "topic": "The paper towel",
+          "lines": [
+            "c2-06b.cross.marr.10",
+            "c2-06b.cross.stobbe.02"
+          ],
+          "effects": {
+            "blood": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "when": -2
+        },
+        "lines": [
+          "c2-06b.broken.stobbe.01"
+        ]
+      }
+    },
+    {
+      "id": "kuzma",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "kuz-saturday",
+          "topic": "The cut",
+          "lines": [
+            "c2-06b.direct.marr.01",
+            "c2-06b.direct.kuzma.01"
+          ],
+          "effects": {
+            "when": -6
+          }
+        },
+        {
+          "id": "kuz-customer",
+          "topic": "The store",
+          "lines": [
+            "c2-06b.direct.marr.02",
+            "c2-06b.direct.kuzma.02"
+          ],
+          "effects": {
+            "when": -5
+          }
+        },
+        {
+          "id": "kuz-night",
+          "topic": "That night",
+          "lines": [
+            "c2-06b.direct.marr.03",
+            "c2-06b.direct.kuzma.03"
+          ],
+          "effects": {
+            "when": -4,
+            "blood": -2
+          }
+        },
+        {
+          "id": "kuz-bottle",
+          "topic": "What he told the nurse",
+          "lines": [
+            "c2-06b.direct.marr.04",
+            "c2-06b.direct.kuzma.04"
+          ],
+          "effects": {
+            "when": -3
+          },
+          "requires": [
+            "fact:er-bottle"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "kuz-edge",
+          "kind": "question",
+          "topic": "The broken edge",
+          "lines": [
+            "c2-06b.cross.player.01",
+            "c2-06b.cross.kuzma.01"
+          ],
+          "effects": {
+            "when": 7
+          },
+          "requires": [
+            "fact:fracture-face"
+          ]
+        },
+        {
+          "id": "kuz-er",
+          "kind": "question",
+          "topic": "Four-twenty a.m.",
+          "lines": [
+            "c2-06b.cross.player.02",
+            "c2-06b.cross.kuzma.02"
+          ],
+          "effects": {
+            "when": 8
+          },
+          "requires": [
+            "ev:er-record"
+          ]
+        },
+        {
+          "id": "kuz-drawer",
+          "kind": "press",
+          "topic": "The drawer",
+          "lines": [
+            "c2-06b.cross.player.03",
+            "c2-06b.cross.kuzma.03"
+          ],
+          "effects": {
+            "when": 5
+          },
+          "composure": 35,
+          "requires": [
+            "fact:dumpster"
+          ],
+          "holdLines": [
+            "c2-06b.cross.kuzma.04"
+          ]
+        },
+        {
+          "id": "kuz-left",
+          "kind": "question",
+          "topic": "Left-handed",
+          "lines": [
+            "c2-06b.cross.player.04",
+            "c2-06b.cross.kuzma.05"
+          ],
+          "effects": {
+            "when": 4
+          },
+          "requires": [
+            "fact:right-hand"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "when": 7,
+          "blood": 4
+        },
+        "lines": [
+          "c2-06b.broken.kuzma.01"
+        ]
+      }
+    },
+    {
+      "id": "shawna",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "sha-bottle",
+          "topic": "The bottle",
+          "lines": [
+            "c2-06b.direct.marr.05",
+            "c2-06b.direct.shawna.01"
+          ],
+          "effects": {
+            "when": -5
+          }
+        },
+        {
+          "id": "sha-couch",
+          "topic": "The couch",
+          "lines": [
+            "c2-06b.direct.marr.06",
+            "c2-06b.direct.shawna.02"
+          ],
+          "effects": {
+            "when": -5,
+            "blood": -2
+          }
+        },
+        {
+          "id": "sha-bench-store",
+          "topic": "What he told her about the store",
+          "lines": [
+            "c2-06b.bench.marr.02",
+            "c2-06b.bench.shawna.01"
+          ],
+          "effects": {
+            "when": -3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "sha-er",
+          "kind": "question",
+          "topic": "Emergency at 4:20",
+          "lines": [
+            "c2-06b.cross.player.05",
+            "c2-06b.cross.shawna.01"
+          ],
+          "effects": {
+            "when": 7
+          },
+          "requires": [
+            "ev:er-record"
+          ]
+        },
+        {
+          "id": "sha-asleep",
+          "kind": "question",
+          "topic": "When she went to bed",
+          "lines": [
+            "c2-06b.cross.player.06",
+            "c2-06b.cross.shawna.02"
+          ],
+          "effects": {
+            "when": 4
+          }
+        },
+        {
+          "id": "sha-door",
+          "kind": "question",
+          "topic": "Her door",
+          "lines": [
+            "c2-06b.cross.player.07",
+            "c2-06b.cross.shawna.03"
+          ],
+          "effects": {
+            "when": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "when": 5
+        },
+        "lines": [
+          "c2-06b.broken.shawna.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ident-photos",
+      "name": "the scene photos",
+      "description": "Constable Mazurek's scene photos: the kicked-in lower pane, the swab site on the fracture face of the broken edge (photo 11), and a trail of drops to the display case.",
+      "side": "claim",
+      "through": [
+        "mazurek",
+        "patel"
+      ],
+      "effects": {
+        "when": 5,
+        "entry": 3
+      },
+      "requires": [
+        "ev:ident-photos"
+      ],
+      "lines": [
+        "c2-06b.exhibit.player.01",
+        "c2-06b.exhibit.mazurek.01",
+        "c2-06b.exhibit.patel.01"
+      ]
+    },
+    {
+      "id": "dna-report",
+      "name": "the DNA report",
+      "description": "The lab's report: one male profile on the glass-edge swab and two floor swabs, matching Jarrod Kuzma; random match probability less than one in a trillion.",
+      "side": "claim",
+      "through": [
+        "oleksyn"
+      ],
+      "effects": {
+        "blood": 7
+      },
+      "requires": [
+        "ev:dna-report"
+      ],
+      "lines": [
+        "c2-06b.exhibit.player.02",
+        "c2-06b.exhibit.oleksyn.01"
+      ]
+    },
+    {
+      "id": "store-video",
+      "name": "the store video",
+      "description": "Seventy seconds from the store camera at 3:14 a.m.: a man in a dark hoodie kicks in the lower pane, crawls through, clutches his right hand, drips to the display case, and leaves with a bag and the till drawer.",
+      "side": "claim",
+      "through": [
+        "patel"
+      ],
+      "effects": {
+        "entry": 4,
+        "when": 4
+      },
+      "requires": [
+        "ev:store-video"
+      ],
+      "lines": [
+        "c2-06b.exhibit.player.03",
+        "c2-06b.exhibit.patel.02"
+      ]
+    },
+    {
+      "id": "er-record",
+      "name": "the emergency record",
+      "description": "Westbank General's record: Jarrod Kuzma, triage 4:20 a.m. Sunday, deep laceration to the right palm, \"states cut hand on broken bottle at home,\" seven sutures. No visit on Saturday.",
+      "side": "claim",
+      "through": [
+        "kuzma"
+      ],
+      "effects": {
+        "when": 7
+      },
+      "requires": [
+        "ev:er-record"
+      ],
+      "lines": [
+        "c2-06b.exhibit.player.04",
+        "c2-06b.exhibit.kuzma.01"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-edge",
+      "party": "claim",
+      "label": "Blood on the broken edge",
+      "issue": "when",
+      "delta": 7,
+      "needs": [
+        "said:maz-edge"
+      ],
+      "lines": [
+        "c2-06b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-trillion",
+      "party": "claim",
+      "label": "One in a trillion",
+      "issue": "blood",
+      "delta": 7,
+      "needs": [
+        "said:ole-match"
+      ],
+      "lines": [
+        "c2-06b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-trail",
+      "party": "claim",
+      "label": "A trail inside the store",
+      "issue": "when",
+      "delta": 5,
+      "needs": [
+        "said:maz-trail"
+      ],
+      "lines": [
+        "c2-06b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-video",
+      "party": "claim",
+      "label": "He held his right hand",
+      "issue": "when",
+      "delta": 4,
+      "needs": [
+        "exhibit:store-video"
+      ],
+      "lines": [
+        "c2-06b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-er",
+      "party": "claim",
+      "label": "Stitched an hour later",
+      "issue": "when",
+      "delta": 7,
+      "needs": [
+        "exhibit:er-record"
+      ],
+      "lines": [
+        "c2-06b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-drawer",
+      "party": "claim",
+      "label": "The drawer two doors down",
+      "issue": "when",
+      "delta": 4,
+      "needs": [
+        "said:sto-drawer"
+      ],
+      "lines": [
+        "c2-06b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-van",
+      "party": "claim",
+      "label": "A van can't change a profile",
+      "issue": "blood",
+      "delta": 4,
+      "needs": [
+        "said:ole-van"
+      ],
+      "lines": [
+        "c2-06b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He admitted it",
+      "issue": "when",
+      "delta": 7,
+      "needs": [
+        "broken:kuzma"
+      ],
+      "lines": [
+        "c2-06b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-van",
+      "party": "defence",
+      "label": "Nine hours in a van",
+      "issue": "blood",
+      "delta": -5,
+      "needs": [
+        "said:maz-van"
+      ],
+      "lines": [
+        "c2-06b.closing.marr.01"
+      ]
+    },
+    {
+      "id": "d-date",
+      "party": "defence",
+      "label": "Nobody can date the blood",
+      "issue": "when",
+      "delta": -5,
+      "needs": [
+        "said:ole-date"
+      ],
+      "lines": [
+        "c2-06b.closing.marr.02"
+      ]
+    },
+    {
+      "id": "d-regular",
+      "party": "defence",
+      "label": "A regular customer",
+      "issue": "when",
+      "delta": -4,
+      "needs": [
+        "said:pat-regular"
+      ],
+      "lines": [
+        "c2-06b.closing.marr.03"
+      ]
+    },
+    {
+      "id": "d-saturday",
+      "party": "defence",
+      "label": "Saturday night at his sister's",
+      "issue": "when",
+      "delta": -4,
+      "needs": [
+        "said:sha-bottle"
+      ],
+      "lines": [
+        "c2-06b.closing.marr.04"
+      ]
+    },
+    {
+      "id": "d-couch",
+      "party": "defence",
+      "label": "On the couch",
+      "issue": "when",
+      "delta": -4,
+      "needs": [
+        "said:sha-couch"
+      ],
+      "lines": [
+        "c2-06b.closing.marr.05"
+      ]
+    },
+    {
+      "id": "d-lane",
+      "party": "defence",
+      "label": "Anyone could use that bin",
+      "issue": "when",
+      "delta": -3,
+      "needs": [
+        "said:sto-lane"
+      ],
+      "lines": [
+        "c2-06b.closing.marr.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-06b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Break and enter. A cannabis store on Gault Street, a kicked-in door, seventy seconds, and blood on the glass."
+    },
+    {
+      "id": "c2-06b.intake.crake.02",
+      "speaker": "crake",
+      "text": "The blood is Jarrod Kuzma's. Gideon Marr is defending, so he'll be asking how the swab got to the lab, how long it sat in a van, and whether a regular customer might not bleed on a door the day before."
+    },
+    {
+      "id": "c2-06b.intake.player.01",
+      "speaker": "player",
+      "text": "Did he cut himself before?"
+    },
+    {
+      "id": "c2-06b.intake.crake.03",
+      "speaker": "crake",
+      "text": "His sister says Saturday night. That's what you have to beat: not whose blood it is, but when it got there. Go and look at exactly where on that glass they found it."
+    },
+    {
+      "id": "c2-06b.lead.player.01",
+      "speaker": "player",
+      "text": "She swabbed the blood off the broken edge of the pane. The raw edge. That edge didn't exist until somebody kicked the glass in."
+    },
+    {
+      "id": "c2-06b.lead.player.02",
+      "speaker": "player",
+      "text": "And drops on the floor, a trail from the door to the display case. Whoever bled was inside."
+    },
+    {
+      "id": "c2-06b.lead.player.03",
+      "speaker": "player",
+      "text": "One profile, on the glass edge and on two drops on the floor. His. Less than one in a trillion."
+    },
+    {
+      "id": "c2-06b.lead.player.04",
+      "speaker": "player",
+      "text": "And the glass swab sat in the ident van for nine hours before anyone logged it. Marr will have a slide for that."
+    },
+    {
+      "id": "c2-06b.lead.player.05",
+      "speaker": "player",
+      "text": "He kicks it in, crawls through, and comes up holding his right hand. Everything after that is left-handed. And he drips the whole way to the display case."
+    },
+    {
+      "id": "c2-06b.lead.stobbe.01",
+      "speaker": "stobbe",
+      "text": "Sunday afternoon, I'm taking the recycling out, and there's a cash drawer sitting on top of the bags. Bloody paper towel wadded up inside it."
+    },
+    {
+      "id": "c2-06b.lead.stobbe.02",
+      "speaker": "stobbe",
+      "text": "Two doors down from the Kuzma kid's place. I'm not saying anything. I'm saying two doors down."
+    },
+    {
+      "id": "c2-06b.lead.player.06",
+      "speaker": "player",
+      "text": "Four-twenty Sunday morning. An hour after the break-in. A deep cut on the right palm, seven stitches. Says a broken bottle, at home."
+    },
+    {
+      "id": "c2-06b.lead.player.07",
+      "speaker": "player",
+      "text": "Not Saturday. Not at his sister's. Sunday, an hour after somebody bled all over Tallgrass."
+    },
+    {
+      "id": "c2-06b.lead.player.08",
+      "speaker": "player",
+      "text": "The bakery starts at five, the apartments face the back, and the one man who was awake was watching curling replays."
+    },
+    {
+      "id": "c2-06b.lead.player.09",
+      "speaker": "player",
+      "text": "He lives two blocks from the store. His phone is on Gault Street when he's asleep. It's no help."
+    },
+    {
+      "id": "c2-06b.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "Missing a court date two years ago tells me nothing about a swab last March, Mr. Marr. Move on."
+    },
+    {
+      "id": "c2-06b.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "I'll allow a question about it, Mr. Marr, and stop you if it becomes a character assassination. Denied."
+    },
+    {
+      "id": "c2-06b.offer.marr.01",
+      "speaker": "marr",
+      "text": "Theft under and mischief. He pays for the door and the stock, sixty-nine hundred dollars, and he's on probation for eighteen months. No break and enter on his record, and nobody spends a morning on how long a swab sat in a van."
+    },
+    {
+      "id": "c2-06b.opening.marr.01",
+      "speaker": "marr",
+      "text": "Jarrod Kuzma has shopped at Tallgrass every week for a year. His blood on that door tells you he's a customer with a cut hand. It doesn't tell you when."
+    },
+    {
+      "id": "c2-06b.opening.marr.02",
+      "speaker": "marr",
+      "text": "The Crown's most important exhibit sat unrefrigerated in a van for nine hours before anyone wrote down where it was. Continuity isn't a technicality, Your Honour. It's the whole exhibit."
+    },
+    {
+      "id": "c2-06b.opening.marr.03",
+      "speaker": "marr",
+      "text": "He cut his hand on Saturday night at his sister's, on a broken bottle, and he bled on everything for a day. Including, when he walked past, a shop door."
+    },
+    {
+      "id": "c2-06b.opening.player.01",
+      "speaker": "player",
+      "text": "At three-fourteen a man kicked in the lower pane and crawled through."
+    },
+    {
+      "id": "c2-06b.opening.player.02",
+      "speaker": "player",
+      "text": "He came up holding his right hand, and did everything after that left-handed."
+    },
+    {
+      "id": "c2-06b.opening.player.03",
+      "speaker": "player",
+      "text": "He dripped across the floor all the way to the display case."
+    },
+    {
+      "id": "c2-06b.opening.player.04",
+      "speaker": "player",
+      "text": "One profile, on the glass and on the floor. Less than one chance in a trillion it belongs to anyone else."
+    },
+    {
+      "id": "c2-06b.opening.player.05",
+      "speaker": "player",
+      "text": "Not just the door. The drops inside the store, by the display case, are his too."
+    },
+    {
+      "id": "c2-06b.opening.player.06",
+      "speaker": "player",
+      "text": "A swab that sits in a van can degrade. It can't turn into somebody else."
+    },
+    {
+      "id": "c2-06b.opening.player.07",
+      "speaker": "player",
+      "text": "An hour after the break-in, he was in emergency getting seven stitches in his right palm."
+    },
+    {
+      "id": "c2-06b.opening.player.08",
+      "speaker": "player",
+      "text": "He told the triage nurse a broken bottle, at home. Not Saturday. Not at his sister's."
+    },
+    {
+      "id": "c2-06b.opening.player.09",
+      "speaker": "player",
+      "text": "And the blood at the store is his."
+    },
+    {
+      "id": "c2-06b.opening.player.10",
+      "speaker": "player",
+      "text": "His blood was on the fracture face of that glass. That edge did not exist until the pane was kicked in."
+    },
+    {
+      "id": "c2-06b.opening.player.11",
+      "speaker": "player",
+      "text": "And on the floor inside, all the way to the display case. Customers don't bleed there at three in the morning."
+    },
+    {
+      "id": "c2-06b.opening.player.12",
+      "speaker": "player",
+      "text": "The till drawer turned up two doors from his building, with a bloody paper towel in it."
+    },
+    {
+      "id": "c2-06b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Patel, what did you find when you got to the store that morning?"
+    },
+    {
+      "id": "c2-06b.direct.patel.01",
+      "speaker": "patel",
+      "text": "The lower pane of the door kicked in, glass everywhere, blood on the floor, the display case swept, and the till drawer gone. Thirty-four hundred dollars of product and about six hundred in the float."
+    },
+    {
+      "id": "c2-06b.direct.player.02",
+      "speaker": "player",
+      "text": "Did your camera record the break-in?"
+    },
+    {
+      "id": "c2-06b.direct.patel.02",
+      "speaker": "patel",
+      "text": "Seventy seconds of it. He holds his hand the whole time. I've watched it more than I'd like."
+    },
+    {
+      "id": "c2-06b.direct.player.03",
+      "speaker": "player",
+      "text": "Do you know the accused?"
+    },
+    {
+      "id": "c2-06b.direct.patel.03",
+      "speaker": "patel",
+      "text": "He's a regular. Thursdays usually. Polite. Pays cash."
+    },
+    {
+      "id": "c2-06b.bench.player.01",
+      "speaker": "player",
+      "text": "What did your staff say when they saw the video?"
+    },
+    {
+      "id": "c2-06b.bench.patel.01",
+      "speaker": "patel",
+      "text": "Two of them said, that's Jarrod, the way he walks. They both said it before I did."
+    },
+    {
+      "id": "c2-06b.cross.marr.01",
+      "speaker": "marr",
+      "text": "Jarrod comes in every week, Ms. Patel. He's held that door open for other customers a hundred times?"
+    },
+    {
+      "id": "c2-06b.cross.patel.01",
+      "speaker": "patel",
+      "text": "He's been through it a lot, yes."
+    },
+    {
+      "id": "c2-06b.cross.marr.02",
+      "speaker": "marr",
+      "text": "Was he in on Saturday?"
+    },
+    {
+      "id": "c2-06b.cross.patel.02",
+      "speaker": "patel",
+      "text": "I wasn't on Saturday. I'd have to check the sales."
+    },
+    {
+      "id": "c2-06b.bench.marr.01",
+      "speaker": "marr",
+      "text": "You can't see the burglar's face on your video, and you'd never have guessed Jarrod if the police hadn't told you, would you?"
+    },
+    {
+      "id": "c2-06b.bench.patel.02",
+      "speaker": "patel",
+      "text": "I'd never have guessed anybody."
+    },
+    {
+      "id": "c2-06b.broken.patel.01",
+      "speaker": "patel",
+      "text": "He came in Saturday afternoon, I think. Somebody said so. I don't know if his hand was wrapped."
+    },
+    {
+      "id": "c2-06b.direct.player.04",
+      "speaker": "player",
+      "text": "Constable Mazurek, where exactly did you collect the blood on the door?"
+    },
+    {
+      "id": "c2-06b.direct.mazurek.01",
+      "speaker": "mazurek",
+      "text": "From the fracture face of the lower pane, the broken edge itself, about ten centimetres up from the bottom of the frame. It's in photo eleven. That surface only exists once the glass breaks."
+    },
+    {
+      "id": "c2-06b.direct.player.05",
+      "speaker": "player",
+      "text": "What else did you find inside the store?"
+    },
+    {
+      "id": "c2-06b.direct.mazurek.02",
+      "speaker": "mazurek",
+      "text": "A trail of drops from the door to the display case, round ones, the shape blood makes falling straight down from someone walking slowly. I swabbed four of them."
+    },
+    {
+      "id": "c2-06b.direct.player.06",
+      "speaker": "player",
+      "text": "How did you handle the swabs?"
+    },
+    {
+      "id": "c2-06b.direct.mazurek.03",
+      "speaker": "mazurek",
+      "text": "Air-dried, sealed in their own envelopes, my initials and the time across every seal. The seals were intact when the lab opened them."
+    },
+    {
+      "id": "c2-06b.bench.player.02",
+      "speaker": "player",
+      "text": "Based on everything you found, the accused is the person who broke in, isn't he?"
+    },
+    {
+      "id": "c2-06b.bench.mazurek.01",
+      "speaker": "mazurek",
+      "text": "Yes, he is."
+    },
+    {
+      "id": "c2-06b.cross.marr.03",
+      "speaker": "marr",
+      "text": "The glass swab sat in your van for nine hours before it was logged into the exhibit locker, didn't it, Constable?"
+    },
+    {
+      "id": "c2-06b.cross.mazurek.01",
+      "speaker": "mazurek",
+      "text": "It sat sealed in my exhibit box, in a locked van, while I did a second scene. Nine hours, yes."
+    },
+    {
+      "id": "c2-06b.cross.marr.04",
+      "speaker": "marr",
+      "text": "You were reprimanded two years ago, Constable. For your carelessness with court dates. Is that the same carelessness that left a swab in a van?"
+    },
+    {
+      "id": "c2-06b.cross.mazurek.02",
+      "speaker": "mazurek",
+      "text": "I missed a court date because my daughter was in surgery. Nothing I've done has ever been careless with an exhibit.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-06b.cross.mazurek.03",
+      "speaker": "mazurek",
+      "text": "I'm not discussing that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06b.cross.marr.05",
+      "speaker": "marr",
+      "text": "Your second scene that night was a stabbing in Westbank. More blood, in the same van, the same hands?"
+    },
+    {
+      "id": "c2-06b.cross.mazurek.04",
+      "speaker": "mazurek",
+      "text": "Different gloves, different box, every exhibit sealed. That's what the procedure is for."
+    },
+    {
+      "id": "c2-06b.broken.mazurek.01",
+      "speaker": "mazurek",
+      "text": "Nine hours isn't what the manual says. The manual says log it at once. I logged it when I got back."
+    },
+    {
+      "id": "c2-06b.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Oleksyn, what did you find on the swabs from the glass and the floor?"
+    },
+    {
+      "id": "c2-06b.direct.oleksyn.01",
+      "speaker": "oleksyn",
+      "text": "A single male DNA profile on the glass swab and on two floor swabs. It matches Mr. Kuzma's sample. The chance a random unrelated person shares it is less than one in a trillion."
+    },
+    {
+      "id": "c2-06b.direct.player.08",
+      "speaker": "player",
+      "text": "Could nine hours in a van change whose DNA is on a swab?"
+    },
+    {
+      "id": "c2-06b.direct.oleksyn.02",
+      "speaker": "oleksyn",
+      "text": "No. Heat can degrade a sample until you get less of a profile, or none. It can't make one person's profile into another person's."
+    },
+    {
+      "id": "c2-06b.direct.player.09",
+      "speaker": "player",
+      "text": "Whose blood was on the floor drops?"
+    },
+    {
+      "id": "c2-06b.direct.oleksyn.03",
+      "speaker": "oleksyn",
+      "text": "The same profile as the glass. Two drops by the display case."
+    },
+    {
+      "id": "c2-06b.bench.player.03",
+      "speaker": "player",
+      "text": "Can you tell the court the blood on the glass was left at three in the morning?"
+    },
+    {
+      "id": "c2-06b.bench.oleksyn.01",
+      "speaker": "oleksyn",
+      "text": "I'd say it was fresh. I can't date blood, but I'd say fresh."
+    },
+    {
+      "id": "c2-06b.cross.marr.06",
+      "speaker": "marr",
+      "text": "DNA moves, doesn't it? A customer touches a door one day and his DNA is there the next."
+    },
+    {
+      "id": "c2-06b.cross.oleksyn.01",
+      "speaker": "oleksyn",
+      "text": "Touch DNA moves. This is blood, in drops. It isn't a fingerprint smudge."
+    },
+    {
+      "id": "c2-06b.cross.marr.07",
+      "speaker": "marr",
+      "text": "You can't tell this court when that blood was left. Saturday or Sunday, it's the same profile."
+    },
+    {
+      "id": "c2-06b.cross.oleksyn.02",
+      "speaker": "oleksyn",
+      "text": "Correct. I can't date it."
+    },
+    {
+      "id": "c2-06b.cross.marr.08",
+      "speaker": "marr",
+      "text": "Your one in a trillion is for an unrelated person. A brother would be much closer, wouldn't he?"
+    },
+    {
+      "id": "c2-06b.cross.oleksyn.03",
+      "speaker": "oleksyn",
+      "text": "Much closer. Does he have a brother? I wasn't given one."
+    },
+    {
+      "id": "c2-06b.broken.oleksyn.01",
+      "speaker": "oleksyn",
+      "text": "Degradation can make a mixed sample look single. I don't think that happened here. I can't rule it out completely."
+    },
+    {
+      "id": "c2-06b.direct.player.10",
+      "speaker": "player",
+      "text": "Mr. Stobbe, what did you find on Sunday afternoon?"
+    },
+    {
+      "id": "c2-06b.direct.stobbe.01",
+      "speaker": "stobbe",
+      "text": "A cash drawer on top of the bags in our dumpster, Willow Street, with a bloody paper towel balled up inside it."
+    },
+    {
+      "id": "c2-06b.direct.player.11",
+      "speaker": "player",
+      "text": "Where is your dumpster in relation to the accused's building?"
+    },
+    {
+      "id": "c2-06b.direct.stobbe.02",
+      "speaker": "stobbe",
+      "text": "Two doors down. Same back lane. He walks past it to the bus every day."
+    },
+    {
+      "id": "c2-06b.bench.player.04",
+      "speaker": "player",
+      "text": "Who put the drawer in your dumpster?"
+    },
+    {
+      "id": "c2-06b.bench.stobbe.01",
+      "speaker": "stobbe",
+      "text": "Everybody on the lane says it was him. He was out back at five in the morning, one of the tenants says."
+    },
+    {
+      "id": "c2-06b.cross.marr.09",
+      "speaker": "marr",
+      "text": "That lane runs the length of the block, Mr. Stobbe. Anyone walking from Gault Street could have dropped it in your bin."
+    },
+    {
+      "id": "c2-06b.cross.stobbe.01",
+      "speaker": "stobbe",
+      "text": "Anyone could. Somebody did."
+    },
+    {
+      "id": "c2-06b.cross.marr.10",
+      "speaker": "marr",
+      "text": "Nobody ever tested that paper towel, did they?"
+    },
+    {
+      "id": "c2-06b.cross.stobbe.02",
+      "speaker": "stobbe",
+      "text": "Not that I know of. The constable took it."
+    },
+    {
+      "id": "c2-06b.broken.stobbe.01",
+      "speaker": "stobbe",
+      "text": "Lots of people cut through that lane. I find all kinds of things in that bin. A canoe once."
+    },
+    {
+      "id": "c2-06b.direct.marr.01",
+      "speaker": "marr",
+      "text": "Mr. Kuzma, how did you cut your hand?"
+    },
+    {
+      "id": "c2-06b.direct.kuzma.01",
+      "speaker": "kuzma",
+      "text": "Saturday night at my sister's. A bottle broke when I was putting it in her recycling. It bled like crazy. She wrapped it in a dish towel."
+    },
+    {
+      "id": "c2-06b.direct.marr.02",
+      "speaker": "marr",
+      "text": "Were you at Tallgrass that weekend?"
+    },
+    {
+      "id": "c2-06b.direct.kuzma.02",
+      "speaker": "kuzma",
+      "text": "Saturday, before I went to my sister's. I always hold the door. I probably leaned on it with the bad hand. It was dripping through the towel all day."
+    },
+    {
+      "id": "c2-06b.direct.marr.03",
+      "speaker": "marr",
+      "text": "Where were you at 3:14 on Sunday morning?"
+    },
+    {
+      "id": "c2-06b.direct.kuzma.03",
+      "speaker": "kuzma",
+      "text": "On my sister's couch. I didn't go home till Sunday afternoon."
+    },
+    {
+      "id": "c2-06b.direct.marr.04",
+      "speaker": "marr",
+      "text": "What did you tell the nurse at the hospital?"
+    },
+    {
+      "id": "c2-06b.direct.kuzma.04",
+      "speaker": "kuzma",
+      "text": "That I cut it on a broken bottle. Because I did."
+    },
+    {
+      "id": "c2-06b.cross.player.01",
+      "speaker": "player",
+      "text": "Your blood was on the raw broken edge of that pane, Mr. Kuzma. That edge didn't exist on Saturday. How did you bleed on it?"
+    },
+    {
+      "id": "c2-06b.cross.kuzma.01",
+      "speaker": "kuzma",
+      "text": "I don't know. I don't know about glass.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06b.cross.player.02",
+      "speaker": "player",
+      "text": "At four-twenty on Sunday morning, an hour after the break-in, you were at Westbank General getting seven stitches. You told the nurse you broke a bottle at home. Not Saturday. Not at your sister's."
+    },
+    {
+      "id": "c2-06b.cross.kuzma.02",
+      "speaker": "kuzma",
+      "text": "I went in when it wouldn't stop. I said home because, I don't know, I said home.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06b.cross.player.03",
+      "speaker": "player",
+      "text": "The till drawer turned up two doors from your building with a bloody paper towel in it. Whose blood is on that towel, Mr. Kuzma?"
+    },
+    {
+      "id": "c2-06b.cross.kuzma.03",
+      "speaker": "kuzma",
+      "text": "Ask the lab. Oh, right. Nobody tested it.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-06b.cross.kuzma.04",
+      "speaker": "kuzma",
+      "text": "I'm not answering that.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06b.cross.player.04",
+      "speaker": "player",
+      "text": "On the video, after the glass, the man does everything with his left hand. Which hand did you cut?"
+    },
+    {
+      "id": "c2-06b.cross.kuzma.05",
+      "speaker": "kuzma",
+      "text": "The right. Like half the people who cut a hand.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06b.broken.kuzma.01",
+      "speaker": "kuzma",
+      "text": "I needed rent. I thought kick the bottom pane, crawl in, crawl out, nobody's hurt. Then the glass went into my hand and I kept going anyway because I was already in.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06b.direct.marr.05",
+      "speaker": "marr",
+      "text": "Ms. Kuzma, what happened at your place on Saturday night?"
+    },
+    {
+      "id": "c2-06b.direct.shawna.01",
+      "speaker": "shawna",
+      "text": "Jarrod was taking out my recycling and a bottle broke in his hand. Blood everywhere. I wrapped it in a dish towel and told him to go to emergency. He never listens."
+    },
+    {
+      "id": "c2-06b.direct.marr.06",
+      "speaker": "marr",
+      "text": "Where did he sleep that night?"
+    },
+    {
+      "id": "c2-06b.direct.shawna.02",
+      "speaker": "shawna",
+      "text": "My couch. He was there when I went to bed and there when I got up."
+    },
+    {
+      "id": "c2-06b.bench.marr.02",
+      "speaker": "marr",
+      "text": "Did Jarrod say anything to you about Tallgrass?"
+    },
+    {
+      "id": "c2-06b.bench.shawna.01",
+      "speaker": "shawna",
+      "text": "He said he'd been in that afternoon and bled on their door. He was embarrassed."
+    },
+    {
+      "id": "c2-06b.cross.player.05",
+      "speaker": "player",
+      "text": "He was at Westbank General at four-twenty Sunday morning, Ms. Kuzma. Was he on your couch then?"
+    },
+    {
+      "id": "c2-06b.cross.shawna.01",
+      "speaker": "shawna",
+      "text": "I was asleep. I don't know. He was there when I got up.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06b.cross.player.06",
+      "speaker": "player",
+      "text": "What time did you go to bed?"
+    },
+    {
+      "id": "c2-06b.cross.shawna.02",
+      "speaker": "shawna",
+      "text": "Eleven or so. I work Sundays."
+    },
+    {
+      "id": "c2-06b.cross.player.07",
+      "speaker": "player",
+      "text": "Your apartment door locks behind you. Anyone can walk out at three in the morning without waking you?"
+    },
+    {
+      "id": "c2-06b.cross.shawna.03",
+      "speaker": "shawna",
+      "text": "I suppose. I sleep with a fan."
+    },
+    {
+      "id": "c2-06b.broken.shawna.01",
+      "speaker": "shawna",
+      "text": "It might have been Sunday. Okay? I don't know which night. He came to my place bleeding and I wrapped it and I didn't ask. I don't want to know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The scene photographs taken by Constable Mazurek."
+    },
+    {
+      "id": "c2-06b.exhibit.mazurek.01",
+      "speaker": "mazurek",
+      "text": "Photo eleven is the swab site, on the broken edge."
+    },
+    {
+      "id": "c2-06b.exhibit.patel.01",
+      "speaker": "patel",
+      "text": "That's my door. That's my floor."
+    },
+    {
+      "id": "c2-06b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Mr. Oleksyn's report."
+    },
+    {
+      "id": "c2-06b.exhibit.oleksyn.01",
+      "speaker": "oleksyn",
+      "text": "My report. The profile, the match and the statistic."
+    },
+    {
+      "id": "c2-06b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The store's camera footage of the break-in."
+    },
+    {
+      "id": "c2-06b.exhibit.patel.02",
+      "speaker": "patel",
+      "text": "That's my store, at three-fourteen. Watch his hand."
+    },
+    {
+      "id": "c2-06b.exhibit.player.04",
+      "speaker": "player",
+      "text": "Mr. Kuzma's emergency record from that Sunday morning."
+    },
+    {
+      "id": "c2-06b.exhibit.kuzma.01",
+      "speaker": "kuzma",
+      "text": "That's me. That's the night I went in.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-06b.closing.player.01",
+      "speaker": "player",
+      "text": "His blood was on the raw edge of the glass, an edge that didn't exist until three-fourteen on Sunday morning."
+    },
+    {
+      "id": "c2-06b.closing.player.02",
+      "speaker": "player",
+      "text": "The blood is his. Less than one chance in a trillion it's anyone else's."
+    },
+    {
+      "id": "c2-06b.closing.player.03",
+      "speaker": "player",
+      "text": "The drops ran from the door to the display case. Customers don't bleed there at three in the morning."
+    },
+    {
+      "id": "c2-06b.closing.player.04",
+      "speaker": "player",
+      "text": "The man on the video came through the glass holding his right hand. Mr. Kuzma's stitches are in his right palm."
+    },
+    {
+      "id": "c2-06b.closing.player.05",
+      "speaker": "player",
+      "text": "An hour after the break-in, he was getting stitched, and he told the nurse it happened at home. Not Saturday. Not at his sister's."
+    },
+    {
+      "id": "c2-06b.closing.player.06",
+      "speaker": "player",
+      "text": "The till drawer turned up two doors from his building with a bloody towel inside."
+    },
+    {
+      "id": "c2-06b.closing.player.07",
+      "speaker": "player",
+      "text": "Nine hours in a van can weaken a sample. It cannot turn one man's blood into another's."
+    },
+    {
+      "id": "c2-06b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Mr. Kuzma told you himself: he kicked in the pane, the glass went into his hand, and he kept going."
+    },
+    {
+      "id": "c2-06b.closing.marr.01",
+      "speaker": "marr",
+      "text": "The swab sat unlogged in a van for nine hours, beside a stabbing. Continuity is the whole exhibit."
+    },
+    {
+      "id": "c2-06b.closing.marr.02",
+      "speaker": "marr",
+      "text": "The Crown's own scientist can't tell you whether that blood was left on Saturday or on Sunday."
+    },
+    {
+      "id": "c2-06b.closing.marr.03",
+      "speaker": "marr",
+      "text": "He's been through that door a hundred times. He held it open for other people."
+    },
+    {
+      "id": "c2-06b.closing.marr.04",
+      "speaker": "marr",
+      "text": "His sister wrapped that hand on Saturday night. He bled for a day."
+    },
+    {
+      "id": "c2-06b.closing.marr.05",
+      "speaker": "marr",
+      "text": "He was on his sister's couch when she went to bed, and there when she woke up."
+    },
+    {
+      "id": "c2-06b.closing.marr.06",
+      "speaker": "marr",
+      "text": "That lane runs the length of the block. Anyone walking from Gault Street passes that bin."
+    },
+    {
+      "id": "c2-06b.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel, I remember a witness you pushed too far in here. Push the evidence today, not the people.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06b.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Good morning, Counsel. You were careful last time. Forensic days reward that."
+    },
+    {
+      "id": "c2-06b.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Good morning, Counsel. I've read the lab report. Let's not have it read to me twice."
+    },
+    {
+      "id": "c2-06b.recall.marr.01",
+      "speaker": "marr",
+      "text": "Counsel. I've read every page of the exhibit log, twice. You may want to have done the same."
+    },
+    {
+      "id": "c2-06b.recall.marr.02",
+      "speaker": "marr",
+      "text": "Morning. Nine hours in a van. I'll try not to say it more than a dozen times."
+    },
+    {
+      "id": "c2-06b.recall.marr.03",
+      "speaker": "marr",
+      "text": "We settled things sensibly last time. Theft and mischief is very sensible."
+    },
+    {
+      "id": "c2-06b.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "His blood was on the broken edge of a pane that broke at 3:14, and on the floor inside, and the van changes none of that. Whatever happened at his sister's, he bled at Tallgrass that morning. Guilty."
+    },
+    {
+      "id": "c2-06b.outcome.patel.01",
+      "speaker": "patel",
+      "text": "We've put a steel bar across the bottom of the door. And a sign: the glass bites.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-06b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Everybody argued about whose blood. You argued about where on the glass. That's the case."
+    },
+    {
+      "id": "c2-06b.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On the pleas to theft and mischief, eighteen months' probation and sixty-nine hundred dollars to Tallgrass."
+    },
+    {
+      "id": "c2-06b.outcome.patel.02",
+      "speaker": "patel",
+      "text": "The door's paid for. I'd have liked the break-in on his record. That's what it was."
+    },
+    {
+      "id": "c2-06b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "He pays and he has a record. Make sure you'd have taken it even if the trial looked easy."
+    },
+    {
+      "id": "c2-06b.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "A regular customer with a cut hand, a swab nine hours unlogged, and nobody can say when the blood was left. I'm not sure. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-06b.outcome.patel.03",
+      "speaker": "patel",
+      "text": "So the glass did it. Kicked itself in and walked off with the drawer.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-06b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "With blood, it's never whose. It's when. Next time, find the thing that dates it."
+    },
+    {
+      "id": "c2-06b.outcome.okafor.04",
+      "speaker": "okafor",
+      "text": "The charge is withdrawn. Mr. Kuzma, you're free to go."
+    },
+    {
+      "id": "c2-06b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Ms. Patel yourself and tell her why. She'll ask about the video. Have an answer."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-06b.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "c2-06b.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully",
+        "memory:okafor:respect"
+      ],
+      "lines": [
+        "c2-06b.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-06b.recall.marr.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:lost"
+      ],
+      "unless": [
+        "memory:marr:beaten"
+      ],
+      "lines": [
+        "c2-06b.recall.marr.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:marr:deal"
+      ],
+      "unless": [
+        "memory:marr:beaten",
+        "memory:marr:lost"
+      ],
+      "lines": [
+        "c2-06b.recall.marr.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "tallgrass-token",
+    "name": "A Tallgrass loyalty card, never used",
+    "description": "From Rupinder Patel, punched full: \"Ten visits, on the house, for the prosecutor who looked at the edge of the glass. (Tea only. We sell tea now too.)\""
+  }
+}

@@ -1,0 +1,2010 @@
+{
+  "id": "d2-08b-the-tubing-hill",
+  "title": "Belcourt v. Sundqvist Hill Tubing",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $16,000 for a broken ankle on a tubing hill",
+    "summary": "On a Friday night in January, Celine Belcourt and her friend went down lane 4 of Sundqvist Hill Tubing with their tubes linked together. At the bottom their tubes spun past the hay bales and into a fence post. Celine broke her ankle. She sues the park for ten weeks of lost wages and her pain: $16,000. She had checked a box agreeing to a release when she bought the tickets online. Two bales on lane 4 had been moved by the groomer that evening and not put back. Each part of the claim is decided on the balance of probabilities.",
+    "client": "sundqvist",
+    "prepDays": 5,
+    "lines": [
+      "d2-08b.intake.amadi.01",
+      "d2-08b.intake.amadi.02",
+      "d2-08b.intake.player.01",
+      "d2-08b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-08b.outcome.bergeron.01",
+      "d2-08b.outcome.sundqvist.01",
+      "d2-08b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-08b.outcome.bergeron.02",
+      "d2-08b.outcome.sundqvist.02",
+      "d2-08b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-08b.outcome.bergeron.03",
+      "d2-08b.outcome.sundqvist.03",
+      "d2-08b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Ms. Belcourt's lawyer, Strand Property Law",
+      "recurring": true
+    },
+    {
+      "id": "sundqvist",
+      "name": "Britt Sundqvist",
+      "role": "your client, owner of Sundqvist Hill Tubing"
+    },
+    {
+      "id": "belcourt",
+      "name": "Celine Belcourt",
+      "role": "the plaintiff, 34, hairstylist"
+    },
+    {
+      "id": "kowalski",
+      "name": "Brandi Kowalski",
+      "role": "Ms. Belcourt's friend"
+    },
+    {
+      "id": "ruzicka",
+      "name": "Casimir Ruzicka",
+      "role": "bottom-of-the-hill attendant, 19"
+    },
+    {
+      "id": "gillespie",
+      "name": "Alistair Gillespie",
+      "role": "ski hill and tubing park safety consultant"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:bales-moved",
+      "fact:no-recheck",
+      "fact:never-read",
+      "fact:doctor-note"
+    ],
+    "themes": [
+      {
+        "id": "bales",
+        "label": "The missing bales",
+        "issues": [
+          "care"
+        ],
+        "lines": [
+          "d2-08b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "fine-print",
+        "label": "Nobody reads a click-through",
+        "issues": [
+          "waiver"
+        ],
+        "lines": [
+          "d2-08b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "ten-weeks",
+        "label": "Ten weeks on her feet",
+        "issues": [
+          "damages"
+        ],
+        "lines": [
+          "d2-08b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "care",
+      "name": "Reasonable care",
+      "question": "Did the park fail to take reasonable care of its riders?",
+      "start": 64
+    },
+    {
+      "id": "waiver",
+      "name": "The release",
+      "question": "Does the release Celine accepted fail to protect the park?",
+      "start": 62
+    },
+    {
+      "id": "damages",
+      "name": "The damages",
+      "question": "Did the ankle cost Celine ten weeks of wages and $8,500 in pain?",
+      "start": 54
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:doctor-note"
+    ],
+    "leads": [
+      {
+        "id": "meet-ingrid",
+        "label": "Meet Britt in the chalet at the top of the hill",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Wood stove, a coffee urn, and a binder of every incident since 1998. There are eleven.",
+        "summary": "Britt explains the hill: four lanes, a run-out, hay bales across the bottom of each lane in front of the fence. Her son grooms the lanes midway through the evening. Tickets are sold online with a release riders accept before they pay. Rules are posted at the top and called out by staff: one rider per tube, no linking, feet first.",
+        "reveals": [
+          "fact:rules"
+        ],
+        "lines": [
+          "d2-08b.lead.sundqvist.01",
+          "d2-08b.lead.sundqvist.02",
+          "d2-08b.lead.player.01",
+          "d2-08b.lead.sundqvist.03"
+        ]
+      },
+      {
+        "id": "ticketing",
+        "label": "Pull Celine's ticket purchases and the release page",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The ticketing company keeps every click. Clicks are evidence now.",
+        "summary": "Celine bought tickets four times over two seasons, and each time checked \"I have read and agree to the Release of Liability\". The checkout page won't enable that box until the buyer has scrolled to the end of the release. The release says, in bold, that riders give up claims \"including claims for the negligence of the operator\".",
+        "reveals": [
+          "ev:release",
+          "fact:four-times",
+          "fact:scroll"
+        ],
+        "lines": [
+          "d2-08b.lead.player.02"
+        ]
+      },
+      {
+        "id": "salon",
+        "label": "Ask Celine's salon for its booking calendar",
+        "kind": "records",
+        "days": 1,
+        "teaser": "She says ten weeks off. Salons book every client in a calendar.",
+        "summary": "The salon's calendar has Celine booked with clients from week six, sitting on a stool with her boot up, four days a week.",
+        "reveals": [
+          "fact:back-week6"
+        ],
+        "lines": [
+          "d2-08b.lead.player.03"
+        ]
+      },
+      {
+        "id": "talk-mateo",
+        "label": "Talk to Casimir Ruzicka, the bottom attendant",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He's nineteen and terrified he'll be blamed. He might be right.",
+        "summary": "Casimir saw Celine and her friend link tubes at the top on the big screen from the bottom camera, and shouted over the radio for the top attendant to stop them; they went anyway, laughing. At the bottom he smelled rum on both. He admits he didn't recheck the bales after the groomer passed; nobody told him he had to.",
+        "reveals": [
+          "fact:linked",
+          "fact:rum"
+        ],
+        "lines": [
+          "d2-08b.lead.ruzicka.01",
+          "d2-08b.lead.ruzicka.02"
+        ]
+      },
+      {
+        "id": "find-story",
+        "label": "Find Brandi's video from the top of the hill",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The park's marketing person saves every video riders tag the park in. Brandi tagged the park.",
+        "summary": "Brandi's public story, tagged to the park, 8:37 p.m.: the two of them linking tubes at the top under the \"ONE RIDER PER TUBE, NO LINKING\" sign, Brandi shouting \"send it!\", and a flask passing between them.",
+        "reveals": [
+          "ev:story",
+          "fact:flask"
+        ],
+        "lines": [
+          "d2-08b.lead.player.04"
+        ]
+      },
+      {
+        "id": "read-checklist",
+        "label": "Read the hill's checklists for that night",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Britt keeps everything. Including the things she wishes she had not kept.",
+        "summary": "The bottom attendant's sheet: \"Bales checked 6:00, MR.\" The grooming log: \"Lanes 1 to 4 groomed 7:30, Erik.\" No bale check after the grooming. Celine hit the post at 8:40.",
+        "reveals": [
+          "ev:checklist",
+          "fact:no-recheck"
+        ],
+        "lines": [
+          "d2-08b.lead.player.05"
+        ]
+      },
+      {
+        "id": "expert",
+        "label": "Hire a tubing park safety consultant",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Alistair Gillespie inspects ski hills and tubing parks for insurers. He'll want two days and the lane measurements.",
+        "summary": "Alistair finds lane 4's run-out meets the industry guideline for single riders, with room to spare. Linked tubes carry more weight, travel roughly 40% faster at the bottom and rotate, so they can overshoot a run-out built for singles. The two missing bales left a gap at the post; with them in place, he thinks the linked tubes still would have hit the bales hard.",
+        "reveals": [
+          "ev:expert-report",
+          "fact:linked-faster"
+        ],
+        "lines": [
+          "d2-08b.lead.gillespie.01",
+          "d2-08b.lead.gillespie.02"
+        ]
+      },
+      {
+        "id": "reviews",
+        "label": "Read the park's online reviews",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Strand might. Better to know what she'd find.",
+        "summary": "Four and a half stars, mostly about the hot chocolate. One review from 2021 complains about the rules being \"too strict\". Nothing useful.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-08b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-note",
+      "label": "Keep out the walk-in clinic's note",
+      "argument": "Ms. Strand wants to file a note from a walk-in clinic doctor saying Celine couldn't work for ten weeks. The doctor isn't coming to court, so nobody can ask how she decided that or whether she knew Celine stands at work. Ask the judge to keep it out unless the doctor testifies. Needs the note, which came with Ms. Strand's disclosure.",
+      "requires": [
+        "fact:doctor-note"
+      ],
+      "grantedLines": [
+        "d2-08b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d2-08b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle for $7,000 and a release",
+    "result": "Settled for $7,000",
+    "terms": "The park pays Celine $7,000 and she signs a release. No finding against Britt's park, but no costs back either.",
+    "pressure": {
+      "ids": [
+        "ev:release",
+        "ev:story",
+        "fact:linked-faster",
+        "fact:back-week6"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-08b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "they-linked",
+      "label": "They broke the one rule that mattered",
+      "summary": "One rider per tube is on the sign and shouted all night, because linked tubes go too fast for any run-out built for singles. Celine linked anyway, after rum, under the sign. The park took reasonable care; she didn't.",
+      "themes": [
+        {
+          "id": "sign",
+          "label": "Under the sign",
+          "issues": [
+            "care"
+          ],
+          "lines": [
+            "d2-08b.opening.player.01"
+          ]
+        },
+        {
+          "id": "faster",
+          "label": "Forty percent faster",
+          "issues": [
+            "care"
+          ],
+          "lines": [
+            "d2-08b.opening.player.02"
+          ]
+        },
+        {
+          "id": "rum",
+          "label": "And a flask",
+          "issues": [
+            "care",
+            "damages"
+          ],
+          "lines": [
+            "d2-08b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "she-agreed",
+      "label": "She agreed, four times",
+      "requires": [
+        "ev:release"
+      ],
+      "shift": {
+        "waiver": -5
+      },
+      "summary": "Celine scrolled past the release and checked the box four times over two seasons. It says in bold that she gives up claims for the park's negligence. That's what a release is for.",
+      "themes": [
+        {
+          "id": "four",
+          "label": "Four times",
+          "issues": [
+            "waiver"
+          ],
+          "lines": [
+            "d2-08b.opening.player.04"
+          ]
+        },
+        {
+          "id": "scroll",
+          "label": "She had to scroll",
+          "issues": [
+            "waiver"
+          ],
+          "lines": [
+            "d2-08b.opening.player.05"
+          ]
+        },
+        {
+          "id": "bold",
+          "label": "In bold",
+          "issues": [
+            "waiver"
+          ],
+          "lines": [
+            "d2-08b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-video",
+      "label": "Her own friend filmed it",
+      "requires": [
+        "ev:story"
+      ],
+      "shift": {
+        "care": -4,
+        "damages": -2
+      },
+      "summary": "Three minutes before the crash, Brandi filmed them linking under the no-linking sign, shouting send it, passing a flask. Whatever happened at the bottom started at the top.",
+      "themes": [
+        {
+          "id": "video",
+          "label": "Eight thirty-seven",
+          "issues": [
+            "care"
+          ],
+          "lines": [
+            "d2-08b.opening.player.07"
+          ]
+        },
+        {
+          "id": "send-it",
+          "label": "Send it",
+          "issues": [
+            "care"
+          ],
+          "lines": [
+            "d2-08b.opening.player.08"
+          ]
+        },
+        {
+          "id": "week6",
+          "label": "Back at work in six weeks",
+          "issues": [
+            "damages"
+          ],
+          "lines": [
+            "d2-08b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "belcourt",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "bel-crash",
+          "topic": "The crash",
+          "lines": [
+            "d2-08b.direct.strand.01",
+            "d2-08b.direct.belcourt.01"
+          ],
+          "effects": {
+            "care": 5
+          }
+        },
+        {
+          "id": "bel-weeks",
+          "topic": "Ten weeks",
+          "lines": [
+            "d2-08b.direct.strand.02",
+            "d2-08b.direct.belcourt.02"
+          ],
+          "effects": {
+            "damages": 6
+          }
+        },
+        {
+          "id": "bel-release",
+          "topic": "The release",
+          "lines": [
+            "d2-08b.direct.strand.03",
+            "d2-08b.direct.belcourt.03"
+          ],
+          "effects": {
+            "waiver": 4
+          }
+        },
+        {
+          "id": "bel-bench-park",
+          "topic": "What others say about the park",
+          "lines": [
+            "d2-08b.bench.strand.01",
+            "d2-08b.bench.belcourt.01"
+          ],
+          "effects": {
+            "care": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bel-linked",
+          "kind": "press",
+          "topic": "Linking tubes",
+          "lines": [
+            "d2-08b.cross.player.01",
+            "d2-08b.cross.belcourt.01"
+          ],
+          "effects": {
+            "care": -7,
+            "damages": -2
+          },
+          "composure": 40,
+          "requires": [
+            "fact:linked"
+          ],
+          "holdLines": [
+            "d2-08b.cross.belcourt.02"
+          ]
+        },
+        {
+          "id": "bel-four",
+          "kind": "question",
+          "topic": "Four times",
+          "lines": [
+            "d2-08b.cross.player.02",
+            "d2-08b.cross.belcourt.03"
+          ],
+          "effects": {
+            "waiver": -7
+          },
+          "requires": [
+            "fact:four-times"
+          ]
+        },
+        {
+          "id": "bel-week6",
+          "kind": "question",
+          "topic": "Back at the salon",
+          "lines": [
+            "d2-08b.cross.player.03",
+            "d2-08b.cross.belcourt.04"
+          ],
+          "effects": {
+            "damages": -7
+          },
+          "requires": [
+            "fact:back-week6"
+          ]
+        },
+        {
+          "id": "bel-flask",
+          "kind": "question",
+          "topic": "The flask",
+          "lines": [
+            "d2-08b.cross.player.04",
+            "d2-08b.cross.belcourt.05"
+          ],
+          "effects": {
+            "care": -5
+          },
+          "requires": [
+            "fact:flask"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "care": -5,
+          "damages": -5
+        },
+        "lines": [
+          "d2-08b.broken.belcourt.01"
+        ]
+      }
+    },
+    {
+      "id": "kowalski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "kow-bales",
+          "topic": "The bales",
+          "lines": [
+            "d2-08b.direct.strand.04",
+            "d2-08b.direct.kowalski.01"
+          ],
+          "effects": {
+            "care": 6
+          }
+        },
+        {
+          "id": "kow-nobody",
+          "topic": "Whether anyone stopped them",
+          "lines": [
+            "d2-08b.direct.strand.05",
+            "d2-08b.direct.kowalski.02"
+          ],
+          "effects": {
+            "care": 3
+          }
+        },
+        {
+          "id": "kow-bench-staff",
+          "topic": "What the staff thought",
+          "lines": [
+            "d2-08b.bench.strand.02",
+            "d2-08b.bench.kowalski.01"
+          ],
+          "effects": {
+            "care": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kow-story",
+          "kind": "question",
+          "topic": "Her video",
+          "lines": [
+            "d2-08b.cross.player.05",
+            "d2-08b.cross.kowalski.01"
+          ],
+          "effects": {
+            "care": -7
+          },
+          "requires": [
+            "ev:story"
+          ]
+        },
+        {
+          "id": "kow-radio",
+          "kind": "question",
+          "topic": "The radio call",
+          "lines": [
+            "d2-08b.cross.player.06",
+            "d2-08b.cross.kowalski.02"
+          ],
+          "effects": {
+            "care": -4
+          },
+          "requires": [
+            "fact:linked"
+          ]
+        },
+        {
+          "id": "kow-speed",
+          "kind": "question",
+          "topic": "How fast",
+          "lines": [
+            "d2-08b.cross.player.07",
+            "d2-08b.cross.kowalski.03"
+          ],
+          "effects": {
+            "care": -4
+          },
+          "requires": [
+            "fact:rules"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "care": -5
+        },
+        "lines": [
+          "d2-08b.broken.kowalski.01"
+        ]
+      }
+    },
+    {
+      "id": "sundqvist",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "sun-rules",
+          "topic": "The rules",
+          "lines": [
+            "d2-08b.direct.player.01",
+            "d2-08b.direct.sundqvist.01"
+          ],
+          "effects": {
+            "care": -6
+          }
+        },
+        {
+          "id": "sun-release",
+          "topic": "The release",
+          "lines": [
+            "d2-08b.direct.player.02",
+            "d2-08b.direct.sundqvist.02"
+          ],
+          "effects": {
+            "waiver": -6
+          }
+        },
+        {
+          "id": "sun-record",
+          "topic": "The record",
+          "lines": [
+            "d2-08b.direct.player.03",
+            "d2-08b.direct.sundqvist.03"
+          ],
+          "effects": {
+            "care": -5
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "sun-bales",
+          "kind": "press",
+          "topic": "The bales",
+          "lines": [
+            "d2-08b.cross.strand.01",
+            "d2-08b.cross.sundqvist.01"
+          ],
+          "effects": {
+            "care": 6
+          },
+          "composure": 40,
+          "requires": [
+            "fact:no-recheck"
+          ],
+          "holdLines": [
+            "d2-08b.cross.sundqvist.02"
+          ]
+        },
+        {
+          "id": "sun-moved",
+          "kind": "question",
+          "topic": "Who moved them",
+          "lines": [
+            "d2-08b.cross.strand.02",
+            "d2-08b.cross.sundqvist.03"
+          ],
+          "effects": {
+            "care": 4
+          },
+          "requires": [
+            "fact:bales-moved"
+          ]
+        },
+        {
+          "id": "sun-bench-sorry",
+          "kind": "question",
+          "topic": "How she feels",
+          "lines": [
+            "d2-08b.bench.strand.03",
+            "d2-08b.bench.sundqvist.01"
+          ],
+          "effects": {
+            "care": 2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "care": 5
+        },
+        "lines": [
+          "d2-08b.broken.sundqvist.01"
+        ]
+      }
+    },
+    {
+      "id": "ruzicka",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 40,
+      "credibility": 60,
+      "requires": [
+        "lead:talk-mateo"
+      ],
+      "direct": [
+        {
+          "id": "ruz-linked",
+          "topic": "The linking",
+          "lines": [
+            "d2-08b.direct.player.04",
+            "d2-08b.direct.ruzicka.01"
+          ],
+          "effects": {
+            "care": -7
+          }
+        },
+        {
+          "id": "ruz-rum",
+          "topic": "At the bottom",
+          "lines": [
+            "d2-08b.direct.player.05",
+            "d2-08b.direct.ruzicka.02"
+          ],
+          "effects": {
+            "care": -5,
+            "damages": -2
+          }
+        },
+        {
+          "id": "ruz-bench-always",
+          "topic": "Whether people link",
+          "lines": [
+            "d2-08b.bench.player.01",
+            "d2-08b.bench.ruzicka.01"
+          ],
+          "effects": {
+            "care": -4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ruz-bales",
+          "kind": "question",
+          "topic": "The bales",
+          "lines": [
+            "d2-08b.cross.strand.03",
+            "d2-08b.cross.ruzicka.01"
+          ],
+          "effects": {
+            "care": 6
+          },
+          "requires": [
+            "fact:no-recheck"
+          ]
+        },
+        {
+          "id": "ruz-phone",
+          "kind": "question",
+          "topic": "The top attendant",
+          "lines": [
+            "d2-08b.cross.strand.04",
+            "d2-08b.cross.ruzicka.02"
+          ],
+          "effects": {
+            "care": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "care": 4
+        },
+        "lines": [
+          "d2-08b.broken.ruzicka.01"
+        ]
+      }
+    },
+    {
+      "id": "gillespie",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:expert"
+      ],
+      "direct": [
+        {
+          "id": "gil-runout",
+          "topic": "The run-out",
+          "lines": [
+            "d2-08b.direct.player.06",
+            "d2-08b.direct.gillespie.01"
+          ],
+          "effects": {
+            "care": -7
+          }
+        },
+        {
+          "id": "gil-linked",
+          "topic": "Linked tubes",
+          "lines": [
+            "d2-08b.direct.player.07",
+            "d2-08b.direct.gillespie.02"
+          ],
+          "effects": {
+            "care": -8
+          }
+        },
+        {
+          "id": "gil-bales",
+          "topic": "The bales",
+          "lines": [
+            "d2-08b.direct.player.08",
+            "d2-08b.direct.gillespie.03"
+          ],
+          "effects": {
+            "care": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "gil-gap",
+          "kind": "question",
+          "topic": "The gap",
+          "lines": [
+            "d2-08b.cross.strand.05",
+            "d2-08b.cross.gillespie.01"
+          ],
+          "effects": {
+            "care": 5
+          },
+          "requires": [
+            "fact:bales-moved"
+          ]
+        },
+        {
+          "id": "gil-insurer",
+          "kind": "question",
+          "topic": "Who he works for",
+          "lines": [
+            "d2-08b.cross.strand.06",
+            "d2-08b.cross.gillespie.02"
+          ],
+          "effects": {
+            "care": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "care": 3
+        },
+        "lines": [
+          "d2-08b.broken.gillespie.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "checklist",
+      "name": "the checklists",
+      "description": "The bottom attendant's sheet (\"Bales checked 6:00, MR\") and the grooming log (\"Lanes 1 to 4 groomed 7:30, Erik\"). No check after grooming. Incident at 8:40.",
+      "side": "claim",
+      "through": [
+        "sundqvist",
+        "ruzicka"
+      ],
+      "effects": {
+        "care": 5
+      },
+      "lines": [
+        "d2-08b.exhibit.strand.01",
+        "d2-08b.exhibit.sundqvist.01",
+        "d2-08b.exhibit.ruzicka.01"
+      ]
+    },
+    {
+      "id": "release",
+      "name": "the release and ticket records",
+      "description": "The online release (\"...including claims for the negligence of the operator\", in bold), the checkout page that won't enable the box until the buyer scrolls to the end, and Celine's four purchases, each with the box checked.",
+      "side": "defence",
+      "through": [
+        "sundqvist",
+        "belcourt"
+      ],
+      "effects": {
+        "waiver": -7
+      },
+      "requires": [
+        "ev:release"
+      ],
+      "lines": [
+        "d2-08b.exhibit.player.01",
+        "d2-08b.exhibit.sundqvist.02",
+        "d2-08b.exhibit.belcourt.01"
+      ]
+    },
+    {
+      "id": "story",
+      "name": "Brandi's video",
+      "description": "Brandi Kowalski's public story, 8:37 p.m.: the two women linking tubes beneath the \"ONE RIDER PER TUBE, NO LINKING\" sign; \"send it!\"; a flask passed between them.",
+      "side": "defence",
+      "through": [
+        "kowalski",
+        "belcourt",
+        "ruzicka"
+      ],
+      "effects": {
+        "care": -7,
+        "damages": -2
+      },
+      "requires": [
+        "ev:story"
+      ],
+      "lines": [
+        "d2-08b.exhibit.player.02",
+        "d2-08b.exhibit.kowalski.01",
+        "d2-08b.exhibit.belcourt.02",
+        "d2-08b.exhibit.ruzicka.02"
+      ]
+    },
+    {
+      "id": "expert-report",
+      "name": "Mr. Gillespie's report",
+      "description": "Mr. Gillespie's report: lane 4's run-out is 62 m against a guideline of about 45 m for single riders; linked tubes reach the bottom about 40% faster and rotate; the missing bales left a gap at a fence post.",
+      "side": "defence",
+      "through": [
+        "gillespie"
+      ],
+      "effects": {
+        "care": -6
+      },
+      "requires": [
+        "ev:expert-report"
+      ],
+      "lines": [
+        "d2-08b.exhibit.player.03",
+        "d2-08b.exhibit.gillespie.01"
+      ]
+    },
+    {
+      "id": "doctor-note",
+      "name": "the clinic note",
+      "description": "A walk-in clinic note: \"Unable to work 10 weeks.\"",
+      "side": "claim",
+      "through": [
+        "belcourt"
+      ],
+      "effects": {
+        "damages": 5
+      },
+      "requires": [
+        "fact:doctor-note"
+      ],
+      "excludedBy": "exclude-note",
+      "lines": [
+        "d2-08b.exhibit.strand.02",
+        "d2-08b.exhibit.belcourt.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-linked",
+      "party": "defence",
+      "label": "They linked under the sign",
+      "issue": "care",
+      "delta": -7,
+      "needs": [
+        "exhibit:story"
+      ],
+      "lines": [
+        "d2-08b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-faster",
+      "party": "defence",
+      "label": "Forty percent faster",
+      "issue": "care",
+      "delta": -7,
+      "needs": [
+        "said:gil-linked"
+      ],
+      "lines": [
+        "d2-08b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-four",
+      "party": "defence",
+      "label": "She agreed four times",
+      "issue": "waiver",
+      "delta": -7,
+      "needs": [
+        "exhibit:release"
+      ],
+      "lines": [
+        "d2-08b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-scroll",
+      "party": "defence",
+      "label": "Scrolling is notice",
+      "issue": "waiver",
+      "delta": -5,
+      "needs": [
+        "said:sun-release"
+      ],
+      "lines": [
+        "d2-08b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-week6",
+      "party": "defence",
+      "label": "Back at work in six weeks",
+      "issue": "damages",
+      "delta": -6,
+      "needs": [
+        "said:bel-week6"
+      ],
+      "lines": [
+        "d2-08b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-rum",
+      "party": "defence",
+      "label": "Rum at minus twenty-two",
+      "issue": "care",
+      "delta": -4,
+      "needs": [
+        "said:ruz-rum"
+      ],
+      "lines": [
+        "d2-08b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-record",
+      "party": "defence",
+      "label": "Eleven incidents in twenty-eight years",
+      "issue": "care",
+      "delta": -4,
+      "needs": [
+        "said:sun-record"
+      ],
+      "lines": [
+        "d2-08b.closing.player.07"
+      ]
+    },
+    {
+      "id": "p-bales",
+      "party": "claim",
+      "label": "The missing bales",
+      "issue": "care",
+      "delta": 6,
+      "needs": [
+        "exhibit:checklist"
+      ],
+      "lines": [
+        "d2-08b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "p-gap",
+      "party": "claim",
+      "label": "Hay or steel",
+      "issue": "care",
+      "delta": 5,
+      "needs": [
+        "said:gil-gap"
+      ],
+      "lines": [
+        "d2-08b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "p-nobody",
+      "party": "claim",
+      "label": "Nobody reads a click-through",
+      "issue": "waiver",
+      "delta": 5,
+      "needs": [
+        "said:bel-release"
+      ],
+      "lines": [
+        "d2-08b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "p-weeks",
+      "party": "claim",
+      "label": "Ten weeks off her feet",
+      "issue": "damages",
+      "delta": 5,
+      "needs": [
+        "said:bel-weeks"
+      ],
+      "lines": [
+        "d2-08b.closing.strand.04"
+      ]
+    },
+    {
+      "id": "p-sorry",
+      "party": "claim",
+      "label": "The owner admits it",
+      "issue": "care",
+      "delta": 6,
+      "needs": [
+        "broken:sundqvist"
+      ],
+      "lines": [
+        "d2-08b.closing.strand.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-08b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "We're defending a tubing hill. Sundqvist Hill, out on the coulee past Calder Heights. Four lanes, a tow rope, hot chocolate. A woman broke her ankle at the bottom of lane 4."
+    },
+    {
+      "id": "d2-08b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Britt Sundqvist has run it since 1998. She's never been sued. She's very upset about it, in a Swedish way, which means she's apologized to me four times."
+    },
+    {
+      "id": "d2-08b.intake.player.01",
+      "speaker": "player",
+      "text": "Is there a waiver?"
+    },
+    {
+      "id": "d2-08b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "A click-through one. Strand will say nobody reads those. And there were two hay bales missing from the bottom of lane 4, which is the part I'd worry about. Strand carries it: more likely than not, on each piece. Make each piece less likely."
+    },
+    {
+      "id": "d2-08b.lead.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "Eleven incidents in twenty-eight years. A wrist, a nose, a boy who bit his tongue. I wrote every one in this binder myself."
+    },
+    {
+      "id": "d2-08b.lead.sundqvist.02",
+      "speaker": "sundqvist",
+      "text": "Erik grooms at half past seven. Then the bales get checked. That is the rule. I am not sure, now, that it happened. I am very sorry about it."
+    },
+    {
+      "id": "d2-08b.lead.player.01",
+      "speaker": "player",
+      "text": "What are the rules for riders?"
+    },
+    {
+      "id": "d2-08b.lead.sundqvist.03",
+      "speaker": "sundqvist",
+      "text": "One rider per tube. Feet first. No linking. It's on the big sign and the boys shout it all night. Linked tubes go too fast. Everybody knows. Nobody listens."
+    },
+    {
+      "id": "d2-08b.lead.player.02",
+      "speaker": "player",
+      "text": "Four purchases, four checked boxes. The box stays grey until you scroll to the bottom. And in bold, including claims for the negligence of the operator. Whatever she read, she scrolled past it four times."
+    },
+    {
+      "id": "d2-08b.lead.player.03",
+      "speaker": "player",
+      "text": "Week six. A full book, four days a week, on a stool with her walking boot up. Not ten weeks."
+    },
+    {
+      "id": "d2-08b.lead.ruzicka.01",
+      "speaker": "ruzicka",
+      "text": "They hooked their legs through each other's handles. I radioed up, no linking on four. They went anyway. Screaming, laughing. They were going way faster than one tube goes."
+    },
+    {
+      "id": "d2-08b.lead.ruzicka.02",
+      "speaker": "ruzicka",
+      "text": "When I got to her she smelled like rum. Both of them. And yeah. I didn't check the bales after Erik groomed. Nobody said I had to after. I just didn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.lead.player.04",
+      "speaker": "player",
+      "text": "Eight thirty-seven. Under the sign that says no linking, linking. Send it. And a flask. Three minutes before the post."
+    },
+    {
+      "id": "d2-08b.lead.player.05",
+      "speaker": "player",
+      "text": "Bales checked at six. Lanes groomed at seven-thirty. Nobody checked the bales again. She hit the post at eight-forty. Strand will have this too, so better we know it first."
+    },
+    {
+      "id": "d2-08b.lead.gillespie.01",
+      "speaker": "gillespie",
+      "text": "Run-out's sixty-two metres. Guideline for singles on that grade is about forty-five. You've got room."
+    },
+    {
+      "id": "d2-08b.lead.gillespie.02",
+      "speaker": "gillespie",
+      "text": "Link two tubes and you double the mass and lose the drag. Forty percent faster at the bottom, and spinning. They'd have hit the bales like a freight train. The missing bales made it the post instead."
+    },
+    {
+      "id": "d2-08b.lead.player.06",
+      "speaker": "player",
+      "text": "Hot chocolate, hot chocolate, too many rules, hot chocolate. Nothing a judge needs to see."
+    },
+    {
+      "id": "d2-08b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "A one-line note from a doctor nobody can question isn't proof of ten weeks off work, Ms. Strand. It stays out."
+    },
+    {
+      "id": "d2-08b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I'll read it for what it's worth. Denied."
+    },
+    {
+      "id": "d2-08b.offer.strand.01",
+      "speaker": "strand",
+      "text": "Seven thousand and my client walks away. That's less than half, and half of what a judge will give her once she hears about those bales."
+    },
+    {
+      "id": "d2-08b.opening.strand.01",
+      "speaker": "strand",
+      "text": "Two hay bales were missing from the bottom of lane 4 that night because the park's groomer moved them and nobody put them back. That's not an accident. That's housekeeping."
+    },
+    {
+      "id": "d2-08b.opening.strand.02",
+      "speaker": "strand",
+      "text": "Ms. Belcourt bought tickets on her phone in a cold parking lot. Nobody reads a click-through release, and the park knows it."
+    },
+    {
+      "id": "d2-08b.opening.strand.03",
+      "speaker": "strand",
+      "text": "Ms. Belcourt is a hairstylist. She works on her feet. A broken ankle took ten weeks of her income."
+    },
+    {
+      "id": "d2-08b.opening.player.01",
+      "speaker": "player",
+      "text": "They linked their tubes standing under a sign that says, in letters a foot high, no linking."
+    },
+    {
+      "id": "d2-08b.opening.player.02",
+      "speaker": "player",
+      "text": "Linked tubes are forty percent faster at the bottom and spin. That's why the rule exists."
+    },
+    {
+      "id": "d2-08b.opening.player.03",
+      "speaker": "player",
+      "text": "And they'd been passing a flask."
+    },
+    {
+      "id": "d2-08b.opening.player.04",
+      "speaker": "player",
+      "text": "Four purchases. Four times she checked, I have read and agree."
+    },
+    {
+      "id": "d2-08b.opening.player.05",
+      "speaker": "player",
+      "text": "The box doesn't work until you scroll to the bottom of the release."
+    },
+    {
+      "id": "d2-08b.opening.player.06",
+      "speaker": "player",
+      "text": "Including claims for the negligence of the operator. In bold."
+    },
+    {
+      "id": "d2-08b.opening.player.07",
+      "speaker": "player",
+      "text": "Eight thirty-seven p.m. Under the sign. Linking."
+    },
+    {
+      "id": "d2-08b.opening.player.08",
+      "speaker": "player",
+      "text": "Send it. Those were the instructions they gave themselves."
+    },
+    {
+      "id": "d2-08b.opening.player.09",
+      "speaker": "player",
+      "text": "And she was back at her chair in six weeks, not ten."
+    },
+    {
+      "id": "d2-08b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Ms. Belcourt, what happened at the bottom of lane 4?"
+    },
+    {
+      "id": "d2-08b.direct.belcourt.01",
+      "speaker": "belcourt",
+      "text": "We spun at the bottom and went straight between the bales into a post. There was nothing there. Just the post. I heard my ankle go."
+    },
+    {
+      "id": "d2-08b.direct.strand.02",
+      "speaker": "strand",
+      "text": "How long were you off work?"
+    },
+    {
+      "id": "d2-08b.direct.belcourt.02",
+      "speaker": "belcourt",
+      "text": "Ten weeks. I'm a hairstylist. You stand all day. I couldn't stand."
+    },
+    {
+      "id": "d2-08b.direct.strand.03",
+      "speaker": "strand",
+      "text": "Did you read the release?"
+    },
+    {
+      "id": "d2-08b.direct.belcourt.03",
+      "speaker": "belcourt",
+      "text": "No. I bought the tickets on my phone in the parking lot with my mitts in my teeth. Nobody reads those."
+    },
+    {
+      "id": "d2-08b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What do people say about safety at Sundqvist Hill?"
+    },
+    {
+      "id": "d2-08b.bench.belcourt.01",
+      "speaker": "belcourt",
+      "text": "My cousin said someone broke a leg there last year. Everyone says those bales are a joke."
+    },
+    {
+      "id": "d2-08b.cross.player.01",
+      "speaker": "player",
+      "text": "You and Ms. Kowalski hooked your tubes together at the top, under a sign that says no linking, didn't you?"
+    },
+    {
+      "id": "d2-08b.cross.belcourt.01",
+      "speaker": "belcourt",
+      "text": "Everybody does it. It's more fun. Nobody stopped us.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.cross.belcourt.02",
+      "speaker": "belcourt",
+      "text": "We were just having fun.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.cross.player.02",
+      "speaker": "player",
+      "text": "You checked that box agreeing to the release four times over two seasons, and each time you had to scroll to the end before the box would work?"
+    },
+    {
+      "id": "d2-08b.cross.belcourt.03",
+      "speaker": "belcourt",
+      "text": "I scrolled. I didn't read. Scrolling's not reading.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.cross.player.03",
+      "speaker": "player",
+      "text": "The salon's calendar has you taking clients from week six, four days a week, on a stool?"
+    },
+    {
+      "id": "d2-08b.cross.belcourt.04",
+      "speaker": "belcourt",
+      "text": "On a stool, with my boot up. It was awful. I needed the money.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.cross.player.04",
+      "speaker": "player",
+      "text": "You'd been drinking rum from a flask at the top of the hill?"
+    },
+    {
+      "id": "d2-08b.cross.belcourt.05",
+      "speaker": "belcourt",
+      "text": "A sip. Two sips. It was minus twenty-two."
+    },
+    {
+      "id": "d2-08b.broken.belcourt.01",
+      "speaker": "belcourt",
+      "text": "Okay, we linked, and we'd had some rum, and I was back at work in six weeks. It still hurt. The bales were still missing. Doesn't that count for anything?",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.direct.strand.04",
+      "speaker": "strand",
+      "text": "Ms. Kowalski, what did you see at the bottom?"
+    },
+    {
+      "id": "d2-08b.direct.kowalski.01",
+      "speaker": "kowalski",
+      "text": "A gap where the bales should've been, right in front of a fence post. Like a missing tooth. We went right through it."
+    },
+    {
+      "id": "d2-08b.direct.strand.05",
+      "speaker": "strand",
+      "text": "Did anyone at the top stop you from going down together?"
+    },
+    {
+      "id": "d2-08b.direct.kowalski.02",
+      "speaker": "kowalski",
+      "text": "No. The kid at the top was on his phone. Nobody said anything."
+    },
+    {
+      "id": "d2-08b.bench.strand.02",
+      "speaker": "strand",
+      "text": "What did the staff think about the missing bales?"
+    },
+    {
+      "id": "d2-08b.bench.kowalski.01",
+      "speaker": "kowalski",
+      "text": "They knew. You could tell. They all looked guilty."
+    },
+    {
+      "id": "d2-08b.cross.player.05",
+      "speaker": "player",
+      "text": "Eight thirty-seven p.m., your own video: you two linking under the no-linking sign, you shouting send it, and a flask going back and forth?"
+    },
+    {
+      "id": "d2-08b.cross.kowalski.01",
+      "speaker": "kowalski",
+      "text": "That's my story. I deleted it after. I didn't know anybody saved it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.cross.player.06",
+      "speaker": "player",
+      "text": "The bottom attendant radioed the top: no linking on four. You heard that over the speaker?"
+    },
+    {
+      "id": "d2-08b.cross.kowalski.02",
+      "speaker": "kowalski",
+      "text": "We heard something. We thought it was about someone else."
+    },
+    {
+      "id": "d2-08b.cross.player.07",
+      "speaker": "player",
+      "text": "Linked, you went faster than you'd ever gone on that hill before?"
+    },
+    {
+      "id": "d2-08b.cross.kowalski.03",
+      "speaker": "kowalski",
+      "text": "So fast. That was the point. Send it."
+    },
+    {
+      "id": "d2-08b.broken.kowalski.01",
+      "speaker": "kowalski",
+      "text": "It was my idea to link. Celine didn't want to. I said come on. I've felt sick about it ever since.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Sundqvist, what are the rules for riders?"
+    },
+    {
+      "id": "d2-08b.direct.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "One rider per tube. Feet first. No linking. It's on the big sign at the top and the boys call it out all night."
+    },
+    {
+      "id": "d2-08b.direct.player.02",
+      "speaker": "player",
+      "text": "How do riders accept the release?"
+    },
+    {
+      "id": "d2-08b.direct.sundqvist.02",
+      "speaker": "sundqvist",
+      "text": "Online, before they pay. You have to scroll to the end before the box will tick. My nephew built it that way so nobody could say they didn't see it."
+    },
+    {
+      "id": "d2-08b.direct.player.03",
+      "speaker": "player",
+      "text": "How many injuries in twenty-eight years?"
+    },
+    {
+      "id": "d2-08b.direct.sundqvist.03",
+      "speaker": "sundqvist",
+      "text": "Eleven, in this binder. A wrist, a nose, a boy who bit his tongue. Never a lawsuit, until this one."
+    },
+    {
+      "id": "d2-08b.cross.strand.01",
+      "speaker": "strand",
+      "text": "Your own grooming log shows lanes groomed at seven-thirty and no bale check after. The bales were missing for over an hour, weren't they?"
+    },
+    {
+      "id": "d2-08b.cross.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "Yes. It is my rule that the bales are checked after grooming. That night, it didn't happen. I'm sorry for that.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.cross.sundqvist.02",
+      "speaker": "sundqvist",
+      "text": "I don't know exactly when they were moved.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.cross.strand.02",
+      "speaker": "strand",
+      "text": "Your son's groomer moved them?"
+    },
+    {
+      "id": "d2-08b.cross.sundqvist.03",
+      "speaker": "sundqvist",
+      "text": "The blade catches them sometimes. Erik should have stopped. He didn't notice."
+    },
+    {
+      "id": "d2-08b.bench.strand.03",
+      "speaker": "strand",
+      "text": "How do you feel about Ms. Belcourt's injury?"
+    },
+    {
+      "id": "d2-08b.bench.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "Terrible. I sent her flowers. My lawyer told me not to. I sent them anyway."
+    },
+    {
+      "id": "d2-08b.broken.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "We had a bad night. Two staff off sick, Erik grooming late, nobody checking. I should have walked down and looked myself. I always used to.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Ruzicka, what did you see from the bottom?"
+    },
+    {
+      "id": "d2-08b.direct.ruzicka.01",
+      "speaker": "ruzicka",
+      "text": "On the camera screen, the two of them hooking their legs through each other's handles at the top. I radioed up, no linking on four. They went anyway, laughing."
+    },
+    {
+      "id": "d2-08b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you notice when you reached them?"
+    },
+    {
+      "id": "d2-08b.direct.ruzicka.02",
+      "speaker": "ruzicka",
+      "text": "Rum. Both of them. Strong."
+    },
+    {
+      "id": "d2-08b.bench.player.01",
+      "speaker": "player",
+      "text": "How often do riders ignore the no-linking rule?"
+    },
+    {
+      "id": "d2-08b.bench.ruzicka.01",
+      "speaker": "ruzicka",
+      "text": "Every night. The drunk ones especially. You can tell who's going to do it from the parking lot."
+    },
+    {
+      "id": "d2-08b.cross.strand.03",
+      "speaker": "strand",
+      "text": "You didn't recheck the bales after the groomer went through, did you?"
+    },
+    {
+      "id": "d2-08b.cross.ruzicka.01",
+      "speaker": "ruzicka",
+      "text": "No. Nobody told me I had to after. I just didn't.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.cross.strand.04",
+      "speaker": "strand",
+      "text": "The attendant at the top was on his phone and didn't stop them?"
+    },
+    {
+      "id": "d2-08b.cross.ruzicka.02",
+      "speaker": "ruzicka",
+      "text": "I don't know what he was doing. He didn't stop them."
+    },
+    {
+      "id": "d2-08b.broken.ruzicka.01",
+      "speaker": "ruzicka",
+      "text": "If I'd walked lane four after Erik I'd have seen the gap. It takes two minutes. I didn't do it. That's on me.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.direct.player.06",
+      "speaker": "player",
+      "text": "Mr. Gillespie, was lane 4 built safely?"
+    },
+    {
+      "id": "d2-08b.direct.gillespie.01",
+      "speaker": "gillespie",
+      "text": "Sixty-two metres of run-out where the guideline for single riders on that grade is about forty-five. It's generous."
+    },
+    {
+      "id": "d2-08b.direct.player.07",
+      "speaker": "player",
+      "text": "What happens when riders link their tubes?"
+    },
+    {
+      "id": "d2-08b.direct.gillespie.02",
+      "speaker": "gillespie",
+      "text": "Double the mass, less drag. About forty percent faster at the bottom, and they spin. Run-outs are built for singles. That's why every park in the country bans it."
+    },
+    {
+      "id": "d2-08b.direct.player.08",
+      "speaker": "player",
+      "text": "Would the missing bales have changed what happened?"
+    },
+    {
+      "id": "d2-08b.direct.gillespie.03",
+      "speaker": "gillespie",
+      "text": "They'd have hit the bales instead of the post. At that speed, linked, hitting the bales is no picnic either."
+    },
+    {
+      "id": "d2-08b.cross.strand.05",
+      "speaker": "strand",
+      "text": "With the bales in place, Ms. Belcourt hits hay. Without them, she hits a steel post. That's the difference between a bruise and a broken ankle, isn't it?"
+    },
+    {
+      "id": "d2-08b.cross.gillespie.01",
+      "speaker": "gillespie",
+      "text": "It may be. Or a broken ankle on hay instead. I can't say she walks away."
+    },
+    {
+      "id": "d2-08b.cross.strand.06",
+      "speaker": "strand",
+      "text": "Most of your work comes from insurers, Mr. Gillespie?"
+    },
+    {
+      "id": "d2-08b.cross.gillespie.02",
+      "speaker": "gillespie",
+      "text": "Most of it. I tell them when their parks are unsafe, which is why they pay me."
+    },
+    {
+      "id": "d2-08b.broken.gillespie.01",
+      "speaker": "gillespie",
+      "text": "The bales should have been there. I've written that down. It doesn't change the speed."
+    },
+    {
+      "id": "d2-08b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "The park's checklists for that night."
+    },
+    {
+      "id": "d2-08b.exhibit.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "My checklists.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.exhibit.ruzicka.01",
+      "speaker": "ruzicka",
+      "text": "That's my initials at six."
+    },
+    {
+      "id": "d2-08b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The release and Ms. Belcourt's ticket records."
+    },
+    {
+      "id": "d2-08b.exhibit.sundqvist.02",
+      "speaker": "sundqvist",
+      "text": "That's our release. You can't buy a ticket without scrolling it."
+    },
+    {
+      "id": "d2-08b.exhibit.belcourt.01",
+      "speaker": "belcourt",
+      "text": "Those are my purchases.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Ms. Kowalski's video from the top of the hill, three minutes before the crash."
+    },
+    {
+      "id": "d2-08b.exhibit.kowalski.01",
+      "speaker": "kowalski",
+      "text": "That's my story.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-08b.exhibit.belcourt.02",
+      "speaker": "belcourt",
+      "text": "That's us.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.exhibit.ruzicka.02",
+      "speaker": "ruzicka",
+      "text": "That's the sign. That's them, right under it."
+    },
+    {
+      "id": "d2-08b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Mr. Gillespie's report on lane 4."
+    },
+    {
+      "id": "d2-08b.exhibit.gillespie.01",
+      "speaker": "gillespie",
+      "text": "Table two. Singles, doubles, linked. Look at the last column."
+    },
+    {
+      "id": "d2-08b.exhibit.strand.02",
+      "speaker": "strand",
+      "text": "The note from the walk-in clinic."
+    },
+    {
+      "id": "d2-08b.exhibit.belcourt.03",
+      "speaker": "belcourt",
+      "text": "That's from the doctor."
+    },
+    {
+      "id": "d2-08b.closing.player.01",
+      "speaker": "player",
+      "text": "Her own friend filmed them linking under the no-linking sign three minutes before the crash."
+    },
+    {
+      "id": "d2-08b.closing.player.02",
+      "speaker": "player",
+      "text": "Linked tubes are forty percent faster and spin. The run-out was generous for the riders the rules allow."
+    },
+    {
+      "id": "d2-08b.closing.player.03",
+      "speaker": "player",
+      "text": "Four times she scrolled to the bottom of a release that says, in bold, negligence included, and checked the box."
+    },
+    {
+      "id": "d2-08b.closing.player.04",
+      "speaker": "player",
+      "text": "The park made sure every rider had the release in front of them. A release doesn't have to be read to be agreed to."
+    },
+    {
+      "id": "d2-08b.closing.player.05",
+      "speaker": "player",
+      "text": "She was back at her chair in week six. The claim is for ten."
+    },
+    {
+      "id": "d2-08b.closing.player.06",
+      "speaker": "player",
+      "text": "And both of them smelled of rum when the attendant reached them."
+    },
+    {
+      "id": "d2-08b.closing.player.07",
+      "speaker": "player",
+      "text": "Eleven incidents in twenty-eight years. That's a careful hill."
+    },
+    {
+      "id": "d2-08b.closing.strand.01",
+      "speaker": "strand",
+      "text": "The park's own logs: bales moved by its groomer, never checked again. She hit the post where the bales should have been."
+    },
+    {
+      "id": "d2-08b.closing.strand.02",
+      "speaker": "strand",
+      "text": "With the bales, she hits hay. Without them, steel."
+    },
+    {
+      "id": "d2-08b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Mitts in her teeth, in a parking lot, on a phone. Nobody reads a click-through, and the park knows it."
+    },
+    {
+      "id": "d2-08b.closing.strand.04",
+      "speaker": "strand",
+      "text": "She stands for a living. For ten weeks she couldn't."
+    },
+    {
+      "id": "d2-08b.closing.strand.05",
+      "speaker": "strand",
+      "text": "Ms. Sundqvist told you herself: she should have walked down and looked."
+    },
+    {
+      "id": "d2-08b.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I recall a witness leaving this room upset because of you. There is a nineteen-year-old on today's list. He will not.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08b.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. You were kind to the witnesses last time. I've been looking forward to more of it."
+    },
+    {
+      "id": "d2-08b.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. My notes from last time say long. Let's aim for shorter."
+    },
+    {
+      "id": "d2-08b.recall.strand.01",
+      "speaker": "strand",
+      "text": "You again. I've told my clients about you. They always ask whether I've beaten you yet. Today, I tell them."
+    },
+    {
+      "id": "d2-08b.recall.strand.02",
+      "speaker": "strand",
+      "text": "Counsel. A tubing hill this time. You defend the most charming people."
+    },
+    {
+      "id": "d2-08b.recall.strand.03",
+      "speaker": "strand",
+      "text": "You settled last time. Wise. I'd settle today if I were you, and I'm never you."
+    },
+    {
+      "id": "d2-08b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Ms. Belcourt accepted a clear release four times, and she and her friend linked their tubes under a sign forbidding it, after drinking, at forty percent more speed than the hill is built for. The bales should have been there. But the claim is dismissed."
+    },
+    {
+      "id": "d2-08b.outcome.sundqvist.01",
+      "speaker": "sundqvist",
+      "text": "I'm going to put the bales back myself every night. With my own hands. And I'm going to send her more flowers.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-08b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You found the video and the salon calendar. The missing bales were real; you made them matter less. That's defence work."
+    },
+    {
+      "id": "d2-08b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Judgment for Ms. Belcourt in part. I'm not satisfied of everything she claims."
+    },
+    {
+      "id": "d2-08b.outcome.sundqvist.02",
+      "speaker": "sundqvist",
+      "text": "Part of it. That is fair, I think. The bales were my fault."
+    },
+    {
+      "id": "d2-08b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "Strand will call that a win. Find the piece you could have taken off the table."
+    },
+    {
+      "id": "d2-08b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "The park moved its own bales, never checked them, and a click-through release nobody reads doesn't cover that. Judgment for Ms. Belcourt in full.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-08b.outcome.sundqvist.03",
+      "speaker": "sundqvist",
+      "text": "Twenty-eight years. Eleven entries in my binder. Now twelve.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-08b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "When the other side has a bad fact on you, you need two good ones on them. Go looking for them."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-08b.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-08b.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully",
+        "memory:bergeron:respect"
+      ],
+      "lines": [
+        "d2-08b.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-08b.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-08b.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:deal"
+      ],
+      "unless": [
+        "memory:strand:beaten",
+        "memory:strand:lost"
+      ],
+      "lines": [
+        "d2-08b.recall.strand.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "tube-patch",
+    "name": "A Sundqvist Hill tube patch kit with a note inside",
+    "description": "From Britt: \"Two rows of bales on every lane now, and a camera at the top with a speaker that says no linking in my voice. The children think it's very funny. Hot chocolate is always free for you.\""
+  }
+}

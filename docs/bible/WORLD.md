@@ -50,7 +50,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Strand Property Law** | Pamela Strand's firm; landlords and small businesses. | d1-04 |
 | **Wozniak Plumbing** | Plumber for Rennick's buildings. | d1-04 |
 | **The Sallow Grand Hotel** | Downtown hotel; office parties; security locks the lobby at midnight. | d1-05 |
-| **Quarter Street Cash and Pawn** | Cheque casher and pawn shop on Quarter Street in the Flats; a counter camera keeps a still of every customer for ninety days. | d1-06 |
+| **Quarter Street Cash and Pawn** | Cheque casher and pawn shop on Quarter Street in the Flats; a counter camera keeps a still of every customer for ninety days. | d1-06, d2-05b |
 | **Ostby Roofing** | Bev Ostby's roofing company in Ironbridge. | d1-06 |
 | **Ironbridge rink** | City of Carrow Recreation arena; early-morning ice. | d1-06 |
 | **Voltaro** | E-bike maker; a blue Voltaro costs about $3,400. | c1-01 |
@@ -87,7 +87,7 @@ Provincial Police, which has a marine unit on the lake.
 | **Talbot Hoist Rentals** | Was the province's biggest hoist rental company: erected, inspected and ran its hoists (monthly visual tie-in checks, quarterly dye tests, park the car below 60 km/h of wind). Paid its insurance limit after the Meridian and went under. | d3-10b |
 | **Demchuk Transport** | One truck, one owner-driver, a yard and a bungalow on an acreage at the edge of Ironbridge off Range Road 30; a yard barbecue every summer. | c3-01a |
 | **Breck Coin & Stamp** | Coin shop in Old Market; photographs every seller and keeps a purchase book. | c3-01a |
-| **The Greyhorn Co-op** | Grocery, hardware, cardlock and farm supply counter in Greyhorn; a member-elected board sets all pay (bylaw 7.3: "except through the payroll"); members' dividend cut to nothing after the Lavallee fraud. | c3-01b |
+| **The Greyhorn Co-op** | Grocery, hardware, cardlock and farm supply counter in Greyhorn; a member-elected board sets all pay (bylaw 7.3: "except through the payroll"); members' dividend cut to nothing after the Lavallee fraud. | c3-01b, d2-07b |
 | **Coupler Road shop bays** | A strip of six rented shop bays in Ironbridge, across from the Northline Grain Terminal; owned by Maurice Tessier; two cameras that point at bays 1 and 2. Bay 6 (no window, a back door) was Garnet Fab & Weld's. | c3-02a |
 | **Okonkwo Electric** | Marcy Okonkwo's one-truck electrical business in Calder Heights; every tool engraved OKONKWO ELEC. | c3-02a |
 | **Moberly Concrete** | Merle Moberly's driveway and slab company: four finishers, a white pickup with a lumber rack and an amber strobe bar, an account at Tamarack Lumber. | c3-02b |
@@ -97,7 +97,7 @@ Provincial Police, which has a marine unit on the lake.
 | **The Harbison** | Six-storey walk-up on Ferry Street in the Flats, across from Ferry Street Market (whose outside camera covers its side door and lot); front and back stairwells, no elevator; both lobby cameras dead since spring; managed by Ross Kinney. | c3-04a |
 | **Kestrel Auction Mart** | Livestock auction in Kestrel, a ranch town about 240 kilometres west of Greyhorn; a provincial brand inspector checks every load at the ring and can hold the proceeds. | c3-05a |
 | **Northmark Livestock Inspection** | The province's brand inspectors; every calf carries a registry ear tag from birth, and brands are on file. | c3-05a |
-| **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b |
+| **The Ferry Street Tavern** | Old bar at the top of the Ferry Street landing in the Flats, its door facing the river path; pool table, a till that logs every drink, Gil Odell behind the bar for thirty years. | d3-07a, c3-05b, d2-09b |
 | **The Railhead** | A newer tavern by the Ironbridge rail yards: a pool table with steel-edged tables beside it, a till that logs every round, a ceiling camera over the table (exhibit 14 in R. v. Fontenot). Jolene Nadeau tends bar. | s4-06a |
 | **The Sallow river trail** | Groomed every winter by a volunteer trail club: a classic ski track and a snowmobile lane four metres apart with reflector wands between, crossing at the Ferry Street landing; club speed limit 30 km/h near the landings. Ice-fishing shacks below the rail bridge. | c3-05b |
 | **Willowbend Lodge** | 64-bed private care home on the west side of Carrow, begun in its owner's mother's house; two wings (Birch, memory care, 18 residents; Spruce) joined by a long hallway; an access system logs every exit door. | c3-06a |
@@ -169,6 +169,23 @@ Provincial Police, which has a marine unit on the lake.
 | **Dunlop Outfitters** | Outdoor store; sells bear spray at the counter and writes notes on receipts. | c1-04b |
 | **The Halyards** | Northmark band that sold out the Ironbridge rink in two minutes. | c1-03b |
 | **Sandbar General** | The store at Sandbar Bay, Duckwater; stocks one work boot, which half the lake wears. | c1-05b |
+| **Kessock Metals** | Scrap yard in Ironbridge. Its scale clerk photographs every catalytic converter and the seller's ID, as Northmark's scrap rules require. | c2-02b |
+| **GiveCircle** | Online fundraising site; pays out within days and keeps every donation, withdrawal and page edit. | c2-04b |
+| **Bridgeview Storage** | Storage lockers; keeps a record of every account holder. | c2-04b |
+| **Ferry Motor Inn** | Weekly-rate motel; where a burned-out family stayed three weeks. | c2-04b |
+| **Spotless Car Wash** | Car wash on Quarter Street; a lot camera films the lot. | c2-05b |
+| **Tallgrass Cannabis** | Cannabis store on Gault Street with a glass door, a till drawer and a camera. | c2-06b |
+| **Strobeline** | Online store for emergency-vehicle lights and badge wallets; keeps shipping records. | c2-07b |
+| **Ferry Street Bakery** | Starts baking at five; its front window looks onto Ferry Street. | c2-08b |
+| **Halcyon Jewellers** | Downtown jeweller; owner and gemologist Graziella Knelsen; her diamonds carry a microscopic laser inscription. | c2-09b |
+| **Castwell** | Online casting shop that makes jewellery from uploaded 3D models. | c2-09b |
+| **Greyhorn Pawn & Gold** | Pawn shop in Greyhorn; reports what it takes in, laser inscriptions included. | c2-09b |
+| **Hrabok Powersports** | Used snowmobile and ATV dealer in Ironbridge; owner Merv Hrabok. | d2-02b |
+| **Bergland Sled and Small Engine** | Snowmobile repair shop in Greyhorn. | d2-02b |
+| **Ilnicki Tree Care** | Tree service with a bucket truck; writes down what it sees when it quotes. | d2-04b |
+| **Ironbridge Auto Auction** | Used vehicle auction; keeps paperwork on every vehicle that goes through its lane. | d2-06b |
+| **Castellano Homes** | Home builder whose sites lost $9,400 of power tools. | d2-07b |
+| **Sundqvist Hill Tubing** | Britt Sundqvist's tubing hill, with numbered lanes, hay bales at the bottom and an attendant. | d2-08b |
 | **Corbel Resources** | Oil company; head office at Corbel House, downtown Carrow; a produced-water line (the salty water that comes up with oil) runs up the slope from Merrin's well. The firm's biggest corporate client in stage 4; Gideon Marr's group did its work for six years before that (s4-07b). | s4-07b |
 
 ## The justice system (simplified on purpose)

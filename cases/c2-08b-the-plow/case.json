@@ -1,0 +1,2261 @@
+{
+  "id": "c2-08b-the-plow",
+  "title": "R. v. Teichroeb",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Failing to stop after an accident causing bodily harm (a sidewalk plow)",
+    "summary": "At 6:12 on a dark January morning, Edith Villeneuve, 81, was walking along Ferry Street to the bus when something knocked her into the snowbank by the shelter. She broke her hip. A city sidewalk plow, unit SW-14, went down that block at that minute and kept going. Its operator, Wilbert Teichroeb, 59, says the blade hits buried curbs all morning, he wore the hearing protection the city makes him wear, and he never saw or heard anyone.",
+    "client": "teichroeb",
+    "prepDays": 5,
+    "lines": [
+      "c2-08b.intake.crake.01",
+      "c2-08b.intake.crake.02",
+      "c2-08b.intake.player.01",
+      "c2-08b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-08b.outcome.bergeron.01",
+      "c2-08b.outcome.villeneuve.01",
+      "c2-08b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-08b.outcome.bergeron.02",
+      "c2-08b.outcome.villeneuve.02",
+      "c2-08b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-08b.outcome.bergeron.03",
+      "c2-08b.outcome.villeneuve.03",
+      "c2-08b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-08b.outcome.bergeron.04",
+      "c2-08b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "feist",
+      "name": "Lorna Feist",
+      "role": "defence counsel, Legal Aid Northmark",
+      "recurring": true
+    },
+    {
+      "id": "teichroeb",
+      "name": "Wilbert Teichroeb",
+      "role": "the accused, 59, a city sidewalk plow operator"
+    },
+    {
+      "id": "villeneuve",
+      "name": "Edith Villeneuve",
+      "role": "who was hurt, 81, a retired seamstress"
+    },
+    {
+      "id": "warkentin",
+      "name": "Tunde Warkentin",
+      "role": "baker at the Ferry Street Bakery"
+    },
+    {
+      "id": "yee",
+      "name": "Marjorie Yee",
+      "role": "roads supervisor, City of Carrow"
+    },
+    {
+      "id": "zaharia",
+      "name": "Constable Radu Zaharia",
+      "role": "collision reconstructionist, Carrow Police Service"
+    },
+    {
+      "id": "sych",
+      "name": "Beverly Sych",
+      "role": "a fellow sidewalk plow operator and the accused's union steward"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "feist"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "feist",
+    "style": "grinder",
+    "knows": [
+      "fact:ear-defenders",
+      "fact:record",
+      "fact:hearing-aids"
+    ],
+    "themes": [
+      {
+        "id": "noise",
+        "label": "Ear defenders and a diesel",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c2-08b.opening.feist.01"
+        ]
+      },
+      {
+        "id": "curbs",
+        "label": "Buried curbs all morning",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "c2-08b.opening.feist.02"
+        ]
+      },
+      {
+        "id": "dark",
+        "label": "Dark and blowing snow",
+        "issues": [
+          "struck",
+          "knew"
+        ],
+        "lines": [
+          "c2-08b.opening.feist.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "harm",
+      "name": "Bodily harm",
+      "question": "Was Edith Villeneuve hurt in the accident?",
+      "start": 92
+    },
+    {
+      "id": "struck",
+      "name": "His plow",
+      "question": "Did Wilbert Teichroeb's plow strike Edith Villeneuve?",
+      "start": 66
+    },
+    {
+      "id": "knew",
+      "name": "He knew",
+      "question": "Did he know there had been an accident, and drive on anyway?",
+      "start": 46
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "get-gps",
+        "label": "Get the city's GPS track for SW-14",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Every city plow reports where it is every two seconds. Somebody in roads has the file.",
+        "summary": "At 6:12:40, SW-14 was beside the Ferry Street bus shelter going 9 km/h. It dropped to 3 km/h and sat almost still for twelve seconds, then carried on at 9. Nowhere else on that morning's route did it stop like that. Ms. Yee adds that Lorna Feist has already asked for his personnel file: thirty years, six safe-driving awards.",
+        "reveals": [
+          "ev:gps",
+          "fact:paused",
+          "fact:record"
+        ],
+        "lines": [
+          "c2-08b.lead.yee.01",
+          "c2-08b.lead.player.01",
+          "c2-08b.lead.yee.02",
+          "c2-08b.lead.yee.03"
+        ]
+      },
+      {
+        "id": "get-radio",
+        "label": "Get the roads radio recordings",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Operators radio dispatch about anything they hit. It's recorded.",
+        "summary": "At 6:14, two minutes after the pause: \"SW-14. Hit something solid on Ferry by the bus shelter. Blade's fine. Carrying on.\" Dispatch answered, \"Copy, probably a buried curb.\" At 6:20 he logged a blade check two blocks on.",
+        "reveals": [
+          "ev:radio",
+          "fact:hit-something",
+          "fact:blade-check"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:curb-reply"
+          ],
+          "note": "The radio recording, including dispatch's reply: probably a buried curb."
+        },
+        "lines": [
+          "c2-08b.lead.player.02",
+          "c2-08b.lead.player.03"
+        ]
+      },
+      {
+        "id": "talk-warkentin",
+        "label": "Talk to the baker across the street",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The Ferry Street Bakery starts at five. Somebody was at the window.",
+        "summary": "Tunde Warkentin was sliding trays into the window at 6:12 when he heard a thump and a woman shout, high and loud, over the plow. He saw the plow's orange lights stop by the shelter, then go on. He ran out in his apron and found Edith in the snowbank.",
+        "reveals": [
+          "fact:shout"
+        ],
+        "lines": [
+          "c2-08b.lead.warkentin.01",
+          "c2-08b.lead.warkentin.02"
+        ]
+      },
+      {
+        "id": "read-reconstruction",
+        "label": "Read Constable Zaharia's machine inspection",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The collision reconstructionist went over SW-14 at the city shop the same afternoon.",
+        "summary": "Constable Zaharia found a fresh scrape on the right corner of SW-14's blade, with red fibres caught under a bolt head, and orange paint flecks in the wool of Edith's coat. The red fibres match her scarf. The bolt head is on the face of the blade, where anyone checking it would look.",
+        "reveals": [
+          "ev:inspection",
+          "fact:scarf",
+          "fact:bolt-face"
+        ],
+        "lines": [
+          "c2-08b.lead.player.04",
+          "c2-08b.lead.player.05"
+        ]
+      },
+      {
+        "id": "meet-villeneuve",
+        "label": "Visit Edith Villeneuve in hospital",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Westbank General, the orthopaedic ward. She has a new hip and opinions.",
+        "summary": "Edith saw lights behind her, stepped toward the snowbank, felt the blade take her legs, and yelled \"Stop!\" as loud as she's ever yelled. She wears hearing aids, she adds, but there's nothing wrong with her voice.",
+        "reveals": [
+          "fact:yelled"
+        ],
+        "lines": [
+          "c2-08b.lead.villeneuve.01",
+          "c2-08b.lead.villeneuve.02",
+          "c2-08b.lead.villeneuve.03"
+        ]
+      },
+      {
+        "id": "get-shift-sheet",
+        "label": "Get his end-of-shift sheet",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Operators fill in a sheet at the end of every shift: route, fuel, incidents.",
+        "summary": "Under \"Incidents or contact with property or persons\", Wilbert ticked \"None\" at 9:40 a.m. By then the police had been at the bus shelter for three hours and a news van was parked on Ferry Street.",
+        "reveals": [
+          "fact:ticked-none"
+        ],
+        "lines": [
+          "c2-08b.lead.player.06"
+        ]
+      },
+      {
+        "id": "ask-bus-riders",
+        "label": "Find the 6:20 bus riders",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The next bus came at 6:20. Somebody on it saw something.",
+        "summary": "Three riders, all looking at phones, all of them saw an ambulance and nothing else.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-08b.lead.player.07"
+        ]
+      },
+      {
+        "id": "ask-union",
+        "label": "Ask the union for the operators' noise study",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The union fought the city about plow noise. There might be a study.",
+        "summary": "There was a study, in 2019, about the old machines. SW-14 is a 2023 model. The union rep says to talk to the steward.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-08b.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-record",
+      "label": "Keep out Mr. Teichroeb's spotless record",
+      "argument": "The defence wants to put in thirty years of city commendations and safe-driving awards as proof he'd never leave someone hurt. Good character can be raised by calling character witnesses, but a stack of awards read out through the supervisor isn't how it's done, and it says nothing about this morning. Needs to know about the awards before the defence uses them.",
+      "requires": [
+        "fact:record"
+      ],
+      "grantedLines": [
+        "c2-08b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "c2-08b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to the provincial offence",
+    "result": "Plea to the provincial offence, with a fine",
+    "terms": "Wilbert pleads guilty to failing to remain at the scene of a collision under the Traffic Safety Act, pays a $2,000 fine, writes to Edith, and the criminal charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:gps",
+        "ev:radio",
+        "ev:inspection",
+        "fact:ticked-none"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-08b.offer.feist.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-route",
+      "label": "SW-14 by the shelter at 6:12",
+      "summary": "At 6:12 Edith was knocked into the snowbank by the Ferry Street shelter. At 6:12 SW-14 was beside that shelter, and the only plow on the block. She saw orange lights stop, then go on without her.",
+      "themes": [
+        {
+          "id": "six-twelve",
+          "label": "Six-twelve",
+          "issues": [
+            "struck"
+          ],
+          "lines": [
+            "c2-08b.opening.player.01"
+          ]
+        },
+        {
+          "id": "lights",
+          "label": "The lights stopped",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-08b.opening.player.02"
+          ]
+        },
+        {
+          "id": "hip",
+          "label": "A broken hip",
+          "issues": [
+            "harm"
+          ],
+          "lines": [
+            "c2-08b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-radio",
+      "label": "Hit something solid",
+      "requires": [
+        "ev:radio"
+      ],
+      "shift": {
+        "knew": 3
+      },
+      "summary": "Twelve seconds after the impact SW-14 rolled on, and two minutes later Wilbert radioed that he'd hit something solid by the bus shelter. He didn't go back. He told dispatch he was carrying on, and he did.",
+      "themes": [
+        {
+          "id": "solid",
+          "label": "Something solid by the shelter",
+          "issues": [
+            "knew",
+            "struck"
+          ],
+          "lines": [
+            "c2-08b.opening.player.04"
+          ]
+        },
+        {
+          "id": "paused",
+          "label": "Twelve seconds",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-08b.opening.player.05"
+          ]
+        },
+        {
+          "id": "carrying-on",
+          "label": "Carrying on",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-08b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-scarf",
+      "label": "Her scarf on his blade",
+      "requires": [
+        "ev:inspection"
+      ],
+      "shift": {
+        "knew": 10,
+        "struck": 2
+      },
+      "summary": "At 6:20 Wilbert stopped and checked his blade. On its face, under a bolt, were red fibres from Edith's scarf, beside a fresh scrape. He looked at it, got back in, finished his route, and at 9:40 ticked \"no incidents.\"",
+      "themes": [
+        {
+          "id": "scarf",
+          "label": "Red fibres under the bolt",
+          "issues": [
+            "struck",
+            "knew"
+          ],
+          "lines": [
+            "c2-08b.opening.player.07"
+          ]
+        },
+        {
+          "id": "checked",
+          "label": "He checked the blade",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-08b.opening.player.08"
+          ]
+        },
+        {
+          "id": "none",
+          "label": "Incidents: none",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "c2-08b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "villeneuve",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "vil-legs",
+          "topic": "What happened",
+          "lines": [
+            "c2-08b.direct.player.01",
+            "c2-08b.direct.villeneuve.01"
+          ],
+          "effects": {
+            "struck": 5,
+            "harm": 6
+          }
+        },
+        {
+          "id": "vil-yelled",
+          "topic": "Her shout",
+          "lines": [
+            "c2-08b.direct.player.02",
+            "c2-08b.direct.villeneuve.02"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "requires": [
+            "fact:yelled"
+          ]
+        },
+        {
+          "id": "vil-stopped",
+          "topic": "The lights",
+          "lines": [
+            "c2-08b.direct.player.03",
+            "c2-08b.direct.villeneuve.03"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "vil-bench-told",
+          "topic": "What the paramedic said",
+          "lines": [
+            "c2-08b.bench.player.01",
+            "c2-08b.bench.villeneuve.01"
+          ],
+          "effects": {
+            "knew": 3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "vil-aids",
+          "kind": "question",
+          "topic": "Her hearing aids",
+          "lines": [
+            "c2-08b.cross.feist.01",
+            "c2-08b.cross.villeneuve.01"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:hearing-aids"
+          ]
+        },
+        {
+          "id": "vil-dark",
+          "kind": "question",
+          "topic": "Her coat",
+          "lines": [
+            "c2-08b.cross.feist.02",
+            "c2-08b.cross.villeneuve.02"
+          ],
+          "effects": {
+            "struck": -2,
+            "knew": -3
+          }
+        },
+        {
+          "id": "vil-face",
+          "kind": "question",
+          "topic": "Whether she saw him",
+          "lines": [
+            "c2-08b.cross.feist.03",
+            "c2-08b.cross.villeneuve.03"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        },
+        {
+          "id": "vil-bench-sue",
+          "kind": "question",
+          "topic": "A lawsuit",
+          "lines": [
+            "c2-08b.bench.feist.01",
+            "c2-08b.bench.villeneuve.02"
+          ],
+          "effects": {
+            "harm": -2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "c2-08b.broken.villeneuve.01"
+        ]
+      }
+    },
+    {
+      "id": "warkentin",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:talk-warkentin"
+      ],
+      "direct": [
+        {
+          "id": "war-shout",
+          "topic": "The thump and the shout",
+          "lines": [
+            "c2-08b.direct.player.04",
+            "c2-08b.direct.warkentin.01"
+          ],
+          "effects": {
+            "knew": 7,
+            "struck": 3
+          },
+          "requires": [
+            "fact:shout"
+          ]
+        },
+        {
+          "id": "war-lights",
+          "topic": "The lights",
+          "lines": [
+            "c2-08b.direct.player.05",
+            "c2-08b.direct.warkentin.02"
+          ],
+          "effects": {
+            "knew": 5
+          }
+        },
+        {
+          "id": "war-found",
+          "topic": "What he found",
+          "lines": [
+            "c2-08b.direct.player.06",
+            "c2-08b.direct.warkentin.03"
+          ],
+          "effects": {
+            "harm": 4
+          }
+        },
+        {
+          "id": "war-bench-why",
+          "topic": "Why the driver kept going",
+          "lines": [
+            "c2-08b.bench.player.02",
+            "c2-08b.bench.warkentin.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "war-glass",
+          "kind": "question",
+          "topic": "Through the glass",
+          "lines": [
+            "c2-08b.cross.feist.04",
+            "c2-08b.cross.warkentin.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:ear-defenders"
+          ]
+        },
+        {
+          "id": "war-see",
+          "kind": "question",
+          "topic": "What he saw",
+          "lines": [
+            "c2-08b.cross.feist.05",
+            "c2-08b.cross.warkentin.02"
+          ],
+          "effects": {
+            "struck": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "c2-08b.broken.warkentin.01"
+        ]
+      }
+    },
+    {
+      "id": "yee",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "yee-gps",
+          "topic": "The GPS",
+          "lines": [
+            "c2-08b.direct.player.07",
+            "c2-08b.direct.yee.01"
+          ],
+          "effects": {
+            "struck": 6,
+            "knew": 4
+          },
+          "requires": [
+            "ev:gps"
+          ]
+        },
+        {
+          "id": "yee-radio",
+          "topic": "The radio call",
+          "lines": [
+            "c2-08b.direct.player.08",
+            "c2-08b.direct.yee.02"
+          ],
+          "effects": {
+            "knew": 6,
+            "struck": 4
+          },
+          "requires": [
+            "ev:radio"
+          ]
+        },
+        {
+          "id": "yee-sheet",
+          "topic": "The shift sheet",
+          "lines": [
+            "c2-08b.direct.player.09",
+            "c2-08b.direct.yee.03"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "requires": [
+            "fact:ticked-none"
+          ]
+        },
+        {
+          "id": "yee-bench-should",
+          "topic": "What he should have done",
+          "lines": [
+            "c2-08b.bench.player.03",
+            "c2-08b.bench.yee.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "yee-curbs",
+          "kind": "question",
+          "topic": "Curbs",
+          "lines": [
+            "c2-08b.cross.feist.06",
+            "c2-08b.cross.yee.01"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:curb-reply"
+          ]
+        },
+        {
+          "id": "yee-ears",
+          "kind": "question",
+          "topic": "Hearing protection",
+          "lines": [
+            "c2-08b.cross.feist.07",
+            "c2-08b.cross.yee.02"
+          ],
+          "effects": {
+            "knew": -5
+          },
+          "requires": [
+            "fact:ear-defenders"
+          ]
+        },
+        {
+          "id": "yee-thirty",
+          "kind": "press",
+          "topic": "His record",
+          "lines": [
+            "c2-08b.cross.feist.08",
+            "c2-08b.cross.yee.03"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "composure": 40,
+          "requires": [
+            "fact:record"
+          ],
+          "excludedBy": "exclude-record",
+          "holdLines": [
+            "c2-08b.cross.yee.04"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "c2-08b.broken.yee.01"
+        ]
+      }
+    },
+    {
+      "id": "zaharia",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:read-reconstruction"
+      ],
+      "direct": [
+        {
+          "id": "zah-scrape",
+          "topic": "The blade",
+          "lines": [
+            "c2-08b.direct.player.10",
+            "c2-08b.direct.zaharia.01"
+          ],
+          "effects": {
+            "struck": 7
+          },
+          "requires": [
+            "ev:inspection"
+          ]
+        },
+        {
+          "id": "zah-scarf",
+          "topic": "The fibres",
+          "lines": [
+            "c2-08b.direct.player.11",
+            "c2-08b.direct.zaharia.02"
+          ],
+          "effects": {
+            "struck": 5,
+            "knew": 5
+          },
+          "requires": [
+            "fact:scarf"
+          ]
+        },
+        {
+          "id": "zah-check",
+          "topic": "The blade check",
+          "lines": [
+            "c2-08b.direct.player.12",
+            "c2-08b.direct.zaharia.03"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "requires": [
+            "fact:blade-check"
+          ]
+        },
+        {
+          "id": "zah-bench-saw",
+          "topic": "Whether he saw the fibres",
+          "lines": [
+            "c2-08b.bench.player.04",
+            "c2-08b.bench.zaharia.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "zah-small",
+          "kind": "question",
+          "topic": "How big",
+          "lines": [
+            "c2-08b.cross.feist.09",
+            "c2-08b.cross.zaharia.01"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "zah-sound",
+          "kind": "question",
+          "topic": "The cab",
+          "lines": [
+            "c2-08b.cross.feist.10",
+            "c2-08b.cross.zaharia.02"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:ear-defenders"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -3
+        },
+        "lines": [
+          "c2-08b.broken.zaharia.01"
+        ]
+      }
+    },
+    {
+      "id": "teichroeb",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "tei-never",
+          "topic": "What he saw",
+          "lines": [
+            "c2-08b.direct.feist.01",
+            "c2-08b.direct.teichroeb.01"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "tei-curb",
+          "topic": "What he thought it was",
+          "lines": [
+            "c2-08b.direct.feist.02",
+            "c2-08b.direct.teichroeb.02"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "tei-ears",
+          "topic": "The cab",
+          "lines": [
+            "c2-08b.direct.feist.03",
+            "c2-08b.direct.teichroeb.03"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "requires": [
+            "fact:ear-defenders"
+          ]
+        }
+      ],
+      "cross": [
+        {
+          "id": "tei-twelve",
+          "kind": "question",
+          "topic": "Twelve seconds",
+          "lines": [
+            "c2-08b.cross.player.01",
+            "c2-08b.cross.teichroeb.01"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "requires": [
+            "ev:gps"
+          ]
+        },
+        {
+          "id": "tei-scarf",
+          "kind": "question",
+          "topic": "The scarf",
+          "lines": [
+            "c2-08b.cross.player.02",
+            "c2-08b.cross.teichroeb.02"
+          ],
+          "effects": {
+            "knew": 7
+          },
+          "requires": [
+            "fact:scarf"
+          ]
+        },
+        {
+          "id": "tei-none",
+          "kind": "press",
+          "topic": "Incidents: none",
+          "lines": [
+            "c2-08b.cross.player.03",
+            "c2-08b.cross.teichroeb.03"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "composure": 35,
+          "requires": [
+            "fact:ticked-none"
+          ],
+          "holdLines": [
+            "c2-08b.cross.teichroeb.04"
+          ]
+        },
+        {
+          "id": "tei-shout",
+          "kind": "question",
+          "topic": "The shout",
+          "lines": [
+            "c2-08b.cross.player.04",
+            "c2-08b.cross.teichroeb.05"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "requires": [
+            "fact:shout"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 7,
+          "struck": 3
+        },
+        "lines": [
+          "c2-08b.broken.teichroeb.01"
+        ]
+      }
+    },
+    {
+      "id": "sych",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "syc-noise",
+          "topic": "Inside a plow",
+          "lines": [
+            "c2-08b.direct.feist.04",
+            "c2-08b.direct.sych.01"
+          ],
+          "effects": {
+            "knew": -5
+          }
+        },
+        {
+          "id": "syc-curbs",
+          "topic": "Curbs",
+          "lines": [
+            "c2-08b.direct.feist.05",
+            "c2-08b.direct.sych.02"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        },
+        {
+          "id": "syc-bench-wilbert",
+          "topic": "What the crews say about him",
+          "lines": [
+            "c2-08b.bench.feist.02",
+            "c2-08b.bench.sych.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "syc-radio",
+          "kind": "question",
+          "topic": "The radio call",
+          "lines": [
+            "c2-08b.cross.player.05",
+            "c2-08b.cross.sych.01"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "syc-stop",
+          "kind": "question",
+          "topic": "Going back",
+          "lines": [
+            "c2-08b.cross.player.06",
+            "c2-08b.cross.sych.02"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "syc-steward",
+          "kind": "question",
+          "topic": "Her role",
+          "lines": [
+            "c2-08b.cross.player.07",
+            "c2-08b.cross.sych.03"
+          ],
+          "effects": {
+            "knew": 2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 3
+        },
+        "lines": [
+          "c2-08b.broken.sych.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "gps",
+      "name": "the GPS track",
+      "description": "SW-14's GPS log: 9 km/h beside the Ferry Street shelter at 6:12:40, slowing to 3 km/h and nearly stopping for twelve seconds, then 9 km/h again. No similar stop elsewhere on the route.",
+      "side": "claim",
+      "through": [
+        "yee",
+        "zaharia"
+      ],
+      "effects": {
+        "struck": 5,
+        "knew": 3
+      },
+      "requires": [
+        "ev:gps"
+      ],
+      "lines": [
+        "c2-08b.exhibit.player.01",
+        "c2-08b.exhibit.yee.01",
+        "c2-08b.exhibit.zaharia.01"
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "the radio recording",
+      "description": "The roads radio at 6:14: \"SW-14. Hit something solid on Ferry by the bus shelter. Blade's fine. Carrying on.\" Dispatch: \"Copy, probably a buried curb.\" A blade check logged at 6:20, two blocks on.",
+      "side": "claim",
+      "through": [
+        "yee"
+      ],
+      "effects": {
+        "knew": 6
+      },
+      "requires": [
+        "ev:radio"
+      ],
+      "lines": [
+        "c2-08b.exhibit.player.02",
+        "c2-08b.exhibit.yee.02"
+      ]
+    },
+    {
+      "id": "inspection",
+      "name": "the inspection photos",
+      "description": "Constable Zaharia's photos of SW-14: a fresh scrape on the blade's right corner, red wool fibres under a bolt head on the face of the blade, and orange paint flecks on Edith Villeneuve's coat.",
+      "side": "claim",
+      "through": [
+        "zaharia"
+      ],
+      "effects": {
+        "struck": 6,
+        "knew": 4
+      },
+      "requires": [
+        "ev:inspection"
+      ],
+      "lines": [
+        "c2-08b.exhibit.player.03",
+        "c2-08b.exhibit.zaharia.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-gps",
+      "party": "claim",
+      "label": "Beside the shelter at 6:12",
+      "issue": "struck",
+      "delta": 5,
+      "needs": [
+        "exhibit:gps"
+      ],
+      "lines": [
+        "c2-08b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-twelve",
+      "party": "claim",
+      "label": "Twelve seconds, then on",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:yee-gps"
+      ],
+      "lines": [
+        "c2-08b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-solid",
+      "party": "claim",
+      "label": "Hit something solid",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:radio"
+      ],
+      "lines": [
+        "c2-08b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-shout",
+      "party": "claim",
+      "label": "A shout through glass",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:war-shout"
+      ],
+      "lines": [
+        "c2-08b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-scarf",
+      "party": "claim",
+      "label": "Her scarf on his blade",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "said:zah-scarf"
+      ],
+      "lines": [
+        "c2-08b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-none",
+      "party": "claim",
+      "label": "Incidents: none",
+      "issue": "knew",
+      "delta": 5,
+      "needs": [
+        "said:yee-sheet"
+      ],
+      "lines": [
+        "c2-08b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-hip",
+      "party": "claim",
+      "label": "A broken hip in the snow",
+      "issue": "harm",
+      "delta": 4,
+      "needs": [
+        "said:vil-legs"
+      ],
+      "lines": [
+        "c2-08b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He admitted he saw red",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "broken:teichroeb"
+      ],
+      "lines": [
+        "c2-08b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-ears",
+      "party": "defence",
+      "label": "Ear defenders and a diesel",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:tei-ears"
+      ],
+      "lines": [
+        "c2-08b.closing.feist.01"
+      ]
+    },
+    {
+      "id": "d-curb",
+      "party": "defence",
+      "label": "Even dispatch said curb",
+      "issue": "knew",
+      "delta": -5,
+      "needs": [
+        "said:yee-curbs"
+      ],
+      "lines": [
+        "c2-08b.closing.feist.02"
+      ]
+    },
+    {
+      "id": "d-fibres",
+      "party": "defence",
+      "label": "A thumbnail of wool in the dark",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:zah-small"
+      ],
+      "lines": [
+        "c2-08b.closing.feist.03"
+      ]
+    },
+    {
+      "id": "d-never-saw",
+      "party": "defence",
+      "label": "He never saw her",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:tei-never"
+      ],
+      "lines": [
+        "c2-08b.closing.feist.04"
+      ]
+    },
+    {
+      "id": "d-every-block",
+      "party": "defence",
+      "label": "Something solid every block",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:syc-curbs"
+      ],
+      "lines": [
+        "c2-08b.closing.feist.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-08b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Failing to stop after an accident causing bodily harm. A city sidewalk plow, a woman of eighty-one, a broken hip, six in the morning on Ferry Street."
+    },
+    {
+      "id": "c2-08b.intake.crake.02",
+      "speaker": "crake",
+      "text": "The operator's thirty years with the city and has never had a complaint. Lorna Feist is defending him, and she'll ask how anyone hears anything inside a plow with ear defenders on."
+    },
+    {
+      "id": "c2-08b.intake.player.01",
+      "speaker": "player",
+      "text": "Then what do we have to prove?"
+    },
+    {
+      "id": "c2-08b.intake.crake.03",
+      "speaker": "crake",
+      "text": "That his machine hit her, which is the easy part. And that he knew he'd been in an accident and drove on anyway, which isn't. Knowing is the case. Find out what he did in the minutes after."
+    },
+    {
+      "id": "c2-08b.lead.yee.01",
+      "speaker": "yee",
+      "text": "Two-second pings. Nine kilometres an hour, then three, then twelve seconds sitting right there by the shelter. Then back to nine like nothing happened."
+    },
+    {
+      "id": "c2-08b.lead.player.01",
+      "speaker": "player",
+      "text": "Anywhere else on the route?"
+    },
+    {
+      "id": "c2-08b.lead.yee.02",
+      "speaker": "yee",
+      "text": "No. He's smooth. Thirty years. He doesn't stop for curbs."
+    },
+    {
+      "id": "c2-08b.lead.yee.03",
+      "speaker": "yee",
+      "text": "And his lawyer's asked for his personnel file. Six safe-driving awards. I signed four of them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08b.lead.player.02",
+      "speaker": "player",
+      "text": "Six-fourteen: hit something solid on Ferry by the bus shelter. Blade's fine. Carrying on."
+    },
+    {
+      "id": "c2-08b.lead.player.03",
+      "speaker": "player",
+      "text": "Six-twenty, he stops two blocks on and checks his blade. He got out and looked."
+    },
+    {
+      "id": "c2-08b.lead.warkentin.01",
+      "speaker": "warkentin",
+      "text": "A thump, then a woman yelling. Loud. Over the machine. I've got a window right there, I hear those plows every morning, I know what they sound like. This was different."
+    },
+    {
+      "id": "c2-08b.lead.warkentin.02",
+      "speaker": "warkentin",
+      "text": "The lights stopped. Then they went. I ran out in my apron. She was in the snowbank, holding her hip, saying he didn't stop, he didn't stop.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08b.lead.player.04",
+      "speaker": "player",
+      "text": "A fresh scrape on the right corner, orange paint on her coat, and red fibres from her scarf caught under a bolt on the face of the blade."
+    },
+    {
+      "id": "c2-08b.lead.player.05",
+      "speaker": "player",
+      "text": "On the face. Right where a man checking his blade at six-twenty would be looking."
+    },
+    {
+      "id": "c2-08b.lead.villeneuve.01",
+      "speaker": "villeneuve",
+      "text": "Lights behind me, orange, going round. I stepped over to let it by and it took my legs right out from under me."
+    },
+    {
+      "id": "c2-08b.lead.villeneuve.02",
+      "speaker": "villeneuve",
+      "text": "I yelled stop. Loud as I've ever yelled. Fifty years in a dress shop over sewing machines, young man. I know how to be heard.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-08b.lead.villeneuve.03",
+      "speaker": "villeneuve",
+      "text": "And he stopped. I saw the lights stop. Then they went on without me."
+    },
+    {
+      "id": "c2-08b.lead.player.06",
+      "speaker": "player",
+      "text": "Incidents or contact with property or persons: none. Nine-forty a.m. By then there was a news van on Ferry Street."
+    },
+    {
+      "id": "c2-08b.lead.player.07",
+      "speaker": "player",
+      "text": "Three riders, three phones, one ambulance. Nobody looked up until the lights were red."
+    },
+    {
+      "id": "c2-08b.lead.player.08",
+      "speaker": "player",
+      "text": "A noise study about the old machines. SW-14 is three years old. Talk to the steward, they say."
+    },
+    {
+      "id": "c2-08b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Thirty years is to his credit, Ms. Feist, and you may call someone who knows him. The certificates themselves stay in the folder."
+    },
+    {
+      "id": "c2-08b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I'll hear about his record from Ms. Yee, Ms. Feist. Briefly. Denied."
+    },
+    {
+      "id": "c2-08b.offer.feist.01",
+      "speaker": "feist",
+      "text": "He pleads to the Traffic Safety Act charge. Failing to remain. A two-thousand-dollar fine, the maximum, and a letter to Mrs. Villeneuve that I promise you he wants to write. No criminal record for a man who's cleared this city's sidewalks for thirty years, and Mrs. Villeneuve doesn't have to come down to court on a new hip."
+    },
+    {
+      "id": "c2-08b.opening.feist.01",
+      "speaker": "feist",
+      "text": "The city makes Wilbert wear ear defenders in a cab with a diesel and a heater fan running. Nobody in that cab hears a shout. Nobody is supposed to."
+    },
+    {
+      "id": "c2-08b.opening.feist.02",
+      "speaker": "feist",
+      "text": "A sidewalk plow hits something solid fifty times a shift. Even dispatch said it: probably a buried curb."
+    },
+    {
+      "id": "c2-08b.opening.feist.03",
+      "speaker": "feist",
+      "text": "Six in the morning, January, blowing snow, a woman in a dark coat stepping into a snowbank. He never saw her. You can't stop for what you never saw."
+    },
+    {
+      "id": "c2-08b.opening.player.01",
+      "speaker": "player",
+      "text": "At six-twelve, SW-14 was beside the Ferry Street shelter. No other machine was on that block."
+    },
+    {
+      "id": "c2-08b.opening.player.02",
+      "speaker": "player",
+      "text": "She saw the orange lights stop. Then she watched them go on without her."
+    },
+    {
+      "id": "c2-08b.opening.player.03",
+      "speaker": "player",
+      "text": "An eighty-one-year-old woman left in a snowbank with a broken hip."
+    },
+    {
+      "id": "c2-08b.opening.player.04",
+      "speaker": "player",
+      "text": "Hit something solid on Ferry, by the bus shelter. His words, two minutes later."
+    },
+    {
+      "id": "c2-08b.opening.player.05",
+      "speaker": "player",
+      "text": "The GPS shows him slowing to almost nothing for twelve seconds, right there. You don't stop for a curb."
+    },
+    {
+      "id": "c2-08b.opening.player.06",
+      "speaker": "player",
+      "text": "Blade's fine. Carrying on. That's what he chose."
+    },
+    {
+      "id": "c2-08b.opening.player.07",
+      "speaker": "player",
+      "text": "Red fibres from her scarf, caught under a bolt on the face of his blade."
+    },
+    {
+      "id": "c2-08b.opening.player.08",
+      "speaker": "player",
+      "text": "At six-twenty he got out and checked that blade. He looked straight at it."
+    },
+    {
+      "id": "c2-08b.opening.player.09",
+      "speaker": "player",
+      "text": "At nine-forty, with a news van on Ferry Street, he ticked none."
+    },
+    {
+      "id": "c2-08b.direct.player.01",
+      "speaker": "player",
+      "text": "Mrs. Villeneuve, what happened on Ferry Street that morning?"
+    },
+    {
+      "id": "c2-08b.direct.villeneuve.01",
+      "speaker": "villeneuve",
+      "text": "Orange lights behind me, going round. I stepped over to let it by and the blade took my legs out from under me. I broke my hip. They gave me a new one."
+    },
+    {
+      "id": "c2-08b.direct.player.02",
+      "speaker": "player",
+      "text": "Did you call out?"
+    },
+    {
+      "id": "c2-08b.direct.villeneuve.02",
+      "speaker": "villeneuve",
+      "text": "I yelled stop. As loud as I've ever yelled. Fifty years over sewing machines. I know how to be heard."
+    },
+    {
+      "id": "c2-08b.direct.player.03",
+      "speaker": "player",
+      "text": "What did the machine do after it hit you?"
+    },
+    {
+      "id": "c2-08b.direct.villeneuve.03",
+      "speaker": "villeneuve",
+      "text": "It stopped. I saw the lights stop. Then they went on, and I was in the snow."
+    },
+    {
+      "id": "c2-08b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the paramedics tell you about the driver?"
+    },
+    {
+      "id": "c2-08b.bench.villeneuve.01",
+      "speaker": "villeneuve",
+      "text": "That he must have known. They said you can't not know."
+    },
+    {
+      "id": "c2-08b.cross.feist.01",
+      "speaker": "feist",
+      "text": "You wear hearing aids, Mrs. Villeneuve. Were you wearing them that morning?"
+    },
+    {
+      "id": "c2-08b.cross.villeneuve.01",
+      "speaker": "villeneuve",
+      "text": "Under my toque. I heard the plow. I heard myself."
+    },
+    {
+      "id": "c2-08b.cross.feist.02",
+      "speaker": "feist",
+      "text": "You were in a dark coat, in the dark, stepping toward a snowbank as a plow came up behind you?"
+    },
+    {
+      "id": "c2-08b.cross.villeneuve.02",
+      "speaker": "villeneuve",
+      "text": "Navy. And a red scarf. I'm not invisible, dear."
+    },
+    {
+      "id": "c2-08b.cross.feist.03",
+      "speaker": "feist",
+      "text": "You never saw the operator? You couldn't say whether he saw you?"
+    },
+    {
+      "id": "c2-08b.cross.villeneuve.03",
+      "speaker": "villeneuve",
+      "text": "I saw lights. I don't know what he saw."
+    },
+    {
+      "id": "c2-08b.bench.feist.01",
+      "speaker": "feist",
+      "text": "You've hired a lawyer to sue the city, haven't you?"
+    },
+    {
+      "id": "c2-08b.bench.villeneuve.02",
+      "speaker": "villeneuve",
+      "text": "My son did. I'd rather have my hip."
+    },
+    {
+      "id": "c2-08b.broken.villeneuve.01",
+      "speaker": "villeneuve",
+      "text": "Maybe it didn't stop. Maybe it slowed. I was in the snow. Everything was lights.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Warkentin, what did you hear at 6:12?"
+    },
+    {
+      "id": "c2-08b.direct.warkentin.01",
+      "speaker": "warkentin",
+      "text": "A thump, then a woman yelling. Loud, over the plow. I hear those plows every morning through that window. This was different."
+    },
+    {
+      "id": "c2-08b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you see?"
+    },
+    {
+      "id": "c2-08b.direct.warkentin.02",
+      "speaker": "warkentin",
+      "text": "The plow's orange lights stop by the shelter. Sit there. Then go on. I ran out in my apron."
+    },
+    {
+      "id": "c2-08b.direct.player.06",
+      "speaker": "player",
+      "text": "What did you find?"
+    },
+    {
+      "id": "c2-08b.direct.warkentin.03",
+      "speaker": "warkentin",
+      "text": "Her, in the snowbank, holding her hip, saying he didn't stop, he didn't stop. I put my apron under her head and called 911."
+    },
+    {
+      "id": "c2-08b.bench.player.02",
+      "speaker": "player",
+      "text": "Why do you think the driver kept going?"
+    },
+    {
+      "id": "c2-08b.bench.warkentin.01",
+      "speaker": "warkentin",
+      "text": "Because he didn't want to deal with it. Six in the morning, end of a long shift."
+    },
+    {
+      "id": "c2-08b.cross.feist.04",
+      "speaker": "feist",
+      "text": "You were inside a bakery, behind glass, with mixers running. And the operator was inside a cab, with a diesel and ear defenders."
+    },
+    {
+      "id": "c2-08b.cross.warkentin.01",
+      "speaker": "warkentin",
+      "text": "My mixers weren't running yet. I was doing the window. I heard her."
+    },
+    {
+      "id": "c2-08b.cross.feist.05",
+      "speaker": "feist",
+      "text": "You didn't see the blade touch her. You heard a thump and you looked up."
+    },
+    {
+      "id": "c2-08b.cross.warkentin.02",
+      "speaker": "warkentin",
+      "text": "I looked up at the thump. She was already going into the snow."
+    },
+    {
+      "id": "c2-08b.broken.warkentin.01",
+      "speaker": "warkentin",
+      "text": "I don't know what you'd hear in the cab. I know what I heard on the sidewalk side of the glass."
+    },
+    {
+      "id": "c2-08b.direct.player.07",
+      "speaker": "player",
+      "text": "Ms. Yee, what does SW-14's GPS show at 6:12?"
+    },
+    {
+      "id": "c2-08b.direct.yee.01",
+      "speaker": "yee",
+      "text": "Nine kilometres an hour beside the Ferry Street shelter, down to three, almost still for twelve seconds, then back to nine. Nowhere else on his route does he stop like that."
+    },
+    {
+      "id": "c2-08b.direct.player.08",
+      "speaker": "player",
+      "text": "What did he radio at 6:14?"
+    },
+    {
+      "id": "c2-08b.direct.yee.02",
+      "speaker": "yee",
+      "text": "Hit something solid on Ferry by the bus shelter. Blade's fine. Carrying on."
+    },
+    {
+      "id": "c2-08b.direct.player.09",
+      "speaker": "player",
+      "text": "What did he write on his end-of-shift sheet?"
+    },
+    {
+      "id": "c2-08b.direct.yee.03",
+      "speaker": "yee",
+      "text": "Incidents or contact with property or persons: none. Nine-forty a.m."
+    },
+    {
+      "id": "c2-08b.bench.player.03",
+      "speaker": "player",
+      "text": "He should have gone back to check, shouldn't he?"
+    },
+    {
+      "id": "c2-08b.bench.yee.01",
+      "speaker": "yee",
+      "text": "Yes. Our policy is stop, look, report."
+    },
+    {
+      "id": "c2-08b.cross.feist.06",
+      "speaker": "feist",
+      "text": "Sidewalk plows hit buried curbs all morning, Ms. Yee. Dispatch even said, probably a buried curb."
+    },
+    {
+      "id": "c2-08b.cross.yee.01",
+      "speaker": "yee",
+      "text": "They hit curbs. Dispatch said it. Dispatch wasn't there."
+    },
+    {
+      "id": "c2-08b.cross.feist.07",
+      "speaker": "feist",
+      "text": "The city requires operators to wear ear defenders in the cab. Your policy."
+    },
+    {
+      "id": "c2-08b.cross.yee.02",
+      "speaker": "yee",
+      "text": "Our policy. They take the edge off. They don't make you deaf."
+    },
+    {
+      "id": "c2-08b.cross.feist.08",
+      "speaker": "feist",
+      "text": "Thirty years, Ms. Yee. Six safe-driving awards. Not one complaint. Is that a man who leaves a grandmother in a snowbank?"
+    },
+    {
+      "id": "c2-08b.cross.yee.03",
+      "speaker": "yee",
+      "text": "He's one of my best. I'd have said never. That's why I'm sitting here.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08b.cross.yee.04",
+      "speaker": "yee",
+      "text": "I won't guess what he'd do.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08b.broken.yee.01",
+      "speaker": "yee",
+      "text": "Twelve seconds could be a blade catching on a chunk of ice. I've seen it. Not often. I've seen it."
+    },
+    {
+      "id": "c2-08b.direct.player.10",
+      "speaker": "player",
+      "text": "Constable Zaharia, what did you find on SW-14?"
+    },
+    {
+      "id": "c2-08b.direct.zaharia.01",
+      "speaker": "zaharia",
+      "text": "A fresh scrape on the right corner of the blade, and orange paint flecks in the wool of Mrs. Villeneuve's coat that match the blade's paint."
+    },
+    {
+      "id": "c2-08b.direct.player.11",
+      "speaker": "player",
+      "text": "Was anything caught on the blade?"
+    },
+    {
+      "id": "c2-08b.direct.zaharia.02",
+      "speaker": "zaharia",
+      "text": "Red wool fibres under a bolt head on the face of the blade. They match her scarf. The bolt is on the face, at about knee height, where anyone checking the blade looks first."
+    },
+    {
+      "id": "c2-08b.direct.player.12",
+      "speaker": "player",
+      "text": "What does a blade check involve?"
+    },
+    {
+      "id": "c2-08b.direct.zaharia.03",
+      "speaker": "zaharia",
+      "text": "You get out, walk round the front, look at the edge and the face for cracks or loose bolts. It's on the city's checklist. Thirty seconds with a flashlight."
+    },
+    {
+      "id": "c2-08b.bench.player.04",
+      "speaker": "player",
+      "text": "So the accused must have seen the scarf fibres when he checked his blade?"
+    },
+    {
+      "id": "c2-08b.bench.zaharia.01",
+      "speaker": "zaharia",
+      "text": "I'd expect anyone checking it with a light to see them."
+    },
+    {
+      "id": "c2-08b.cross.feist.09",
+      "speaker": "feist",
+      "text": "A few red fibres under a bolt head. In the dark, in blowing snow, at six-twenty. Not a scarf. Fibres."
+    },
+    {
+      "id": "c2-08b.cross.zaharia.01",
+      "speaker": "zaharia",
+      "text": "A tuft. About the size of a thumbnail. Red on orange."
+    },
+    {
+      "id": "c2-08b.cross.feist.10",
+      "speaker": "feist",
+      "text": "You never measured what an operator can hear inside that cab with ear defenders on?"
+    },
+    {
+      "id": "c2-08b.cross.zaharia.02",
+      "speaker": "zaharia",
+      "text": "No. I'm a reconstructionist, not an audiologist."
+    },
+    {
+      "id": "c2-08b.broken.zaharia.01",
+      "speaker": "zaharia",
+      "text": "I found the fibres with a magnifier in a heated shop. Outside, in the dark, I can't swear what I'd have noticed."
+    },
+    {
+      "id": "c2-08b.direct.feist.01",
+      "speaker": "feist",
+      "text": "Mr. Teichroeb, did you see Mrs. Villeneuve that morning?"
+    },
+    {
+      "id": "c2-08b.direct.teichroeb.01",
+      "speaker": "teichroeb",
+      "text": "No. I never saw her. If I had, I'd have stopped and carried her to the hospital myself. I've got a mother that age."
+    },
+    {
+      "id": "c2-08b.direct.feist.02",
+      "speaker": "feist",
+      "text": "What did you think you'd hit?"
+    },
+    {
+      "id": "c2-08b.direct.teichroeb.02",
+      "speaker": "teichroeb",
+      "text": "A curb. You hit a buried curb, the whole machine bangs. I radioed it in like we're told. Dispatch said curb. I checked my blade at the next block like we're told."
+    },
+    {
+      "id": "c2-08b.direct.feist.03",
+      "speaker": "feist",
+      "text": "What can you hear in the cab?"
+    },
+    {
+      "id": "c2-08b.direct.teichroeb.03",
+      "speaker": "teichroeb",
+      "text": "The diesel, the heater, and the inside of my own ear defenders. The city makes us wear them. I can't hear my radio half the time."
+    },
+    {
+      "id": "c2-08b.cross.player.01",
+      "speaker": "player",
+      "text": "Your machine sat almost still for twelve seconds beside that shelter. You don't stop for curbs anywhere else on your route. Why there?"
+    },
+    {
+      "id": "c2-08b.cross.teichroeb.01",
+      "speaker": "teichroeb",
+      "text": "It banged hard. I was making sure the machine was okay.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08b.cross.player.02",
+      "speaker": "player",
+      "text": "At six-twenty you got out and checked your blade. Red fibres from her scarf were caught under a bolt on the face of it. What did you see, Mr. Teichroeb?"
+    },
+    {
+      "id": "c2-08b.cross.teichroeb.02",
+      "speaker": "teichroeb",
+      "text": "Snow. Ice. I don't know. It was dark.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08b.cross.player.03",
+      "speaker": "player",
+      "text": "At nine-forty, with a news van parked on Ferry Street, you ticked: incidents, none. Why?"
+    },
+    {
+      "id": "c2-08b.cross.teichroeb.03",
+      "speaker": "teichroeb",
+      "text": "Because I didn't know! I didn't know until my supervisor called me at home!",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-08b.cross.teichroeb.04",
+      "speaker": "teichroeb",
+      "text": "I'm not talking about that sheet.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08b.cross.player.04",
+      "speaker": "player",
+      "text": "A baker across the street heard her shout over your machine, through glass. You were three metres away."
+    },
+    {
+      "id": "c2-08b.cross.teichroeb.05",
+      "speaker": "teichroeb",
+      "text": "With ear defenders. I didn't hear anything.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-08b.broken.teichroeb.01",
+      "speaker": "teichroeb",
+      "text": "I saw red on the blade. At the next block. I told myself it was a mitt, a kid's mitt, somebody's garbage. I didn't want to go back and find out. Thirty years and I didn't want it to be the day.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08b.direct.feist.04",
+      "speaker": "feist",
+      "text": "Ms. Sych, what's it like inside a sidewalk plow at six in the morning?"
+    },
+    {
+      "id": "c2-08b.direct.sych.01",
+      "speaker": "sych",
+      "text": "Loud. Dark. Snow coming at the glass. You're watching a strip of sidewalk the width of the blade and you can't hear a thing over the diesel. That's why we have the defenders."
+    },
+    {
+      "id": "c2-08b.direct.feist.05",
+      "speaker": "feist",
+      "text": "How often does a blade hit something solid?"
+    },
+    {
+      "id": "c2-08b.direct.sych.02",
+      "speaker": "sych",
+      "text": "Every block. Curbs, frozen garbage bags, those concrete planters the city put in. You stop feeling it after a while."
+    },
+    {
+      "id": "c2-08b.bench.feist.02",
+      "speaker": "feist",
+      "text": "What do the other operators say about Wilbert?"
+    },
+    {
+      "id": "c2-08b.bench.sych.01",
+      "speaker": "sych",
+      "text": "That he's the one you want training you. He's careful to a fault. Everybody says so."
+    },
+    {
+      "id": "c2-08b.cross.player.05",
+      "speaker": "player",
+      "text": "When you hit a curb, do you radio dispatch about it?"
+    },
+    {
+      "id": "c2-08b.cross.sych.01",
+      "speaker": "sych",
+      "text": "Not usually. Only when it's a big one. Or when it doesn't feel like a curb."
+    },
+    {
+      "id": "c2-08b.cross.player.06",
+      "speaker": "player",
+      "text": "If you hit something solid by a bus shelter at six in the morning, and you weren't sure what it was, what does the city's policy tell you to do?"
+    },
+    {
+      "id": "c2-08b.cross.sych.02",
+      "speaker": "sych",
+      "text": "Stop, look, report."
+    },
+    {
+      "id": "c2-08b.cross.player.07",
+      "speaker": "player",
+      "text": "You're Wilbert's union steward, Ms. Sych?"
+    },
+    {
+      "id": "c2-08b.cross.sych.03",
+      "speaker": "sych",
+      "text": "I'm everybody's steward. I'd say the same for anyone."
+    },
+    {
+      "id": "c2-08b.broken.sych.01",
+      "speaker": "sych",
+      "text": "If I'd seen red on my blade, I'd have gone back. I'd like to think anybody would. I'd like to think he didn't see it."
+    },
+    {
+      "id": "c2-08b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The GPS log for unit SW-14 that morning."
+    },
+    {
+      "id": "c2-08b.exhibit.yee.01",
+      "speaker": "yee",
+      "text": "That's SW-14. Two-second pings. There's the twelve seconds."
+    },
+    {
+      "id": "c2-08b.exhibit.zaharia.01",
+      "speaker": "zaharia",
+      "text": "I plotted it. He's beside the shelter at six-twelve."
+    },
+    {
+      "id": "c2-08b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The recording of SW-14's radio call at 6:14."
+    },
+    {
+      "id": "c2-08b.exhibit.yee.02",
+      "speaker": "yee",
+      "text": "That's Wilbert. I'd know his voice anywhere."
+    },
+    {
+      "id": "c2-08b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Constable Zaharia's photographs of the blade and the coat."
+    },
+    {
+      "id": "c2-08b.exhibit.zaharia.02",
+      "speaker": "zaharia",
+      "text": "The scrape, the fibres under the bolt, the paint on the coat."
+    },
+    {
+      "id": "c2-08b.closing.player.01",
+      "speaker": "player",
+      "text": "At six-twelve SW-14 was beside the shelter. It was the only machine on that block."
+    },
+    {
+      "id": "c2-08b.closing.player.02",
+      "speaker": "player",
+      "text": "He slowed to almost nothing for twelve seconds, right there, and nowhere else. You don't stop for a curb."
+    },
+    {
+      "id": "c2-08b.closing.player.03",
+      "speaker": "player",
+      "text": "Two minutes later he told dispatch he'd hit something solid by the bus shelter, and that he was carrying on."
+    },
+    {
+      "id": "c2-08b.closing.player.04",
+      "speaker": "player",
+      "text": "A baker heard her through a shop window, across the street. He was three metres away."
+    },
+    {
+      "id": "c2-08b.closing.player.05",
+      "speaker": "player",
+      "text": "At six-twenty he checked his blade. Her scarf was on the face of it."
+    },
+    {
+      "id": "c2-08b.closing.player.06",
+      "speaker": "player",
+      "text": "With a news van on Ferry Street, he ticked none."
+    },
+    {
+      "id": "c2-08b.closing.player.07",
+      "speaker": "player",
+      "text": "Eighty-one, a broken hip, in a snowbank, in January, in the dark."
+    },
+    {
+      "id": "c2-08b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Mr. Teichroeb told you himself: he saw red on the blade and didn't want to go back and find out."
+    },
+    {
+      "id": "c2-08b.closing.feist.01",
+      "speaker": "feist",
+      "text": "The city put ear defenders on him and a diesel under him. Nobody in that cab could have heard her."
+    },
+    {
+      "id": "c2-08b.closing.feist.02",
+      "speaker": "feist",
+      "text": "He called it in. Dispatch told him it was probably a curb. He did exactly what he was trained to do."
+    },
+    {
+      "id": "c2-08b.closing.feist.03",
+      "speaker": "feist",
+      "text": "A tuft of wool the size of a thumbnail, found with a magnifier in a heated shop. In the dark, in the snow, nobody sees that."
+    },
+    {
+      "id": "c2-08b.closing.feist.04",
+      "speaker": "feist",
+      "text": "He never saw her. You can't stop for an accident you don't know you've had."
+    },
+    {
+      "id": "c2-08b.closing.feist.05",
+      "speaker": "feist",
+      "text": "A plow hits something solid every block. That's the job."
+    },
+    {
+      "id": "c2-08b.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I remember a witness who left here shaken. Mrs. Villeneuve is eighty-one, on a new hip. Mind yourself.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08b.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. You were patient last time. Mrs. Villeneuve will appreciate the same."
+    },
+    {
+      "id": "c2-08b.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. Last time felt long. Let's not make a habit of it."
+    },
+    {
+      "id": "c2-08b.recall.feist.01",
+      "speaker": "feist",
+      "text": "Morning. You beat me last time. Today you're prosecuting a man who's plowed your street for thirty years. Think about that."
+    },
+    {
+      "id": "c2-08b.recall.feist.02",
+      "speaker": "feist",
+      "text": "Morning. I've sat in that cab. I'm going to ask you to imagine it, a lot."
+    },
+    {
+      "id": "c2-08b.recall.feist.03",
+      "speaker": "feist",
+      "text": "We worked something out last time. There's a provincial charge with his name on it, if you'd like the morning back."
+    },
+    {
+      "id": "c2-08b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "He paused, he radioed that he'd hit something solid by the shelter, and at the next block he looked at a blade with her scarf on it. He knew there had been an accident, and he went on. Guilty."
+    },
+    {
+      "id": "c2-08b.outcome.villeneuve.01",
+      "speaker": "villeneuve",
+      "text": "Tell him I'm walking. With a cane, but walking. And tell him I'd have forgiven him if he'd come back.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-08b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Feist made it about what he could hear. You made it about what he looked at. That's the case."
+    },
+    {
+      "id": "c2-08b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "On the plea under the Traffic Safety Act, a fine of two thousand dollars, and the letter to Mrs. Villeneuve to be delivered through the Crown."
+    },
+    {
+      "id": "c2-08b.outcome.villeneuve.02",
+      "speaker": "villeneuve",
+      "text": "A letter. Well. I'll read it. I hope he says he saw me."
+    },
+    {
+      "id": "c2-08b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "No record, a fine, a letter. Make sure you'd have taken it even if the trial looked easy."
+    },
+    {
+      "id": "c2-08b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Ear defenders, a diesel, a dispatcher who said curb, and a tuft of wool in the dark. His plow hit her. I'm not sure he knew. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-08b.outcome.villeneuve.03",
+      "speaker": "villeneuve",
+      "text": "So I was a curb. Eighty-one years, and I was a curb.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-08b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "Knowledge is the whole case in a failure to stop. Next time, show the judge what he looked at, not what he heard."
+    },
+    {
+      "id": "c2-08b.outcome.bergeron.04",
+      "speaker": "bergeron",
+      "text": "The charge is withdrawn. Mr. Teichroeb, you're free to go."
+    },
+    {
+      "id": "c2-08b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Mrs. Villeneuve yourself and tell her why. Speak up. She'll tell you if you don't."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-08b.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "c2-08b.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully",
+        "memory:bergeron:respect"
+      ],
+      "lines": [
+        "c2-08b.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-08b.recall.feist.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:lost"
+      ],
+      "unless": [
+        "memory:feist:beaten"
+      ],
+      "lines": [
+        "c2-08b.recall.feist.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:feist:deal"
+      ],
+      "unless": [
+        "memory:feist:beaten",
+        "memory:feist:lost"
+      ],
+      "lines": [
+        "c2-08b.recall.feist.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "sewn-scarf",
+    "name": "A hand-sewn red scarf",
+    "description": "From Edith Villeneuve, a new red scarf in her own careful stitching, with a note: \"The old one was ruined. Wear this one on the sidewalk in January. Bright, so they see you.\""
+  }
+}

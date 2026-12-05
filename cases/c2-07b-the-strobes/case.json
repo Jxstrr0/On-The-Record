@@ -1,0 +1,2326 @@
+{
+  "id": "c2-07b-the-strobes",
+  "title": "R. v. Charpentier",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Personating a peace officer (two night stops)",
+    "summary": "Twice in November, a black Dodge Charger with red and blue strobes in its grille pulled over a woman driving alone on Coulee Road after midnight. A man in a black jacket showed a gold badge, said \"Carrow Police,\" took her licence, asked where she was going and whether anyone was waiting for her, and let her go with a warning. Vince Charpentier, 38, a parkade security guard, owns a black Charger. He says the lights are for car shows and his cousin borrows the car.",
+    "client": "charpentier",
+    "prepDays": 5,
+    "lines": [
+      "c2-07b.intake.crake.01",
+      "c2-07b.intake.crake.02",
+      "c2-07b.intake.player.01",
+      "c2-07b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-07b.outcome.lisle.01",
+      "c2-07b.outcome.zurowski.01",
+      "c2-07b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-07b.outcome.lisle.02",
+      "c2-07b.outcome.zurowski.02",
+      "c2-07b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-07b.outcome.lisle.03",
+      "c2-07b.outcome.zurowski.03",
+      "c2-07b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-07b.outcome.lisle.04",
+      "c2-07b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "charpentier",
+      "name": "Vince Charpentier",
+      "role": "the accused, 38, a parkade security guard"
+    },
+    {
+      "id": "zurowski",
+      "name": "Jocelyn Zurowski",
+      "role": "a school custodian, 54, the second driver stopped"
+    },
+    {
+      "id": "lepine",
+      "name": "Mackenzie Lepine",
+      "role": "a university student, 22, the first driver stopped"
+    },
+    {
+      "id": "hryhorchuk",
+      "name": "Detective Constable Arnaud Hryhorchuk",
+      "role": "Carrow Police Service"
+    },
+    {
+      "id": "nault",
+      "name": "Sabine Nault",
+      "role": "security supervisor, Westbank General parkade"
+    },
+    {
+      "id": "desjardins",
+      "name": "Mathis Desjardins",
+      "role": "the accused's cousin"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:car-shows",
+      "fact:cousin",
+      "fact:tip"
+    ],
+    "themes": [
+      {
+        "id": "car-not-man",
+        "label": "A car is not a man",
+        "issues": [
+          "driver"
+        ],
+        "lines": [
+          "c2-07b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "car-shows",
+        "label": "Car-show lights",
+        "issues": [
+          "car",
+          "posed"
+        ],
+        "lines": [
+          "c2-07b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "three-letters",
+        "label": "Three letters in a mirror",
+        "issues": [
+          "car"
+        ],
+        "lines": [
+          "c2-07b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "posed",
+      "name": "A fake officer",
+      "question": "Did the man pretend to be a police officer?",
+      "start": 90
+    },
+    {
+      "id": "car",
+      "name": "His car",
+      "question": "Was it Vince Charpentier's car on Coulee Road?",
+      "start": 82
+    },
+    {
+      "id": "driver",
+      "name": "Behind the wheel",
+      "question": "Was Vince Charpentier the man who got out?",
+      "start": 70
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file",
+      "ev:dashcam"
+    ],
+    "leads": [
+      {
+        "id": "meet-zurowski",
+        "label": "Visit Jocelyn Zurowski, the second driver",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She kept her head. She watched him go in her mirror.",
+        "summary": "After he let her go, the Charger pulled a U-turn and she read part of its rear plate in her mirror: G K V. He'd asked whether anyone was waiting for her at home. She said her husband, though she lives alone. He had a tattoo of a compass on the back of his right hand.",
+        "reveals": [
+          "fact:plate",
+          "fact:alone",
+          "fact:tattoo"
+        ],
+        "lines": [
+          "c2-07b.lead.zurowski.01",
+          "c2-07b.lead.zurowski.02",
+          "c2-07b.lead.player.01",
+          "c2-07b.lead.zurowski.03"
+        ]
+      },
+      {
+        "id": "read-tip",
+        "label": "Read the Crime Stoppers file",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody always phones in after the news.",
+        "summary": "One anonymous tip, two days after a news story: \"Check out a guy called Tank who drives a black Charger in the Flats.\" No last name, no plate, and police found nobody by that name with any Charger.",
+        "reveals": [
+          "fact:tip"
+        ],
+        "lines": [
+          "c2-07b.lead.player.02"
+        ]
+      },
+      {
+        "id": "read-registry",
+        "label": "Run the partial plate",
+        "kind": "records",
+        "days": 1,
+        "teaser": "G K V and a black Dodge Charger. The registry can narrow that down.",
+        "summary": "Only one black Dodge Charger in Northmark has a plate beginning GKV: Vince Charpentier's. Two other black sedans start GKV, a Malibu and a Camry.",
+        "requires": [
+          "fact:plate"
+        ],
+        "reveals": [
+          "fact:one-charger"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:two-others"
+          ],
+          "note": "The registry search, including the two other black sedans with GKV plates."
+        },
+        "lines": [
+          "c2-07b.lead.player.03"
+        ]
+      },
+      {
+        "id": "search-charger",
+        "label": "Read the search warrant results",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Detective Constable Hryhorchuk searched the Charger under warrant the week after the second stop.",
+        "summary": "Red and blue LED strobes behind the grille, wired to a switch under the dash. In the glovebox, a gold \"Special Constable\" badge in a leather wallet, ordered from a novelty site. In the console, a black velcro patch that says POLICE, the size of the SECURITY patch on his work jacket.",
+        "reveals": [
+          "ev:search",
+          "fact:patch",
+          "fact:badge"
+        ],
+        "lines": [
+          "c2-07b.lead.player.04"
+        ]
+      },
+      {
+        "id": "get-order",
+        "label": "Get a production order for the strobe order",
+        "kind": "records",
+        "days": 2,
+        "teaser": "The strobes came from somewhere. Online stores keep shipping records. Two days.",
+        "summary": "In September, Strobeline shipped a red and blue LED grille kit and a \"Special Constable\" badge wallet to Vince Charpentier's address, paid on his card. The kit is sold \"for off-road and show use only.\"",
+        "reveals": [
+          "ev:order"
+        ],
+        "lines": [
+          "c2-07b.lead.player.05"
+        ]
+      },
+      {
+        "id": "talk-lepine",
+        "label": "Talk to Mackenzie Lepine, the first driver",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Her dashcam caught the first stop. She caught more than the dashcam did.",
+        "summary": "Mackenzie's dashcam shows the strobes and hears \"Carrow Police, licence and registration.\" She remembers that he smelled of a parkade, exhaust and concrete, and that he kept her licence for six minutes and asked which building she lived in.",
+        "reveals": [
+          "fact:building"
+        ],
+        "lines": [
+          "c2-07b.lead.lepine.01",
+          "c2-07b.lead.lepine.02"
+        ]
+      },
+      {
+        "id": "get-parkade-logs",
+        "label": "Get the parkade's shift log and gate camera",
+        "kind": "records",
+        "days": 1,
+        "teaser": "He says he was at work for the second stop. The parkade keeps its own records.",
+        "summary": "His shift log says he was on post at Westbank General's parkade from 10 p.m. to 6 a.m. The staff gate camera shows his Charger leaving at 11:40 p.m. and coming back at 12:35 a.m. The second stop was at 12:05 on Coulee Road, a fifteen-minute drive away.",
+        "reveals": [
+          "ev:gate",
+          "fact:out-and-back"
+        ],
+        "lines": [
+          "c2-07b.lead.nault.01",
+          "c2-07b.lead.player.06"
+        ]
+      },
+      {
+        "id": "canvass-gas",
+        "label": "Ask the Coulee Road gas station for video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The station at the overpass films its pumps all night.",
+        "summary": "The station's cameras keep a week. By the time anyone asked, November was long gone.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-07b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-tip",
+      "label": "Keep out the anonymous tip about \"Tank\"",
+      "argument": "The defence wants to put in an anonymous Crime Stoppers tip about a man called Tank who drives a black Charger, to suggest someone else did it. It's hearsay from nobody, about nobody: no last name, no plate, and no such man has a Charger. Needs to know about the tip before the defence uses it.",
+      "requires": [
+        "fact:tip"
+      ],
+      "grantedLines": [
+        "c2-07b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-07b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to one count",
+    "result": "Plea to one count, a conditional discharge",
+    "terms": "Vince pleads guilty to personating a peace officer for the second stop, forfeits the strobes and badge, and gets a conditional discharge with two years' probation. The first count is withdrawn.",
+    "pressure": {
+      "ids": [
+        "fact:one-charger",
+        "ev:search",
+        "ev:gate",
+        "fact:tattoo"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-07b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-dashcam",
+      "label": "Carrow Police, licence and registration",
+      "summary": "Mackenzie's dashcam records the red and blue strobes, the badge held up to her window, and a man saying Carrow Police. Whoever he was, he was pretending to be the police on Coulee Road.",
+      "themes": [
+        {
+          "id": "strobes",
+          "label": "Red and blue",
+          "issues": [
+            "posed"
+          ],
+          "lines": [
+            "c2-07b.opening.player.01"
+          ]
+        },
+        {
+          "id": "words",
+          "label": "Carrow Police",
+          "issues": [
+            "posed"
+          ],
+          "lines": [
+            "c2-07b.opening.player.02"
+          ]
+        },
+        {
+          "id": "alone",
+          "label": "Is anyone waiting for you",
+          "issues": [
+            "posed",
+            "driver"
+          ],
+          "lines": [
+            "c2-07b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-car",
+      "label": "The only black Charger with those letters",
+      "requires": [
+        "fact:one-charger"
+      ],
+      "shift": {
+        "car": 3
+      },
+      "summary": "Jocelyn read G K V off the back of the Charger as it turned. In all of Northmark, one black Charger has a plate starting GKV, and it's Vince's. Under its grille are red and blue strobes on a switch.",
+      "themes": [
+        {
+          "id": "gkv",
+          "label": "G K V",
+          "issues": [
+            "car"
+          ],
+          "lines": [
+            "c2-07b.opening.player.04"
+          ]
+        },
+        {
+          "id": "only-one",
+          "label": "One Charger in the province",
+          "issues": [
+            "car"
+          ],
+          "lines": [
+            "c2-07b.opening.player.05"
+          ]
+        },
+        {
+          "id": "switch",
+          "label": "Strobes on a switch",
+          "issues": [
+            "car",
+            "posed"
+          ],
+          "lines": [
+            "c2-07b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-man",
+      "label": "The man in the car",
+      "requires": [
+        "ev:search"
+      ],
+      "shift": {
+        "driver": 1
+      },
+      "summary": "His car left his post at 11:40 and came back at 12:35; the stop was at 12:05. In its console, a POLICE patch cut to fit his work jacket. And the man at Jocelyn's window had a compass tattooed on his right hand, like Vince. His cousin doesn't.",
+      "themes": [
+        {
+          "id": "out-and-back",
+          "label": "Out and back",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "c2-07b.opening.player.07"
+          ]
+        },
+        {
+          "id": "patch",
+          "label": "A POLICE patch",
+          "issues": [
+            "driver",
+            "posed"
+          ],
+          "lines": [
+            "c2-07b.opening.player.08"
+          ]
+        },
+        {
+          "id": "compass",
+          "label": "The compass",
+          "issues": [
+            "driver"
+          ],
+          "lines": [
+            "c2-07b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "zurowski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "zur-stop",
+          "topic": "The stop",
+          "lines": [
+            "c2-07b.direct.player.01",
+            "c2-07b.direct.zurowski.01"
+          ],
+          "effects": {
+            "posed": 7
+          }
+        },
+        {
+          "id": "zur-alone",
+          "topic": "What he asked",
+          "lines": [
+            "c2-07b.direct.player.02",
+            "c2-07b.direct.zurowski.02"
+          ],
+          "effects": {
+            "posed": 4,
+            "driver": 2
+          },
+          "requires": [
+            "fact:alone"
+          ]
+        },
+        {
+          "id": "zur-plate",
+          "topic": "The plate",
+          "lines": [
+            "c2-07b.direct.player.03",
+            "c2-07b.direct.zurowski.03"
+          ],
+          "effects": {
+            "car": 7
+          },
+          "requires": [
+            "fact:plate"
+          ]
+        },
+        {
+          "id": "zur-tattoo",
+          "topic": "His hand",
+          "lines": [
+            "c2-07b.direct.player.04",
+            "c2-07b.direct.zurowski.04"
+          ],
+          "effects": {
+            "driver": 6
+          },
+          "requires": [
+            "fact:tattoo"
+          ]
+        },
+        {
+          "id": "zur-bench-others",
+          "topic": "What other women told her",
+          "lines": [
+            "c2-07b.bench.player.01",
+            "c2-07b.bench.zurowski.01"
+          ],
+          "effects": {
+            "driver": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "zur-mirror",
+          "kind": "question",
+          "topic": "Three letters in a mirror",
+          "lines": [
+            "c2-07b.cross.haldane.01",
+            "c2-07b.cross.zurowski.01"
+          ],
+          "effects": {
+            "car": -5
+          }
+        },
+        {
+          "id": "zur-others",
+          "kind": "question",
+          "topic": "Other plates",
+          "lines": [
+            "c2-07b.cross.haldane.02",
+            "c2-07b.cross.zurowski.02"
+          ],
+          "effects": {
+            "car": -4
+          },
+          "requires": [
+            "fact:two-others"
+          ]
+        },
+        {
+          "id": "zur-face",
+          "kind": "question",
+          "topic": "His face",
+          "lines": [
+            "c2-07b.cross.haldane.03",
+            "c2-07b.cross.zurowski.03"
+          ],
+          "effects": {
+            "driver": -5
+          }
+        },
+        {
+          "id": "zur-bench-cop",
+          "kind": "question",
+          "topic": "What she assumed",
+          "lines": [
+            "c2-07b.bench.haldane.01",
+            "c2-07b.bench.zurowski.02"
+          ],
+          "effects": {
+            "posed": -2
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "car": -3
+        },
+        "lines": [
+          "c2-07b.broken.zurowski.01"
+        ]
+      }
+    },
+    {
+      "id": "lepine",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "lep-dashcam",
+          "topic": "Her dashcam",
+          "lines": [
+            "c2-07b.direct.player.05",
+            "c2-07b.direct.lepine.01"
+          ],
+          "effects": {
+            "posed": 6
+          },
+          "requires": [
+            "ev:dashcam"
+          ]
+        },
+        {
+          "id": "lep-six",
+          "topic": "Six minutes",
+          "lines": [
+            "c2-07b.direct.player.06",
+            "c2-07b.direct.lepine.02"
+          ],
+          "effects": {
+            "posed": 4,
+            "driver": 2
+          },
+          "requires": [
+            "fact:building"
+          ]
+        },
+        {
+          "id": "lep-smell",
+          "topic": "The smell",
+          "lines": [
+            "c2-07b.direct.player.07",
+            "c2-07b.direct.lepine.03"
+          ],
+          "effects": {
+            "driver": 3
+          }
+        },
+        {
+          "id": "lep-bench-scared",
+          "topic": "What he meant to do",
+          "lines": [
+            "c2-07b.bench.player.02",
+            "c2-07b.bench.lepine.01"
+          ],
+          "effects": {
+            "posed": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "lep-no-face",
+          "kind": "question",
+          "topic": "No face",
+          "lines": [
+            "c2-07b.cross.haldane.04",
+            "c2-07b.cross.lepine.01"
+          ],
+          "effects": {
+            "driver": -5
+          }
+        },
+        {
+          "id": "lep-plate",
+          "kind": "question",
+          "topic": "No plate",
+          "lines": [
+            "c2-07b.cross.haldane.05",
+            "c2-07b.cross.lepine.02"
+          ],
+          "effects": {
+            "car": -4
+          }
+        },
+        {
+          "id": "lep-bench-news",
+          "kind": "question",
+          "topic": "The news story",
+          "lines": [
+            "c2-07b.bench.haldane.02",
+            "c2-07b.bench.lepine.02"
+          ],
+          "effects": {
+            "driver": -2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": -3
+        },
+        "lines": [
+          "c2-07b.broken.lepine.01"
+        ]
+      }
+    },
+    {
+      "id": "hryhorchuk",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "hry-registry",
+          "topic": "The registry",
+          "lines": [
+            "c2-07b.direct.player.08",
+            "c2-07b.direct.hryhorchuk.01"
+          ],
+          "effects": {
+            "car": 7
+          },
+          "requires": [
+            "fact:one-charger"
+          ]
+        },
+        {
+          "id": "hry-search",
+          "topic": "The search",
+          "lines": [
+            "c2-07b.direct.player.09",
+            "c2-07b.direct.hryhorchuk.02"
+          ],
+          "effects": {
+            "car": 5,
+            "posed": 4
+          },
+          "requires": [
+            "ev:search"
+          ]
+        },
+        {
+          "id": "hry-patch",
+          "topic": "The patch",
+          "lines": [
+            "c2-07b.direct.player.10",
+            "c2-07b.direct.hryhorchuk.03"
+          ],
+          "effects": {
+            "driver": 6
+          },
+          "requires": [
+            "fact:patch"
+          ]
+        },
+        {
+          "id": "hry-tattoo",
+          "topic": "His hand",
+          "lines": [
+            "c2-07b.direct.player.11",
+            "c2-07b.direct.hryhorchuk.04"
+          ],
+          "effects": {
+            "driver": 5
+          },
+          "requires": [
+            "fact:tattoo"
+          ]
+        },
+        {
+          "id": "hry-bench-sure",
+          "topic": "Whether it was him",
+          "lines": [
+            "c2-07b.bench.player.03",
+            "c2-07b.bench.hryhorchuk.01"
+          ],
+          "effects": {
+            "driver": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "hry-others",
+          "kind": "question",
+          "topic": "Other GKV sedans",
+          "lines": [
+            "c2-07b.cross.haldane.06",
+            "c2-07b.cross.hryhorchuk.01"
+          ],
+          "effects": {
+            "car": -5
+          },
+          "requires": [
+            "fact:two-others"
+          ]
+        },
+        {
+          "id": "hry-shows",
+          "kind": "question",
+          "topic": "Car-show lights",
+          "lines": [
+            "c2-07b.cross.haldane.07",
+            "c2-07b.cross.hryhorchuk.02"
+          ],
+          "effects": {
+            "posed": -3
+          },
+          "requires": [
+            "fact:car-shows"
+          ]
+        },
+        {
+          "id": "hry-cousin",
+          "kind": "question",
+          "topic": "The cousin",
+          "lines": [
+            "c2-07b.cross.haldane.08",
+            "c2-07b.cross.hryhorchuk.03"
+          ],
+          "effects": {
+            "driver": -4
+          },
+          "requires": [
+            "fact:cousin"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": -3
+        },
+        "lines": [
+          "c2-07b.broken.hryhorchuk.01"
+        ]
+      }
+    },
+    {
+      "id": "nault",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:get-parkade-logs"
+      ],
+      "direct": [
+        {
+          "id": "nau-gate",
+          "topic": "The gate camera",
+          "lines": [
+            "c2-07b.direct.player.12",
+            "c2-07b.direct.nault.01"
+          ],
+          "effects": {
+            "driver": 7,
+            "car": 3
+          },
+          "requires": [
+            "ev:gate"
+          ]
+        },
+        {
+          "id": "nau-jacket",
+          "topic": "The work jacket",
+          "lines": [
+            "c2-07b.direct.player.13",
+            "c2-07b.direct.nault.02"
+          ],
+          "effects": {
+            "driver": 3
+          }
+        },
+        {
+          "id": "nau-bench-rumour",
+          "topic": "What the other guards say",
+          "lines": [
+            "c2-07b.bench.player.04",
+            "c2-07b.bench.nault.01"
+          ],
+          "effects": {
+            "driver": 3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "nau-coffee",
+          "kind": "question",
+          "topic": "A coffee run",
+          "lines": [
+            "c2-07b.cross.haldane.09",
+            "c2-07b.cross.nault.01"
+          ],
+          "effects": {
+            "driver": -4
+          }
+        },
+        {
+          "id": "nau-driver",
+          "kind": "question",
+          "topic": "Who was driving",
+          "lines": [
+            "c2-07b.cross.haldane.10",
+            "c2-07b.cross.nault.02"
+          ],
+          "effects": {
+            "driver": -4
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": -3
+        },
+        "lines": [
+          "c2-07b.broken.nault.01"
+        ]
+      }
+    },
+    {
+      "id": "charpentier",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "cha-shows",
+          "topic": "The lights",
+          "lines": [
+            "c2-07b.direct.haldane.01",
+            "c2-07b.direct.charpentier.01"
+          ],
+          "effects": {
+            "posed": -5,
+            "car": -2
+          }
+        },
+        {
+          "id": "cha-badge",
+          "topic": "The badge",
+          "lines": [
+            "c2-07b.direct.haldane.02",
+            "c2-07b.direct.charpentier.02"
+          ],
+          "effects": {
+            "posed": -4
+          }
+        },
+        {
+          "id": "cha-cousin",
+          "topic": "His cousin",
+          "lines": [
+            "c2-07b.direct.haldane.03",
+            "c2-07b.direct.charpentier.03"
+          ],
+          "effects": {
+            "driver": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "cha-gate",
+          "kind": "question",
+          "topic": "Out at 11:40",
+          "lines": [
+            "c2-07b.cross.player.01",
+            "c2-07b.cross.charpentier.01"
+          ],
+          "effects": {
+            "driver": 7
+          },
+          "requires": [
+            "ev:gate"
+          ]
+        },
+        {
+          "id": "cha-patch",
+          "kind": "question",
+          "topic": "The POLICE patch",
+          "lines": [
+            "c2-07b.cross.player.02",
+            "c2-07b.cross.charpentier.02"
+          ],
+          "effects": {
+            "driver": 6,
+            "posed": 3
+          },
+          "requires": [
+            "fact:patch"
+          ]
+        },
+        {
+          "id": "cha-tattoo",
+          "kind": "press",
+          "topic": "The compass",
+          "lines": [
+            "c2-07b.cross.player.03",
+            "c2-07b.cross.charpentier.03"
+          ],
+          "effects": {
+            "driver": 7
+          },
+          "composure": 35,
+          "requires": [
+            "fact:tattoo"
+          ],
+          "holdLines": [
+            "c2-07b.cross.charpentier.04"
+          ]
+        },
+        {
+          "id": "cha-test",
+          "kind": "question",
+          "topic": "The police test",
+          "lines": [
+            "c2-07b.cross.player.04",
+            "c2-07b.cross.charpentier.05"
+          ],
+          "effects": {
+            "posed": 4
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": 6,
+          "posed": 5
+        },
+        "lines": [
+          "c2-07b.broken.charpentier.01"
+        ]
+      }
+    },
+    {
+      "id": "desjardins",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "des-borrow",
+          "topic": "The car",
+          "lines": [
+            "c2-07b.direct.haldane.04",
+            "c2-07b.direct.desjardins.01"
+          ],
+          "effects": {
+            "driver": -6
+          }
+        },
+        {
+          "id": "des-nights",
+          "topic": "November",
+          "lines": [
+            "c2-07b.direct.haldane.05",
+            "c2-07b.direct.desjardins.02"
+          ],
+          "effects": {
+            "driver": -4
+          }
+        },
+        {
+          "id": "des-bench-pike",
+          "topic": "Who else uses it",
+          "lines": [
+            "c2-07b.bench.haldane.03",
+            "c2-07b.bench.desjardins.01"
+          ],
+          "effects": {
+            "driver": -3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "des-hands",
+          "kind": "question",
+          "topic": "His hands",
+          "lines": [
+            "c2-07b.cross.player.05",
+            "c2-07b.cross.desjardins.01"
+          ],
+          "effects": {
+            "driver": 7
+          },
+          "requires": [
+            "fact:tattoo"
+          ]
+        },
+        {
+          "id": "des-gate",
+          "kind": "question",
+          "topic": "The parkade",
+          "lines": [
+            "c2-07b.cross.player.06",
+            "c2-07b.cross.desjardins.02"
+          ],
+          "effects": {
+            "driver": 5
+          },
+          "requires": [
+            "ev:gate"
+          ]
+        },
+        {
+          "id": "des-family",
+          "kind": "question",
+          "topic": "Family",
+          "lines": [
+            "c2-07b.cross.player.07",
+            "c2-07b.cross.desjardins.03"
+          ],
+          "effects": {
+            "driver": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "driver": 5
+        },
+        "lines": [
+          "c2-07b.broken.desjardins.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "dashcam",
+      "name": "Mackenzie's dashcam",
+      "description": "Mackenzie Lepine's dashcam: red and blue strobes in a black grille, a man in a black jacket at her window holding up a badge, and the words \"Carrow Police, licence and registration.\" No face; no front plate.",
+      "side": "claim",
+      "through": [
+        "lepine",
+        "hryhorchuk"
+      ],
+      "effects": {
+        "posed": 6
+      },
+      "requires": [
+        "ev:dashcam"
+      ],
+      "lines": [
+        "c2-07b.exhibit.player.01",
+        "c2-07b.exhibit.lepine.01",
+        "c2-07b.exhibit.hryhorchuk.01"
+      ]
+    },
+    {
+      "id": "search",
+      "name": "the search photos",
+      "description": "Photos from the search of the Charger: red and blue LED strobes behind the grille on a switch under the dash, a gold \"Special Constable\" badge wallet in the glovebox, and a black velcro POLICE patch in the console.",
+      "side": "claim",
+      "through": [
+        "hryhorchuk"
+      ],
+      "effects": {
+        "car": 5,
+        "driver": 4
+      },
+      "requires": [
+        "ev:search"
+      ],
+      "lines": [
+        "c2-07b.exhibit.player.02",
+        "c2-07b.exhibit.hryhorchuk.02"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "the gate video",
+      "description": "Westbank General's staff gate camera: Vince Charpentier's Charger leaving at 11:40 p.m. and returning at 12:35 a.m. on the night of the second stop; his shift log shows him on post throughout.",
+      "side": "claim",
+      "through": [
+        "nault"
+      ],
+      "effects": {
+        "driver": 6
+      },
+      "requires": [
+        "ev:gate"
+      ],
+      "lines": [
+        "c2-07b.exhibit.player.03",
+        "c2-07b.exhibit.nault.01"
+      ]
+    },
+    {
+      "id": "order",
+      "name": "the Strobeline order",
+      "description": "Strobeline's shipping record: in September, a red and blue LED grille kit and a \"Special Constable\" badge wallet, shipped to Vince Charpentier and paid on his card.",
+      "side": "claim",
+      "through": [
+        "hryhorchuk"
+      ],
+      "effects": {
+        "car": 3,
+        "posed": 4
+      },
+      "requires": [
+        "ev:order"
+      ],
+      "lines": [
+        "c2-07b.exhibit.player.04",
+        "c2-07b.exhibit.hryhorchuk.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-words",
+      "party": "claim",
+      "label": "Carrow Police",
+      "issue": "posed",
+      "delta": 6,
+      "needs": [
+        "exhibit:dashcam"
+      ],
+      "lines": [
+        "c2-07b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-alone",
+      "party": "claim",
+      "label": "Is anyone waiting for you",
+      "issue": "posed",
+      "delta": 4,
+      "needs": [
+        "said:zur-alone"
+      ],
+      "lines": [
+        "c2-07b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-gkv",
+      "party": "claim",
+      "label": "The only Charger with those letters",
+      "issue": "car",
+      "delta": 6,
+      "needs": [
+        "said:hry-registry"
+      ],
+      "lines": [
+        "c2-07b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-strobes",
+      "party": "claim",
+      "label": "Strobes on a switch",
+      "issue": "car",
+      "delta": 5,
+      "needs": [
+        "exhibit:search"
+      ],
+      "lines": [
+        "c2-07b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-gate",
+      "party": "claim",
+      "label": "Out and back from his post",
+      "issue": "driver",
+      "delta": 6,
+      "needs": [
+        "exhibit:gate"
+      ],
+      "lines": [
+        "c2-07b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-patch",
+      "party": "claim",
+      "label": "A patch cut for his jacket",
+      "issue": "driver",
+      "delta": 5,
+      "needs": [
+        "said:hry-patch"
+      ],
+      "lines": [
+        "c2-07b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-compass",
+      "party": "claim",
+      "label": "The compass",
+      "issue": "driver",
+      "delta": 6,
+      "needs": [
+        "said:zur-tattoo"
+      ],
+      "lines": [
+        "c2-07b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He admitted it",
+      "issue": "driver",
+      "delta": 7,
+      "needs": [
+        "broken:charpentier"
+      ],
+      "lines": [
+        "c2-07b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-no-face",
+      "party": "defence",
+      "label": "Nobody saw a face",
+      "issue": "driver",
+      "delta": -5,
+      "needs": [
+        "said:zur-face"
+      ],
+      "lines": [
+        "c2-07b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-mirror",
+      "party": "defence",
+      "label": "Three letters in a mirror",
+      "issue": "car",
+      "delta": -4,
+      "needs": [
+        "said:zur-mirror"
+      ],
+      "lines": [
+        "c2-07b.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-others",
+      "party": "defence",
+      "label": "Other GKV sedans nobody searched",
+      "issue": "car",
+      "delta": -4,
+      "needs": [
+        "said:hry-others"
+      ],
+      "lines": [
+        "c2-07b.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-cousin",
+      "party": "defence",
+      "label": "His cousin drives it",
+      "issue": "driver",
+      "delta": -5,
+      "needs": [
+        "said:des-borrow"
+      ],
+      "lines": [
+        "c2-07b.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-never-asked",
+      "party": "defence",
+      "label": "Nobody interviewed the cousin",
+      "issue": "driver",
+      "delta": -4,
+      "needs": [
+        "said:hry-cousin"
+      ],
+      "lines": [
+        "c2-07b.closing.haldane.05"
+      ]
+    },
+    {
+      "id": "d-shows",
+      "party": "defence",
+      "label": "Car-show lights",
+      "issue": "posed",
+      "delta": -3,
+      "needs": [
+        "said:cha-shows"
+      ],
+      "lines": [
+        "c2-07b.closing.haldane.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-07b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Personating a peace officer. Two women, alone, on Coulee Road after midnight, pulled over by a man with a badge and a grille full of strobes."
+    },
+    {
+      "id": "c2-07b.intake.crake.02",
+      "speaker": "crake",
+      "text": "He took their licences. He asked whether anyone was waiting at home. Then he let them go. Nobody's sure what the next stop would have been, and I don't want to find out."
+    },
+    {
+      "id": "c2-07b.intake.player.01",
+      "speaker": "player",
+      "text": "Who's defending?"
+    },
+    {
+      "id": "c2-07b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Ines Haldane, and she'll say a car is not a man. Northmark only puts plates on the back of a car, the dashcam has no face, and he has a cousin. Tie the man to the car, and the car to the road, on those nights."
+    },
+    {
+      "id": "c2-07b.lead.zurowski.01",
+      "speaker": "zurowski",
+      "text": "He asked if anybody was waiting for me. I said my husband. I've been divorced eleven years. Something told me to say husband."
+    },
+    {
+      "id": "c2-07b.lead.zurowski.02",
+      "speaker": "zurowski",
+      "text": "When he pulled a U-turn I got the back of the car in my mirror. G, K, V. I said it all the way home."
+    },
+    {
+      "id": "c2-07b.lead.player.01",
+      "speaker": "player",
+      "text": "Did you see his hands?"
+    },
+    {
+      "id": "c2-07b.lead.zurowski.03",
+      "speaker": "zurowski",
+      "text": "His right one, on my window frame. A tattoo on the back. A compass. Like on a map.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.lead.player.02",
+      "speaker": "player",
+      "text": "A guy called Tank with a black Charger. No last name, no plate. Nobody by that name owns any Charger in Northmark."
+    },
+    {
+      "id": "c2-07b.lead.player.03",
+      "speaker": "player",
+      "text": "One black Charger in the whole province starts G K V. His. The other two GKV sedans are a Malibu and a Camry."
+    },
+    {
+      "id": "c2-07b.lead.player.04",
+      "speaker": "player",
+      "text": "Red and blue strobes on a switch under the dash. A gold badge in a wallet. And a velcro patch that says POLICE, the exact size of the SECURITY patch on his work jacket."
+    },
+    {
+      "id": "c2-07b.lead.player.05",
+      "speaker": "player",
+      "text": "September. A red and blue grille kit and a badge wallet, shipped to his address on his card. For show use only, says the listing."
+    },
+    {
+      "id": "c2-07b.lead.lepine.01",
+      "speaker": "lepine",
+      "text": "He said Carrow Police like he'd practised it. He held on to my licence for six minutes. Six. Then asked which building I lived in."
+    },
+    {
+      "id": "c2-07b.lead.lepine.02",
+      "speaker": "lepine",
+      "text": "I told him. I don't know why I told him. I moved in December.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.lead.nault.01",
+      "speaker": "nault",
+      "text": "His log says on post all night. The gate camera says his Charger went out at eleven-forty and came back at twelve-thirty-five. He didn't radio anybody. He was supposed to radio."
+    },
+    {
+      "id": "c2-07b.lead.player.06",
+      "speaker": "player",
+      "text": "The second stop was at five past midnight. Coulee Road is fifteen minutes from that gate."
+    },
+    {
+      "id": "c2-07b.lead.player.07",
+      "speaker": "player",
+      "text": "A week of video, and November is a month gone. The pumps saw everything and remember nothing."
+    },
+    {
+      "id": "c2-07b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "An anonymous voice naming a man with no last name is not evidence of anything, Ms. Haldane. It stays out."
+    },
+    {
+      "id": "c2-07b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I'll hear the tip, Ms. Haldane, and give it what weight it deserves, which I suspect is very little. Denied."
+    },
+    {
+      "id": "c2-07b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "One count. The second stop. He forfeits the lights and the badge, he's on probation for two years, and he gets a conditional discharge. No record if he behaves, and Ms. Lepine never has to explain to Judge Lisle why she told a stranger which building she lived in."
+    },
+    {
+      "id": "c2-07b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "The Crown will show you a car. Nobody saw a face. Mr. Charpentier's cousin drives that Charger every week. A car is not a man, Your Honour."
+    },
+    {
+      "id": "c2-07b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "Mr. Charpentier puts lights on his car for car shows. So do a thousand young men in this province. It's tacky. It isn't a crime."
+    },
+    {
+      "id": "c2-07b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "At midnight, in a rear-view mirror, a frightened woman saw three letters. There are other cars with those letters."
+    },
+    {
+      "id": "c2-07b.opening.player.01",
+      "speaker": "player",
+      "text": "Red and blue strobes in a black grille, on Coulee Road after midnight."
+    },
+    {
+      "id": "c2-07b.opening.player.02",
+      "speaker": "player",
+      "text": "Carrow Police, licence and registration. Those words are on the dashcam."
+    },
+    {
+      "id": "c2-07b.opening.player.03",
+      "speaker": "player",
+      "text": "He asked each of them whether anyone was waiting at home. Police don't ask that."
+    },
+    {
+      "id": "c2-07b.opening.player.04",
+      "speaker": "player",
+      "text": "G, K, V. She said it all the way home."
+    },
+    {
+      "id": "c2-07b.opening.player.05",
+      "speaker": "player",
+      "text": "One black Charger in Northmark has a plate starting with those letters."
+    },
+    {
+      "id": "c2-07b.opening.player.06",
+      "speaker": "player",
+      "text": "Behind its grille, red and blue strobes on a switch under the dash."
+    },
+    {
+      "id": "c2-07b.opening.player.07",
+      "speaker": "player",
+      "text": "His Charger left the parkade at eleven-forty and came back at twelve-thirty-five. The stop was at five past twelve."
+    },
+    {
+      "id": "c2-07b.opening.player.08",
+      "speaker": "player",
+      "text": "A velcro patch that says POLICE, cut to the size of the SECURITY patch on his own work jacket."
+    },
+    {
+      "id": "c2-07b.opening.player.09",
+      "speaker": "player",
+      "text": "A compass tattooed on the back of the right hand. Mr. Charpentier has one. His cousin doesn't."
+    },
+    {
+      "id": "c2-07b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Zurowski, what happened on Coulee Road that night?"
+    },
+    {
+      "id": "c2-07b.direct.zurowski.01",
+      "speaker": "zurowski",
+      "text": "Lights in my mirror, red and blue. I pulled over. He came to my window with a gold badge in a wallet and said Carrow Police, licence and registration."
+    },
+    {
+      "id": "c2-07b.direct.player.02",
+      "speaker": "player",
+      "text": "What did he ask you?"
+    },
+    {
+      "id": "c2-07b.direct.zurowski.02",
+      "speaker": "zurowski",
+      "text": "Where I was going, and whether anybody was waiting for me at home. I said my husband. I've been divorced eleven years."
+    },
+    {
+      "id": "c2-07b.direct.player.03",
+      "speaker": "player",
+      "text": "Did you see the car's plate?"
+    },
+    {
+      "id": "c2-07b.direct.zurowski.03",
+      "speaker": "zurowski",
+      "text": "When he pulled a U-turn, in my mirror. G, K, V. I said it out loud all the way home."
+    },
+    {
+      "id": "c2-07b.direct.player.04",
+      "speaker": "player",
+      "text": "What do you remember about the man himself?"
+    },
+    {
+      "id": "c2-07b.direct.zurowski.04",
+      "speaker": "zurowski",
+      "text": "His right hand on my window frame. A compass tattooed on the back of it, like on a map."
+    },
+    {
+      "id": "c2-07b.bench.player.01",
+      "speaker": "player",
+      "text": "What have other women told you about being stopped on Coulee Road?"
+    },
+    {
+      "id": "c2-07b.bench.zurowski.01",
+      "speaker": "zurowski",
+      "text": "A woman at my church said the same thing happened to her niece in October. Same car."
+    },
+    {
+      "id": "c2-07b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "At midnight, in a rear-view mirror, as a car turned away. Three letters, Ms. Zurowski?"
+    },
+    {
+      "id": "c2-07b.cross.zurowski.01",
+      "speaker": "zurowski",
+      "text": "Three letters. I've been a custodian for thirty years. I read labels in the dark for a living."
+    },
+    {
+      "id": "c2-07b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "There are other black sedans in Northmark with plates starting GKV, aren't there?"
+    },
+    {
+      "id": "c2-07b.cross.zurowski.02",
+      "speaker": "zurowski",
+      "text": "Not Chargers, I'm told."
+    },
+    {
+      "id": "c2-07b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "You never saw his face. The strobes were behind him, in your eyes."
+    },
+    {
+      "id": "c2-07b.cross.zurowski.03",
+      "speaker": "zurowski",
+      "text": "No. I saw his hand and his badge."
+    },
+    {
+      "id": "c2-07b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "You assumed he was a police officer because of the lights, didn't you? He never told you his name or his badge number."
+    },
+    {
+      "id": "c2-07b.bench.zurowski.02",
+      "speaker": "zurowski",
+      "text": "He said Carrow Police. I didn't need to assume."
+    },
+    {
+      "id": "c2-07b.broken.zurowski.01",
+      "speaker": "zurowski",
+      "text": "G K V, or G K Y. I said it all the way home. I was shaking. I think it was V.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.direct.player.05",
+      "speaker": "player",
+      "text": "Ms. Lepine, what does your dashcam show?"
+    },
+    {
+      "id": "c2-07b.direct.lepine.01",
+      "speaker": "lepine",
+      "text": "The red and blue lights, him walking up, and his voice. Carrow Police, licence and registration. You can hear it clear as anything."
+    },
+    {
+      "id": "c2-07b.direct.player.06",
+      "speaker": "player",
+      "text": "How long did he keep your licence?"
+    },
+    {
+      "id": "c2-07b.direct.lepine.02",
+      "speaker": "lepine",
+      "text": "Six minutes. Then he asked which building I lived in. I told him. I moved out in December."
+    },
+    {
+      "id": "c2-07b.direct.player.07",
+      "speaker": "player",
+      "text": "What did you notice about him?"
+    },
+    {
+      "id": "c2-07b.direct.lepine.03",
+      "speaker": "lepine",
+      "text": "He smelled like a parkade. Exhaust and wet concrete. My dad works in one; I know that smell."
+    },
+    {
+      "id": "c2-07b.bench.player.02",
+      "speaker": "player",
+      "text": "What do you think he would have done if you'd said nobody was waiting?"
+    },
+    {
+      "id": "c2-07b.bench.lepine.01",
+      "speaker": "lepine",
+      "text": "Followed me home. I'm sure of it."
+    },
+    {
+      "id": "c2-07b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "Your dashcam never shows his face, does it, Ms. Lepine?"
+    },
+    {
+      "id": "c2-07b.cross.lepine.01",
+      "speaker": "lepine",
+      "text": "No. The lights were behind him."
+    },
+    {
+      "id": "c2-07b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "And no plate. Northmark cars only have plates on the back."
+    },
+    {
+      "id": "c2-07b.cross.lepine.02",
+      "speaker": "lepine",
+      "text": "No plate. Just the lights and the grille."
+    },
+    {
+      "id": "c2-07b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "You only came forward after the news story said the police had a suspect, didn't you?"
+    },
+    {
+      "id": "c2-07b.bench.lepine.02",
+      "speaker": "lepine",
+      "text": "I came forward the next morning. The story was two weeks later."
+    },
+    {
+      "id": "c2-07b.broken.lepine.01",
+      "speaker": "lepine",
+      "text": "I couldn't pick him out. I've never said I could. I just know what he said and how long he kept my licence."
+    },
+    {
+      "id": "c2-07b.direct.player.08",
+      "speaker": "player",
+      "text": "Detective Constable, what did the registry show for a black Dodge Charger with a plate starting GKV?"
+    },
+    {
+      "id": "c2-07b.direct.hryhorchuk.01",
+      "speaker": "hryhorchuk",
+      "text": "One vehicle in the province. Registered to Vince Charpentier."
+    },
+    {
+      "id": "c2-07b.direct.player.09",
+      "speaker": "player",
+      "text": "What did you find when you searched the Charger?"
+    },
+    {
+      "id": "c2-07b.direct.hryhorchuk.02",
+      "speaker": "hryhorchuk",
+      "text": "Red and blue LED strobes behind the grille, wired to a switch under the dash. A gold Special Constable badge in a wallet in the glovebox."
+    },
+    {
+      "id": "c2-07b.direct.player.10",
+      "speaker": "player",
+      "text": "What was in the console?"
+    },
+    {
+      "id": "c2-07b.direct.hryhorchuk.03",
+      "speaker": "hryhorchuk",
+      "text": "A black velcro patch that says POLICE. I measured it against the SECURITY patch on his work jacket. Same size, same velcro."
+    },
+    {
+      "id": "c2-07b.direct.player.11",
+      "speaker": "player",
+      "text": "Did you notice anything about the accused's hands when you arrested him?"
+    },
+    {
+      "id": "c2-07b.direct.hryhorchuk.04",
+      "speaker": "hryhorchuk",
+      "text": "A compass tattooed on the back of his right hand. It's in the booking photo."
+    },
+    {
+      "id": "c2-07b.bench.player.03",
+      "speaker": "player",
+      "text": "You're satisfied the accused was the man at both windows, aren't you?"
+    },
+    {
+      "id": "c2-07b.bench.hryhorchuk.01",
+      "speaker": "hryhorchuk",
+      "text": "I am."
+    },
+    {
+      "id": "c2-07b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Two other black sedans in Northmark have GKV plates. Did you check either of them?"
+    },
+    {
+      "id": "c2-07b.cross.hryhorchuk.01",
+      "speaker": "hryhorchuk",
+      "text": "I looked them up. A Malibu and a Camry. I didn't search them."
+    },
+    {
+      "id": "c2-07b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Show lights like those are sold legally all over the internet, aren't they?"
+    },
+    {
+      "id": "c2-07b.cross.hryhorchuk.02",
+      "speaker": "hryhorchuk",
+      "text": "Sold, yes. Legal to switch on while driving, no."
+    },
+    {
+      "id": "c2-07b.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "Mr. Charpentier's cousin, Mathis, has a key to that Charger. Did you ever interview him?"
+    },
+    {
+      "id": "c2-07b.cross.hryhorchuk.03",
+      "speaker": "hryhorchuk",
+      "text": "No. I didn't know about him until the defence told us."
+    },
+    {
+      "id": "c2-07b.broken.hryhorchuk.01",
+      "speaker": "hryhorchuk",
+      "text": "We had the car and the lights. I didn't chase the cousin. Maybe I should have."
+    },
+    {
+      "id": "c2-07b.direct.player.12",
+      "speaker": "player",
+      "text": "Ms. Nault, what does your staff gate camera show on the night of the second stop?"
+    },
+    {
+      "id": "c2-07b.direct.nault.01",
+      "speaker": "nault",
+      "text": "Vince's Charger out at eleven-forty, back at twelve-thirty-five. Fifty-five minutes, no radio call. His log says on post the whole shift."
+    },
+    {
+      "id": "c2-07b.direct.player.13",
+      "speaker": "player",
+      "text": "What do your guards wear?"
+    },
+    {
+      "id": "c2-07b.direct.nault.02",
+      "speaker": "nault",
+      "text": "Black jacket, a SECURITY patch on velcro so we can wash them. The patches come off in a second."
+    },
+    {
+      "id": "c2-07b.bench.player.04",
+      "speaker": "player",
+      "text": "What do the other guards say about Vince?"
+    },
+    {
+      "id": "c2-07b.bench.nault.01",
+      "speaker": "nault",
+      "text": "That he wanted to be a cop. Failed the test twice. He talks about it a lot."
+    },
+    {
+      "id": "c2-07b.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "Guards leave for coffee all the time on the night shift, don't they?"
+    },
+    {
+      "id": "c2-07b.cross.nault.01",
+      "speaker": "nault",
+      "text": "For ten minutes. Not fifty-five. And they radio."
+    },
+    {
+      "id": "c2-07b.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "Your gate camera shows the car, not the driver."
+    },
+    {
+      "id": "c2-07b.cross.nault.02",
+      "speaker": "nault",
+      "text": "It shows the car. He's the one who parks it there every night."
+    },
+    {
+      "id": "c2-07b.broken.nault.01",
+      "speaker": "nault",
+      "text": "Sometimes the guys swap cars. Sometimes somebody's cousin drops them off. I don't watch who's in which car."
+    },
+    {
+      "id": "c2-07b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Charpentier, why are there strobes in your car?"
+    },
+    {
+      "id": "c2-07b.direct.charpentier.01",
+      "speaker": "charpentier",
+      "text": "Car shows. The Charger club does a meet every summer at the exhibition grounds. Everybody has lights. I've never switched them on on a road."
+    },
+    {
+      "id": "c2-07b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "And the badge?"
+    },
+    {
+      "id": "c2-07b.direct.charpentier.02",
+      "speaker": "charpentier",
+      "text": "A Halloween costume. My girlfriend and I went as cops. It's in the glovebox because that's where junk goes."
+    },
+    {
+      "id": "c2-07b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Who else drives your car?"
+    },
+    {
+      "id": "c2-07b.direct.charpentier.03",
+      "speaker": "charpentier",
+      "text": "Mathis, my cousin. He's got a key. He borrows it when his truck's broken, which is always."
+    },
+    {
+      "id": "c2-07b.cross.player.01",
+      "speaker": "player",
+      "text": "Your Charger left the parkade at eleven-forty and came back at twelve-thirty-five. The stop was at five past twelve. Your log says you never left your post."
+    },
+    {
+      "id": "c2-07b.cross.charpentier.01",
+      "speaker": "charpentier",
+      "text": "I went for food. I forgot to log it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.cross.player.02",
+      "speaker": "player",
+      "text": "A POLICE patch cut to the exact size of the SECURITY patch on your work jacket. Was that for Halloween too?"
+    },
+    {
+      "id": "c2-07b.cross.charpentier.02",
+      "speaker": "charpentier",
+      "text": "It came with the costume.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.cross.player.03",
+      "speaker": "player",
+      "text": "Hold up your right hand, Mr. Charpentier. What's tattooed on the back of it?"
+    },
+    {
+      "id": "c2-07b.cross.charpentier.03",
+      "speaker": "charpentier",
+      "text": "A compass. Lots of people have compasses.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-07b.cross.charpentier.04",
+      "speaker": "charpentier",
+      "text": "I'm not holding anything up.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07b.cross.player.04",
+      "speaker": "player",
+      "text": "You've applied to the Carrow Police Service twice, haven't you?"
+    },
+    {
+      "id": "c2-07b.cross.charpentier.05",
+      "speaker": "charpentier",
+      "text": "Twice. I didn't get in. That's not a crime either.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.broken.charpentier.01",
+      "speaker": "charpentier",
+      "text": "I just wanted to know what it felt like. To walk up to the window and have them look at you like that. I never touched anybody. I swear I never would have.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Mr. Desjardins, do you drive your cousin's Charger?"
+    },
+    {
+      "id": "c2-07b.direct.desjardins.01",
+      "speaker": "desjardins",
+      "text": "All the time. My truck's always in the shop. Vince lets me take it nights when he's working."
+    },
+    {
+      "id": "c2-07b.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "Did you have the Charger in November?"
+    },
+    {
+      "id": "c2-07b.direct.desjardins.02",
+      "speaker": "desjardins",
+      "text": "Some nights. I couldn't tell you which. I don't keep a diary."
+    },
+    {
+      "id": "c2-07b.bench.haldane.03",
+      "speaker": "haldane",
+      "text": "Does anyone else ever drive it?"
+    },
+    {
+      "id": "c2-07b.bench.desjardins.01",
+      "speaker": "desjardins",
+      "text": "A guy called Tank used to borrow it off me. I heard he's in Alberta now."
+    },
+    {
+      "id": "c2-07b.cross.player.05",
+      "speaker": "player",
+      "text": "Hold up your right hand, Mr. Desjardins. Is there a tattoo on the back of it?"
+    },
+    {
+      "id": "c2-07b.cross.desjardins.01",
+      "speaker": "desjardins",
+      "text": "No.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.cross.player.06",
+      "speaker": "player",
+      "text": "On the night of the second stop the Charger left Westbank General's staff parkade at eleven-forty, where your cousin was working. Were you at the parkade?"
+    },
+    {
+      "id": "c2-07b.cross.desjardins.02",
+      "speaker": "desjardins",
+      "text": "I don't know. I don't think so.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-07b.cross.player.07",
+      "speaker": "player",
+      "text": "You'd do a lot for Vince, wouldn't you?"
+    },
+    {
+      "id": "c2-07b.cross.desjardins.03",
+      "speaker": "desjardins",
+      "text": "He's family. I'm not lying for him."
+    },
+    {
+      "id": "c2-07b.broken.desjardins.01",
+      "speaker": "desjardins",
+      "text": "I've borrowed it, like, twice. In the summer. He told me to say I had it in November. I didn't think it'd be like this.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The dashcam video from Ms. Lepine's car."
+    },
+    {
+      "id": "c2-07b.exhibit.lepine.01",
+      "speaker": "lepine",
+      "text": "That's my dashcam. That's him. That's what he said."
+    },
+    {
+      "id": "c2-07b.exhibit.hryhorchuk.01",
+      "speaker": "hryhorchuk",
+      "text": "That's the video Ms. Lepine gave me the morning after."
+    },
+    {
+      "id": "c2-07b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Photographs from the search of the accused's Charger."
+    },
+    {
+      "id": "c2-07b.exhibit.hryhorchuk.02",
+      "speaker": "hryhorchuk",
+      "text": "The strobes, the switch, the badge, the patch."
+    },
+    {
+      "id": "c2-07b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The staff gate video and shift log from the parkade."
+    },
+    {
+      "id": "c2-07b.exhibit.nault.01",
+      "speaker": "nault",
+      "text": "That's our gate. That's his car. That's his log."
+    },
+    {
+      "id": "c2-07b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The online order for the strobes and badge."
+    },
+    {
+      "id": "c2-07b.exhibit.hryhorchuk.03",
+      "speaker": "hryhorchuk",
+      "text": "His address, his card. September."
+    },
+    {
+      "id": "c2-07b.closing.player.01",
+      "speaker": "player",
+      "text": "Carrow Police, licence and registration. You heard him say it."
+    },
+    {
+      "id": "c2-07b.closing.player.02",
+      "speaker": "player",
+      "text": "He asked a woman alone at midnight whether anyone was waiting for her. That's not a police question."
+    },
+    {
+      "id": "c2-07b.closing.player.03",
+      "speaker": "player",
+      "text": "One black Charger in Northmark has a plate starting G K V. His."
+    },
+    {
+      "id": "c2-07b.closing.player.04",
+      "speaker": "player",
+      "text": "Red and blue strobes under his grille, on a switch by his knee."
+    },
+    {
+      "id": "c2-07b.closing.player.05",
+      "speaker": "player",
+      "text": "His car left his post at eleven-forty and came back at twelve-thirty-five. The stop was at five past twelve."
+    },
+    {
+      "id": "c2-07b.closing.player.06",
+      "speaker": "player",
+      "text": "A POLICE patch, cut to the size of the SECURITY patch on his own work jacket."
+    },
+    {
+      "id": "c2-07b.closing.player.07",
+      "speaker": "player",
+      "text": "The man at the window had a compass on the back of his right hand. So does Mr. Charpentier. His cousin doesn't."
+    },
+    {
+      "id": "c2-07b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Mr. Charpentier told you himself: he wanted to know what it felt like to walk up to that window."
+    },
+    {
+      "id": "c2-07b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Neither woman ever saw his face. Not once."
+    },
+    {
+      "id": "c2-07b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "Three letters in a mirror at midnight, read by a frightened woman, from a car turning away."
+    },
+    {
+      "id": "c2-07b.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "Two other black sedans with those letters, and the police never looked at either one."
+    },
+    {
+      "id": "c2-07b.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "Mathis Desjardins told you he drives that Charger at night when Vince is working."
+    },
+    {
+      "id": "c2-07b.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "The detective never spoke to the one other man with a key."
+    },
+    {
+      "id": "c2-07b.closing.haldane.06",
+      "speaker": "haldane",
+      "text": "Show lights and a Halloween badge. Tacky. Not a crime."
+    },
+    {
+      "id": "c2-07b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember a witness you left shaking. Two women were frightened enough on Coulee Road. Don't add to it.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Good morning, Counsel. You were efficient last time. I'll hold you to it."
+    },
+    {
+      "id": "c2-07b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. I've read the file. I'd like to finish before the afternoon list, and I suspect you know why I'm saying so."
+    },
+    {
+      "id": "c2-07b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "You again. I've brought a cousin this time. Everyone loves a cousin."
+    },
+    {
+      "id": "c2-07b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Morning, Counsel. A car is not a man. You'll hear me say it. Possibly set to music."
+    },
+    {
+      "id": "c2-07b.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "We came to an arrangement last time. I have one in my pocket today as well."
+    },
+    {
+      "id": "c2-07b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "One Charger with those letters, its strobes on a switch, his car away from his post at the hour of the second stop, a patch cut for his jacket, and a compass on his hand. Mr. Charpentier was the man at the window. Guilty on both counts."
+    },
+    {
+      "id": "c2-07b.outcome.zurowski.01",
+      "speaker": "zurowski",
+      "text": "I'm going to tell my ex-husband he finally came in handy.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-07b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Haldane said a car isn't a man. You put the man in the car, minute by minute. Good."
+    },
+    {
+      "id": "c2-07b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea to the second count, a conditional discharge, two years' probation, and the strobes and badge forfeited."
+    },
+    {
+      "id": "c2-07b.outcome.zurowski.02",
+      "speaker": "zurowski",
+      "text": "So he keeps a clean record if he behaves. I hope somebody's watching Coulee Road."
+    },
+    {
+      "id": "c2-07b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "Forfeiture and probation. Make sure you'd have taken it even if the trial looked easy."
+    },
+    {
+      "id": "c2-07b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "No face, three letters in a mirror, and a cousin with a key whom nobody interviewed. Someone pretended to be the police on Coulee Road. I'm not sure it was Mr. Charpentier. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-07b.outcome.zurowski.03",
+      "speaker": "zurowski",
+      "text": "So he gets his lights back? Somebody tell me he doesn't get his lights back.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-07b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "A car's a start. Next time, close every door the defence can walk through, starting with the cousin."
+    },
+    {
+      "id": "c2-07b.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charges are withdrawn. Mr. Charpentier, you're free to go."
+    },
+    {
+      "id": "c2-07b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone both women yourself, tonight. They'll want to know whether to check their mirrors."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-07b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-07b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "c2-07b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-07b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-07b.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c2-07b.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "compass-keychain",
+    "name": "A brass compass keychain",
+    "description": "From Jocelyn Zurowski, with a note in block capitals: \"FOR FINDING YOUR WAY HOME. I TAKE THE LONG WAY NOW, ON THE LIT ROADS. THANK YOU.\""
+  }
+}

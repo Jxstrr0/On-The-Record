@@ -18,6 +18,12 @@ case changes from its plan. The case itself (`cases/<id>/case.json`) and
 | Memory | Seeded (recall scenes in later stage 1 cases) | Every case has recall scenes for its judge and rival, and many for stage 1 cases (`past:`) |
 | Promotion | Half the possible points and a won case 6 | Half of stage 2's 340 possible points and a won case 10 |
 
+**File pairs (4 December 2026).** Slots 2 to 9 on each path also offer a
+second file (d2-02b to d2-09b, c2-02b to c2-09b), written to the same
+difficulty as the slot's first file; slots 1 and 10 stay fixed. The file the
+player passes goes to an early colleague (`firm.json` `early`). Each pair
+file stands alone and is listed in `cases/README.md` and `docs/continuity.md`.
+
 Every stage 2 case carries recall scenes:
 
 - the judge: `respect`, `wary` and `bully` variants (at `trial`);

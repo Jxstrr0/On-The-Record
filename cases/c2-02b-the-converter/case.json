@@ -1,0 +1,2527 @@
+{
+  "id": "c2-02b-the-converter",
+  "title": "R. v. Wiens",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "crown",
+  "stage": 2,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Theft under $5,000 (a catalytic converter)",
+    "summary": "At about 3:05 on a February morning, someone slid under Agatha Nakamura's 2009 Prius in the lot behind her Willow Street fourplex and sawed off the catalytic converter. At 8:20 the same morning, Brayden Wiens, 29, a mobile mechanic, sold one Prius converter to Kessock Metals in Ironbridge for $610. He says it came off a customer's car and selling old converters is half his trade.",
+    "client": "wiens",
+    "prepDays": 4,
+    "lines": [
+      "c2-02b.intake.crake.01",
+      "c2-02b.intake.crake.02",
+      "c2-02b.intake.player.01",
+      "c2-02b.intake.crake.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "c2-02b.outcome.lisle.01",
+      "c2-02b.outcome.nakamura.01",
+      "c2-02b.outcome.crake.01"
+    ],
+    "partial": [
+      "c2-02b.outcome.lisle.02",
+      "c2-02b.outcome.nakamura.02",
+      "c2-02b.outcome.crake.02"
+    ],
+    "loss": [
+      "c2-02b.outcome.lisle.03",
+      "c2-02b.outcome.nakamura.03",
+      "c2-02b.outcome.crake.03"
+    ],
+    "withdrawn": [
+      "c2-02b.outcome.lisle.04",
+      "c2-02b.outcome.crake.04"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "Crown prosecutor, Northmark Prosecution Service"
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor, down the hall",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "haldane",
+      "name": "Ines Haldane",
+      "role": "defence counsel, private practice",
+      "recurring": true
+    },
+    {
+      "id": "wiens",
+      "name": "Brayden Wiens",
+      "role": "the accused, 29, a mobile mechanic"
+    },
+    {
+      "id": "nakamura",
+      "name": "Agatha Nakamura",
+      "role": "owner of the car, 71, a retired piano teacher"
+    },
+    {
+      "id": "dziedzic",
+      "name": "Brigid Dziedzic",
+      "role": "a night-shift nurse who lives across the lot"
+    },
+    {
+      "id": "jankowski",
+      "name": "Rocco Jankowski",
+      "role": "scale clerk at Kessock Metals"
+    },
+    {
+      "id": "fehr",
+      "name": "Lana Fehr",
+      "role": "tool mark examiner, Northmark Forensic Laboratory"
+    },
+    {
+      "id": "zayac",
+      "name": "Cyril Zayac",
+      "role": "a customer of the accused, 68"
+    },
+    {
+      "id": "lajeunesse",
+      "name": "Shaelyn Lajeunesse",
+      "role": "the accused's partner"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "haldane"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "haldane",
+    "style": "showman",
+    "knows": [
+      "fact:trade",
+      "fact:insurance",
+      "fact:invoice"
+    ],
+    "themes": [
+      {
+        "id": "trade",
+        "label": "It is his trade",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-02b.opening.haldane.01"
+        ]
+      },
+      {
+        "id": "any-prius",
+        "label": "Every Prius in Northmark",
+        "issues": [
+          "same"
+        ],
+        "lines": [
+          "c2-02b.opening.haldane.02"
+        ]
+      },
+      {
+        "id": "dodge",
+        "label": "She said a Dodge",
+        "issues": [
+          "identity"
+        ],
+        "lines": [
+          "c2-02b.opening.haldane.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "taken",
+      "name": "The theft",
+      "question": "Was the converter cut from Ms. Nakamura's car without her consent?",
+      "start": 88
+    },
+    {
+      "id": "same",
+      "name": "Her converter",
+      "question": "Was the converter Brayden Wiens sold the one from her car?",
+      "start": 54
+    },
+    {
+      "id": "identity",
+      "name": "His hands",
+      "question": "Was it Brayden Wiens who took it?",
+      "start": 70
+    }
+  ],
+  "investigation": {
+    "start": [
+      "ev:police-file"
+    ],
+    "leads": [
+      {
+        "id": "pull-scrap-log",
+        "label": "Pull Kessock Metals' purchase log for that morning",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Northmark's scrap rules make a yard scan the seller's ID and photograph anything it buys for its metal.",
+        "summary": "At 8:20 a.m. the yard bought one Toyota converter from Brayden Wiens for $610, with his licence scanned and two photos taken. Both pipe ends are freshly sawn, and a patch the size of a playing card on the shell has been ground bright. He showed the clerk an invoice on his phone: a converter job for a Cyril Zayac's 2008 Prius. He has sold eleven converters at Kessock since November.",
+        "reveals": [
+          "ev:scrap-log",
+          "fact:ground",
+          "fact:invoice",
+          "fact:eleven"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:eleven"
+          ],
+          "note": "Kessock Metals' purchase log, including the eleven converters Mr. Wiens has sold there since November."
+        },
+        "lines": [
+          "c2-02b.lead.player.01",
+          "c2-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "talk-dziedzic",
+        "label": "Talk to the nurse who called it in",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She came off a night shift at three and was still in her scrubs when she phoned.",
+        "summary": "Brigid Dziedzic heard a saw at about 3:05 and saw a grey pickup with a ladder rack and amber cab lights pull out of the lot, its plate starting with C H. Brayden Wiens drives a grey Silverado with a ladder rack and amber cab lights, plate CHL 482. On the 911 call, before anyone asked her twice, she said she thought it was a Dodge.",
+        "reveals": [
+          "fact:truck"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:dodge"
+          ],
+          "note": "Ms. Dziedzic's 911 call, in which she said she thought the truck was a Dodge."
+        },
+        "lines": [
+          "c2-02b.lead.dziedzic.01",
+          "c2-02b.lead.dziedzic.02",
+          "c2-02b.lead.player.03",
+          "c2-02b.lead.dziedzic.03"
+        ]
+      },
+      {
+        "id": "send-lab",
+        "label": "Send the converter and her pipe stubs to the lab",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A tool mark examiner can try to fit sawn metal back together. There have been three on Willow Street this winter, so the lab will rush it.",
+        "summary": "Lana Fehr at the Northmark Forensic Laboratory fitted the stubs of exhaust pipe still bolted under Ms. Nakamura's Prius against the sawn ends of the converter. The front cut is a physical match: the saw's stop-start marks and a burr run straight across the join. The rear cut is consistent but not a match on its own. Under the ground patch, the lab raised two characters: the start of her plate.",
+        "requires": [
+          "ev:scrap-log"
+        ],
+        "reveals": [
+          "ev:lab-match",
+          "fact:raised"
+        ],
+        "disclose": {
+          "ids": [
+            "fact:rear-only",
+            "fact:raised"
+          ],
+          "note": "Ms. Fehr's report, including the two raised characters and that the rear cut is consistent with the stub but not a physical match on its own."
+        },
+        "lines": [
+          "c2-02b.lead.player.04"
+        ]
+      },
+      {
+        "id": "find-zayac",
+        "label": "Find Cyril Zayac, the customer on the invoice",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "If the converter came off his car, he'll remember. People remember paying for a converter.",
+        "summary": "Cyril Zayac's converter was replaced by Brayden Wiens in October, four months before the sale, not that week. Mr. Zayac watched him do it and says the old one came off with the bolts, not a saw; Brayden made a point of how clean the bolts came out.",
+        "requires": [
+          "fact:invoice"
+        ],
+        "reveals": [
+          "fact:october",
+          "fact:bolted",
+          "ev:invoice"
+        ],
+        "lines": [
+          "c2-02b.lead.zayac.01",
+          "c2-02b.lead.player.05",
+          "c2-02b.lead.zayac.02"
+        ]
+      },
+      {
+        "id": "meet-nakamura",
+        "label": "Visit Ms. Nakamura on Willow Street",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She'll offer you tea. Accept. She has been waiting three weeks for someone to ask.",
+        "summary": "Last spring Ms. Nakamura had her licence plate number etched onto the converter at a free Carrow Police etching day in the Ashdown Hardware lot, and she still has the card with a photo of the etching. Her insurance claim came to $4,600 with a rental car and a tow; Haldane already has it.",
+        "reveals": [
+          "fact:etched",
+          "ev:etch-card",
+          "fact:insurance"
+        ],
+        "lines": [
+          "c2-02b.lead.nakamura.01",
+          "c2-02b.lead.nakamura.02",
+          "c2-02b.lead.player.06",
+          "c2-02b.lead.nakamura.03"
+        ]
+      },
+      {
+        "id": "yard-camera",
+        "label": "Ask for Kessock Metals' camera video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "A scrapyard has cameras pointed at the scale. Somebody should ask.",
+        "summary": "Kessock Metals' cameras write over themselves every seventy-two hours. By the time anyone asked, that morning was gone.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "c2-02b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-insurance",
+      "label": "Keep out Ms. Nakamura's insurance claim",
+      "argument": "The defence wants to ask Ms. Nakamura about her $4,600 insurance claim, to suggest she's padding a loss. What her insurer paid for a tow and a rental tells the court nothing about who sawed off the converter. Needs to know about the claim before the defence uses it.",
+      "requires": [
+        "fact:insurance"
+      ],
+      "grantedLines": [
+        "c2-02b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "c2-02b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Take a plea to possessing stolen property",
+    "result": "Plea to possession under $5,000, with restitution",
+    "terms": "Brayden pleads guilty to possessing property obtained by crime under $5,000, pays Ms. Nakamura $2,900 for the converter, and serves a year's probation. The theft charge is withdrawn.",
+    "pressure": {
+      "ids": [
+        "ev:scrap-log",
+        "ev:lab-match",
+        "fact:truck",
+        "fact:october"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "c2-02b.offer.haldane.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-sale",
+      "label": "Five hours later, at the scale",
+      "summary": "At 3:05 a converter is sawn off her Prius. At 8:20 Brayden sells a sawn Prius converter with a patch ground off right where her etching would be, and backs it with a customer's invoice on his phone.",
+      "themes": [
+        {
+          "id": "five-hours",
+          "label": "Five hours later",
+          "issues": [
+            "identity",
+            "same"
+          ],
+          "lines": [
+            "c2-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "ground",
+          "label": "Ground off where the etching was",
+          "issues": [
+            "same"
+          ],
+          "lines": [
+            "c2-02b.opening.player.02"
+          ]
+        },
+        {
+          "id": "sawn",
+          "label": "Sawn, not unbolted",
+          "issues": [
+            "identity",
+            "same"
+          ],
+          "lines": [
+            "c2-02b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-truck",
+      "label": "The truck in the lot",
+      "requires": [
+        "fact:truck"
+      ],
+      "shift": {
+        "identity": 3
+      },
+      "summary": "A nurse coming off her shift heard the saw and watched a grey pickup with a ladder rack, amber cab lights and a plate beginning C H leave the lot. Brayden drives a grey Silverado with a ladder rack, amber cab lights, plate CHL 482.",
+      "themes": [
+        {
+          "id": "rack",
+          "label": "The rack and the lights",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-02b.opening.player.04"
+          ]
+        },
+        {
+          "id": "plate",
+          "label": "C H",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "timing",
+          "label": "The saw, then the truck",
+          "issues": [
+            "taken",
+            "identity"
+          ],
+          "lines": [
+            "c2-02b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cut",
+      "label": "The cut fits her car",
+      "requires": [
+        "ev:lab-match"
+      ],
+      "shift": {
+        "same": 3,
+        "identity": 6
+      },
+      "summary": "The front end of the converter Brayden sold fits the pipe still bolted under Ms. Nakamura's Prius like a key in a lock, and under the ground patch the lab raised the start of her plate. It is her converter, and he sold it five hours after it was taken.",
+      "themes": [
+        {
+          "id": "match",
+          "label": "A physical match",
+          "issues": [
+            "same"
+          ],
+          "lines": [
+            "c2-02b.opening.player.07"
+          ]
+        },
+        {
+          "id": "his-hands",
+          "label": "From her car to his hands",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-02b.opening.player.08"
+          ]
+        },
+        {
+          "id": "story",
+          "label": "A story for the scale",
+          "issues": [
+            "identity"
+          ],
+          "lines": [
+            "c2-02b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "nakamura",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 75,
+      "direct": [
+        {
+          "id": "nak-roar",
+          "topic": "The morning she found it",
+          "lines": [
+            "c2-02b.direct.player.01",
+            "c2-02b.direct.nakamura.01"
+          ],
+          "effects": {
+            "taken": 7
+          }
+        },
+        {
+          "id": "nak-consent",
+          "topic": "Whether anyone had permission",
+          "lines": [
+            "c2-02b.direct.player.02",
+            "c2-02b.direct.nakamura.02"
+          ],
+          "effects": {
+            "taken": 5
+          }
+        },
+        {
+          "id": "nak-etched",
+          "topic": "The etching day",
+          "lines": [
+            "c2-02b.direct.player.03",
+            "c2-02b.direct.nakamura.03"
+          ],
+          "effects": {
+            "same": 5
+          },
+          "requires": [
+            "fact:etched"
+          ]
+        },
+        {
+          "id": "nak-bench-mechanic",
+          "topic": "What her mechanic told her",
+          "lines": [
+            "c2-02b.bench.player.01",
+            "c2-02b.bench.nakamura.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "nak-dark",
+          "kind": "question",
+          "topic": "Who she saw",
+          "lines": [
+            "c2-02b.cross.haldane.01",
+            "c2-02b.cross.nakamura.01"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "nak-insurance",
+          "kind": "press",
+          "topic": "Her insurance claim",
+          "lines": [
+            "c2-02b.cross.haldane.02",
+            "c2-02b.cross.nakamura.02"
+          ],
+          "effects": {
+            "taken": -3
+          },
+          "composure": 40,
+          "requires": [
+            "fact:insurance"
+          ],
+          "excludedBy": "exclude-insurance",
+          "holdLines": [
+            "c2-02b.cross.nakamura.03"
+          ]
+        },
+        {
+          "id": "nak-bench-others",
+          "kind": "question",
+          "topic": "Other thefts on the street",
+          "lines": [
+            "c2-02b.bench.haldane.01",
+            "c2-02b.bench.nakamura.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "same": -2
+        },
+        "lines": [
+          "c2-02b.broken.nakamura.01"
+        ]
+      }
+    },
+    {
+      "id": "dziedzic",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 65,
+      "requires": [
+        "lead:talk-dziedzic"
+      ],
+      "direct": [
+        {
+          "id": "dzi-saw",
+          "topic": "The saw at three in the morning",
+          "lines": [
+            "c2-02b.direct.player.04",
+            "c2-02b.direct.dziedzic.01"
+          ],
+          "effects": {
+            "taken": 6
+          }
+        },
+        {
+          "id": "dzi-truck",
+          "topic": "The truck",
+          "lines": [
+            "c2-02b.direct.player.05",
+            "c2-02b.direct.dziedzic.02"
+          ],
+          "effects": {
+            "identity": 7
+          },
+          "requires": [
+            "fact:truck"
+          ]
+        },
+        {
+          "id": "dzi-time",
+          "topic": "The time",
+          "lines": [
+            "c2-02b.direct.player.06",
+            "c2-02b.direct.dziedzic.03"
+          ],
+          "effects": {
+            "taken": 3
+          }
+        },
+        {
+          "id": "dzi-bench-thinking",
+          "topic": "What the driver was thinking",
+          "lines": [
+            "c2-02b.bench.player.02",
+            "c2-02b.bench.dziedzic.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "dzi-dodge",
+          "kind": "question",
+          "topic": "The Dodge",
+          "lines": [
+            "c2-02b.cross.haldane.03",
+            "c2-02b.cross.dziedzic.01"
+          ],
+          "effects": {
+            "identity": -6
+          },
+          "requires": [
+            "fact:dodge"
+          ]
+        },
+        {
+          "id": "dzi-dark",
+          "kind": "question",
+          "topic": "The light in the lot",
+          "lines": [
+            "c2-02b.cross.haldane.04",
+            "c2-02b.cross.dziedzic.02"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "dzi-plates",
+          "kind": "press",
+          "topic": "Two letters",
+          "lines": [
+            "c2-02b.cross.haldane.05",
+            "c2-02b.cross.dziedzic.03"
+          ],
+          "effects": {
+            "identity": -4
+          },
+          "composure": 35,
+          "holdLines": [
+            "c2-02b.cross.dziedzic.04"
+          ]
+        },
+        {
+          "id": "dzi-bench-others",
+          "kind": "question",
+          "topic": "Trucks she knows",
+          "lines": [
+            "c2-02b.bench.haldane.02",
+            "c2-02b.bench.dziedzic.02"
+          ],
+          "effects": {
+            "identity": -3
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": -4
+        },
+        "lines": [
+          "c2-02b.broken.dziedzic.01"
+        ]
+      }
+    },
+    {
+      "id": "jankowski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 70,
+      "requires": [
+        "lead:pull-scrap-log"
+      ],
+      "direct": [
+        {
+          "id": "jan-sale",
+          "topic": "The sale at 8:20",
+          "lines": [
+            "c2-02b.direct.player.07",
+            "c2-02b.direct.jankowski.01"
+          ],
+          "effects": {
+            "identity": 6,
+            "same": 3
+          },
+          "requires": [
+            "ev:scrap-log"
+          ]
+        },
+        {
+          "id": "jan-ends",
+          "topic": "Both ends sawn",
+          "lines": [
+            "c2-02b.direct.player.08",
+            "c2-02b.direct.jankowski.02"
+          ],
+          "effects": {
+            "same": 4,
+            "identity": 3
+          },
+          "requires": [
+            "fact:ground"
+          ]
+        },
+        {
+          "id": "jan-invoice",
+          "topic": "The invoice on his phone",
+          "lines": [
+            "c2-02b.direct.player.09",
+            "c2-02b.direct.jankowski.03"
+          ],
+          "effects": {
+            "identity": 3
+          },
+          "requires": [
+            "fact:invoice"
+          ]
+        },
+        {
+          "id": "jan-bench-stolen",
+          "topic": "Whether it was stolen",
+          "lines": [
+            "c2-02b.bench.player.03",
+            "c2-02b.bench.jankowski.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "leading",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "jan-regular",
+          "kind": "question",
+          "topic": "A regular seller",
+          "lines": [
+            "c2-02b.cross.haldane.06",
+            "c2-02b.cross.jankowski.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "requires": [
+            "fact:eleven"
+          ]
+        },
+        {
+          "id": "jan-sawn",
+          "kind": "question",
+          "topic": "Rusted converters",
+          "lines": [
+            "c2-02b.cross.haldane.07",
+            "c2-02b.cross.jankowski.02"
+          ],
+          "effects": {
+            "same": -4
+          }
+        },
+        {
+          "id": "jan-bench-yard",
+          "kind": "question",
+          "topic": "What the yard owner thinks",
+          "lines": [
+            "c2-02b.bench.haldane.03",
+            "c2-02b.bench.jankowski.02"
+          ],
+          "effects": {
+            "identity": -2
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "same": -3
+        },
+        "lines": [
+          "c2-02b.broken.jankowski.01"
+        ]
+      }
+    },
+    {
+      "id": "fehr",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "requires": [
+        "lead:send-lab"
+      ],
+      "direct": [
+        {
+          "id": "feh-match",
+          "topic": "The physical match",
+          "lines": [
+            "c2-02b.direct.player.10",
+            "c2-02b.direct.fehr.01"
+          ],
+          "effects": {
+            "same": 8
+          },
+          "requires": [
+            "ev:lab-match"
+          ]
+        },
+        {
+          "id": "feh-raised",
+          "topic": "Under the ground patch",
+          "lines": [
+            "c2-02b.direct.player.11",
+            "c2-02b.direct.fehr.02"
+          ],
+          "effects": {
+            "same": 6
+          },
+          "requires": [
+            "fact:raised"
+          ]
+        },
+        {
+          "id": "feh-method",
+          "topic": "How it is done",
+          "lines": [
+            "c2-02b.direct.player.12",
+            "c2-02b.direct.fehr.03"
+          ],
+          "effects": {
+            "same": 2
+          }
+        },
+        {
+          "id": "feh-bench-who",
+          "topic": "Who held the saw",
+          "lines": [
+            "c2-02b.bench.player.04",
+            "c2-02b.bench.fehr.01"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "feh-rear",
+          "kind": "question",
+          "topic": "The rear cut",
+          "lines": [
+            "c2-02b.cross.haldane.08",
+            "c2-02b.cross.fehr.01"
+          ],
+          "effects": {
+            "same": -5
+          },
+          "requires": [
+            "fact:rear-only"
+          ]
+        },
+        {
+          "id": "feh-blades",
+          "kind": "question",
+          "topic": "Saw blades",
+          "lines": [
+            "c2-02b.cross.haldane.09",
+            "c2-02b.cross.fehr.02"
+          ],
+          "effects": {
+            "same": -3
+          }
+        },
+        {
+          "id": "feh-two",
+          "kind": "question",
+          "topic": "Two characters",
+          "lines": [
+            "c2-02b.cross.haldane.10",
+            "c2-02b.cross.fehr.03"
+          ],
+          "effects": {
+            "same": -3
+          },
+          "requires": [
+            "fact:raised"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "same": -3
+        },
+        "lines": [
+          "c2-02b.broken.fehr.01"
+        ]
+      }
+    },
+    {
+      "id": "zayac",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 70,
+      "requires": [
+        "lead:find-zayac"
+      ],
+      "direct": [
+        {
+          "id": "zay-october",
+          "topic": "When his converter was done",
+          "lines": [
+            "c2-02b.direct.player.13",
+            "c2-02b.direct.zayac.01"
+          ],
+          "effects": {
+            "identity": 6,
+            "same": 3
+          },
+          "requires": [
+            "fact:october"
+          ]
+        },
+        {
+          "id": "zay-bolts",
+          "topic": "How it came off",
+          "lines": [
+            "c2-02b.direct.player.14",
+            "c2-02b.direct.zayac.02"
+          ],
+          "effects": {
+            "same": 5,
+            "identity": 3
+          },
+          "requires": [
+            "fact:bolted"
+          ]
+        },
+        {
+          "id": "zay-bench-why",
+          "topic": "Why he thinks Brayden lied",
+          "lines": [
+            "c2-02b.bench.player.05",
+            "c2-02b.bench.zayac.01"
+          ],
+          "effects": {
+            "identity": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "zay-kept",
+          "kind": "question",
+          "topic": "What happened to the old one",
+          "lines": [
+            "c2-02b.cross.haldane.11",
+            "c2-02b.cross.zayac.01"
+          ],
+          "effects": {
+            "identity": -4
+          }
+        },
+        {
+          "id": "zay-memory",
+          "kind": "question",
+          "topic": "His memory of the bolts",
+          "lines": [
+            "c2-02b.cross.haldane.12",
+            "c2-02b.cross.zayac.02"
+          ],
+          "effects": {
+            "same": -3
+          }
+        },
+        {
+          "id": "zay-fond",
+          "kind": "question",
+          "topic": "His opinion of Brayden",
+          "lines": [
+            "c2-02b.cross.haldane.13",
+            "c2-02b.cross.zayac.03"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "same": -3
+        },
+        "lines": [
+          "c2-02b.broken.zayac.01"
+        ]
+      }
+    },
+    {
+      "id": "wiens",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "wie-trade",
+          "topic": "His trade",
+          "lines": [
+            "c2-02b.direct.haldane.01",
+            "c2-02b.direct.wiens.01"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        },
+        {
+          "id": "wie-zayac",
+          "topic": "Where this one came from",
+          "lines": [
+            "c2-02b.direct.haldane.02",
+            "c2-02b.direct.wiens.02"
+          ],
+          "effects": {
+            "same": -5,
+            "identity": -4
+          }
+        },
+        {
+          "id": "wie-asleep",
+          "topic": "Where he was",
+          "lines": [
+            "c2-02b.direct.haldane.03",
+            "c2-02b.direct.wiens.03"
+          ],
+          "effects": {
+            "identity": -6
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "wie-october",
+          "kind": "question",
+          "topic": "October and February",
+          "lines": [
+            "c2-02b.cross.player.01",
+            "c2-02b.cross.wiens.01"
+          ],
+          "effects": {
+            "identity": 6,
+            "same": 4
+          },
+          "requires": [
+            "fact:october"
+          ]
+        },
+        {
+          "id": "wie-bolts",
+          "kind": "question",
+          "topic": "Unbolted, not sawn",
+          "lines": [
+            "c2-02b.cross.player.02",
+            "c2-02b.cross.wiens.02"
+          ],
+          "effects": {
+            "same": 6
+          },
+          "requires": [
+            "fact:bolted"
+          ]
+        },
+        {
+          "id": "wie-grind",
+          "kind": "press",
+          "topic": "The ground patch",
+          "lines": [
+            "c2-02b.cross.player.03",
+            "c2-02b.cross.wiens.03"
+          ],
+          "effects": {
+            "same": 5,
+            "identity": 3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:ground"
+          ],
+          "holdLines": [
+            "c2-02b.cross.wiens.04"
+          ]
+        },
+        {
+          "id": "wie-truck",
+          "kind": "question",
+          "topic": "His truck",
+          "lines": [
+            "c2-02b.cross.player.04",
+            "c2-02b.cross.wiens.05"
+          ],
+          "effects": {
+            "identity": 5
+          },
+          "requires": [
+            "fact:truck"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": 6,
+          "same": 4
+        },
+        "lines": [
+          "c2-02b.broken.wiens.01"
+        ]
+      }
+    },
+    {
+      "id": "lajeunesse",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "laj-bed",
+          "topic": "That night",
+          "lines": [
+            "c2-02b.direct.haldane.04",
+            "c2-02b.direct.lajeunesse.01"
+          ],
+          "effects": {
+            "identity": -5
+          }
+        },
+        {
+          "id": "laj-alarm",
+          "topic": "The alarm",
+          "lines": [
+            "c2-02b.direct.haldane.05",
+            "c2-02b.direct.lajeunesse.02"
+          ],
+          "effects": {
+            "identity": -3
+          }
+        },
+        {
+          "id": "laj-bench-character",
+          "topic": "What people say about him",
+          "lines": [
+            "c2-02b.bench.haldane.04",
+            "c2-02b.bench.lajeunesse.01"
+          ],
+          "effects": {
+            "identity": -5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "laj-late",
+          "kind": "question",
+          "topic": "When she first said so",
+          "lines": [
+            "c2-02b.cross.player.05",
+            "c2-02b.cross.lajeunesse.01"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "laj-asleep",
+          "kind": "question",
+          "topic": "Whether she was asleep",
+          "lines": [
+            "c2-02b.cross.player.06",
+            "c2-02b.cross.lajeunesse.02"
+          ],
+          "effects": {
+            "identity": 4
+          }
+        },
+        {
+          "id": "laj-truck",
+          "kind": "question",
+          "topic": "The truck",
+          "lines": [
+            "c2-02b.cross.player.07",
+            "c2-02b.cross.lajeunesse.03"
+          ],
+          "effects": {
+            "identity": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "identity": 4
+        },
+        "lines": [
+          "c2-02b.broken.lajeunesse.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scrap-log",
+      "name": "the Kessock Metals log",
+      "description": "Kessock Metals' purchase log for that morning: 8:20 a.m., one Toyota converter, $610, Brayden Wiens's licence scanned, two photos showing both ends freshly sawn and a ground patch on the shell.",
+      "side": "claim",
+      "through": [
+        "jankowski"
+      ],
+      "effects": {
+        "identity": 5,
+        "same": 3
+      },
+      "requires": [
+        "ev:scrap-log"
+      ],
+      "lines": [
+        "c2-02b.exhibit.player.01",
+        "c2-02b.exhibit.jankowski.01"
+      ]
+    },
+    {
+      "id": "etch-card",
+      "name": "the etching card",
+      "description": "The card from the Carrow Police etching day: Ms. Nakamura's plate, beginning C 7, etched on her converter, with a photo.",
+      "side": "claim",
+      "through": [
+        "nakamura",
+        "fehr"
+      ],
+      "effects": {
+        "same": 4
+      },
+      "requires": [
+        "ev:etch-card"
+      ],
+      "lines": [
+        "c2-02b.exhibit.player.02",
+        "c2-02b.exhibit.nakamura.01",
+        "c2-02b.exhibit.fehr.01"
+      ]
+    },
+    {
+      "id": "lab-match",
+      "name": "Ms. Fehr's report",
+      "description": "The tool mark report: the converter's front cut is a physical match to the pipe stub under Ms. Nakamura's Prius; the rear cut is consistent; two characters, C and 7, raised under the ground patch.",
+      "side": "claim",
+      "through": [
+        "fehr"
+      ],
+      "effects": {
+        "same": 7
+      },
+      "requires": [
+        "ev:lab-match"
+      ],
+      "lines": [
+        "c2-02b.exhibit.player.03",
+        "c2-02b.exhibit.fehr.02"
+      ]
+    },
+    {
+      "id": "invoice",
+      "name": "Mr. Zayac's receipt",
+      "description": "Brayden Wiens's invoice to Cyril Zayac: replace converter, 2008 Prius, dated October 14.",
+      "side": "claim",
+      "through": [
+        "zayac",
+        "jankowski"
+      ],
+      "effects": {
+        "identity": 5
+      },
+      "requires": [
+        "ev:invoice"
+      ],
+      "lines": [
+        "c2-02b.exhibit.player.04",
+        "c2-02b.exhibit.zayac.01",
+        "c2-02b.exhibit.jankowski.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "k-five",
+      "party": "claim",
+      "label": "Five hours from her car to the scale",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "exhibit:scrap-log"
+      ],
+      "lines": [
+        "c2-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "k-ground",
+      "party": "claim",
+      "label": "Ground off where the etching was",
+      "issue": "same",
+      "delta": 5,
+      "needs": [
+        "said:jan-ends"
+      ],
+      "lines": [
+        "c2-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "k-match",
+      "party": "claim",
+      "label": "The cut fits her car",
+      "issue": "same",
+      "delta": 7,
+      "needs": [
+        "said:feh-match"
+      ],
+      "lines": [
+        "c2-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "k-raised",
+      "party": "claim",
+      "label": "Her plate under the grinding",
+      "issue": "same",
+      "delta": 5,
+      "needs": [
+        "said:feh-raised"
+      ],
+      "lines": [
+        "c2-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "k-truck",
+      "party": "claim",
+      "label": "His truck in her lot",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "said:dzi-truck"
+      ],
+      "lines": [
+        "c2-02b.closing.player.05"
+      ]
+    },
+    {
+      "id": "k-october",
+      "party": "claim",
+      "label": "The customer's converter came off in October",
+      "issue": "identity",
+      "delta": 5,
+      "needs": [
+        "said:zay-october"
+      ],
+      "lines": [
+        "c2-02b.closing.player.06"
+      ]
+    },
+    {
+      "id": "k-etched",
+      "party": "claim",
+      "label": "Her etching card",
+      "issue": "same",
+      "delta": 4,
+      "needs": [
+        "exhibit:etch-card"
+      ],
+      "lines": [
+        "c2-02b.closing.player.07"
+      ]
+    },
+    {
+      "id": "k-confessed",
+      "party": "claim",
+      "label": "He admitted the story was false",
+      "issue": "identity",
+      "delta": 6,
+      "needs": [
+        "broken:wiens"
+      ],
+      "lines": [
+        "c2-02b.closing.player.08"
+      ]
+    },
+    {
+      "id": "d-trade",
+      "party": "defence",
+      "label": "Selling converters is his job",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:jan-regular"
+      ],
+      "lines": [
+        "c2-02b.closing.haldane.01"
+      ]
+    },
+    {
+      "id": "d-dodge",
+      "party": "defence",
+      "label": "She said a Dodge",
+      "issue": "identity",
+      "delta": -5,
+      "needs": [
+        "said:dzi-dodge"
+      ],
+      "lines": [
+        "c2-02b.closing.haldane.02"
+      ]
+    },
+    {
+      "id": "d-rear",
+      "party": "defence",
+      "label": "Only half a match",
+      "issue": "same",
+      "delta": -4,
+      "needs": [
+        "said:feh-rear"
+      ],
+      "lines": [
+        "c2-02b.closing.haldane.03"
+      ]
+    },
+    {
+      "id": "d-rust",
+      "party": "defence",
+      "label": "Mechanics saw off rusted converters",
+      "issue": "same",
+      "delta": -4,
+      "needs": [
+        "said:jan-sawn"
+      ],
+      "lines": [
+        "c2-02b.closing.haldane.04"
+      ]
+    },
+    {
+      "id": "d-bed",
+      "party": "defence",
+      "label": "He was in bed",
+      "issue": "identity",
+      "delta": -4,
+      "needs": [
+        "said:laj-bed"
+      ],
+      "lines": [
+        "c2-02b.closing.haldane.05"
+      ]
+    },
+    {
+      "id": "d-dark",
+      "party": "defence",
+      "label": "One light, forty metres",
+      "issue": "identity",
+      "delta": -3,
+      "needs": [
+        "said:dzi-dark"
+      ],
+      "lines": [
+        "c2-02b.closing.haldane.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "c2-02b.intake.crake.01",
+      "speaker": "crake",
+      "text": "Theft under five thousand. A catalytic converter, sawn off a retired piano teacher's Prius in the Flats at three in the morning."
+    },
+    {
+      "id": "c2-02b.intake.crake.02",
+      "speaker": "crake",
+      "text": "Five hours later a mobile mechanic sells a Prius converter at a scrapyard in Ironbridge. Ines Haldane is defending him, so expect to learn a great deal about how many Priuses there are in Northmark."
+    },
+    {
+      "id": "c2-02b.intake.player.01",
+      "speaker": "player",
+      "text": "How many are there?"
+    },
+    {
+      "id": "c2-02b.intake.crake.03",
+      "speaker": "crake",
+      "text": "Enough. A converter doesn't have a name on it. If you want to say this one is hers, you'll need more than the right make and the wrong hour."
+    },
+    {
+      "id": "c2-02b.lead.player.01",
+      "speaker": "player",
+      "text": "Eight-twenty a.m. One Toyota converter, six hundred and ten dollars, his licence scanned. Both ends sawn clean and shiny. A patch on the shell ground down to bare metal, right about where an etching would go."
+    },
+    {
+      "id": "c2-02b.lead.player.02",
+      "speaker": "player",
+      "text": "He showed the clerk an invoice for a customer named Cyril Zayac. And he's sold eleven converters here since November."
+    },
+    {
+      "id": "c2-02b.lead.dziedzic.01",
+      "speaker": "dziedzic",
+      "text": "I'd just parked. It was this awful high whine under somebody's car, maybe forty seconds. Then a grey pickup with a ladder rack came out of the lot with its lights off till the corner."
+    },
+    {
+      "id": "c2-02b.lead.dziedzic.02",
+      "speaker": "dziedzic",
+      "text": "Little amber lights along the top of the cab. And the plate started with C H. I said it out loud so I'd remember it."
+    },
+    {
+      "id": "c2-02b.lead.player.03",
+      "speaker": "player",
+      "text": "What kind of truck?"
+    },
+    {
+      "id": "c2-02b.lead.dziedzic.03",
+      "speaker": "dziedzic",
+      "text": "On the phone I think I said a Dodge. I'm a nurse, not a mechanic. It was grey and it had the rack and the lights.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.lead.player.04",
+      "speaker": "player",
+      "text": "The front cut is a physical match to the pipe stub on her car. The rear one is only consistent. And under the ground patch, the lab brought up two letters of her plate."
+    },
+    {
+      "id": "c2-02b.lead.zayac.01",
+      "speaker": "zayac",
+      "text": "Brayden did my converter, yes. October, before the snow. Good kid. Charged me fair."
+    },
+    {
+      "id": "c2-02b.lead.player.05",
+      "speaker": "player",
+      "text": "Did he cut the old one off?"
+    },
+    {
+      "id": "c2-02b.lead.zayac.02",
+      "speaker": "zayac",
+      "text": "No, he unbolted it. I was holding the light. He was proud of it, said most of them are rusted solid and mine came out like it was new. He took the old one with him."
+    },
+    {
+      "id": "c2-02b.lead.nakamura.01",
+      "speaker": "nakamura",
+      "text": "I turned the key and it roared like a tractor. Mr. Dorsey downstairs crawled under it in his housecoat and said, Agatha, there's a hole.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.lead.nakamura.02",
+      "speaker": "nakamura",
+      "text": "I'd had it marked, you know. The police did it free in the hardware store parking lot. They etched my plate number right on the thing and gave me a card with a picture."
+    },
+    {
+      "id": "c2-02b.lead.player.06",
+      "speaker": "player",
+      "text": "Do you still have the card?"
+    },
+    {
+      "id": "c2-02b.lead.nakamura.03",
+      "speaker": "nakamura",
+      "text": "It's on the fridge. Under the magnet from Duckwater. I'm not a fool, I just own the car every thief in Carrow wants."
+    },
+    {
+      "id": "c2-02b.lead.player.07",
+      "speaker": "player",
+      "text": "Seventy-two hours and the scale camera writes over itself. That morning is three weeks gone."
+    },
+    {
+      "id": "c2-02b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "Her insurance claim is between her and her insurer, Ms. Haldane. It's not on the indictment. Leave it."
+    },
+    {
+      "id": "c2-02b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "I'll let Ms. Haldane ask a question or two, and I'll stop her if it's a tour of Ms. Nakamura's finances. Denied."
+    },
+    {
+      "id": "c2-02b.offer.haldane.01",
+      "speaker": "haldane",
+      "text": "He pleads to possession, he pays Ms. Nakamura every dollar of the new converter, and he's on probation for a year. Theft goes away. She's made whole by spring, and nobody has to stand up and explain saw marks to Judge Lisle."
+    },
+    {
+      "id": "c2-02b.opening.haldane.01",
+      "speaker": "haldane",
+      "text": "Brayden Wiens replaces converters for a living, Your Honour. Selling the old ones is how a mobile mechanic pays for his gas. Eleven sales in three months isn't a crime wave. It's a Tuesday."
+    },
+    {
+      "id": "c2-02b.opening.haldane.02",
+      "speaker": "haldane",
+      "text": "The Crown has a Toyota converter. There are thousands of Priuses in this province, and every one has the same part under it."
+    },
+    {
+      "id": "c2-02b.opening.haldane.03",
+      "speaker": "haldane",
+      "text": "At three in the morning, in the dark, the Crown's witness told 911 she saw a Dodge. Hold on to that word."
+    },
+    {
+      "id": "c2-02b.opening.player.01",
+      "speaker": "player",
+      "text": "At three in the morning a Prius converter is sawn off on Willow Street. Five hours later Mr. Wiens is at the scale with one."
+    },
+    {
+      "id": "c2-02b.opening.player.02",
+      "speaker": "player",
+      "text": "Someone took a grinder to a patch on that shell the size of a playing card. You only grind off what somebody wrote."
+    },
+    {
+      "id": "c2-02b.opening.player.03",
+      "speaker": "player",
+      "text": "Both ends were sawn, fresh and bright. Not something that sat in a garage for months."
+    },
+    {
+      "id": "c2-02b.opening.player.04",
+      "speaker": "player",
+      "text": "A grey pickup, a ladder rack, amber lights along the cab. That's a description of one truck in this courtroom's parking lot."
+    },
+    {
+      "id": "c2-02b.opening.player.05",
+      "speaker": "player",
+      "text": "She said the plate out loud so she'd remember it. C H. His starts C H L."
+    },
+    {
+      "id": "c2-02b.opening.player.06",
+      "speaker": "player",
+      "text": "Forty seconds of a saw, then that truck, lights off till the corner."
+    },
+    {
+      "id": "c2-02b.opening.player.07",
+      "speaker": "player",
+      "text": "Ms. Fehr fitted the sawn end to the stub left on Ms. Nakamura's car. The marks run straight across the join. That is her converter."
+    },
+    {
+      "id": "c2-02b.opening.player.08",
+      "speaker": "player",
+      "text": "Her converter, sawn off at three, was in Mr. Wiens's hands and on a scrapyard scale by eight-twenty."
+    },
+    {
+      "id": "c2-02b.opening.player.09",
+      "speaker": "player",
+      "text": "He told the scrapyard it came off a customer's car. People who come by a converter honestly don't need a story."
+    },
+    {
+      "id": "c2-02b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Nakamura, what happened when you started your car that morning?"
+    },
+    {
+      "id": "c2-02b.direct.nakamura.01",
+      "speaker": "nakamura",
+      "text": "It roared like a tractor. My downstairs neighbour crawled under it in his housecoat and said there was a hole where something used to be."
+    },
+    {
+      "id": "c2-02b.direct.player.02",
+      "speaker": "player",
+      "text": "Did you give anyone permission to take anything off your car?"
+    },
+    {
+      "id": "c2-02b.direct.nakamura.02",
+      "speaker": "nakamura",
+      "text": "Certainly not. I don't even let my nephew change the wipers."
+    },
+    {
+      "id": "c2-02b.direct.player.03",
+      "speaker": "player",
+      "text": "Had anything been done to the converter before it was taken?"
+    },
+    {
+      "id": "c2-02b.direct.nakamura.03",
+      "speaker": "nakamura",
+      "text": "Last spring the police etched my licence plate number right onto it, free, in the hardware store parking lot. They gave me a card with a picture."
+    },
+    {
+      "id": "c2-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What did the mechanic who towed your car tell you about the theft?"
+    },
+    {
+      "id": "c2-02b.bench.nakamura.01",
+      "speaker": "nakamura",
+      "text": "That it was a professional. Two minutes with a saw, he said, the same as the other three on Willow Street last month."
+    },
+    {
+      "id": "c2-02b.cross.haldane.01",
+      "speaker": "haldane",
+      "text": "You didn't see who took it, Ms. Nakamura. You were asleep, quite properly?"
+    },
+    {
+      "id": "c2-02b.cross.nakamura.01",
+      "speaker": "nakamura",
+      "text": "I was asleep. I'm seventy-one. Three in the morning is for sleeping."
+    },
+    {
+      "id": "c2-02b.cross.haldane.02",
+      "speaker": "haldane",
+      "text": "Your insurance claim came to forty-six hundred dollars, Ms. Nakamura. For a part that sells at the scrapyard for six hundred. Quite a markup, isn't it?"
+    },
+    {
+      "id": "c2-02b.cross.nakamura.02",
+      "speaker": "nakamura",
+      "text": "A rental car, a tow and a converter I didn't want to need. Do you know what those cost? I do now.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-02b.cross.nakamura.03",
+      "speaker": "nakamura",
+      "text": "I claimed what it cost me. Not a penny more.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02b.bench.haldane.01",
+      "speaker": "haldane",
+      "text": "Other converters were taken on Willow Street that month, weren't they? By other thieves?"
+    },
+    {
+      "id": "c2-02b.bench.nakamura.02",
+      "speaker": "nakamura",
+      "text": "Three, Mr. Dorsey says. I don't know who took them. Neither do you."
+    },
+    {
+      "id": "c2-02b.broken.nakamura.01",
+      "speaker": "nakamura",
+      "text": "I never looked at the etching myself. I just have the card. I suppose it could be anybody's under there.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Dziedzic, what did you hear when you parked that morning?"
+    },
+    {
+      "id": "c2-02b.direct.dziedzic.01",
+      "speaker": "dziedzic",
+      "text": "A high whine under a car across the lot, about forty seconds. I've heard it before on the news. You know it when you hear it."
+    },
+    {
+      "id": "c2-02b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you see after the noise stopped?"
+    },
+    {
+      "id": "c2-02b.direct.dziedzic.02",
+      "speaker": "dziedzic",
+      "text": "A grey pickup with a ladder rack and little amber lights across the top of the cab. It left with its lights off until the corner. The plate started with C H. I said it out loud."
+    },
+    {
+      "id": "c2-02b.direct.player.06",
+      "speaker": "player",
+      "text": "How do you know what time it was?"
+    },
+    {
+      "id": "c2-02b.direct.dziedzic.03",
+      "speaker": "dziedzic",
+      "text": "My shift ends at two-thirty and I phoned at three-oh-seven. The call has the time on it."
+    },
+    {
+      "id": "c2-02b.bench.player.02",
+      "speaker": "player",
+      "text": "Why did the driver keep his lights off until the corner?"
+    },
+    {
+      "id": "c2-02b.bench.dziedzic.01",
+      "speaker": "dziedzic",
+      "text": "Because he didn't want anyone reading his plate. Which is why I read it."
+    },
+    {
+      "id": "c2-02b.cross.haldane.03",
+      "speaker": "haldane",
+      "text": "On the 911 call, Ms. Dziedzic, you told the operator the truck was a Dodge, didn't you?"
+    },
+    {
+      "id": "c2-02b.cross.dziedzic.01",
+      "speaker": "dziedzic",
+      "text": "I said I thought it was a Dodge. I was shaking. It was grey with a rack and lights, and that part I'm sure of.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.cross.haldane.04",
+      "speaker": "haldane",
+      "text": "One light over that lot, at three in the morning, from forty metres away?"
+    },
+    {
+      "id": "c2-02b.cross.dziedzic.02",
+      "speaker": "dziedzic",
+      "text": "One light, yes. The truck drove right under it."
+    },
+    {
+      "id": "c2-02b.cross.haldane.05",
+      "speaker": "haldane",
+      "text": "Two letters, Ms. Dziedzic. How many thousand plates in Northmark start with C H?"
+    },
+    {
+      "id": "c2-02b.cross.dziedzic.03",
+      "speaker": "dziedzic",
+      "text": "I didn't see a thousand plates. I saw one, on one grey truck with a rack, and it started with C H.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-02b.cross.dziedzic.04",
+      "speaker": "dziedzic",
+      "text": "I know what I read."
+    },
+    {
+      "id": "c2-02b.bench.haldane.02",
+      "speaker": "haldane",
+      "text": "Lots of tradespeople in the Flats drive grey pickups with racks, don't they? Your neighbour's son has one, I'm told."
+    },
+    {
+      "id": "c2-02b.bench.dziedzic.02",
+      "speaker": "dziedzic",
+      "text": "I couldn't tell you what anybody's son drives."
+    },
+    {
+      "id": "c2-02b.broken.dziedzic.01",
+      "speaker": "dziedzic",
+      "text": "Grey, maybe silver. The lights, I think. I'd been awake twenty hours. I said Dodge because Dodge was the first truck I thought of.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Jankowski, what did Kessock Metals buy from the accused that morning?"
+    },
+    {
+      "id": "c2-02b.direct.jankowski.01",
+      "speaker": "jankowski",
+      "text": "One Toyota converter, at eight-twenty, six hundred and ten dollars. I scanned his licence and took two pictures, like the rules say."
+    },
+    {
+      "id": "c2-02b.direct.player.08",
+      "speaker": "player",
+      "text": "What did you notice about the converter?"
+    },
+    {
+      "id": "c2-02b.direct.jankowski.02",
+      "speaker": "jankowski",
+      "text": "Both pipe ends were sawn, fresh, still bright. And a patch on the shell ground down to bare metal. Usually the guys who do repairs bring them in unbolted with the flanges on."
+    },
+    {
+      "id": "c2-02b.direct.player.09",
+      "speaker": "player",
+      "text": "Did the accused tell you where it came from?"
+    },
+    {
+      "id": "c2-02b.direct.jankowski.03",
+      "speaker": "jankowski",
+      "text": "He showed me an invoice on his phone. A converter job, a 2008 Prius, a customer named Zayac. I wrote the name down."
+    },
+    {
+      "id": "c2-02b.bench.player.03",
+      "speaker": "player",
+      "text": "You knew that converter was stolen, didn't you?"
+    },
+    {
+      "id": "c2-02b.bench.jankowski.01",
+      "speaker": "jankowski",
+      "text": "I had a feeling. Ground patch, fresh cuts. You get a feeling."
+    },
+    {
+      "id": "c2-02b.cross.haldane.06",
+      "speaker": "haldane",
+      "text": "Mr. Wiens has sold you eleven converters since November, every one with his own licence scanned. A thief doesn't usually hand you his licence eleven times, does he?"
+    },
+    {
+      "id": "c2-02b.cross.jankowski.01",
+      "speaker": "jankowski",
+      "text": "No, they usually send a cousin. He always brought his own ID."
+    },
+    {
+      "id": "c2-02b.cross.haldane.07",
+      "speaker": "haldane",
+      "text": "Mechanics saw off rusted converters all the time, don't they?"
+    },
+    {
+      "id": "c2-02b.cross.jankowski.02",
+      "speaker": "jankowski",
+      "text": "When the bolts are seized, sure. Half of them are seized in this province."
+    },
+    {
+      "id": "c2-02b.bench.haldane.03",
+      "speaker": "haldane",
+      "text": "Your boss told you Mr. Wiens was one of your most honest sellers, didn't he?"
+    },
+    {
+      "id": "c2-02b.bench.jankowski.02",
+      "speaker": "jankowski",
+      "text": "He said Brayden's a good customer. I don't know about honest."
+    },
+    {
+      "id": "c2-02b.broken.jankowski.01",
+      "speaker": "jankowski",
+      "text": "Fresh cuts can mean a lot of things. A guy with a reciprocating saw and a seized bolt makes fresh cuts."
+    },
+    {
+      "id": "c2-02b.direct.player.10",
+      "speaker": "player",
+      "text": "Ms. Fehr, what did you find when you compared the converter to the pipe left on Ms. Nakamura's car?"
+    },
+    {
+      "id": "c2-02b.direct.fehr.01",
+      "speaker": "fehr",
+      "text": "The front cut is a physical match. The saw's stop-start marks and a small burr run straight across the join. Two pieces of metal don't line up like that by chance."
+    },
+    {
+      "id": "c2-02b.direct.player.11",
+      "speaker": "player",
+      "text": "Was anything under the ground-off patch on the shell?"
+    },
+    {
+      "id": "c2-02b.direct.fehr.02",
+      "speaker": "fehr",
+      "text": "Etching goes deeper than grinding sometimes. With an acid process I raised two characters: C, then 7. The rest was gone."
+    },
+    {
+      "id": "c2-02b.direct.player.12",
+      "speaker": "player",
+      "text": "How do you compare a cut end to a stub?"
+    },
+    {
+      "id": "c2-02b.direct.fehr.03",
+      "speaker": "fehr",
+      "text": "Under a comparison microscope, the two surfaces side by side. A saw blade leaves its own little ridges, and when it stops and starts it leaves a step."
+    },
+    {
+      "id": "c2-02b.bench.player.04",
+      "speaker": "player",
+      "text": "Could the accused's saw have made those cuts?"
+    },
+    {
+      "id": "c2-02b.bench.fehr.01",
+      "speaker": "fehr",
+      "text": "I'd expect a saw like his to make cuts like these. I wasn't given his saw."
+    },
+    {
+      "id": "c2-02b.cross.haldane.08",
+      "speaker": "haldane",
+      "text": "The rear cut, Ms. Fehr, is only consistent with the stub. You couldn't call it a match?"
+    },
+    {
+      "id": "c2-02b.cross.fehr.01",
+      "speaker": "fehr",
+      "text": "Not on its own. The front is a match. The rear doesn't contradict it."
+    },
+    {
+      "id": "c2-02b.cross.haldane.09",
+      "speaker": "haldane",
+      "text": "Every hardware store in Carrow sells the same reciprocating saw blades?"
+    },
+    {
+      "id": "c2-02b.cross.fehr.02",
+      "speaker": "fehr",
+      "text": "They do. That's why I matched the two pieces of metal to each other, not to a blade."
+    },
+    {
+      "id": "c2-02b.cross.haldane.10",
+      "speaker": "haldane",
+      "text": "Two characters, C and 7. That isn't a licence plate, is it?"
+    },
+    {
+      "id": "c2-02b.cross.fehr.03",
+      "speaker": "fehr",
+      "text": "It's the start of one. Ms. Nakamura's plate starts C 7. I can't tell you how many others do."
+    },
+    {
+      "id": "c2-02b.broken.fehr.01",
+      "speaker": "fehr",
+      "text": "A physical match is my opinion, based on what I see. Two experts can see the same marks differently. I'm confident. I'm not infallible."
+    },
+    {
+      "id": "c2-02b.direct.player.13",
+      "speaker": "player",
+      "text": "Mr. Zayac, when did the accused replace your converter?"
+    },
+    {
+      "id": "c2-02b.direct.zayac.01",
+      "speaker": "zayac",
+      "text": "October, before the snow. I've got the receipt. Not February, no."
+    },
+    {
+      "id": "c2-02b.direct.player.14",
+      "speaker": "player",
+      "text": "How did the old converter come off?"
+    },
+    {
+      "id": "c2-02b.direct.zayac.02",
+      "speaker": "zayac",
+      "text": "He unbolted it. I held the light. He was pleased with himself, said mine came out clean as a whistle when most are rusted solid. No saw."
+    },
+    {
+      "id": "c2-02b.bench.player.05",
+      "speaker": "player",
+      "text": "Why would the accused use your invoice for a converter he sold in February?"
+    },
+    {
+      "id": "c2-02b.bench.zayac.01",
+      "speaker": "zayac",
+      "text": "Because mine was the last Prius he'd done, I suppose. I'd rather not think about it."
+    },
+    {
+      "id": "c2-02b.cross.haldane.11",
+      "speaker": "haldane",
+      "text": "You don't know what Mr. Wiens did with your old converter after he drove away, do you?"
+    },
+    {
+      "id": "c2-02b.cross.zayac.01",
+      "speaker": "zayac",
+      "text": "No. He put it in the back of the truck. After that it was his business."
+    },
+    {
+      "id": "c2-02b.cross.haldane.12",
+      "speaker": "haldane",
+      "text": "That was four months ago, Mr. Zayac. You're sure there was no saw?"
+    },
+    {
+      "id": "c2-02b.cross.zayac.02",
+      "speaker": "zayac",
+      "text": "I'm sixty-eight, not ninety. I held the light and he held the wrench."
+    },
+    {
+      "id": "c2-02b.cross.haldane.13",
+      "speaker": "haldane",
+      "text": "You told the Crown he's a good kid who charged you fair."
+    },
+    {
+      "id": "c2-02b.cross.zayac.03",
+      "speaker": "zayac",
+      "text": "He is. That's why I'd rather not be here."
+    },
+    {
+      "id": "c2-02b.broken.zayac.01",
+      "speaker": "zayac",
+      "text": "He might have had the saw out for a minute. I was holding the light, I wasn't watching every bolt."
+    },
+    {
+      "id": "c2-02b.direct.haldane.01",
+      "speaker": "haldane",
+      "text": "Mr. Wiens, what do you do for a living?"
+    },
+    {
+      "id": "c2-02b.direct.wiens.01",
+      "speaker": "wiens",
+      "text": "Mobile mechanic. I come to you. Converters are a big part of it now, because people keep losing theirs. I sell the old ones. Everybody in the trade does."
+    },
+    {
+      "id": "c2-02b.direct.haldane.02",
+      "speaker": "haldane",
+      "text": "Where did the converter you sold that morning come from?"
+    },
+    {
+      "id": "c2-02b.direct.wiens.02",
+      "speaker": "wiens",
+      "text": "Mr. Zayac's Prius. I keep the old ones in my garage till I've got a reason to drive to Ironbridge."
+    },
+    {
+      "id": "c2-02b.direct.haldane.03",
+      "speaker": "haldane",
+      "text": "Where were you at three that morning?"
+    },
+    {
+      "id": "c2-02b.direct.wiens.03",
+      "speaker": "wiens",
+      "text": "In bed. Shaelyn's alarm goes at five-thirty and I'm usually the one who turns it off."
+    },
+    {
+      "id": "c2-02b.cross.player.01",
+      "speaker": "player",
+      "text": "Mr. Zayac's converter came off in October. You sold this one in February, with cuts so fresh they were still shining?"
+    },
+    {
+      "id": "c2-02b.cross.wiens.01",
+      "speaker": "wiens",
+      "text": "Metal shines when you clean it. I wire-brush them before I sell them.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.cross.player.02",
+      "speaker": "player",
+      "text": "Mr. Zayac held the light while you unbolted his converter. So why were both ends of this one sawn?"
+    },
+    {
+      "id": "c2-02b.cross.wiens.02",
+      "speaker": "wiens",
+      "text": "I trimmed the pipe. The yard pays better for a clean shell.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.cross.player.03",
+      "speaker": "player",
+      "text": "You took a grinder to a patch on that shell the size of a playing card. What were you grinding off, Mr. Wiens?"
+    },
+    {
+      "id": "c2-02b.cross.wiens.03",
+      "speaker": "wiens",
+      "text": "Rust. Paint. I grind a spot to check the shell isn't cracked.",
+      "emotion": "angry"
+    },
+    {
+      "id": "c2-02b.cross.wiens.04",
+      "speaker": "wiens",
+      "text": "I grind every one I sell.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02b.cross.player.04",
+      "speaker": "player",
+      "text": "You drive a grey Silverado with a ladder rack, amber cab lights and a plate starting C H L?"
+    },
+    {
+      "id": "c2-02b.cross.wiens.05",
+      "speaker": "wiens",
+      "text": "So do half the trades in Carrow. Not the plate. The truck."
+    },
+    {
+      "id": "c2-02b.broken.wiens.01",
+      "speaker": "wiens",
+      "text": "It wasn't Zayac's. Okay? A guy I know sold it to me at six in the morning for two hundred bucks and I didn't ask. I didn't cut it. I just knew better than to ask.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02b.direct.haldane.04",
+      "speaker": "haldane",
+      "text": "Ms. Lajeunesse, where was Brayden at three that morning?"
+    },
+    {
+      "id": "c2-02b.direct.lajeunesse.01",
+      "speaker": "lajeunesse",
+      "text": "Beside me. I'd have known. He snores like a leaf blower."
+    },
+    {
+      "id": "c2-02b.direct.haldane.05",
+      "speaker": "haldane",
+      "text": "What time did you get up?"
+    },
+    {
+      "id": "c2-02b.direct.lajeunesse.02",
+      "speaker": "lajeunesse",
+      "text": "Five-thirty. He turned off the alarm, same as always."
+    },
+    {
+      "id": "c2-02b.bench.haldane.04",
+      "speaker": "haldane",
+      "text": "What do Brayden's customers say about him?"
+    },
+    {
+      "id": "c2-02b.bench.lajeunesse.01",
+      "speaker": "lajeunesse",
+      "text": "That he's honest. Old ladies leave their keys in the mailbox for him."
+    },
+    {
+      "id": "c2-02b.cross.player.05",
+      "speaker": "player",
+      "text": "The first time you told anyone Brayden was in bed that night was last week, three weeks after his arrest?"
+    },
+    {
+      "id": "c2-02b.cross.lajeunesse.01",
+      "speaker": "lajeunesse",
+      "text": "Nobody asked me before."
+    },
+    {
+      "id": "c2-02b.cross.player.06",
+      "speaker": "player",
+      "text": "At three in the morning, Ms. Lajeunesse, you were asleep?"
+    },
+    {
+      "id": "c2-02b.cross.lajeunesse.02",
+      "speaker": "lajeunesse",
+      "text": "Well, yes. But I'd have heard him go. The door sticks."
+    },
+    {
+      "id": "c2-02b.cross.player.07",
+      "speaker": "player",
+      "text": "Brayden keeps the Silverado's keys on a hook by that sticky door, doesn't he?"
+    },
+    {
+      "id": "c2-02b.cross.lajeunesse.03",
+      "speaker": "lajeunesse",
+      "text": "By the door. Where else would he keep them?"
+    },
+    {
+      "id": "c2-02b.broken.lajeunesse.01",
+      "speaker": "lajeunesse",
+      "text": "I take a pill for sleeping. I wouldn't hear a train. I just know he was there when the alarm went.",
+      "emotion": "worried"
+    },
+    {
+      "id": "c2-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "I show the witness the purchase log and photos from that morning."
+    },
+    {
+      "id": "c2-02b.exhibit.jankowski.01",
+      "speaker": "jankowski",
+      "text": "That's my log and my pictures. His licence, his converter, eight-twenty."
+    },
+    {
+      "id": "c2-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The card Ms. Nakamura was given at the police etching day last spring."
+    },
+    {
+      "id": "c2-02b.exhibit.nakamura.01",
+      "speaker": "nakamura",
+      "text": "That's my card. It was on the fridge. That's my plate, on my converter."
+    },
+    {
+      "id": "c2-02b.exhibit.fehr.01",
+      "speaker": "fehr",
+      "text": "The etching in the photo sits where the ground patch is. It starts C 7."
+    },
+    {
+      "id": "c2-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "The report of Ms. Fehr's comparison."
+    },
+    {
+      "id": "c2-02b.exhibit.fehr.02",
+      "speaker": "fehr",
+      "text": "My report, with the photographs of the front join."
+    },
+    {
+      "id": "c2-02b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The receipt Mr. Wiens gave Mr. Zayac for the converter job."
+    },
+    {
+      "id": "c2-02b.exhibit.zayac.01",
+      "speaker": "zayac",
+      "text": "October the fourteenth. That's my receipt."
+    },
+    {
+      "id": "c2-02b.exhibit.jankowski.02",
+      "speaker": "jankowski",
+      "text": "That's the invoice he showed me on his phone. I didn't look at the date."
+    },
+    {
+      "id": "c2-02b.closing.player.01",
+      "speaker": "player",
+      "text": "Sawn off at three, sold at eight-twenty, his own licence on the scanner."
+    },
+    {
+      "id": "c2-02b.closing.player.02",
+      "speaker": "player",
+      "text": "Someone ground a patch off that shell exactly where her etching was. People grind off what's written."
+    },
+    {
+      "id": "c2-02b.closing.player.03",
+      "speaker": "player",
+      "text": "The front cut fits the stub on her car like a key in a lock."
+    },
+    {
+      "id": "c2-02b.closing.player.04",
+      "speaker": "player",
+      "text": "Under the grinding, the lab found C 7. Her plate starts C 7."
+    },
+    {
+      "id": "c2-02b.closing.player.05",
+      "speaker": "player",
+      "text": "A grey pickup, a ladder rack, amber cab lights, a plate starting C H. His truck, leaving her lot, lights off."
+    },
+    {
+      "id": "c2-02b.closing.player.06",
+      "speaker": "player",
+      "text": "Mr. Zayac's converter came off in October, with a wrench. This one came off in February, with a saw."
+    },
+    {
+      "id": "c2-02b.closing.player.07",
+      "speaker": "player",
+      "text": "Ms. Nakamura did everything she was told to do. She had it marked. The mark was ground off."
+    },
+    {
+      "id": "c2-02b.closing.player.08",
+      "speaker": "player",
+      "text": "In the end Mr. Wiens told you himself the invoice was a story. He chose to tell it to a scrapyard and then to this court."
+    },
+    {
+      "id": "c2-02b.closing.haldane.01",
+      "speaker": "haldane",
+      "text": "Eleven sales, eleven times his own licence on the scanner. That's a mechanic, not a thief."
+    },
+    {
+      "id": "c2-02b.closing.haldane.02",
+      "speaker": "haldane",
+      "text": "The Crown's only eyewitness told 911 she saw a Dodge. My client drives a Chevrolet."
+    },
+    {
+      "id": "c2-02b.closing.haldane.03",
+      "speaker": "haldane",
+      "text": "Even the Crown's expert couldn't match the rear cut. Half a key doesn't open a lock."
+    },
+    {
+      "id": "c2-02b.closing.haldane.04",
+      "speaker": "haldane",
+      "text": "Sawn ends mean a seized bolt. Half the converters in Northmark come off with a saw."
+    },
+    {
+      "id": "c2-02b.closing.haldane.05",
+      "speaker": "haldane",
+      "text": "Ms. Lajeunesse told you where he was at three in the morning: beside her, snoring."
+    },
+    {
+      "id": "c2-02b.closing.haldane.06",
+      "speaker": "haldane",
+      "text": "One light over a dark lot at three in the morning. Forty metres. Two letters."
+    },
+    {
+      "id": "c2-02b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel, I remember a witness who left my courtroom shaking. Ms. Nakamura is seventy-one. Bear that in mind.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Good morning, Counsel. You kept the last one tidy. I'd be grateful for the same today."
+    },
+    {
+      "id": "c2-02b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. I've read the file. I'd like to finish before the afternoon list, and I suspect you know why I'm saying so."
+    },
+    {
+      "id": "c2-02b.recall.haldane.01",
+      "speaker": "haldane",
+      "text": "You again. I've had a word with my last client about you. He says hello, from a distance."
+    },
+    {
+      "id": "c2-02b.recall.haldane.02",
+      "speaker": "haldane",
+      "text": "Morning, Counsel. I'd say go easy on me, but we both know I'd only take advantage."
+    },
+    {
+      "id": "c2-02b.recall.haldane.03",
+      "speaker": "haldane",
+      "text": "We made a sensible deal last time, you and I. My offer's on the table again, if you're feeling sensible."
+    },
+    {
+      "id": "c2-02b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The front cut fits the stub under Ms. Nakamura's car, the etching was ground off, and the invoice is four months and a wrench away from a saw. It was her converter, and Mr. Wiens took it. Guilty."
+    },
+    {
+      "id": "c2-02b.outcome.nakamura.01",
+      "speaker": "nakamura",
+      "text": "I'm having the new one etched twice. Once where they can see it, and once where they can't.",
+      "emotion": "happy"
+    },
+    {
+      "id": "c2-02b.outcome.crake.01",
+      "speaker": "crake",
+      "text": "Anybody can say it's the right make. You made the metal say it was hers. That's the difference."
+    },
+    {
+      "id": "c2-02b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the plea to possession, a year's probation and twenty-nine hundred dollars to Ms. Nakamura within four months."
+    },
+    {
+      "id": "c2-02b.outcome.nakamura.02",
+      "speaker": "nakamura",
+      "text": "Well. I get my converter. I'd have liked someone to say he took it, but I get my converter."
+    },
+    {
+      "id": "c2-02b.outcome.crake.02",
+      "speaker": "crake",
+      "text": "She's paid and he has a record. Make sure you'd have taken that deal even if the trial looked easy."
+    },
+    {
+      "id": "c2-02b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "A Prius converter, sawn ends, two letters on a plate and a witness who said a Dodge. I'm suspicious, and suspicion isn't proof. Not guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "c2-02b.outcome.nakamura.03",
+      "speaker": "nakamura",
+      "text": "So it's somebody else's now. Some other old woman's, next month.",
+      "emotion": "upset"
+    },
+    {
+      "id": "c2-02b.outcome.crake.03",
+      "speaker": "crake",
+      "text": "A converter doesn't come with a name. Next time, find a way to give it one before you stand up."
+    },
+    {
+      "id": "c2-02b.outcome.lisle.04",
+      "speaker": "lisle",
+      "text": "The charge is withdrawn. Mr. Wiens, you're free to go."
+    },
+    {
+      "id": "c2-02b.outcome.crake.04",
+      "speaker": "crake",
+      "text": "Phone Ms. Nakamura yourself and tell her why. She'll offer you tea. Have the tea."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-02b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "c2-02b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "c2-02b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-02b.recall.haldane.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:lost"
+      ],
+      "unless": [
+        "memory:haldane:beaten"
+      ],
+      "lines": [
+        "c2-02b.recall.haldane.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:haldane:deal"
+      ],
+      "unless": [
+        "memory:haldane:beaten",
+        "memory:haldane:lost"
+      ],
+      "lines": [
+        "c2-02b.recall.haldane.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "etching-card",
+    "name": "Ms. Nakamura's new etching card",
+    "description": "Mailed with a card in a piano teacher's careful hand: \"Twice, as promised. Once where they can see it. Thank you for asking about the fridge.\""
+  }
+}

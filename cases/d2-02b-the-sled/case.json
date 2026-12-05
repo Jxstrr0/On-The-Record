@@ -1,0 +1,2261 @@
+{
+  "id": "d2-02b-the-sled",
+  "title": "Brekke v. Hrabok Powersports",
+  "kind": "civil",
+  "court": "provincial",
+  "playerParty": "claim",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 2,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Small claim: $8,050 for a used snowmobile",
+    "summary": "In December, Solveig Brekke paid Hrabok Powersports $7,400 for a used 2019 snowmobile advertised as \"no accidents, never raced, garage kept\". On her third ride, on a groomed trail outside Greyhorn, the tunnel cracked and the rear suspension tore loose. Under the paint there is a weld. She sues for the price, the tow and the inspection: $8,050. The dealer says the bill of sale reads \"as is, where is\", and that her nephew jumped it in a gravel pit. Each part of her claim is decided on the balance of probabilities.",
+    "client": "brekke",
+    "prepDays": 4,
+    "lines": [
+      "d2-02b.intake.amadi.01",
+      "d2-02b.intake.amadi.02",
+      "d2-02b.intake.player.01",
+      "d2-02b.intake.amadi.03",
+      "d2-02b.intake.amadi.04"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-02b.outcome.bergeron.01",
+      "d2-02b.outcome.brekke.01",
+      "d2-02b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-02b.outcome.bergeron.02",
+      "d2-02b.outcome.brekke.02",
+      "d2-02b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-02b.outcome.bergeron.03",
+      "d2-02b.outcome.brekke.03",
+      "d2-02b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "bergeron",
+      "name": "Judge Annette Bergeron",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "strand",
+      "name": "Pamela Strand",
+      "role": "Strand Property Law, for the dealer",
+      "recurring": true
+    },
+    {
+      "id": "brekke",
+      "name": "Solveig Brekke",
+      "role": "your client, 52, rural mail carrier out of Greyhorn"
+    },
+    {
+      "id": "hrabok",
+      "name": "Merv Hrabok",
+      "role": "owner, Hrabok Powersports, Ironbridge"
+    },
+    {
+      "id": "yuen",
+      "name": "Tao Yuen",
+      "role": "salesman, Hrabok Powersports"
+    },
+    {
+      "id": "bergland",
+      "name": "Signe Bergland",
+      "role": "sled mechanic, Bergland Sled and Small Engine, Greyhorn"
+    },
+    {
+      "id": "ouellette",
+      "name": "Gaston Ouellette",
+      "role": "the sled's previous owner, a grain hauler"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "strand"
+  },
+  "judge": {
+    "id": "bergeron",
+    "patience": 70,
+    "strictness": 0.4,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "strand",
+    "style": "showman",
+    "knows": [
+      "fact:as-is",
+      "fact:jump",
+      "fact:paint",
+      "fact:forum"
+    ],
+    "themes": [
+      {
+        "id": "as-is",
+        "label": "As is, where is",
+        "issues": [
+          "promise",
+          "loss"
+        ],
+        "lines": [
+          "d2-02b.opening.strand.01"
+        ]
+      },
+      {
+        "id": "the-pit",
+        "label": "The gravel pit",
+        "issues": [
+          "repair"
+        ],
+        "lines": [
+          "d2-02b.opening.strand.02"
+        ]
+      },
+      {
+        "id": "new-for-old",
+        "label": "A new sled for an old one",
+        "issues": [
+          "loss"
+        ],
+        "lines": [
+          "d2-02b.opening.strand.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "promise",
+      "name": "The promise",
+      "question": "Did the dealer sell it as a sled with no accidents?",
+      "start": 42
+    },
+    {
+      "id": "repair",
+      "name": "The old repair",
+      "question": "Was the cracked tunnel an old crash repair, already there at the sale?",
+      "start": 46
+    },
+    {
+      "id": "loss",
+      "name": "What she lost",
+      "question": "Is she owed the full $8,050?",
+      "start": 49
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:forum"
+    ],
+    "leads": [
+      {
+        "id": "meet-colleen",
+        "label": "Meet Solveig at the Greyhorn post office after her route",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "She keeps everything in a freezer bag: the ad, the receipt, a bolt.",
+        "summary": "Solveig bought the sled from a Hrabok online ad: \"2019, 4,100 km, no accidents, never raced, garage kept.\" The salesman, Tao Yuen, called it \"a clean sled, one owner, babied\". Three rides, all on groomed trails; on the third the back end dropped with a bang. Her nephew Brody rode it once, on the second weekend.",
+        "reveals": [
+          "fact:ad",
+          "fact:clean-sled",
+          "fact:nephew"
+        ],
+        "lines": [
+          "d2-02b.lead.brekke.01",
+          "d2-02b.lead.player.01",
+          "d2-02b.lead.brekke.02",
+          "d2-02b.lead.brekke.03"
+        ]
+      },
+      {
+        "id": "read-bill",
+        "label": "Read the bill of sale and the ad side by side",
+        "kind": "records",
+        "days": 1,
+        "teaser": "One page from the dealer, one printout from Solveig. Lawyers like it when they disagree.",
+        "summary": "The bill of sale has the VIN and a printed line at the bottom: \"Sold as is, where is. No warranty.\" But above it, in the salesman's handwriting under Comments: \"No accidents. 1 owner.\" Hrabok's own ad says the same, and the ad is still up on his website.",
+        "reveals": [
+          "ev:bill-of-sale",
+          "ev:ad",
+          "fact:handwritten"
+        ],
+        "lines": [
+          "d2-02b.lead.player.02"
+        ]
+      },
+      {
+        "id": "inspect",
+        "label": "Have a sled mechanic strip the tunnel",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Signe Bergland has fixed sleds in Greyhorn for twenty years. She'll want two days and the sled on her lift.",
+        "summary": "The crack runs straight along an old weld bead on the tunnel, ground smooth and painted over. There's surface rust under the fresh paint, so the weld is at least a season old, and the rivets around it are the wrong kind. Signe says a jump can crack a tunnel, but a sound tunnel cracks across the stress lines, not along a weld someone hid.",
+        "reveals": [
+          "ev:inspection",
+          "fact:old-weld",
+          "fact:along-bead"
+        ],
+        "lines": [
+          "d2-02b.lead.bergland.01",
+          "d2-02b.lead.bergland.02",
+          "d2-02b.lead.player.03",
+          "d2-02b.lead.bergland.03"
+        ]
+      },
+      {
+        "id": "vin-history",
+        "label": "Trace the VIN back to the first owner",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The provincial registry keeps every sled that ever had a trail permit.",
+        "summary": "The sled had one owner before Hrabok: Gaston Ouellette, a grain hauler from Pellam, who traded it in at Hrabok's in October.",
+        "requires": [
+          "ev:bill-of-sale"
+        ],
+        "reveals": [
+          "fact:first-owner"
+        ],
+        "lines": [
+          "d2-02b.lead.player.04"
+        ]
+      },
+      {
+        "id": "call-ouellette",
+        "label": "Phone Gaston Ouellette in Pellam",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He hauls grain six days a week. Catch him at the elevator.",
+        "summary": "Gaston put the sled into a culvert at a poker derby in 2024 and a buddy welded the tunnel. When he traded it in, he told Merv Hrabok himself: \"She's been in the ditch, the tunnel's been welded.\" Merv knocked four hundred dollars off the trade-in for it.",
+        "requires": [
+          "fact:first-owner"
+        ],
+        "reveals": [
+          "fact:told-hrabok"
+        ],
+        "lines": [
+          "d2-02b.lead.ouellette.01",
+          "d2-02b.lead.player.05",
+          "d2-02b.lead.ouellette.02"
+        ]
+      },
+      {
+        "id": "get-trade-sheet",
+        "label": "Demand Hrabok's trade-in sheet for the sled",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Small claims lets you ask for documents. Whether he keeps honest ones is another question.",
+        "summary": "Hrabok's trade-in sheet for the sled, in Merv's own hand: \"Frame dmg, tunnel welded, cust. disclosed. -$400.\" Dated three weeks before the ad went up saying \"no accidents\".",
+        "requires": [
+          "fact:told-hrabok"
+        ],
+        "reveals": [
+          "ev:trade-sheet"
+        ],
+        "lines": [
+          "d2-02b.lead.player.06"
+        ]
+      },
+      {
+        "id": "trail-app",
+        "label": "Pull the rides from Solveig's trail pass app",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The trail association app logs every ride for the permit. Speed, route, the lot.",
+        "summary": "Three rides on Solveig's permit, all on groomed trails, top speed 64 km/h. Brody's ride on the second weekend shows twenty minutes off-trail at the Greyhorn gravel pit, and a top speed of 81.",
+        "reveals": [
+          "ev:trail-log",
+          "fact:pit"
+        ],
+        "lines": [
+          "d2-02b.lead.player.07"
+        ]
+      },
+      {
+        "id": "visit-shop",
+        "label": "Drop in at Hrabok Powersports",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Sometimes a dealer says more on his own floor than in his lawyer's letters.",
+        "summary": "Merv Hrabok won't talk to you. Tao Yuen starts to, sees his boss, and goes back to washing a quad.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-02b.lead.player.08"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-forum",
+      "label": "Keep out the forum posts about 2019 tunnels",
+      "argument": "The dealer wants to file printouts of anonymous online posts saying the 2019 model's tunnels crack on their own. Nobody who wrote them is coming to court, and nobody can say whether they're true. Needs the posts, which came with Ms. Strand's letter.",
+      "requires": [
+        "fact:forum"
+      ],
+      "grantedLines": [
+        "d2-02b.motion.bergeron.01"
+      ],
+      "deniedLines": [
+        "d2-02b.motion.bergeron.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Settle: Hrabok takes the sled back and pays $4,500",
+    "result": "Settled: the sled back and $4,500",
+    "terms": "Hrabok Powersports takes back the broken sled and pays Solveig $4,500. Each side pays its own costs. She loses $3,550 of her money but gets out of court.",
+    "pressure": {
+      "ids": [
+        "ev:inspection",
+        "fact:told-hrabok",
+        "ev:trade-sheet",
+        "ev:trail-log"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-02b.offer.strand.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "written-promise",
+      "label": "They wrote the promise down",
+      "summary": "The ad said no accidents. The salesman said a clean sled, one owner. And he wrote \"no accidents\" on the bill of sale itself. A dealer can't sell as is a sled he has promised is something it isn't.",
+      "themes": [
+        {
+          "id": "the-ad",
+          "label": "No accidents, in the ad",
+          "issues": [
+            "promise"
+          ],
+          "lines": [
+            "d2-02b.opening.player.01"
+          ]
+        },
+        {
+          "id": "in-ink",
+          "label": "In ink, on the bill of sale",
+          "issues": [
+            "promise"
+          ],
+          "lines": [
+            "d2-02b.opening.player.02"
+          ]
+        },
+        {
+          "id": "full-refund",
+          "label": "She paid for what she was promised",
+          "issues": [
+            "loss"
+          ],
+          "lines": [
+            "d2-02b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "old-weld",
+      "label": "It broke where it was already broken",
+      "requires": [
+        "ev:inspection"
+      ],
+      "shift": {
+        "repair": 7
+      },
+      "summary": "The tunnel cracked along an old weld, hidden under new paint, with rust underneath. That repair was there long before Solveig bought it.",
+      "themes": [
+        {
+          "id": "the-weld",
+          "label": "A hidden weld",
+          "issues": [
+            "repair"
+          ],
+          "lines": [
+            "d2-02b.opening.player.04"
+          ]
+        },
+        {
+          "id": "the-rust",
+          "label": "Rust under fresh paint",
+          "issues": [
+            "repair"
+          ],
+          "lines": [
+            "d2-02b.opening.player.05"
+          ]
+        },
+        {
+          "id": "along",
+          "label": "Along the weld, not across",
+          "issues": [
+            "repair"
+          ],
+          "lines": [
+            "d2-02b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-knew",
+      "label": "The dealer knew",
+      "requires": [
+        "fact:told-hrabok"
+      ],
+      "shift": {
+        "promise": 4,
+        "repair": 5,
+        "loss": 4
+      },
+      "summary": "The previous owner told Merv Hrabok the tunnel was welded, and Merv wrote it on his own trade-in sheet, three weeks before he advertised the sled as accident-free.",
+      "themes": [
+        {
+          "id": "told",
+          "label": "Told to his face",
+          "issues": [
+            "promise",
+            "repair"
+          ],
+          "lines": [
+            "d2-02b.opening.player.07"
+          ]
+        },
+        {
+          "id": "his-hand",
+          "label": "In his own handwriting",
+          "issues": [
+            "promise",
+            "repair"
+          ],
+          "lines": [
+            "d2-02b.opening.player.08"
+          ]
+        },
+        {
+          "id": "then-ad",
+          "label": "Then the ad",
+          "issues": [
+            "promise",
+            "loss"
+          ],
+          "lines": [
+            "d2-02b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "brekke",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 55,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "bre-ad",
+          "topic": "The ad and the promise",
+          "lines": [
+            "d2-02b.direct.player.01",
+            "d2-02b.direct.brekke.01"
+          ],
+          "effects": {
+            "promise": 6
+          }
+        },
+        {
+          "id": "bre-rides",
+          "topic": "How she rode it",
+          "lines": [
+            "d2-02b.direct.player.02",
+            "d2-02b.direct.brekke.02"
+          ],
+          "effects": {
+            "repair": 7,
+            "loss": 3
+          }
+        },
+        {
+          "id": "bre-break",
+          "topic": "The day it broke",
+          "lines": [
+            "d2-02b.direct.player.03",
+            "d2-02b.direct.brekke.03"
+          ],
+          "effects": {
+            "repair": 5,
+            "loss": 6
+          }
+        },
+        {
+          "id": "bre-bench-told",
+          "topic": "What the mail carriers say about Hrabok",
+          "lines": [
+            "d2-02b.bench.player.01",
+            "d2-02b.bench.brekke.01"
+          ],
+          "effects": {
+            "promise": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "bre-asis",
+          "kind": "question",
+          "topic": "As is, where is",
+          "lines": [
+            "d2-02b.cross.strand.01",
+            "d2-02b.cross.brekke.01"
+          ],
+          "effects": {
+            "promise": -5,
+            "loss": -3
+          },
+          "requires": [
+            "fact:as-is"
+          ]
+        },
+        {
+          "id": "bre-brody",
+          "kind": "press",
+          "topic": "The gravel pit",
+          "lines": [
+            "d2-02b.cross.strand.02",
+            "d2-02b.cross.brekke.02"
+          ],
+          "effects": {
+            "repair": -6
+          },
+          "composure": 40,
+          "requires": [
+            "fact:jump"
+          ],
+          "holdLines": [
+            "d2-02b.cross.brekke.03"
+          ]
+        },
+        {
+          "id": "bre-paint",
+          "kind": "question",
+          "topic": "Whether she looked",
+          "lines": [
+            "d2-02b.cross.strand.03",
+            "d2-02b.cross.brekke.04"
+          ],
+          "effects": {
+            "repair": -3
+          },
+          "requires": [
+            "fact:paint"
+          ]
+        },
+        {
+          "id": "bre-bench-value",
+          "kind": "question",
+          "topic": "What she thinks it was worth",
+          "lines": [
+            "d2-02b.bench.strand.01",
+            "d2-02b.bench.brekke.02"
+          ],
+          "effects": {
+            "loss": -2
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "repair": -4
+        },
+        "lines": [
+          "d2-02b.broken.brekke.01"
+        ]
+      }
+    },
+    {
+      "id": "bergland",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 75,
+      "credibility": 80,
+      "requires": [
+        "lead:inspect"
+      ],
+      "direct": [
+        {
+          "id": "ber-weld",
+          "topic": "The weld under the paint",
+          "lines": [
+            "d2-02b.direct.player.04",
+            "d2-02b.direct.bergland.01"
+          ],
+          "effects": {
+            "repair": 12
+          }
+        },
+        {
+          "id": "ber-age",
+          "topic": "How old the repair is",
+          "lines": [
+            "d2-02b.direct.player.05",
+            "d2-02b.direct.bergland.02"
+          ],
+          "effects": {
+            "repair": 8
+          }
+        },
+        {
+          "id": "ber-jump",
+          "topic": "Whether a jump did it",
+          "lines": [
+            "d2-02b.direct.player.06",
+            "d2-02b.direct.bergland.03"
+          ],
+          "effects": {
+            "repair": 10
+          }
+        },
+        {
+          "id": "ber-value",
+          "topic": "What it is worth now",
+          "lines": [
+            "d2-02b.direct.player.07",
+            "d2-02b.direct.bergland.04"
+          ],
+          "effects": {
+            "loss": 6
+          }
+        },
+        {
+          "id": "ber-bench-rudy",
+          "topic": "What she thinks of Mr. Hrabok",
+          "lines": [
+            "d2-02b.bench.player.02",
+            "d2-02b.bench.bergland.01"
+          ],
+          "effects": {
+            "promise": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "ber-pit",
+          "kind": "question",
+          "topic": "Gravel pits",
+          "lines": [
+            "d2-02b.cross.strand.04",
+            "d2-02b.cross.bergland.01"
+          ],
+          "effects": {
+            "repair": -4
+          },
+          "requires": [
+            "fact:jump"
+          ]
+        },
+        {
+          "id": "ber-paid",
+          "kind": "question",
+          "topic": "Who is paying her",
+          "lines": [
+            "d2-02b.cross.strand.05",
+            "d2-02b.cross.bergland.02"
+          ],
+          "effects": {
+            "repair": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "repair": -3
+        },
+        "lines": [
+          "d2-02b.broken.bergland.01"
+        ]
+      }
+    },
+    {
+      "id": "ouellette",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 65,
+      "credibility": 75,
+      "requires": [
+        "lead:call-ouellette"
+      ],
+      "direct": [
+        {
+          "id": "oue-ditch",
+          "topic": "The culvert",
+          "lines": [
+            "d2-02b.direct.player.08",
+            "d2-02b.direct.ouellette.01"
+          ],
+          "effects": {
+            "repair": 10
+          }
+        },
+        {
+          "id": "oue-told",
+          "topic": "What he told the dealer",
+          "lines": [
+            "d2-02b.direct.player.09",
+            "d2-02b.direct.ouellette.02"
+          ],
+          "effects": {
+            "promise": 7,
+            "repair": 7,
+            "loss": 4
+          }
+        },
+        {
+          "id": "oue-bench-others",
+          "topic": "What people say about Hrabok's",
+          "lines": [
+            "d2-02b.bench.player.03",
+            "d2-02b.bench.ouellette.01"
+          ],
+          "effects": {
+            "promise": 4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "oue-buddy",
+          "kind": "question",
+          "topic": "His buddy's weld",
+          "lines": [
+            "d2-02b.cross.strand.06",
+            "d2-02b.cross.ouellette.01"
+          ],
+          "effects": {
+            "repair": -3
+          }
+        },
+        {
+          "id": "oue-memory",
+          "kind": "press",
+          "topic": "What exactly he said",
+          "lines": [
+            "d2-02b.cross.strand.07",
+            "d2-02b.cross.ouellette.02"
+          ],
+          "effects": {
+            "promise": -4
+          },
+          "composure": 45,
+          "holdLines": [
+            "d2-02b.cross.ouellette.03"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "promise": -2
+        },
+        "lines": [
+          "d2-02b.broken.ouellette.01"
+        ]
+      }
+    },
+    {
+      "id": "hrabok",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 55,
+      "direct": [
+        {
+          "id": "hra-asis",
+          "topic": "Selling as is",
+          "lines": [
+            "d2-02b.direct.strand.01",
+            "d2-02b.direct.hrabok.01"
+          ],
+          "effects": {
+            "promise": -5,
+            "loss": -3
+          }
+        },
+        {
+          "id": "hra-pit",
+          "topic": "The gravel pit",
+          "lines": [
+            "d2-02b.direct.strand.02",
+            "d2-02b.direct.hrabok.02"
+          ],
+          "effects": {
+            "repair": -5
+          }
+        },
+        {
+          "id": "hra-value",
+          "topic": "Used value",
+          "lines": [
+            "d2-02b.direct.strand.03",
+            "d2-02b.direct.hrabok.03"
+          ],
+          "effects": {
+            "loss": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "hra-ad",
+          "kind": "question",
+          "topic": "His own ad",
+          "lines": [
+            "d2-02b.cross.player.01",
+            "d2-02b.cross.hrabok.01"
+          ],
+          "effects": {
+            "promise": 6
+          },
+          "requires": [
+            "ev:ad"
+          ]
+        },
+        {
+          "id": "hra-told",
+          "kind": "question",
+          "topic": "What Mr. Ouellette told him",
+          "lines": [
+            "d2-02b.cross.player.02",
+            "d2-02b.cross.hrabok.02"
+          ],
+          "effects": {
+            "promise": 6,
+            "repair": 7,
+            "loss": 4
+          },
+          "requires": [
+            "fact:told-hrabok"
+          ]
+        },
+        {
+          "id": "hra-sheet",
+          "kind": "press",
+          "topic": "His trade-in sheet",
+          "lines": [
+            "d2-02b.cross.player.03",
+            "d2-02b.cross.hrabok.03"
+          ],
+          "effects": {
+            "promise": 7,
+            "repair": 8,
+            "loss": 4
+          },
+          "composure": 35,
+          "requires": [
+            "ev:trade-sheet"
+          ],
+          "holdLines": [
+            "d2-02b.cross.hrabok.04"
+          ]
+        },
+        {
+          "id": "hra-paint",
+          "kind": "question",
+          "topic": "Who painted it",
+          "lines": [
+            "d2-02b.cross.player.04",
+            "d2-02b.cross.hrabok.05"
+          ],
+          "effects": {
+            "repair": 7
+          },
+          "requires": [
+            "fact:old-weld"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "promise": 6,
+          "repair": 7
+        },
+        "lines": [
+          "d2-02b.broken.hrabok.01"
+        ]
+      }
+    },
+    {
+      "id": "yuen",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "yue-told-her",
+          "topic": "What he told Ms. Brekke",
+          "lines": [
+            "d2-02b.direct.strand.04",
+            "d2-02b.direct.yuen.01"
+          ],
+          "effects": {
+            "promise": -4
+          }
+        },
+        {
+          "id": "yue-template",
+          "topic": "The ad",
+          "lines": [
+            "d2-02b.direct.strand.05",
+            "d2-02b.direct.yuen.02"
+          ],
+          "effects": {
+            "promise": -3
+          }
+        },
+        {
+          "id": "yue-bench-brody",
+          "topic": "The nephew",
+          "lines": [
+            "d2-02b.bench.strand.02",
+            "d2-02b.bench.yuen.01"
+          ],
+          "effects": {
+            "repair": -5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "yue-wrote",
+          "kind": "question",
+          "topic": "What he wrote on the bill of sale",
+          "lines": [
+            "d2-02b.cross.player.05",
+            "d2-02b.cross.yuen.01"
+          ],
+          "effects": {
+            "promise": 6
+          },
+          "requires": [
+            "fact:handwritten"
+          ]
+        },
+        {
+          "id": "yue-clean",
+          "kind": "question",
+          "topic": "A clean sled",
+          "lines": [
+            "d2-02b.cross.player.06",
+            "d2-02b.cross.yuen.02"
+          ],
+          "effects": {
+            "promise": 4
+          },
+          "requires": [
+            "fact:clean-sled"
+          ]
+        },
+        {
+          "id": "yue-asked",
+          "kind": "question",
+          "topic": "Whether he asked his boss",
+          "lines": [
+            "d2-02b.cross.player.07",
+            "d2-02b.cross.yuen.03"
+          ],
+          "effects": {
+            "promise": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "promise": 5
+        },
+        "lines": [
+          "d2-02b.broken.yuen.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ad",
+      "name": "Hrabok's ad",
+      "description": "Hrabok Powersports' online ad: \"2019, 4,100 km, no accidents, never raced, garage kept.\" Still up on the dealer's website.",
+      "side": "claim",
+      "through": [
+        "brekke",
+        "hrabok",
+        "yuen"
+      ],
+      "effects": {
+        "promise": 5
+      },
+      "requires": [
+        "ev:ad"
+      ],
+      "lines": [
+        "d2-02b.exhibit.player.01",
+        "d2-02b.exhibit.brekke.01",
+        "d2-02b.exhibit.hrabok.01",
+        "d2-02b.exhibit.yuen.01"
+      ]
+    },
+    {
+      "id": "bill-of-sale",
+      "name": "the bill of sale",
+      "description": "The bill of sale: VIN, $7,400, the printed line \"Sold as is, where is. No warranty.\", and above it, handwritten under Comments, \"No accidents. 1 owner.\"",
+      "side": "claim",
+      "through": [
+        "brekke",
+        "hrabok",
+        "yuen"
+      ],
+      "effects": {
+        "promise": 5
+      },
+      "requires": [
+        "ev:bill-of-sale"
+      ],
+      "lines": [
+        "d2-02b.exhibit.player.02",
+        "d2-02b.exhibit.brekke.02",
+        "d2-02b.exhibit.hrabok.02",
+        "d2-02b.exhibit.yuen.02"
+      ]
+    },
+    {
+      "id": "inspection",
+      "name": "Ms. Bergland's report",
+      "description": "Ms. Bergland's inspection report and photographs: an old weld along the tunnel, ground and painted, rust beneath the paint, hardware store rivets, the crack running along the bead.",
+      "side": "claim",
+      "through": [
+        "bergland"
+      ],
+      "effects": {
+        "repair": 10
+      },
+      "requires": [
+        "ev:inspection"
+      ],
+      "lines": [
+        "d2-02b.exhibit.player.03",
+        "d2-02b.exhibit.bergland.01"
+      ]
+    },
+    {
+      "id": "trade-sheet",
+      "name": "the trade-in sheet",
+      "description": "Hrabok Powersports' trade-in sheet, in Merv Hrabok's hand: \"Frame dmg, tunnel welded, cust. disclosed. -$400.\" Dated three weeks before the ad.",
+      "side": "claim",
+      "through": [
+        "hrabok",
+        "ouellette"
+      ],
+      "effects": {
+        "promise": 6,
+        "repair": 8,
+        "loss": 4
+      },
+      "requires": [
+        "ev:trade-sheet"
+      ],
+      "lines": [
+        "d2-02b.exhibit.player.04",
+        "d2-02b.exhibit.hrabok.03",
+        "d2-02b.exhibit.ouellette.01"
+      ]
+    },
+    {
+      "id": "trail-log",
+      "name": "the trail app log",
+      "description": "The trail pass app: three rides by Solveig on groomed trails, top speed 64 km/h; one ride by her nephew with twenty minutes in the Greyhorn gravel pit, top speed 81 km/h.",
+      "side": "claim",
+      "through": [
+        "brekke",
+        "bergland"
+      ],
+      "effects": {
+        "repair": 5,
+        "loss": 3
+      },
+      "requires": [
+        "ev:trail-log"
+      ],
+      "lines": [
+        "d2-02b.exhibit.player.05",
+        "d2-02b.exhibit.brekke.03",
+        "d2-02b.exhibit.bergland.02"
+      ]
+    },
+    {
+      "id": "forum-posts",
+      "name": "the forum posts",
+      "description": "Printouts of anonymous online posts saying 2019 tunnels \"crack on their own\".",
+      "side": "defence",
+      "through": [
+        "hrabok"
+      ],
+      "effects": {
+        "repair": -5
+      },
+      "requires": [
+        "fact:forum"
+      ],
+      "excludedBy": "exclude-forum",
+      "lines": [
+        "d2-02b.exhibit.strand.01",
+        "d2-02b.exhibit.hrabok.04"
+      ]
+    },
+    {
+      "id": "pit-video",
+      "name": "the nephew's video",
+      "description": "Brody Brekke's eleven-second video from the Greyhorn gravel pit: the sled leaves a bank and lands hard.",
+      "side": "defence",
+      "through": [
+        "brekke",
+        "hrabok"
+      ],
+      "effects": {
+        "repair": -6
+      },
+      "requires": [
+        "fact:jump"
+      ],
+      "lines": [
+        "d2-02b.exhibit.strand.02",
+        "d2-02b.exhibit.brekke.04",
+        "d2-02b.exhibit.hrabok.05"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "p-ad",
+      "party": "claim",
+      "label": "The ad said no accidents",
+      "issue": "promise",
+      "delta": 5,
+      "needs": [
+        "exhibit:ad"
+      ],
+      "lines": [
+        "d2-02b.closing.player.01"
+      ]
+    },
+    {
+      "id": "p-ink",
+      "party": "claim",
+      "label": "In ink above the fine print",
+      "issue": "promise",
+      "delta": 6,
+      "needs": [
+        "exhibit:bill-of-sale"
+      ],
+      "lines": [
+        "d2-02b.closing.player.02"
+      ]
+    },
+    {
+      "id": "p-weld",
+      "party": "claim",
+      "label": "An old weld under new paint",
+      "issue": "repair",
+      "delta": 10,
+      "needs": [
+        "exhibit:inspection"
+      ],
+      "lines": [
+        "d2-02b.closing.player.03"
+      ]
+    },
+    {
+      "id": "p-along",
+      "party": "claim",
+      "label": "It broke where it was already broken",
+      "issue": "repair",
+      "delta": 8,
+      "needs": [
+        "said:ber-jump"
+      ],
+      "lines": [
+        "d2-02b.closing.player.04"
+      ]
+    },
+    {
+      "id": "p-told",
+      "party": "claim",
+      "label": "The dealer was told",
+      "issue": "promise",
+      "delta": 6,
+      "needs": [
+        "said:oue-told"
+      ],
+      "lines": [
+        "d2-02b.closing.player.05"
+      ]
+    },
+    {
+      "id": "p-sheet",
+      "party": "claim",
+      "label": "He wrote it down himself",
+      "issue": "repair",
+      "delta": 10,
+      "needs": [
+        "exhibit:trade-sheet"
+      ],
+      "lines": [
+        "d2-02b.closing.player.06"
+      ]
+    },
+    {
+      "id": "p-worth",
+      "party": "claim",
+      "label": "Parts, not a sled",
+      "issue": "loss",
+      "delta": 7,
+      "needs": [
+        "said:ber-value"
+      ],
+      "lines": [
+        "d2-02b.closing.player.07"
+      ]
+    },
+    {
+      "id": "p-every-dollar",
+      "party": "claim",
+      "label": "A hidden repair means every dollar back",
+      "issue": "loss",
+      "delta": 7,
+      "needs": [
+        "exhibit:trade-sheet"
+      ],
+      "lines": [
+        "d2-02b.closing.player.08"
+      ]
+    },
+    {
+      "id": "p-admitted",
+      "party": "claim",
+      "label": "He admitted he knew",
+      "issue": "promise",
+      "delta": 7,
+      "needs": [
+        "broken:hrabok"
+      ],
+      "lines": [
+        "d2-02b.closing.player.09"
+      ]
+    },
+    {
+      "id": "d-asis",
+      "party": "defence",
+      "label": "As is, where is",
+      "issue": "promise",
+      "delta": -5,
+      "needs": [
+        "said:hra-asis"
+      ],
+      "lines": [
+        "d2-02b.closing.strand.01"
+      ]
+    },
+    {
+      "id": "d-pit",
+      "party": "defence",
+      "label": "The gravel pit",
+      "issue": "repair",
+      "delta": -6,
+      "needs": [
+        "exhibit:pit-video"
+      ],
+      "lines": [
+        "d2-02b.closing.strand.02"
+      ]
+    },
+    {
+      "id": "d-brody",
+      "party": "defence",
+      "label": "She never knew what he did",
+      "issue": "repair",
+      "delta": -4,
+      "needs": [
+        "said:bre-brody"
+      ],
+      "lines": [
+        "d2-02b.closing.strand.03"
+      ]
+    },
+    {
+      "id": "d-value",
+      "party": "defence",
+      "label": "Used sleds lose value",
+      "issue": "loss",
+      "delta": -4,
+      "needs": [
+        "said:hra-value"
+      ],
+      "lines": [
+        "d2-02b.closing.strand.04"
+      ]
+    },
+    {
+      "id": "d-template",
+      "party": "defence",
+      "label": "Every ad says that",
+      "issue": "promise",
+      "delta": -3,
+      "needs": [
+        "said:yue-template"
+      ],
+      "lines": [
+        "d2-02b.closing.strand.05"
+      ]
+    },
+    {
+      "id": "d-forum",
+      "party": "defence",
+      "label": "A known defect",
+      "issue": "repair",
+      "delta": -4,
+      "needs": [
+        "exhibit:forum-posts"
+      ],
+      "lines": [
+        "d2-02b.closing.strand.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-02b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Small claims, and this time we're the ones suing. A used snowmobile, a sled, if you're from anywhere north of the river. Seventy-four hundred dollars, and it broke on the third ride."
+    },
+    {
+      "id": "d2-02b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Solveig Brekke. Thirty years delivering mail on the grid roads around Greyhorn. She bought the sled for the bad stretch in March, when the truck can't get through."
+    },
+    {
+      "id": "d2-02b.intake.player.01",
+      "speaker": "player",
+      "text": "Who's on the other side?"
+    },
+    {
+      "id": "d2-02b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "Pamela Strand, for Hrabok Powersports. Her letter says as is, where is, three times, in bold. And she says Solveig's nephew jumped it."
+    },
+    {
+      "id": "d2-02b.intake.amadi.04",
+      "speaker": "amadi",
+      "text": "We carry it. More likely than not, on each piece. Find out what that weld is, and who knew."
+    },
+    {
+      "id": "d2-02b.lead.brekke.01",
+      "speaker": "brekke",
+      "text": "Thirty years on those grid roads. In March the truck sinks to the axles and the mail still has to go. That's what the sled was for."
+    },
+    {
+      "id": "d2-02b.lead.player.01",
+      "speaker": "player",
+      "text": "What did they tell you when you bought it?"
+    },
+    {
+      "id": "d2-02b.lead.brekke.02",
+      "speaker": "brekke",
+      "text": "The young fella, Tao, he patted the seat and said clean sled, one owner, babied. And the ad said no accidents. I printed the ad. I print everything."
+    },
+    {
+      "id": "d2-02b.lead.brekke.03",
+      "speaker": "brekke",
+      "text": "My nephew took it out once. Brody. He's seventeen. I don't know everything he did with it, and I'd rather you heard that from me.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.lead.player.02",
+      "speaker": "player",
+      "text": "As is, where is, in print. And right above it, in Tao Yuen's hand, no accidents, one owner. They wrote the promise on the same page as the disclaimer."
+    },
+    {
+      "id": "d2-02b.lead.bergland.01",
+      "speaker": "bergland",
+      "text": "There's your problem. Somebody welded this tunnel and ground it pretty and painted it black. See the rust under the paint? That weld's been there a winter, at least."
+    },
+    {
+      "id": "d2-02b.lead.bergland.02",
+      "speaker": "bergland",
+      "text": "And the rivets. Those are hardware store rivets. The factory doesn't use hardware store rivets."
+    },
+    {
+      "id": "d2-02b.lead.player.03",
+      "speaker": "player",
+      "text": "Could a jump have done it?"
+    },
+    {
+      "id": "d2-02b.lead.bergland.03",
+      "speaker": "bergland",
+      "text": "A jump cracks a good tunnel across. This cracked along. It broke where it was already broken."
+    },
+    {
+      "id": "d2-02b.lead.player.04",
+      "speaker": "player",
+      "text": "One owner before the dealer. Gaston Ouellette, Pellam. Traded it in at Hrabok's in October."
+    },
+    {
+      "id": "d2-02b.lead.ouellette.01",
+      "speaker": "ouellette",
+      "text": "Oh, she's been in the ditch. Poker derby, two winters ago, I found a culvert the hard way. Buddy of mine welded the tunnel in his shop."
+    },
+    {
+      "id": "d2-02b.lead.player.05",
+      "speaker": "player",
+      "text": "Did you tell the dealer?"
+    },
+    {
+      "id": "d2-02b.lead.ouellette.02",
+      "speaker": "ouellette",
+      "text": "Told Merv to his face. She's been in the ditch, the tunnel's welded. He knocked four hundred off for it. I'm not going to lie about a sled. People ride those."
+    },
+    {
+      "id": "d2-02b.lead.player.06",
+      "speaker": "player",
+      "text": "Frame damage, tunnel welded, customer disclosed. Minus four hundred. Merv Hrabok wrote that three weeks before his ad said no accidents."
+    },
+    {
+      "id": "d2-02b.lead.player.07",
+      "speaker": "player",
+      "text": "Three rides, groomed trails, never over sixty-four. And Brody's ride: twenty minutes in the Greyhorn gravel pit, eighty-one kilometres an hour. That's what Strand has found too."
+    },
+    {
+      "id": "d2-02b.lead.player.08",
+      "speaker": "player",
+      "text": "Merv pointed at the door, and Tao found a quad that needed washing. Nobody at Hrabok's is talking without Pamela Strand."
+    },
+    {
+      "id": "d2-02b.motion.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Anonymous people on the internet are not witnesses in my courtroom, Ms. Strand. If you want to prove a defect, bring someone who knows sleds."
+    },
+    {
+      "id": "d2-02b.motion.bergeron.02",
+      "speaker": "bergeron",
+      "text": "I'll let them in for what they're worth, which may not be much. Denied."
+    },
+    {
+      "id": "d2-02b.offer.strand.01",
+      "speaker": "strand",
+      "text": "Mr. Hrabok will take the sled back and pay forty-five hundred. Very generous, considering the gravel pit, and considering the words as is, where is."
+    },
+    {
+      "id": "d2-02b.opening.strand.01",
+      "speaker": "strand",
+      "text": "Ms. Brekke signed a bill of sale that says, in plain print, sold as is, where is, no warranty. She bought a used sled, Your Honour, and she knew it."
+    },
+    {
+      "id": "d2-02b.opening.strand.02",
+      "speaker": "strand",
+      "text": "Her nephew took that sled into a gravel pit at eighty kilometres an hour. Sleds that go to gravel pits come home broken."
+    },
+    {
+      "id": "d2-02b.opening.strand.03",
+      "speaker": "strand",
+      "text": "She rode it, she enjoyed it, and now she wants every dollar back. Used sleds lose value the moment they leave the lot."
+    },
+    {
+      "id": "d2-02b.opening.player.01",
+      "speaker": "player",
+      "text": "Hrabok Powersports advertised this sled as no accidents, never raced, garage kept."
+    },
+    {
+      "id": "d2-02b.opening.player.02",
+      "speaker": "player",
+      "text": "And on the bill of sale, above the fine print, their salesman wrote it again: no accidents."
+    },
+    {
+      "id": "d2-02b.opening.player.03",
+      "speaker": "player",
+      "text": "Ms. Brekke paid for the sled they described. She is owed the money back for the one they delivered."
+    },
+    {
+      "id": "d2-02b.opening.player.04",
+      "speaker": "player",
+      "text": "Under the paint is an old weld, ground smooth and painted black."
+    },
+    {
+      "id": "d2-02b.opening.player.05",
+      "speaker": "player",
+      "text": "There is rust beneath the paint. That weld has been through a winter, at least."
+    },
+    {
+      "id": "d2-02b.opening.player.06",
+      "speaker": "player",
+      "text": "It cracked along the old repair, not across the metal. It broke where it was already broken."
+    },
+    {
+      "id": "d2-02b.opening.player.07",
+      "speaker": "player",
+      "text": "The man who owned this sled told Mr. Hrabok to his face: it's been in the ditch, the tunnel's welded."
+    },
+    {
+      "id": "d2-02b.opening.player.08",
+      "speaker": "player",
+      "text": "Mr. Hrabok wrote it down himself: frame damage, tunnel welded, minus four hundred dollars."
+    },
+    {
+      "id": "d2-02b.opening.player.09",
+      "speaker": "player",
+      "text": "Three weeks later, he advertised it as no accidents, and took seventy-four hundred dollars for it."
+    },
+    {
+      "id": "d2-02b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Brekke, what did Hrabok Powersports tell you about this sled?"
+    },
+    {
+      "id": "d2-02b.direct.brekke.01",
+      "speaker": "brekke",
+      "text": "The ad said no accidents, never raced, garage kept. The salesman patted the seat and said clean sled, one owner, babied."
+    },
+    {
+      "id": "d2-02b.direct.player.02",
+      "speaker": "player",
+      "text": "How did you ride it?"
+    },
+    {
+      "id": "d2-02b.direct.brekke.02",
+      "speaker": "brekke",
+      "text": "On the groomed trail to the Lindgren crossing and back. Three times. I'm fifty-two and I deliver mail. I don't do tricks."
+    },
+    {
+      "id": "d2-02b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened on the third ride?"
+    },
+    {
+      "id": "d2-02b.direct.brekke.03",
+      "speaker": "brekke",
+      "text": "A bang like a gunshot, and the back end sat down in the snow. I walked two kilometres to the road and phoned my sister."
+    },
+    {
+      "id": "d2-02b.bench.player.01",
+      "speaker": "player",
+      "text": "What have other people told you about Hrabok Powersports?"
+    },
+    {
+      "id": "d2-02b.bench.brekke.01",
+      "speaker": "brekke",
+      "text": "Two other carriers on my route bought sleds there. Both said Merv would sell his mother as is."
+    },
+    {
+      "id": "d2-02b.cross.strand.01",
+      "speaker": "strand",
+      "text": "You signed a bill of sale that says sold as is, where is, no warranty, didn't you, Ms. Brekke?"
+    },
+    {
+      "id": "d2-02b.cross.brekke.01",
+      "speaker": "brekke",
+      "text": "I signed under where Tao wrote no accidents. I read that part. That's the part he wrote for me."
+    },
+    {
+      "id": "d2-02b.cross.strand.02",
+      "speaker": "strand",
+      "text": "Your nephew took this sled into the Greyhorn gravel pit, didn't he? At eighty kilometres an hour?"
+    },
+    {
+      "id": "d2-02b.cross.brekke.02",
+      "speaker": "brekke",
+      "text": "He's seventeen. He took it out once. I didn't know about the pit until your letter.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.cross.brekke.03",
+      "speaker": "brekke",
+      "text": "I wasn't there. I can't tell you what he did.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.cross.strand.03",
+      "speaker": "strand",
+      "text": "You looked the sled over before you bought it, and you saw nothing wrong?"
+    },
+    {
+      "id": "d2-02b.cross.brekke.04",
+      "speaker": "brekke",
+      "text": "I saw a shiny black tunnel. That was rather the point of the paint, I'd say."
+    },
+    {
+      "id": "d2-02b.bench.strand.01",
+      "speaker": "strand",
+      "text": "What do you think the sled was worth on the day you bought it?"
+    },
+    {
+      "id": "d2-02b.bench.brekke.02",
+      "speaker": "brekke",
+      "text": "Whatever a sled that's been in a ditch is worth. Not seventy-four hundred dollars."
+    },
+    {
+      "id": "d2-02b.broken.brekke.01",
+      "speaker": "brekke",
+      "text": "Brody said he jumped it once. Once. Off a little bank. I didn't want to say. He's a good kid and I bought him the trail pass.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02b.direct.player.04",
+      "speaker": "player",
+      "text": "Ms. Bergland, what did you find when you stripped the tunnel?"
+    },
+    {
+      "id": "d2-02b.direct.bergland.01",
+      "speaker": "bergland",
+      "text": "An old weld bead along the tunnel, ground smooth and painted over. Rust underneath the paint. And hardware store rivets, which no factory uses."
+    },
+    {
+      "id": "d2-02b.direct.player.05",
+      "speaker": "player",
+      "text": "How old is that repair?"
+    },
+    {
+      "id": "d2-02b.direct.bergland.02",
+      "speaker": "bergland",
+      "text": "A winter, at least. Rust doesn't grow under paint in six weeks. Somebody fixed this, then somebody else painted it to sell."
+    },
+    {
+      "id": "d2-02b.direct.player.06",
+      "speaker": "player",
+      "text": "Could a jump at a gravel pit have caused this crack?"
+    },
+    {
+      "id": "d2-02b.direct.bergland.03",
+      "speaker": "bergland",
+      "text": "A hard landing cracks a sound tunnel across the stress lines. This one opened along the old weld. It broke where it was already broken."
+    },
+    {
+      "id": "d2-02b.direct.player.07",
+      "speaker": "player",
+      "text": "What is the sled worth now?"
+    },
+    {
+      "id": "d2-02b.direct.bergland.04",
+      "speaker": "bergland",
+      "text": "As parts, maybe nine hundred. Nobody honest would sell it as a sled. I wouldn't put my own kid on it."
+    },
+    {
+      "id": "d2-02b.bench.player.02",
+      "speaker": "player",
+      "text": "In your experience, does Mr. Hrabok know when a sled has been welded?"
+    },
+    {
+      "id": "d2-02b.bench.bergland.01",
+      "speaker": "bergland",
+      "text": "Merv's been in the business thirty years. He can smell a weld from the parking lot."
+    },
+    {
+      "id": "d2-02b.cross.strand.04",
+      "speaker": "strand",
+      "text": "A seventeen-year-old landing jumps in a gravel pit puts a great deal of stress on a tunnel, doesn't it?"
+    },
+    {
+      "id": "d2-02b.cross.bergland.01",
+      "speaker": "bergland",
+      "text": "It does. On a cracked one it'd finish the job sooner. It doesn't put rust under paint."
+    },
+    {
+      "id": "d2-02b.cross.strand.05",
+      "speaker": "strand",
+      "text": "Ms. Brekke is paying you for your time today?"
+    },
+    {
+      "id": "d2-02b.cross.bergland.02",
+      "speaker": "bergland",
+      "text": "Ninety dollars an hour, same as anybody pays me to look at a sled. I'd say the same for Merv if he asked."
+    },
+    {
+      "id": "d2-02b.broken.bergland.01",
+      "speaker": "bergland",
+      "text": "All right, a hard enough landing could have torn it along the weld a bit sooner. The weld was still there first."
+    },
+    {
+      "id": "d2-02b.direct.player.08",
+      "speaker": "player",
+      "text": "Mr. Ouellette, did this sled ever have an accident while you owned it?"
+    },
+    {
+      "id": "d2-02b.direct.ouellette.01",
+      "speaker": "ouellette",
+      "text": "Poker derby, two winters back. I put her into a culvert. Buddy of mine welded the tunnel in his shop."
+    },
+    {
+      "id": "d2-02b.direct.player.09",
+      "speaker": "player",
+      "text": "When you traded it in, what did you tell Mr. Hrabok?"
+    },
+    {
+      "id": "d2-02b.direct.ouellette.02",
+      "speaker": "ouellette",
+      "text": "She's been in the ditch, the tunnel's welded. To his face. He knocked four hundred off for it."
+    },
+    {
+      "id": "d2-02b.bench.player.03",
+      "speaker": "player",
+      "text": "What's Hrabok Powersports' reputation in Pellam?"
+    },
+    {
+      "id": "d2-02b.bench.ouellette.01",
+      "speaker": "ouellette",
+      "text": "Guys say if you want a clean sled, buy it somewhere else."
+    },
+    {
+      "id": "d2-02b.cross.strand.06",
+      "speaker": "strand",
+      "text": "Your friend's weld held for a whole season, didn't it? Perhaps it was a good weld."
+    },
+    {
+      "id": "d2-02b.cross.ouellette.01",
+      "speaker": "ouellette",
+      "text": "Held fine on my trailer. I quit riding it after the derby. That's why I traded it."
+    },
+    {
+      "id": "d2-02b.cross.strand.07",
+      "speaker": "strand",
+      "text": "A busy October trade-in day, two years of grain hauling ago. You can't be sure of your exact words to Mr. Hrabok."
+    },
+    {
+      "id": "d2-02b.cross.ouellette.02",
+      "speaker": "ouellette",
+      "text": "I'm sure he knocked off four hundred. Men don't give you four hundred dollars back for nothing."
+    },
+    {
+      "id": "d2-02b.cross.ouellette.03",
+      "speaker": "ouellette",
+      "text": "I told him. I'm not a liar."
+    },
+    {
+      "id": "d2-02b.broken.ouellette.01",
+      "speaker": "ouellette",
+      "text": "Maybe I said the frame's been fixed. Fixed, welded. Same thing to me."
+    },
+    {
+      "id": "d2-02b.direct.strand.01",
+      "speaker": "strand",
+      "text": "Mr. Hrabok, how do you sell used sleds?"
+    },
+    {
+      "id": "d2-02b.direct.hrabok.01",
+      "speaker": "hrabok",
+      "text": "As is, where is. Every one. It's printed on every bill of sale. A used sled is a used sled."
+    },
+    {
+      "id": "d2-02b.direct.strand.02",
+      "speaker": "strand",
+      "text": "What did you learn about how the sled was used?"
+    },
+    {
+      "id": "d2-02b.direct.hrabok.02",
+      "speaker": "hrabok",
+      "text": "Her nephew put a video online. Flying off the bank at the Greyhorn pit. That's what breaks sleds, Your Honour."
+    },
+    {
+      "id": "d2-02b.direct.strand.03",
+      "speaker": "strand",
+      "text": "What happens to a used sled's value after a season?"
+    },
+    {
+      "id": "d2-02b.direct.hrabok.03",
+      "speaker": "hrabok",
+      "text": "Drops a third, easy. Nobody gets every dollar back on a sled they've ridden."
+    },
+    {
+      "id": "d2-02b.cross.player.01",
+      "speaker": "player",
+      "text": "Your own ad says no accidents, never raced, garage kept. Your company wrote that, Mr. Hrabok?"
+    },
+    {
+      "id": "d2-02b.cross.hrabok.01",
+      "speaker": "hrabok",
+      "text": "Tao writes the ads. They're, you know. They're ads.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.cross.player.02",
+      "speaker": "player",
+      "text": "Gaston Ouellette told you to your face that the tunnel had been welded, didn't he?"
+    },
+    {
+      "id": "d2-02b.cross.hrabok.02",
+      "speaker": "hrabok",
+      "text": "Gaston tells everybody everything. I don't remember every word.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.cross.player.03",
+      "speaker": "player",
+      "text": "Frame damage, tunnel welded, customer disclosed, minus four hundred. That's your handwriting, Mr. Hrabok, three weeks before your ad said no accidents."
+    },
+    {
+      "id": "d2-02b.cross.hrabok.03",
+      "speaker": "hrabok",
+      "text": "The tunnel was fixed! Fixed is fixed. A repaired sled isn't an accident sled once it's repaired.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-02b.cross.hrabok.04",
+      "speaker": "hrabok",
+      "text": "I'm not going to read my own papers back to you.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02b.cross.player.04",
+      "speaker": "player",
+      "text": "Your shop painted the tunnel black before the sale?"
+    },
+    {
+      "id": "d2-02b.cross.hrabok.05",
+      "speaker": "hrabok",
+      "text": "We detail every sled. Paint, decals, a wash. That's detailing."
+    },
+    {
+      "id": "d2-02b.broken.hrabok.01",
+      "speaker": "hrabok",
+      "text": "Fine. I knew. Gaston told me and I knocked off four hundred and Tao wrote the ad off the template. I figured a fixed sled's a fixed sled. I didn't think she'd ride it to the post office.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02b.direct.strand.04",
+      "speaker": "strand",
+      "text": "Mr. Yuen, what did you tell Ms. Brekke about the sled's history?"
+    },
+    {
+      "id": "d2-02b.direct.yuen.01",
+      "speaker": "yuen",
+      "text": "That it looked clean to me, and it's sold as is. I don't know a sled's history. I wasn't there for it."
+    },
+    {
+      "id": "d2-02b.direct.strand.05",
+      "speaker": "strand",
+      "text": "Who decided what the ad said?"
+    },
+    {
+      "id": "d2-02b.direct.yuen.02",
+      "speaker": "yuen",
+      "text": "There's a template. No accidents, garage kept. You put in the year and the kilometres. Every ad looks like that."
+    },
+    {
+      "id": "d2-02b.bench.strand.02",
+      "speaker": "strand",
+      "text": "What do you know about the nephew's riding?"
+    },
+    {
+      "id": "d2-02b.bench.yuen.01",
+      "speaker": "yuen",
+      "text": "Everybody at the shop's seen the video. Kid's a maniac. He'd break a tank."
+    },
+    {
+      "id": "d2-02b.cross.player.05",
+      "speaker": "player",
+      "text": "You wrote no accidents, one owner, in the comments box of the bill of sale, in your own hand?"
+    },
+    {
+      "id": "d2-02b.cross.yuen.01",
+      "speaker": "yuen",
+      "text": "It's what we write. It's on the template.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.cross.player.06",
+      "speaker": "player",
+      "text": "You told Ms. Brekke it was a clean sled, one owner, babied?"
+    },
+    {
+      "id": "d2-02b.cross.yuen.02",
+      "speaker": "yuen",
+      "text": "I say that about most of them. I mean it nice."
+    },
+    {
+      "id": "d2-02b.cross.player.07",
+      "speaker": "player",
+      "text": "Did you ask Mr. Hrabok whether the sled had ever been in an accident?"
+    },
+    {
+      "id": "d2-02b.cross.yuen.03",
+      "speaker": "yuen",
+      "text": "No. You don't ask Merv things like that. You write the ad."
+    },
+    {
+      "id": "d2-02b.broken.yuen.01",
+      "speaker": "yuen",
+      "text": "Merv said don't put anything about the trade-in in the ad. Just use the template. I didn't know what that meant. I sort of did.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.exhibit.player.01",
+      "speaker": "player",
+      "text": "The dealer's own ad for the sled, printed by Ms. Brekke and still on its website."
+    },
+    {
+      "id": "d2-02b.exhibit.brekke.01",
+      "speaker": "brekke",
+      "text": "That's the ad. I printed it the night I saw it."
+    },
+    {
+      "id": "d2-02b.exhibit.hrabok.01",
+      "speaker": "hrabok",
+      "text": "That's one of our ads."
+    },
+    {
+      "id": "d2-02b.exhibit.yuen.01",
+      "speaker": "yuen",
+      "text": "That's the template. With the year in."
+    },
+    {
+      "id": "d2-02b.exhibit.player.02",
+      "speaker": "player",
+      "text": "The bill of sale, with the comments box the salesman filled in."
+    },
+    {
+      "id": "d2-02b.exhibit.brekke.02",
+      "speaker": "brekke",
+      "text": "That's Tao's writing. No accidents, one owner."
+    },
+    {
+      "id": "d2-02b.exhibit.hrabok.02",
+      "speaker": "hrabok",
+      "text": "As is, where is. It's right there at the bottom."
+    },
+    {
+      "id": "d2-02b.exhibit.yuen.02",
+      "speaker": "yuen",
+      "text": "That's my writing. It's what we write."
+    },
+    {
+      "id": "d2-02b.exhibit.player.03",
+      "speaker": "player",
+      "text": "Ms. Bergland's report and photographs of the stripped tunnel."
+    },
+    {
+      "id": "d2-02b.exhibit.bergland.01",
+      "speaker": "bergland",
+      "text": "Photo four's the one. That's the weld, that's the rust, that's the crack running along it like a zipper."
+    },
+    {
+      "id": "d2-02b.exhibit.player.04",
+      "speaker": "player",
+      "text": "The dealer's own trade-in sheet for this sled, produced on our demand."
+    },
+    {
+      "id": "d2-02b.exhibit.hrabok.03",
+      "speaker": "hrabok",
+      "text": "That's my sheet."
+    },
+    {
+      "id": "d2-02b.exhibit.ouellette.01",
+      "speaker": "ouellette",
+      "text": "Minus four hundred. Like I said."
+    },
+    {
+      "id": "d2-02b.exhibit.player.05",
+      "speaker": "player",
+      "text": "The ride log from Ms. Brekke's trail pass app."
+    },
+    {
+      "id": "d2-02b.exhibit.brekke.03",
+      "speaker": "brekke",
+      "text": "Three of those are me. The one at the pit is Brody."
+    },
+    {
+      "id": "d2-02b.exhibit.bergland.02",
+      "speaker": "bergland",
+      "text": "Three gentle rides and one dumb one. Not enough to make rust."
+    },
+    {
+      "id": "d2-02b.exhibit.strand.01",
+      "speaker": "strand",
+      "text": "Posts from riders about the 2019 model's tunnels."
+    },
+    {
+      "id": "d2-02b.exhibit.hrabok.04",
+      "speaker": "hrabok",
+      "text": "Look at that. Dozens of them. It's a known thing with that year."
+    },
+    {
+      "id": "d2-02b.exhibit.strand.02",
+      "speaker": "strand",
+      "text": "A video the nephew posted, from the gravel pit."
+    },
+    {
+      "id": "d2-02b.exhibit.brekke.04",
+      "speaker": "brekke",
+      "text": "That's Brody. That's my sled.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-02b.exhibit.hrabok.05",
+      "speaker": "hrabok",
+      "text": "There. That's what broke it."
+    },
+    {
+      "id": "d2-02b.closing.player.01",
+      "speaker": "player",
+      "text": "The dealer advertised this sled as no accidents, and it's still saying so on its website today."
+    },
+    {
+      "id": "d2-02b.closing.player.02",
+      "speaker": "player",
+      "text": "As is, where is, says the printing. No accidents, says the salesman's own hand, right above it. The promise beats the boilerplate."
+    },
+    {
+      "id": "d2-02b.closing.player.03",
+      "speaker": "player",
+      "text": "Rust under fresh paint. A weld a winter old, at least. This sled was broken before Ms. Brekke ever saw it."
+    },
+    {
+      "id": "d2-02b.closing.player.04",
+      "speaker": "player",
+      "text": "A jump cracks a sound tunnel across. This one opened along a hidden weld."
+    },
+    {
+      "id": "d2-02b.closing.player.05",
+      "speaker": "player",
+      "text": "Mr. Ouellette told Mr. Hrabok to his face, and got four hundred dollars off for saying it."
+    },
+    {
+      "id": "d2-02b.closing.player.06",
+      "speaker": "player",
+      "text": "Frame damage, tunnel welded. Mr. Hrabok's handwriting, three weeks before his ad said otherwise."
+    },
+    {
+      "id": "d2-02b.closing.player.07",
+      "speaker": "player",
+      "text": "What she was sold is worth nine hundred dollars in parts. What she paid for was a sled."
+    },
+    {
+      "id": "d2-02b.closing.player.08",
+      "speaker": "player",
+      "text": "A dealer who knew the tunnel was welded and sold it as accident-free doesn't get to keep part of the price. He gives it all back."
+    },
+    {
+      "id": "d2-02b.closing.player.09",
+      "speaker": "player",
+      "text": "In the end Mr. Hrabok told you himself: he knew."
+    },
+    {
+      "id": "d2-02b.closing.strand.01",
+      "speaker": "strand",
+      "text": "Every used sled at Hrabok's is sold as is, where is, and it says so on every bill of sale."
+    },
+    {
+      "id": "d2-02b.closing.strand.02",
+      "speaker": "strand",
+      "text": "You've seen the video. That sled flew off a bank in a gravel pit. Sleds don't like that."
+    },
+    {
+      "id": "d2-02b.closing.strand.03",
+      "speaker": "strand",
+      "text": "Ms. Brekke has no idea what her nephew did with that machine. Neither does anyone else who's testified for her."
+    },
+    {
+      "id": "d2-02b.closing.strand.04",
+      "speaker": "strand",
+      "text": "Even a perfect sled loses a third of its value in a season. Every dollar back is a windfall."
+    },
+    {
+      "id": "d2-02b.closing.strand.05",
+      "speaker": "strand",
+      "text": "It's a template. Every used ad in Carrow says the same words."
+    },
+    {
+      "id": "d2-02b.closing.strand.06",
+      "speaker": "strand",
+      "text": "Riders all over the country say the 2019 tunnel cracks on its own."
+    },
+    {
+      "id": "d2-02b.recall.bergeron.01",
+      "speaker": "bergeron",
+      "text": "Counsel, I haven't forgotten the last witness who left my courtroom in tears because of you. Nobody leaves in tears today.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02b.recall.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. On the other side of the room this time. You were kind to your witnesses last time; I expect the same from the plaintiff's table."
+    },
+    {
+      "id": "d2-02b.recall.bergeron.03",
+      "speaker": "bergeron",
+      "text": "Good morning, Counsel. I hope you've brought fewer objections and more evidence than last time."
+    },
+    {
+      "id": "d2-02b.recall.strand.01",
+      "speaker": "strand",
+      "text": "You again. I've had my letters retyped since the last time. Bolder font."
+    },
+    {
+      "id": "d2-02b.recall.strand.02",
+      "speaker": "strand",
+      "text": "Suing now, are we? I'd have thought last time cured you of court."
+    },
+    {
+      "id": "d2-02b.recall.strand.03",
+      "speaker": "strand",
+      "text": "You settled with me last time. My offer today is worse. I tell you that as a professional courtesy."
+    },
+    {
+      "id": "d2-02b.outcome.bergeron.01",
+      "speaker": "bergeron",
+      "text": "The dealer wrote no accidents on the very page he now hides behind, and his own trade-in sheet says he knew. As is doesn't cover a promise. Judgment for Ms. Brekke: eighty and fifty dollars, and her costs."
+    },
+    {
+      "id": "d2-02b.outcome.brekke.01",
+      "speaker": "brekke",
+      "text": "Eight thousand and fifty. I'm buying a sled from Signe. Signe doesn't paint anything.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-02b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You found the man who owned it first. Most people stop at the dealer. Good."
+    },
+    {
+      "id": "d2-02b.outcome.bergeron.02",
+      "speaker": "bergeron",
+      "text": "Judgment in part. The dealer will take the sled back and refund part of the price; I'm not satisfied of everything Ms. Brekke claims."
+    },
+    {
+      "id": "d2-02b.outcome.brekke.02",
+      "speaker": "brekke",
+      "text": "Part of it. Well. Part of it's more than Merv wanted to give me."
+    },
+    {
+      "id": "d2-02b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "A partial win against Strand is a win you can bank. Ask yourself which piece you could have nailed down."
+    },
+    {
+      "id": "d2-02b.outcome.bergeron.03",
+      "speaker": "bergeron",
+      "text": "With a teenager and a gravel pit in the evidence, I can't say where that crack came from, and the bill of sale says as is. The claim is dismissed.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-02b.outcome.brekke.03",
+      "speaker": "brekke",
+      "text": "So the paint wins. Thirty years I've told people to read what they sign. I read it.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-02b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "When the other side has a video, you need a witness who can explain it away. Find the history before you file."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-02b.recall.bergeron.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:respect"
+      ],
+      "unless": [
+        "memory:bergeron:bully"
+      ],
+      "lines": [
+        "d2-02b.recall.bergeron.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:bergeron:wary"
+      ],
+      "unless": [
+        "memory:bergeron:bully",
+        "memory:bergeron:respect"
+      ],
+      "lines": [
+        "d2-02b.recall.bergeron.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-02b.recall.strand.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:lost"
+      ],
+      "unless": [
+        "memory:strand:beaten"
+      ],
+      "lines": [
+        "d2-02b.recall.strand.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:strand:deal"
+      ],
+      "unless": [
+        "memory:strand:beaten",
+        "memory:strand:lost"
+      ],
+      "lines": [
+        "d2-02b.recall.strand.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "mail-key",
+    "name": "A snowmobile key on a Canada-red mail route lanyard",
+    "description": "From Solveig, with her new sled's spare key: \"Signe sold me this one with every weld on the paperwork. Rural Route 3 thanks you. The mail gets through.\""
+  }
+}

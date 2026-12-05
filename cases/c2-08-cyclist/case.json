@@ -2114,6 +2114,21 @@
       "text": "You took Feist's peace bond on Fisk. She'll offer careless driving here. It's a much worse fit."
     },
     {
+      "id": "c2-08.recall.crake.04",
+      "speaker": "crake",
+      "text": "You beat Feist on Goertzen by putting the answers in a row. Prepare Leah the same way. Feist will be polite to her for an hour."
+    },
+    {
+      "id": "c2-08.recall.crake.05",
+      "speaker": "crake",
+      "text": "Feist beat you on Goertzen. She made it about the boots. Here she'll make it about a driver's bad night. Leah's a teacher; let her be precise."
+    },
+    {
+      "id": "c2-08.recall.crake.06",
+      "speaker": "crake",
+      "text": "You took Feist's plea on Goertzen. She'll offer careless driving here. It's a much worse fit."
+    },
+    {
       "id": "c2-08.recall.bergeron.01",
       "speaker": "bergeron",
       "text": "Crown, I remember a witness you pushed too hard. Mr. Delorme may deserve to be pressed. Nobody deserves to be bullied.",
@@ -2212,6 +2227,33 @@
       ],
       "lines": [
         "c2-08.recall.crake.03"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-04b-the-fundraiser:win"
+      ],
+      "lines": [
+        "c2-08.recall.crake.04"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-04b-the-fundraiser:loss"
+      ],
+      "lines": [
+        "c2-08.recall.crake.05"
+      ]
+    },
+    {
+      "at": "intake",
+      "requires": [
+        "past:c2-04b-the-fundraiser:partial"
+      ],
+      "lines": [
+        "c2-08.recall.crake.06"
       ]
     },
     {

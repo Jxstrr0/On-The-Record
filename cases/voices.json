@@ -3712,6 +3712,643 @@
       "status": "cast",
       "voice": "Knox Dark",
       "voice_id": "dPah2VEoifKnZT37774q"
+    },
+    "nakamura": {
+      "name": "Agatha Nakamura",
+      "direction": "Owner of the car, 71, a retired piano teacher.",
+      "status": "cast",
+      "voice": "Jazzy Larroy PVC",
+      "voice_id": "lBIlRrTlN5ZTPkQzWrCc"
+    },
+    "weber": {
+      "name": "Edwina Weber",
+      "direction": "A donor, 77, who runs a seniors' bridge club.",
+      "status": "cast",
+      "voice": "Jeanette - Audiobook (2025-02-08_1330)",
+      "voice_id": "RILOU7YmBhvwJGDGjNmP"
+    },
+    "villeneuve": {
+      "name": "Edith Villeneuve",
+      "direction": "Who was hurt, 81, a retired seamstress.",
+      "status": "cast",
+      "voice": "Alese Johnston Pro",
+      "voice_id": "q1Hhtkt94vkD6q7p50hW"
+    },
+    "gerwing": {
+      "name": "Greta Gerwing",
+      "direction": "The defendant, 74, his next-door neighbour.",
+      "status": "cast",
+      "voice": "Jane Hackett (Me)",
+      "voice_id": "aIu5oHglU5AHNc2x0AZu"
+    },
+    "unruh": {
+      "name": "Mavis Unruh",
+      "direction": "The complainant, 70, owns the garage behind the tavern.",
+      "status": "cast",
+      "voice": "Kim T. | Calm Guidance",
+      "voice_id": "WaZvG31xdUW4gMSPq7Ud"
+    },
+    "dziedzic": {
+      "name": "Brigid Dziedzic",
+      "direction": "A night-shift nurse who lives across the lot.",
+      "status": "cast",
+      "voice": "Katie — authentic and versatile",
+      "voice_id": "T720RsqorTx4ZZWohrNN"
+    },
+    "fehr": {
+      "name": "Lana Fehr",
+      "direction": "Tool mark examiner, Northmark Forensic Laboratory.",
+      "status": "cast",
+      "voice": "Eryn - Informative, Educational, Narrator, Tu",
+      "voice_id": "RaFzMbMIfqBcIurH6XF9"
+    },
+    "ansah": {
+      "name": "Dr. Efua Ansah",
+      "direction": "Emergency physician, Westbank General.",
+      "status": "cast",
+      "voice": "Kubi - Clear Nigerian Female Explainer",
+      "voice_id": "oMOr93P0PMQVUWoMChOG"
+    },
+    "okimaw": {
+      "name": "Delia Okimaw",
+      "direction": "Whose house burned, 41, a school bus driver.",
+      "status": "cast",
+      "voice": "Vanessa Voyce - Warm & Relatable",
+      "voice_id": "9BYUod15YOH2aePSd97v"
+    },
+    "goertzen": {
+      "name": "Robyn Goertzen",
+      "direction": "The accused, 38, a dental receptionist.",
+      "status": "cast",
+      "voice": "Jessica Anne Bogart - Conversational",
+      "voice_id": "g6xIsTj2HwM6VR4iXFCw"
+    },
+    "lucyk": {
+      "name": "Kiran Lucyk",
+      "direction": "The accused's friend, who helped with the groceries.",
+      "status": "cast",
+      "voice": "Adeline - Conversational Millennial",
+      "voice_id": "5l5f8iK3YPeGga21rQIX"
+    },
+    "vandale": {
+      "name": "Trina Vandale",
+      "direction": "Manager of the accused's son's team.",
+      "status": "cast",
+      "voice": "Maya - Friendly and Cheerful",
+      "voice_id": "4O1sYUnmtThcBoSBrri7"
+    },
+    "patel": {
+      "name": "Rupinder Patel",
+      "direction": "Manager of Tallgrass Cannabis on Gault Street.",
+      "status": "cast",
+      "voice": "Malu",
+      "voice_id": "GKlIQpeVNfxqaJenySVM"
+    },
+    "mazurek": {
+      "name": "Constable Magda Mazurek",
+      "direction": "Forensic Identification Section, Carrow Police Service.",
+      "status": "cast",
+      "voice": "My Stephanie",
+      "voice_id": "oAoF4NpW2Aqxplg9HdYB"
+    },
+    "zurowski": {
+      "name": "Jocelyn Zurowski",
+      "direction": "A school custodian, 54, the second driver stopped.",
+      "status": "cast",
+      "voice": "Kerrigan",
+      "voice_id": "9JqF6OmJtGjHTDODKG2c"
+    },
+    "nault": {
+      "name": "Sabine Nault",
+      "direction": "Security supervisor, Westbank General parkade.",
+      "status": "cast",
+      "voice": "Sarah Explains",
+      "voice_id": "Nhs7eitvQWFTQBsf0yiT"
+    },
+    "yee": {
+      "name": "Marjorie Yee",
+      "direction": "Roads supervisor, City of Carrow.",
+      "status": "cast",
+      "voice": "Kota- Conversational & Modern Narration",
+      "voice_id": "pvxGJdhknm00gMyYHtET"
+    },
+    "sych": {
+      "name": "Beverly Sych",
+      "direction": "A fellow sidewalk plow operator and the accused's union steward.",
+      "status": "cast",
+      "voice": "Cassidy",
+      "voice_id": "56AoDkrOh6qfVPDXZ7Pt"
+    },
+    "knelsen": {
+      "name": "Graziella Knelsen",
+      "direction": "Owner and gemologist, Halcyon Jewellers.",
+      "status": "cast",
+      "voice": "Anne Marie – Warm & Engaging Narrator",
+      "voice_id": "auaFJTTQOO9J6Fpt05qJ"
+    },
+    "xiong": {
+      "name": "Detective Constable Sela Xiong",
+      "direction": "Carrow Police Service, property crimes.",
+      "status": "cast",
+      "voice": "Nguyen Thi Dinh",
+      "voice_id": "SGeMH8lkRkYmOcfqsiqy"
+    },
+    "brekke": {
+      "name": "Solveig Brekke",
+      "direction": "Your client, 52, rural mail carrier out of Greyhorn.",
+      "status": "cast",
+      "voice": "Lauren B - Friendly & Comforting",
+      "voice_id": "DODLEQrClDo8wCz460ld"
+    },
+    "bergland": {
+      "name": "Signe Bergland",
+      "direction": "Sled mechanic, Bergland Sled and Small Engine, Greyhorn.",
+      "status": "cast",
+      "voice": "Saje",
+      "voice_id": "I9vOWE4q5GNNjf23m27d"
+    },
+    "laliberte": {
+      "name": "Dr. Deepa Laliberte",
+      "direction": "Orthopaedic surgeon, Westbank General.",
+      "status": "cast",
+      "voice": "Dr. Thresia - calm, honest, comforting",
+      "voice_id": "9s0MT1ntx9OkG83MOE42"
+    },
+    "kimani": {
+      "name": "Wanjiru Kimani",
+      "direction": "Consulting arborist, certified tree risk assessor.",
+      "status": "cast",
+      "voice": "Kehinde  Ifadah",
+      "voice_id": "s7StQ0N6r6ojZ4uHxCNl"
+    },
+    "babiuk": {
+      "name": "Halyna Babiuk",
+      "direction": "Your client, 52, night cleaner at the Westbank campus.",
+      "status": "cast",
+      "voice": "Kate Ukraine",
+      "voice_id": "FqTvupDLWXjo91Dte1vR"
+    },
+    "vasquez": {
+      "name": "Paloma Vasquez",
+      "direction": "The complainant, 38, owns a landscaping company.",
+      "status": "cast",
+      "voice": "Olivia - English Latino",
+      "voice_id": "DFsSziEcElk6CchtHxRP"
+    },
+    "isbister": {
+      "name": "Maude Isbister",
+      "direction": "Manager, Ironbridge Auto Auction.",
+      "status": "cast",
+      "voice": "Clara Storyteller",
+      "voice_id": "8LVfoRdkh4zgjr8v5ObE"
+    },
+    "sundqvist": {
+      "name": "Britt Sundqvist",
+      "direction": "Your client, owner of Sundqvist Hill Tubing.",
+      "status": "cast",
+      "voice": "Autumn Veil:  Warm. Reflective. Immersive. A",
+      "voice_id": "KoVIHoyLDrQyd4pGalbs"
+    },
+    "jutras": {
+      "name": "Captain Ghislaine Jutras",
+      "direction": "Fire investigator, Carrow Fire Department.",
+      "status": "cast",
+      "voice": "K",
+      "voice_id": "s2uzisFuqsY1HHe8wLTA"
+    },
+    "achtymichuk": {
+      "name": "Dr. Vera Achtymichuk",
+      "direction": "Fire engineer and certified fire investigator.",
+      "status": "cast",
+      "voice": "Clara - Relaxing",
+      "voice_id": "Qggl4b0xRMiqOwhPtVWT"
+    },
+    "nolin": {
+      "name": "Kiera Nolin",
+      "direction": "Your client, 23, early childhood educator.",
+      "status": "cast",
+      "voice": "Elise - Warm, Natural and Engaging",
+      "voice_id": "EST9Ui6982FZPSi7gCHi"
+    },
+    "ngo": {
+      "name": "Wen Ngo",
+      "direction": "The complainant, 24, graduate student.",
+      "status": "cast",
+      "voice": "Sarah - Cute, young, vibrant",
+      "voice_id": "glxVmD2FdOcfKDdbpmeV"
+    },
+    "doucette": {
+      "name": "Layla Doucette",
+      "direction": "Who hosted the party, 22.",
+      "status": "cast",
+      "voice": "Juno – Gen Z, Detached, Vocal Fry Vibes",
+      "voice_id": "3T3dPoABJjGZZAI1eif7"
+    },
+    "bourassa": {
+      "name": "Mei Bourassa",
+      "direction": "Dawson's girlfriend, 22.",
+      "status": "cast",
+      "voice": "kaylee",
+      "voice_id": "Mq1xODcoHXXzYXUO0ImV"
+    },
+    "lepine": {
+      "name": "Mackenzie Lepine",
+      "direction": "A university student, 22, the first driver stopped.",
+      "status": "cast",
+      "voice": "Laura - Enthusiast, Quirky Attitude",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5"
+    },
+    "shawna": {
+      "name": "Shawna Kuzma",
+      "direction": "The accused's sister.",
+      "status": "cast",
+      "voice": "Hope - Your conversational bestie",
+      "voice_id": "uYXf8XasLslADfZ2MB4u"
+    },
+    "gagne": {
+      "name": "Holly Gagne",
+      "direction": "Sales clerk, Halcyon Jewellers.",
+      "status": "cast",
+      "voice": "Khadija– Warm, Youthful,  Conversational",
+      "voice_id": "qZLtY3uKOvI5JQ6oKpEr"
+    },
+    "vandenberg": {
+      "name": "Pippa Vandenberg",
+      "direction": "The accused's roommate.",
+      "status": "cast",
+      "voice": "Lotte - Smoky, Intimate & Contemporary",
+      "voice_id": "hashjWqo259Nci39AnhH"
+    },
+    "wasylyshen": {
+      "name": "Larissa Wasylyshen",
+      "direction": "The accused, 34, a real estate assistant.",
+      "status": "cast",
+      "voice": "Faye 1",
+      "voice_id": "Rz361fj3rspNP6fG6iXY"
+    },
+    "loewen": {
+      "name": "Simran Loewen",
+      "direction": "Service technician, a Carrow truck dealership.",
+      "status": "cast",
+      "voice": "Emily E-Soft Female Storytelling, Prayer",
+      "voice_id": "shxiT2u2pmW8clQB3bvD"
+    },
+    "belcourt": {
+      "name": "Celine Belcourt",
+      "direction": "The plaintiff, 34, hairstylist.",
+      "status": "cast",
+      "voice": "Tameika with Island Roots",
+      "voice_id": "ZbSLps6NpxbxBHqX5xPw"
+    },
+    "kowalski": {
+      "name": "Brandi Kowalski",
+      "direction": "Ms. Belcourt's friend.",
+      "status": "cast",
+      "voice": "Lucy - Natural Conversation",
+      "voice_id": "k3aBLZ4CYlclaAsNbEhg"
+    },
+    "lajeunesse": {
+      "name": "Shaelyn Lajeunesse",
+      "direction": "The accused's partner.",
+      "status": "cast",
+      "voice": "Hayjuju",
+      "voice_id": "jEV3ve9f1syo5ox7LWaA"
+    },
+    "zayac": {
+      "name": "Cyril Zayac",
+      "direction": "A customer of the accused, 68.",
+      "status": "cast",
+      "voice": "Brian Hale",
+      "voice_id": "pLC3vOfKHSIrZTA98G61"
+    },
+    "stobbe": {
+      "name": "Ervin Stobbe",
+      "direction": "Caretaker of a fourplex on Willow Street.",
+      "status": "cast",
+      "voice": "Opa Dave - Entertainment Santa",
+      "voice_id": "9prcPJc5Py5iAKi8LtBL"
+    },
+    "hrabok": {
+      "name": "Merv Hrabok",
+      "direction": "Owner, Hrabok Powersports, Ironbridge.",
+      "status": "cast",
+      "voice": "carl upbeat host",
+      "voice_id": "Fay8EkRVNrUJ4Cu1F1hn"
+    },
+    "gareau": {
+      "name": "Pascal Gareau",
+      "direction": "The referee, 61, retired letter carrier.",
+      "status": "cast",
+      "voice": "MArk -The Voting Zone",
+      "voice_id": "GU8Qu28KNb4JbhQV7DX7"
+    },
+    "teichroeb": {
+      "name": "Wilbert Teichroeb",
+      "direction": "The accused, 59, a city sidewalk plow operator.",
+      "status": "cast",
+      "voice": "James Earl James Narrator",
+      "voice_id": "HK3xkNbHTfHbcqlp7mXo"
+    },
+    "gillespie": {
+      "name": "Alistair Gillespie",
+      "direction": "Ski hill and tubing park safety consultant.",
+      "status": "cast",
+      "voice": "Mark - Conversational, Story Telling",
+      "voice_id": "n8EXn5l1hu3ASWq9KpAm"
+    },
+    "ouellette": {
+      "name": "Gaston Ouellette",
+      "direction": "The sled's previous owner, a grain hauler.",
+      "status": "cast",
+      "voice": "OTIS",
+      "voice_id": "qE598pWTKNVcF4JNLrNs"
+    },
+    "semenko": {
+      "name": "Duane Semenko",
+      "direction": "The accused, 46, a roofer and hockey dad.",
+      "status": "cast",
+      "voice": "Coffee Rambler raw",
+      "voice_id": "hDhZUcE4lGy6X0DyH66I"
+    },
+    "charpentier": {
+      "name": "Vince Charpentier",
+      "direction": "The accused, 38, a parkade security guard.",
+      "status": "cast",
+      "voice": "Adam - Distinct, Deep and Engaging",
+      "voice_id": "bfGb7JTLUnZebZRiFYyq"
+    },
+    "hiltz": {
+      "name": "Fergus Hiltz",
+      "direction": "Your client, 44, city bus mechanic who flips used trucks on the side.",
+      "status": "cast",
+      "voice": "Easton calm friendly",
+      "voice_id": "CJwaa6QLx3f9LXu0uBeq"
+    },
+    "yakimchuk": {
+      "name": "Nestor Yakimchuk",
+      "direction": "Your client, 41, night manager at the Ferry Street Tavern.",
+      "status": "cast",
+      "voice": "Darko warm deep",
+      "voice_id": "R7z2Ndw2Nmf728v5nlwM"
+    },
+    "grewal": {
+      "name": "Navdeep Grewal",
+      "direction": "Your client, 46, transit dispatcher, Calder Heights.",
+      "status": "cast",
+      "voice": "Mithlesh newsroom",
+      "voice_id": "wxHaozplnaN7RPMTl9wh"
+    },
+    "kachur": {
+      "name": "Clint Kachur",
+      "direction": "Your client, 34, furnace technician, a Wednesday night defenceman.",
+      "status": "cast",
+      "voice": "Eric - Young, Honest, Warm, Relatable",
+      "voice_id": "pUM2TNWndbTMBJHnpa9m"
+    },
+    "warkentin": {
+      "name": "Tunde Warkentin",
+      "direction": "Baker at the Ferry Street Bakery.",
+      "status": "cast",
+      "voice": "John authoritative",
+      "voice_id": "1qi4kxTS7w8scQffJRCv"
+    },
+    "oleksyn": {
+      "name": "Reza Oleksyn",
+      "direction": "Forensic biologist, Northmark Forensic Laboratory.",
+      "status": "cast",
+      "voice": "David engaging",
+      "voice_id": "7XkX76XEW6r4fDrg7o7e"
+    },
+    "zaharia": {
+      "name": "Constable Radu Zaharia",
+      "direction": "Collision reconstructionist, Carrow Police Service.",
+      "status": "cast",
+      "voice": "Alex warm storyteller",
+      "voice_id": "c1DsJsmpE3jFybtMpqIm"
+    },
+    "rahal": {
+      "name": "Constable Nadim Rahal",
+      "direction": "Carrow Police Service, the officer who took the sworn statement.",
+      "status": "cast",
+      "voice": "Nick deep confident",
+      "voice_id": "i7oCeRHIZbW2A6cmVWY9"
+    },
+    "hryhorchuk": {
+      "name": "Detective Constable Arnaud Hryhorchuk",
+      "direction": "Carrow Police Service.",
+      "status": "cast",
+      "voice": "Warm, Grounded Storyteller",
+      "voice_id": "MFZUKuGQUsGJPQjTS4wC"
+    },
+    "chartrand": {
+      "name": "Constable Omar Chartrand",
+      "direction": "Carrow Police Service, patrol.",
+      "status": "cast",
+      "voice": "Trenton calm",
+      "voice_id": "25daZhjl22zUtiRTPFJt"
+    },
+    "ewanchuk": {
+      "name": "Constable Daisuke Ewanchuk",
+      "direction": "Carrow Police Service, patrol.",
+      "status": "cast",
+      "voice": "Ryan educator",
+      "voice_id": "AKx9Hmb0Xlv7rRXSWzWK"
+    },
+    "paquette": {
+      "name": "Constable Thierry Paquette",
+      "direction": "Carrow Police Service, fraud unit.",
+      "status": "cast",
+      "voice": "AKH-Strong and Sharp",
+      "voice_id": "u8J6IRF3HyYJ3965FyUk"
+    },
+    "reimer": {
+      "name": "Gunther Reimer",
+      "direction": "Manager of Bridgeview Storage.",
+      "status": "cast",
+      "voice": "Josh coaching 50",
+      "voice_id": "cUzv1F9FliOZW8ZfGo8u"
+    },
+    "brassard": {
+      "name": "Tariq Brassard",
+      "direction": "Manager of Spotless Car Wash.",
+      "status": "cast",
+      "voice": "Andrew - Smooth audio books",
+      "voice_id": "gUABw7pXQjhjt0kNFBTF"
+    },
+    "jankowski": {
+      "name": "Rocco Jankowski",
+      "direction": "Scale clerk at Kessock Metals.",
+      "status": "cast",
+      "voice": "Nick calm Tennessee",
+      "voice_id": "fOnuiViYKLWxCkDlrxWH"
+    },
+    "dueck": {
+      "name": "Reuben Dueck",
+      "direction": "The complainant, 38, insurance adjuster.",
+      "status": "cast",
+      "voice": "Zion Aquila - Warm, conversational, deep",
+      "voice_id": "ygW2c7Xq2ZIo13bd1Gg8"
+    },
+    "bilodeau": {
+      "name": "Karim Bilodeau",
+      "direction": "Mr. Dueck's teammate.",
+      "status": "cast",
+      "voice": "Benjamin - Deep, Warm, Calming",
+      "voice_id": "LruHrtVF6PSyGItzMNHS"
+    },
+    "ilnicki": {
+      "name": "Torvald Ilnicki",
+      "direction": "Owner, Ilnicki Tree Care.",
+      "status": "cast",
+      "voice": "John Doe Deep",
+      "voice_id": "EiNlNiXeDU1pqqOPrYMO"
+    },
+    "mirasty": {
+      "name": "Leon Mirasty",
+      "direction": "Arborist hired by Mrs. Gerwing's insurer.",
+      "status": "cast",
+      "voice": "Edward deep warm",
+      "voice_id": "XJUtMY1VVNtxB7YJeVoL"
+    },
+    "kirkness": {
+      "name": "Barney Kirkness",
+      "direction": "The truck's previous owner, a framing contractor.",
+      "status": "cast",
+      "voice": "Brian",
+      "voice_id": "8p7089EraV57UetayjBj"
+    },
+    "castellano": {
+      "name": "Aurelio Castellano",
+      "direction": "Owner, Castellano Homes.",
+      "status": "cast",
+      "voice": "Adam - Deep English Story Voice",
+      "voice_id": "6FiCmD8eY5VyjOdG5Zjk"
+    },
+    "karimi": {
+      "name": "Farid Karimi",
+      "direction": "A food delivery driver.",
+      "status": "cast",
+      "voice": "Bishnu calm",
+      "voice_id": "7PuSHzkctTxCfsHzBsQi"
+    },
+    "quinlan": {
+      "name": "Isaiah Quinlan",
+      "direction": "The man who was hurt, 24, a graduate student.",
+      "status": "cast",
+      "voice": "Matt Landon - The Guy Next Door",
+      "voice_id": "AiVXo6AkAsMPEX0qNgmP"
+    },
+    "wiens": {
+      "name": "Brayden Wiens",
+      "direction": "The accused, 29, a mobile mechanic.",
+      "status": "cast",
+      "voice": "Ryan – Real-Talk UGC Product Reviewer Voice",
+      "voice_id": "4e32WqNVWRquDa1OcRYZ"
+    },
+    "hanowski": {
+      "name": "Dawson Hanowski",
+      "direction": "The accused's roommate and oldest friend, 23.",
+      "status": "cast",
+      "voice": "Jay - POV, Storytime & Explainers",
+      "voice_id": "HuzL5SjSLF79ufYBmYgt"
+    },
+    "eberle": {
+      "name": "Brodie Eberle",
+      "direction": "The accused, 23, an apprentice electrician.",
+      "status": "cast",
+      "voice": "Jett - Gritty, Spunky Young Hero",
+      "voice_id": "6IwYbsNENZgAB1dtBZDp"
+    },
+    "magnusson": {
+      "name": "Torben Magnusson",
+      "direction": "A guest at the party, 23.",
+      "status": "cast",
+      "voice": "Joseph - Natural Conversations",
+      "voice_id": "klfRFkxouVP3bt55Whp3"
+    },
+    "kuzma": {
+      "name": "Jarrod Kuzma",
+      "direction": "The accused, 31, a line cook.",
+      "status": "cast",
+      "voice": "Joel – Inspiring American Male Narrator",
+      "voice_id": "Xju4Klbc1r0SkckSAl5Q"
+    },
+    "desjardins": {
+      "name": "Mathis Desjardins",
+      "direction": "The accused's cousin.",
+      "status": "cast",
+      "voice": "Liam - Energetic, Social Media Creator",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+    },
+    "yuen": {
+      "name": "Tao Yuen",
+      "direction": "Salesman, Hrabok Powersports.",
+      "status": "cast",
+      "voice": "AKIRA - Bright, Warm, Clear & Friendly",
+      "voice_id": "aHYS10erl9IGphnXtDeD"
+    },
+    "dmytruk": {
+      "name": "Stepan Dmytruk",
+      "direction": "Clerk, Quarter Street Cash and Pawn.",
+      "status": "cast",
+      "voice": "Kostya",
+      "voice_id": "fXya1gyEVUh4h5MzdoXO"
+    },
+    "sinclair": {
+      "name": "Constable Rylan Sinclair",
+      "direction": "Carrow Police Service, traffic.",
+      "status": "cast",
+      "voice": "Rowan Grey - Professional Narrator",
+      "voice_id": "VJwFZoxTZo5aI0IowiXA"
+    },
+    "zielinski": {
+      "name": "Ollie Zielinski",
+      "direction": "Night clerk, the Greyhorn Co-op gas bar.",
+      "status": "cast",
+      "voice": "Bill - Health Nutrition Videos",
+      "voice_id": "lnUnPeUhSI5EcqtFBux7"
+    },
+    "poitras": {
+      "name": "Jaxon Poitras",
+      "direction": "Her ex-boyfriend, 26, the car's owner.",
+      "status": "cast",
+      "voice": "Bateman - Deep and Seductive",
+      "voice_id": "XTdzBt8oIEvodkwhxeA0"
+    },
+    "ruzicka": {
+      "name": "Casimir Ruzicka",
+      "direction": "Bottom-of-the-hill attendant, 19.",
+      "status": "cast",
+      "voice": "Omar",
+      "voice_id": "kc6hJOK1QW8vVAVhpSh6"
+    },
+    "esau": {
+      "name": "Tyrel Esau",
+      "direction": "Former dishwasher at the tavern.",
+      "status": "cast",
+      "voice": "Louis",
+      "voice_id": "b5Ggo9o15QPFEkYe1Mui"
+    },
+    "fiddler": {
+      "name": "Riley Fiddler",
+      "direction": "The referee, 17.",
+      "status": "cast",
+      "voice": "Josh - Teacher for Kids",
+      "voice_id": "nzFihrBIvB34imQBuxub"
+    },
+    "landon": {
+      "name": "Landon Semenko",
+      "direction": "The accused's son, 15.",
+      "status": "cast",
+      "voice": "Lucius P - Happy, Cheerful Character",
+      "voice_id": "PbdeBaBBJTgZkIRcTU1J"
+    },
+    "danylo": {
+      "name": "Danylo Babiuk",
+      "direction": "Her son, 15.",
+      "status": "cast",
+      "voice": "Todd - Clear, Engaging and Educational",
+      "voice_id": "g14YnDYCsy3k7XLlcKlO"
     }
   }
 }

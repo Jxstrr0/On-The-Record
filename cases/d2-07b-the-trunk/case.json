@@ -1,0 +1,1954 @@
+{
+  "id": "d2-07b-the-trunk",
+  "title": "R. v. Nolin",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Possession of stolen property over $5,000 (tools in a borrowed trunk)",
+    "summary": "At 11:05 p.m. on Highway 6, Constable Sinclair pulled over Kiera Nolin for a burnt-out tail light. She was driving her boyfriend's car to her mother's in Greyhorn. He asked to look in the trunk; she said \"I guess\". Under a tarp were canvas bags holding $9,400 of power tools stolen from Castellano Homes building sites. Her boyfriend has since pleaded guilty to the thefts. Kiera says she never opened the trunk.",
+    "client": "nolin",
+    "prepDays": 5,
+    "lines": [
+      "d2-07b.intake.amadi.01",
+      "d2-07b.intake.amadi.02",
+      "d2-07b.intake.player.01",
+      "d2-07b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-07b.outcome.okafor.01",
+      "d2-07b.outcome.nolin.01",
+      "d2-07b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-07b.outcome.okafor.02",
+      "d2-07b.outcome.nolin.02",
+      "d2-07b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-07b.outcome.okafor.03",
+      "d2-07b.outcome.nolin.03",
+      "d2-07b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "okafor",
+      "name": "Judge Miriam Okafor",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "nolin",
+      "name": "Kiera Nolin",
+      "role": "your client, 23, early childhood educator"
+    },
+    {
+      "id": "poitras",
+      "name": "Jaxon Poitras",
+      "role": "her ex-boyfriend, 26, the car's owner"
+    },
+    {
+      "id": "sinclair",
+      "name": "Constable Rylan Sinclair",
+      "role": "Carrow Police Service, traffic"
+    },
+    {
+      "id": "castellano",
+      "name": "Aurelio Castellano",
+      "role": "owner, Castellano Homes"
+    },
+    {
+      "id": "zielinski",
+      "name": "Ollie Zielinski",
+      "role": "night clerk, the Greyhorn Co-op gas bar"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "okafor",
+    "patience": 60,
+    "strictness": 0.6,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:dont-open",
+      "fact:nervous",
+      "fact:jaxon-record",
+      "fact:loaded"
+    ],
+    "themes": [
+      {
+        "id": "dont-open",
+        "label": "Don't open the trunk",
+        "issues": [
+          "knew",
+          "possession"
+        ],
+        "lines": [
+          "d2-07b.opening.crake.01"
+        ]
+      },
+      {
+        "id": "loaded",
+        "label": "The canvas bag",
+        "issues": [
+          "possession",
+          "knew"
+        ],
+        "lines": [
+          "d2-07b.opening.crake.02"
+        ]
+      },
+      {
+        "id": "nervous",
+        "label": "Nervous at the roadside",
+        "issues": [
+          "knew"
+        ],
+        "lines": [
+          "d2-07b.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "stolen",
+      "name": "Stolen tools",
+      "question": "Were the tools stolen?",
+      "start": 96
+    },
+    {
+      "id": "possession",
+      "name": "Hers to control",
+      "question": "Did Kiera have the tools in her possession, knowing they were there?",
+      "start": 86
+    },
+    {
+      "id": "knew",
+      "name": "She knew",
+      "question": "Did she know they were stolen?",
+      "start": 84
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:consent-noted"
+    ],
+    "leads": [
+      {
+        "id": "meet-kiera",
+        "label": "Meet Kiera at the daycare after the children go home",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Tiny chairs. She folds herself into one and holds a juice box like a stress ball.",
+        "summary": "Kiera borrowed Jaxon's car to visit her mother. Jaxon texted that the trunk was a mess and not to open it, so she put her laundry bag on the back seat. When the constable asked to look in the trunk, she said \"I guess\" because she thought she had to. Nobody told her she could say no. They broke up the day after.",
+        "reveals": [
+          "fact:borrowed",
+          "fact:back-seat",
+          "fact:i-guess"
+        ],
+        "lines": [
+          "d2-07b.lead.nolin.01",
+          "d2-07b.lead.player.01",
+          "d2-07b.lead.nolin.02"
+        ]
+      },
+      {
+        "id": "get-bodycam",
+        "label": "Get Constable Sinclair's body camera video",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Carrow traffic officers wear cameras now. They don't always remember that.",
+        "summary": "The video: \"You don't mind if I take a quick look in the trunk, right? Won't take a sec.\" Kiera: \"I guess? Is that... okay?\" He's already walking to the trunk. He never says she can refuse, or what he's looking for.",
+        "reveals": [
+          "ev:bodycam",
+          "fact:no-refusal"
+        ],
+        "lines": [
+          "d2-07b.lead.player.02"
+        ]
+      },
+      {
+        "id": "notes",
+        "label": "Read Constable Sinclair's notes",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The disclosure. Look for what he wrote down, and how.",
+        "summary": "Sinclair's notes: \"Tail light. Driver nervous, avoided eye contact. Consent obtained (Sgt. Hask roadside method). Search of trunk.\" No record of telling her she could refuse.",
+        "reveals": [
+          "fact:hask-method",
+          "fact:nervous"
+        ],
+        "lines": [
+          "d2-07b.lead.player.03"
+        ]
+      },
+      {
+        "id": "read-texts",
+        "label": "Go through Kiera's texts with Jaxon that day",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Crake has them too. Better to read them before she reads them aloud.",
+        "summary": "4:12 p.m., Kiera: \"can i take ur car to moms tonight?\" Jaxon: \"ya. dont open the trunk lol its a disaster\". Kiera: \"gross ok\".",
+        "reveals": [
+          "ev:texts",
+          "fact:dont-open"
+        ],
+        "lines": [
+          "d2-07b.lead.player.04"
+        ]
+      },
+      {
+        "id": "talk-jaxon",
+        "label": "Visit Jaxon Poitras",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "He pleaded guilty last month and is waiting for sentencing. He might talk. He might enjoy talking.",
+        "summary": "Jaxon says the tools were his, from three Castellano sites; he hid them under a tarp in canvas bags and told Kiera not to open the trunk so she wouldn't find out. He has two prior theft convictions.",
+        "reveals": [
+          "fact:jaxon-told",
+          "fact:jaxon-record"
+        ],
+        "lines": [
+          "d2-07b.lead.poitras.01",
+          "d2-07b.lead.poitras.02"
+        ]
+      },
+      {
+        "id": "ask-mother",
+        "label": "Phone Kiera's mother in Greyhorn",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Kiera was driving to see her. She might know what was in the car.",
+        "summary": "Kiera's mother was expecting her with a laundry bag; they always do laundry together Sunday mornings. She'd stopped at the Co-op for milk on the way. The bag was a blue canvas one from the daycare's old supply.",
+        "reveals": [
+          "fact:laundry"
+        ],
+        "lines": [
+          "d2-07b.lead.player.05"
+        ]
+      },
+      {
+        "id": "castellano-site",
+        "label": "Talk to Aurelio Castellano about the thefts",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The owner of the tools. He'll want them back and he'll want somebody convicted.",
+        "summary": "Aurelio says the tools were taken from three sites over two months; each is engraved \"CASTELLANO HOMES\". In the trunk they were zipped inside canvas contractor bags under a tarp.",
+        "reveals": [
+          "fact:in-bags"
+        ],
+        "lines": [
+          "d2-07b.lead.castellano.01",
+          "d2-07b.lead.player.06",
+          "d2-07b.lead.castellano.02"
+        ]
+      },
+      {
+        "id": "jaxon-friends",
+        "label": "Ask Jaxon's coworkers about him and Kiera",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A framing crew. They talk about everything except work.",
+        "summary": "They agree Jaxon is trouble and Kiera is too good for him. Nobody knows anything about tools, or will say so.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-07b.lead.player.07"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "exclude-search",
+      "label": "Exclude the tools: the search breached the Charter",
+      "argument": "Constable Sinclair stopped Kiera for a tail light and searched the trunk on her \"I guess\". Consent to a search only counts if the person knows what they're agreeing to and that they can refuse. He told her neither. Ask the judge to find the search unreasonable under section 8 and exclude the tools under section 24(2). Needs the body camera video.",
+      "requires": [
+        "fact:no-refusal"
+      ],
+      "grantedLines": [
+        "d2-07b.motion.okafor.01"
+      ],
+      "deniedLines": [
+        "d2-07b.motion.okafor.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "Plead to possession under $5,000: a conditional discharge",
+    "result": "Plea to possession under $5,000; a conditional discharge",
+    "terms": "Kiera pleads guilty to possessing stolen property under $5,000, with a conditional discharge and a year's probation. No record once probation ends, but she admits she knew what was in the trunk.",
+    "pressure": {
+      "ids": [
+        "ev:bodycam",
+        "fact:jaxon-told",
+        "fact:laundry",
+        "fact:in-bags"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-07b.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "borrowed",
+      "label": "A borrowed car and a messy trunk",
+      "summary": "Kiera borrowed a car from a boyfriend who hid stolen tools in zipped bags under a tarp and told her not to look. She didn't look. She can't possess what she doesn't know is there.",
+      "themes": [
+        {
+          "id": "his-car",
+          "label": "His car, his trunk",
+          "issues": [
+            "possession"
+          ],
+          "lines": [
+            "d2-07b.opening.player.01"
+          ]
+        },
+        {
+          "id": "zipped",
+          "label": "Zipped bags under a tarp",
+          "issues": [
+            "possession",
+            "knew"
+          ],
+          "lines": [
+            "d2-07b.opening.player.02"
+          ]
+        },
+        {
+          "id": "lol",
+          "label": "A disaster, lol",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-07b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-search",
+      "label": "I guess is not consent",
+      "requires": [
+        "ev:bodycam"
+      ],
+      "shift": {
+        "possession": -2
+      },
+      "summary": "A constable stopped her for a tail light and searched her trunk on \"I guess\", without telling her she could refuse, using a sergeant's \"method\" he wrote in brackets. The search was unlawful and the tools should never have been found.",
+      "themes": [
+        {
+          "id": "guess",
+          "label": "I guess",
+          "issues": [
+            "possession"
+          ],
+          "lines": [
+            "d2-07b.opening.player.04"
+          ]
+        },
+        {
+          "id": "method",
+          "label": "A method",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-07b.opening.player.05"
+          ]
+        },
+        {
+          "id": "never-told",
+          "label": "Never told she could refuse",
+          "issues": [
+            "possession"
+          ],
+          "lines": [
+            "d2-07b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he-confessed",
+      "label": "The thief says she never knew",
+      "requires": [
+        "fact:jaxon-told"
+      ],
+      "shift": {
+        "knew": -4
+      },
+      "summary": "Jaxon stole the tools, has pleaded guilty, and says he told Kiera not to open the trunk precisely so she wouldn't find out. The canvas bag at the Co-op was her laundry.",
+      "themes": [
+        {
+          "id": "pleaded",
+          "label": "He pleaded guilty",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-07b.opening.player.07"
+          ]
+        },
+        {
+          "id": "so-she-wouldnt",
+          "label": "So she wouldn't see",
+          "issues": [
+            "knew"
+          ],
+          "lines": [
+            "d2-07b.opening.player.08"
+          ]
+        },
+        {
+          "id": "laundry",
+          "label": "Sunday laundry",
+          "issues": [
+            "possession"
+          ],
+          "lines": [
+            "d2-07b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "sinclair",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "sin-stop",
+          "topic": "The stop",
+          "lines": [
+            "d2-07b.direct.crake.01",
+            "d2-07b.direct.sinclair.01"
+          ],
+          "effects": {
+            "possession": 3
+          }
+        },
+        {
+          "id": "sin-found",
+          "topic": "The trunk",
+          "lines": [
+            "d2-07b.direct.crake.02",
+            "d2-07b.direct.sinclair.02"
+          ],
+          "effects": {
+            "possession": 5,
+            "stolen": 3
+          },
+          "excludedBy": "exclude-search"
+        },
+        {
+          "id": "sin-nervous",
+          "topic": "Her manner",
+          "lines": [
+            "d2-07b.direct.crake.03",
+            "d2-07b.direct.sinclair.03"
+          ],
+          "effects": {
+            "knew": 4
+          }
+        },
+        {
+          "id": "sin-bench-knew",
+          "topic": "Whether she knew",
+          "lines": [
+            "d2-07b.bench.crake.01",
+            "d2-07b.bench.sinclair.01"
+          ],
+          "effects": {
+            "knew": 6
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "sin-right",
+          "kind": "question",
+          "topic": "Whether he asked",
+          "lines": [
+            "d2-07b.cross.player.01",
+            "d2-07b.cross.sinclair.01"
+          ],
+          "effects": {
+            "possession": -4
+          },
+          "requires": [
+            "ev:bodycam"
+          ]
+        },
+        {
+          "id": "sin-refuse",
+          "kind": "press",
+          "topic": "The right to refuse",
+          "lines": [
+            "d2-07b.cross.player.02",
+            "d2-07b.cross.sinclair.02"
+          ],
+          "effects": {
+            "possession": -5,
+            "knew": -2
+          },
+          "composure": 40,
+          "requires": [
+            "fact:no-refusal"
+          ],
+          "holdLines": [
+            "d2-07b.cross.sinclair.03"
+          ]
+        },
+        {
+          "id": "sin-hask",
+          "kind": "question",
+          "topic": "The Hask method",
+          "lines": [
+            "d2-07b.cross.player.03",
+            "d2-07b.cross.sinclair.04"
+          ],
+          "effects": {
+            "knew": -3
+          },
+          "requires": [
+            "fact:hask-method"
+          ]
+        },
+        {
+          "id": "sin-bench-stops",
+          "kind": "question",
+          "topic": "How many trunks",
+          "lines": [
+            "d2-07b.bench.player.01",
+            "d2-07b.bench.sinclair.02"
+          ],
+          "effects": {
+            "knew": -2
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "possession": -4,
+          "knew": -3
+        },
+        "lines": [
+          "d2-07b.broken.sinclair.01"
+        ]
+      }
+    },
+    {
+      "id": "castellano",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 60,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "cas-stolen",
+          "topic": "The thefts",
+          "lines": [
+            "d2-07b.direct.crake.04",
+            "d2-07b.direct.castellano.01"
+          ],
+          "effects": {
+            "stolen": 6
+          }
+        },
+        {
+          "id": "cas-engraved",
+          "topic": "The engraving",
+          "lines": [
+            "d2-07b.direct.crake.05",
+            "d2-07b.direct.castellano.02"
+          ],
+          "effects": {
+            "stolen": 3,
+            "knew": 3
+          }
+        },
+        {
+          "id": "cas-bench-kids",
+          "topic": "Who steals tools",
+          "lines": [
+            "d2-07b.bench.crake.02",
+            "d2-07b.bench.castellano.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "cas-bags",
+          "kind": "question",
+          "topic": "Inside the bags",
+          "lines": [
+            "d2-07b.cross.player.04",
+            "d2-07b.cross.castellano.01"
+          ],
+          "effects": {
+            "knew": -5,
+            "possession": -3
+          },
+          "requires": [
+            "fact:in-bags"
+          ]
+        },
+        {
+          "id": "cas-jaxon",
+          "kind": "question",
+          "topic": "Who stole them",
+          "lines": [
+            "d2-07b.cross.player.05",
+            "d2-07b.cross.castellano.02"
+          ],
+          "effects": {
+            "knew": -3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": -2
+        },
+        "lines": [
+          "d2-07b.broken.castellano.01"
+        ]
+      }
+    },
+    {
+      "id": "zielinski",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 55,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "zie-saw",
+          "topic": "At the Co-op",
+          "lines": [
+            "d2-07b.direct.crake.06",
+            "d2-07b.direct.zielinski.01"
+          ],
+          "effects": {
+            "possession": 5,
+            "knew": 4
+          }
+        },
+        {
+          "id": "zie-trunk",
+          "topic": "Where it went",
+          "lines": [
+            "d2-07b.direct.crake.07",
+            "d2-07b.direct.zielinski.02"
+          ],
+          "effects": {
+            "possession": 4
+          }
+        },
+        {
+          "id": "zie-bench-look",
+          "topic": "How she looked",
+          "lines": [
+            "d2-07b.bench.crake.03",
+            "d2-07b.bench.zielinski.01"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "zie-back",
+          "kind": "question",
+          "topic": "Trunk or back seat",
+          "lines": [
+            "d2-07b.cross.player.06",
+            "d2-07b.cross.zielinski.01"
+          ],
+          "effects": {
+            "possession": -5
+          },
+          "requires": [
+            "fact:back-seat"
+          ]
+        },
+        {
+          "id": "zie-laundry",
+          "kind": "question",
+          "topic": "A laundry bag",
+          "lines": [
+            "d2-07b.cross.player.07",
+            "d2-07b.cross.zielinski.02"
+          ],
+          "effects": {
+            "knew": -4,
+            "possession": -3
+          },
+          "requires": [
+            "fact:laundry"
+          ]
+        },
+        {
+          "id": "zie-milk",
+          "kind": "question",
+          "topic": "What she bought",
+          "lines": [
+            "d2-07b.cross.player.08",
+            "d2-07b.cross.zielinski.03"
+          ],
+          "effects": {
+            "knew": -2
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "possession": -4
+        },
+        "lines": [
+          "d2-07b.broken.zielinski.01"
+        ]
+      }
+    },
+    {
+      "id": "nolin",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 45,
+      "credibility": 65,
+      "direct": [
+        {
+          "id": "nol-never",
+          "topic": "The trunk",
+          "lines": [
+            "d2-07b.direct.player.01",
+            "d2-07b.direct.nolin.01"
+          ],
+          "effects": {
+            "possession": -6,
+            "knew": -4
+          }
+        },
+        {
+          "id": "nol-guess",
+          "topic": "I guess",
+          "lines": [
+            "d2-07b.direct.player.02",
+            "d2-07b.direct.nolin.02"
+          ],
+          "effects": {
+            "possession": -3
+          }
+        },
+        {
+          "id": "nol-dumped",
+          "topic": "Afterward",
+          "lines": [
+            "d2-07b.direct.player.03",
+            "d2-07b.direct.nolin.03"
+          ],
+          "effects": {
+            "knew": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "nol-dontopen",
+          "kind": "press",
+          "topic": "Don't open the trunk",
+          "lines": [
+            "d2-07b.cross.crake.01",
+            "d2-07b.cross.nolin.01"
+          ],
+          "effects": {
+            "knew": 6,
+            "possession": 3
+          },
+          "composure": 35,
+          "requires": [
+            "fact:dont-open"
+          ],
+          "holdLines": [
+            "d2-07b.cross.nolin.02"
+          ]
+        },
+        {
+          "id": "nol-nervous",
+          "kind": "question",
+          "topic": "Nervous",
+          "lines": [
+            "d2-07b.cross.crake.02",
+            "d2-07b.cross.nolin.03"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "requires": [
+            "fact:nervous"
+          ]
+        },
+        {
+          "id": "nol-record",
+          "kind": "question",
+          "topic": "Jaxon's record",
+          "lines": [
+            "d2-07b.cross.crake.03",
+            "d2-07b.cross.nolin.04"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "requires": [
+            "fact:jaxon-record"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 6,
+          "possession": 3
+        },
+        "lines": [
+          "d2-07b.broken.nolin.01"
+        ]
+      }
+    },
+    {
+      "id": "poitras",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 45,
+      "requires": [
+        "lead:talk-jaxon"
+      ],
+      "direct": [
+        {
+          "id": "poi-mine",
+          "topic": "Whose tools",
+          "lines": [
+            "d2-07b.direct.player.04",
+            "d2-07b.direct.poitras.01"
+          ],
+          "effects": {
+            "knew": -6
+          }
+        },
+        {
+          "id": "poi-told",
+          "topic": "What he told Kiera",
+          "lines": [
+            "d2-07b.direct.player.05",
+            "d2-07b.direct.poitras.02"
+          ],
+          "effects": {
+            "knew": -6,
+            "possession": -3
+          }
+        },
+        {
+          "id": "poi-bench-saint",
+          "topic": "What Kiera is like",
+          "lines": [
+            "d2-07b.bench.player.02",
+            "d2-07b.bench.poitras.01"
+          ],
+          "effects": {
+            "knew": -4
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "poi-protect",
+          "kind": "press",
+          "topic": "Protecting her",
+          "lines": [
+            "d2-07b.cross.crake.04",
+            "d2-07b.cross.poitras.01"
+          ],
+          "effects": {
+            "knew": 5
+          },
+          "composure": 35,
+          "holdLines": [
+            "d2-07b.cross.poitras.02"
+          ]
+        },
+        {
+          "id": "poi-record",
+          "kind": "question",
+          "topic": "His convictions",
+          "lines": [
+            "d2-07b.cross.crake.05",
+            "d2-07b.cross.poitras.03"
+          ],
+          "effects": {
+            "knew": 4
+          },
+          "requires": [
+            "fact:jaxon-record"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "knew": 4
+        },
+        "lines": [
+          "d2-07b.broken.poitras.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "tools",
+      "name": "the tools",
+      "description": "Fourteen power tools engraved \"CASTELLANO HOMES\", seized from the trunk in four zipped canvas contractor bags under a tarp.",
+      "side": "claim",
+      "through": [
+        "sinclair",
+        "castellano"
+      ],
+      "effects": {
+        "stolen": 5,
+        "possession": 4
+      },
+      "excludedBy": "exclude-search",
+      "lines": [
+        "d2-07b.exhibit.crake.01",
+        "d2-07b.exhibit.sinclair.01",
+        "d2-07b.exhibit.castellano.01"
+      ]
+    },
+    {
+      "id": "texts",
+      "name": "the texts",
+      "description": "Kiera and Jaxon's texts at 4:12 p.m.: \"can i take ur car to moms tonight?\" / \"ya. dont open the trunk lol its a disaster\" / \"gross ok\".",
+      "side": "claim",
+      "through": [
+        "nolin",
+        "poitras"
+      ],
+      "effects": {
+        "knew": 5
+      },
+      "lines": [
+        "d2-07b.exhibit.crake.02",
+        "d2-07b.exhibit.nolin.01",
+        "d2-07b.exhibit.poitras.01"
+      ]
+    },
+    {
+      "id": "bodycam",
+      "name": "the body camera video",
+      "description": "Constable Sinclair's body camera, 41 seconds: \"You don't mind if I take a quick look in the trunk, right? Won't take a sec.\" / \"I guess? Is that... okay?\" He is already walking to the trunk.",
+      "side": "defence",
+      "through": [
+        "sinclair",
+        "nolin"
+      ],
+      "effects": {
+        "possession": -5,
+        "knew": -2
+      },
+      "requires": [
+        "ev:bodycam"
+      ],
+      "lines": [
+        "d2-07b.exhibit.player.01",
+        "d2-07b.exhibit.sinclair.02",
+        "d2-07b.exhibit.nolin.02"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-bags",
+      "party": "defence",
+      "label": "Zipped bags under a tarp",
+      "issue": "possession",
+      "delta": -6,
+      "needs": [
+        "said:cas-bags"
+      ],
+      "lines": [
+        "d2-07b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-thief",
+      "party": "defence",
+      "label": "The thief says she never knew",
+      "issue": "knew",
+      "delta": -6,
+      "needs": [
+        "said:poi-told"
+      ],
+      "lines": [
+        "d2-07b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-guess",
+      "party": "defence",
+      "label": "I guess is not consent",
+      "issue": "possession",
+      "delta": -5,
+      "needs": [
+        "exhibit:bodycam"
+      ],
+      "lines": [
+        "d2-07b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-method",
+      "party": "defence",
+      "label": "A method, not a mistake",
+      "issue": "knew",
+      "delta": -3,
+      "needs": [
+        "said:sin-hask"
+      ],
+      "lines": [
+        "d2-07b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-laundry",
+      "party": "defence",
+      "label": "The bag was laundry",
+      "issue": "possession",
+      "delta": -5,
+      "needs": [
+        "said:zie-laundry"
+      ],
+      "lines": [
+        "d2-07b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-never",
+      "party": "defence",
+      "label": "She never opened it",
+      "issue": "knew",
+      "delta": -4,
+      "needs": [
+        "said:nol-never"
+      ],
+      "lines": [
+        "d2-07b.closing.player.06"
+      ]
+    },
+    {
+      "id": "c-dontopen",
+      "party": "claim",
+      "label": "Don't open the trunk",
+      "issue": "knew",
+      "delta": 6,
+      "needs": [
+        "exhibit:texts"
+      ],
+      "lines": [
+        "d2-07b.closing.crake.01"
+      ]
+    },
+    {
+      "id": "c-loaded",
+      "party": "claim",
+      "label": "She loaded a bag that clunked",
+      "issue": "possession",
+      "delta": 5,
+      "needs": [
+        "said:zie-saw"
+      ],
+      "lines": [
+        "d2-07b.closing.crake.02"
+      ]
+    },
+    {
+      "id": "c-found",
+      "party": "claim",
+      "label": "Nine thousand dollars in her trunk",
+      "issue": "possession",
+      "delta": 5,
+      "needs": [
+        "exhibit:tools"
+      ],
+      "lines": [
+        "d2-07b.closing.crake.03"
+      ]
+    },
+    {
+      "id": "c-nervous",
+      "party": "claim",
+      "label": "Nervous for a tail light",
+      "issue": "knew",
+      "delta": 4,
+      "needs": [
+        "said:sin-nervous"
+      ],
+      "lines": [
+        "d2-07b.closing.crake.04"
+      ]
+    },
+    {
+      "id": "c-record",
+      "party": "claim",
+      "label": "She knew who he was",
+      "issue": "knew",
+      "delta": 4,
+      "needs": [
+        "said:nol-record"
+      ],
+      "lines": [
+        "d2-07b.closing.crake.05"
+      ]
+    },
+    {
+      "id": "c-blind",
+      "party": "claim",
+      "label": "She didn't want to know",
+      "issue": "knew",
+      "delta": 7,
+      "needs": [
+        "broken:nolin"
+      ],
+      "lines": [
+        "d2-07b.closing.crake.06"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-07b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Possession of stolen property over five thousand. Nine thousand dollars of power tools in the trunk of a car our client was driving. The car was her boyfriend's. He's since pleaded guilty to stealing them."
+    },
+    {
+      "id": "d2-07b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Kiera Nolin. Twenty-three, works at a daycare. A tail light, a constable, and a trunk."
+    },
+    {
+      "id": "d2-07b.intake.player.01",
+      "speaker": "player",
+      "text": "She let him look?"
+    },
+    {
+      "id": "d2-07b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "She said I guess. Whether I guess is consent is your first question. Whether she knew what was under the tarp is your second. Crake will want you to forget the first. Don't."
+    },
+    {
+      "id": "d2-07b.lead.nolin.01",
+      "speaker": "nolin",
+      "text": "He said don't open the trunk, it's a mess. Jaxon's whole life is a mess, so I believed him. My laundry went on the back seat."
+    },
+    {
+      "id": "d2-07b.lead.player.01",
+      "speaker": "player",
+      "text": "What happened when the officer asked about the trunk?"
+    },
+    {
+      "id": "d2-07b.lead.nolin.02",
+      "speaker": "nolin",
+      "text": "He said, you don't mind if I take a look, right? Like it was already decided. I said I guess. I thought that's what you say. I thought you had to.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.lead.player.02",
+      "speaker": "player",
+      "text": "You don't mind if I take a quick look, right? Won't take a sec. She says, I guess, is that okay, and he's already at the trunk. Not one word about saying no."
+    },
+    {
+      "id": "d2-07b.lead.player.03",
+      "speaker": "player",
+      "text": "Consent obtained, Sergeant Hask roadside method. In brackets. As if it were a model number. Nothing about telling her she could refuse."
+    },
+    {
+      "id": "d2-07b.lead.player.04",
+      "speaker": "player",
+      "text": "Don't open the trunk, lol, it's a disaster. And she says, gross, okay. Crake will read the first half. We'll read the lol."
+    },
+    {
+      "id": "d2-07b.lead.poitras.01",
+      "speaker": "poitras",
+      "text": "They're mine. I mean, they're Castellano's. I took them. I'm doing time for them. I told Kiera don't open the trunk so she wouldn't see."
+    },
+    {
+      "id": "d2-07b.lead.poitras.02",
+      "speaker": "poitras",
+      "text": "She'd have dumped me on the spot. She did dump me, the next day. Fair enough.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.lead.player.05",
+      "speaker": "player",
+      "text": "Sunday laundry, every week. A blue canvas bag. She stopped at the Co-op for milk, because her mother asked her to."
+    },
+    {
+      "id": "d2-07b.lead.castellano.01",
+      "speaker": "castellano",
+      "text": "Engraved, every one. Castellano Homes, on the housing. My father engraved his tools and so do I."
+    },
+    {
+      "id": "d2-07b.lead.player.06",
+      "speaker": "player",
+      "text": "Could you see the engraving with the trunk open?"
+    },
+    {
+      "id": "d2-07b.lead.castellano.02",
+      "speaker": "castellano",
+      "text": "In the bags? Zipped? No. You'd have to unzip them. Then you'd see."
+    },
+    {
+      "id": "d2-07b.lead.player.07",
+      "speaker": "player",
+      "text": "Jaxon's a disaster, Kiera's a saint, and nobody's ever seen a drill in their life."
+    },
+    {
+      "id": "d2-07b.motion.okafor.01",
+      "speaker": "okafor",
+      "text": "\"You don't mind, right?\" is not a question. It's a conclusion with a question mark. Ms. Nolin wasn't told she could refuse and didn't know she could. The search breached section 8, and on this record, with a training habit behind it, admitting the tools would bring the administration of justice into disrepute. They're excluded."
+    },
+    {
+      "id": "d2-07b.motion.okafor.02",
+      "speaker": "okafor",
+      "text": "She was polite and so was he. I'm satisfied she consented. The tools are admitted. Denied."
+    },
+    {
+      "id": "d2-07b.offer.crake.01",
+      "speaker": "crake",
+      "text": "Possession under, a conditional discharge. She works with children, Counsel. A conditional discharge keeps her working with children."
+    },
+    {
+      "id": "d2-07b.opening.crake.01",
+      "speaker": "crake",
+      "text": "Her boyfriend told her in writing: don't open the trunk. People don't say that about a trunk full of laundry."
+    },
+    {
+      "id": "d2-07b.opening.crake.02",
+      "speaker": "crake",
+      "text": "A witness at the Greyhorn Co-op saw her lift a heavy canvas bag into that trunk forty minutes before the stop."
+    },
+    {
+      "id": "d2-07b.opening.crake.03",
+      "speaker": "crake",
+      "text": "At the roadside she was nervous and wouldn't look the officer in the eye. A tail light doesn't make people nervous."
+    },
+    {
+      "id": "d2-07b.opening.player.01",
+      "speaker": "player",
+      "text": "It was Jaxon Poitras's car and Jaxon Poitras's trunk."
+    },
+    {
+      "id": "d2-07b.opening.player.02",
+      "speaker": "player",
+      "text": "The tools were zipped inside canvas bags under a tarp. You'd have to unzip them to see an engraving."
+    },
+    {
+      "id": "d2-07b.opening.player.03",
+      "speaker": "player",
+      "text": "Don't open the trunk, lol, it's a disaster. That's a man describing his trunk, not a warning about stolen goods."
+    },
+    {
+      "id": "d2-07b.opening.player.04",
+      "speaker": "player",
+      "text": "You don't mind, right? I guess. That is the whole of the consent the Crown relies on."
+    },
+    {
+      "id": "d2-07b.opening.player.05",
+      "speaker": "player",
+      "text": "He wrote it down: consent obtained, Sergeant Hask roadside method. Not an accident. A habit."
+    },
+    {
+      "id": "d2-07b.opening.player.06",
+      "speaker": "player",
+      "text": "He never told a twenty-three-year-old she could say no."
+    },
+    {
+      "id": "d2-07b.opening.player.07",
+      "speaker": "player",
+      "text": "The man who stole these tools has pleaded guilty to it."
+    },
+    {
+      "id": "d2-07b.opening.player.08",
+      "speaker": "player",
+      "text": "He told her not to open the trunk so she wouldn't see what he'd done."
+    },
+    {
+      "id": "d2-07b.opening.player.09",
+      "speaker": "player",
+      "text": "The canvas bag the clerk saw was her laundry. Sunday laundry at her mother's, every week."
+    },
+    {
+      "id": "d2-07b.direct.crake.01",
+      "speaker": "crake",
+      "text": "Constable, why did you stop the car?"
+    },
+    {
+      "id": "d2-07b.direct.sinclair.01",
+      "speaker": "sinclair",
+      "text": "Burnt-out driver's side tail light on Highway 6, eleven-oh-five p.m. The accused was the driver and only occupant."
+    },
+    {
+      "id": "d2-07b.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you find in the trunk?"
+    },
+    {
+      "id": "d2-07b.direct.sinclair.02",
+      "speaker": "sinclair",
+      "text": "Four canvas contractor bags under a tarp. Inside, fourteen power tools engraved Castellano Homes. Nine thousand four hundred dollars."
+    },
+    {
+      "id": "d2-07b.direct.crake.03",
+      "speaker": "crake",
+      "text": "How did the accused behave?"
+    },
+    {
+      "id": "d2-07b.direct.sinclair.03",
+      "speaker": "sinclair",
+      "text": "Nervous. Hands shaking. Wouldn't make eye contact. More nervous than a tail light deserves."
+    },
+    {
+      "id": "d2-07b.bench.crake.01",
+      "speaker": "crake",
+      "text": "Did the accused know the tools were in the trunk?"
+    },
+    {
+      "id": "d2-07b.bench.sinclair.01",
+      "speaker": "sinclair",
+      "text": "In my experience, they always know. Nobody drives a trunk full of tools without knowing."
+    },
+    {
+      "id": "d2-07b.cross.player.01",
+      "speaker": "player",
+      "text": "Your words were: you don't mind if I take a quick look in the trunk, right? Won't take a sec?"
+    },
+    {
+      "id": "d2-07b.cross.sinclair.01",
+      "speaker": "sinclair",
+      "text": "Something like that. I was polite.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.cross.player.02",
+      "speaker": "player",
+      "text": "You never told her she could say no, did you, Constable?"
+    },
+    {
+      "id": "d2-07b.cross.sinclair.02",
+      "speaker": "sinclair",
+      "text": "She didn't object. She said I guess.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.cross.sinclair.03",
+      "speaker": "sinclair",
+      "text": "There's no rule I have to read her a speech.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07b.cross.player.03",
+      "speaker": "player",
+      "text": "In your notes, in brackets: consent obtained, Sergeant Hask roadside method. What is the Hask roadside method?"
+    },
+    {
+      "id": "d2-07b.cross.sinclair.04",
+      "speaker": "sinclair",
+      "text": "You ask like it's nothing and they mostly say yes. Sergeant Hask taught it at the academy. It works."
+    },
+    {
+      "id": "d2-07b.bench.player.01",
+      "speaker": "player",
+      "text": "How many trunks have you searched this way, Constable?"
+    },
+    {
+      "id": "d2-07b.bench.sinclair.02",
+      "speaker": "sinclair",
+      "text": "Hundreds. I don't count. Most people have nothing to hide."
+    },
+    {
+      "id": "d2-07b.broken.sinclair.01",
+      "speaker": "sinclair",
+      "text": "No, I didn't tell her she could refuse. You don't, with the method. If you tell them they can say no, some of them say no.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.direct.crake.04",
+      "speaker": "crake",
+      "text": "Mr. Castellano, what was taken from your sites?"
+    },
+    {
+      "id": "d2-07b.direct.castellano.01",
+      "speaker": "castellano",
+      "text": "Fourteen tools over two months from three sites. Saws, drills, a laser level. Nine thousand four hundred dollars, near enough."
+    },
+    {
+      "id": "d2-07b.direct.crake.05",
+      "speaker": "crake",
+      "text": "How do you know they're yours?"
+    },
+    {
+      "id": "d2-07b.direct.castellano.02",
+      "speaker": "castellano",
+      "text": "Castellano Homes, engraved on the housing. Every one. Anybody who looked at them would know whose they are."
+    },
+    {
+      "id": "d2-07b.bench.crake.02",
+      "speaker": "crake",
+      "text": "Who usually steals from your sites?"
+    },
+    {
+      "id": "d2-07b.bench.castellano.01",
+      "speaker": "castellano",
+      "text": "Couples. Boyfriend takes, girlfriend drives. Seen it a dozen times."
+    },
+    {
+      "id": "d2-07b.cross.player.04",
+      "speaker": "player",
+      "text": "With the trunk open, the tools were zipped inside canvas bags, under a tarp. You couldn't see an engraving without unzipping them?"
+    },
+    {
+      "id": "d2-07b.cross.castellano.01",
+      "speaker": "castellano",
+      "text": "No. You'd have to open them up."
+    },
+    {
+      "id": "d2-07b.cross.player.05",
+      "speaker": "player",
+      "text": "Jaxon Poitras has pleaded guilty to stealing your tools?"
+    },
+    {
+      "id": "d2-07b.cross.castellano.02",
+      "speaker": "castellano",
+      "text": "He has. He'll be in front of a judge for sentence next month."
+    },
+    {
+      "id": "d2-07b.broken.castellano.01",
+      "speaker": "castellano",
+      "text": "I've no idea whether the girl knew. I just want my laser level. It was my dad's."
+    },
+    {
+      "id": "d2-07b.direct.crake.06",
+      "speaker": "crake",
+      "text": "Mr. Zielinski, what did you see at the gas bar that night?"
+    },
+    {
+      "id": "d2-07b.direct.zielinski.01",
+      "speaker": "zielinski",
+      "text": "About ten-forty, a young woman lifting a heavy canvas bag into a car. Grey car. The bag clunked."
+    },
+    {
+      "id": "d2-07b.direct.crake.07",
+      "speaker": "crake",
+      "text": "Where did she put it?"
+    },
+    {
+      "id": "d2-07b.direct.zielinski.02",
+      "speaker": "zielinski",
+      "text": "In the back of the car. I'd have said the trunk."
+    },
+    {
+      "id": "d2-07b.bench.crake.03",
+      "speaker": "crake",
+      "text": "How did the woman look to you?"
+    },
+    {
+      "id": "d2-07b.bench.zielinski.01",
+      "speaker": "zielinski",
+      "text": "Shifty. Looking around, like she didn't want to be seen."
+    },
+    {
+      "id": "d2-07b.cross.player.06",
+      "speaker": "player",
+      "text": "You said the back of the car. You'd have said the trunk. You're not sure it wasn't the back seat?"
+    },
+    {
+      "id": "d2-07b.cross.zielinski.01",
+      "speaker": "zielinski",
+      "text": "The back. Back seat, trunk. I was doing the lottery machine.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.cross.player.07",
+      "speaker": "player",
+      "text": "A blue canvas bag, about this size, soft-sided?"
+    },
+    {
+      "id": "d2-07b.cross.zielinski.02",
+      "speaker": "zielinski",
+      "text": "Blue, I think, yeah. It could have been soft."
+    },
+    {
+      "id": "d2-07b.cross.player.08",
+      "speaker": "player",
+      "text": "She came in and bought two litres of milk?"
+    },
+    {
+      "id": "d2-07b.cross.zielinski.03",
+      "speaker": "zielinski",
+      "text": "Two percent. I remember because we were out of one."
+    },
+    {
+      "id": "d2-07b.broken.zielinski.01",
+      "speaker": "zielinski",
+      "text": "Honestly, it might have been laundry. Clunk, though. I thought clunk. Laundry doesn't clunk. Unless there's change in the pockets."
+    },
+    {
+      "id": "d2-07b.direct.player.01",
+      "speaker": "player",
+      "text": "Ms. Nolin, did you ever open the trunk?"
+    },
+    {
+      "id": "d2-07b.direct.nolin.01",
+      "speaker": "nolin",
+      "text": "No. He said it was a disaster. I believed him. My laundry was on the back seat."
+    },
+    {
+      "id": "d2-07b.direct.player.02",
+      "speaker": "player",
+      "text": "When the officer asked to look in the trunk, what did you think?"
+    },
+    {
+      "id": "d2-07b.direct.nolin.02",
+      "speaker": "nolin",
+      "text": "That I had to say yes. He said you don't mind, right. I said I guess. I didn't know you were allowed to say no to the police."
+    },
+    {
+      "id": "d2-07b.direct.player.03",
+      "speaker": "player",
+      "text": "What happened between you and Mr. Poitras?"
+    },
+    {
+      "id": "d2-07b.direct.nolin.03",
+      "speaker": "nolin",
+      "text": "I broke up with him the next day. On the phone, from my mom's kitchen, while the laundry was in."
+    },
+    {
+      "id": "d2-07b.cross.crake.01",
+      "speaker": "crake",
+      "text": "Your boyfriend told you, in writing, don't open the trunk. And you didn't wonder why?"
+    },
+    {
+      "id": "d2-07b.cross.nolin.01",
+      "speaker": "nolin",
+      "text": "He said it was a disaster. Lol. He's a disaster.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.cross.nolin.02",
+      "speaker": "nolin",
+      "text": "I didn't think about it. I thought about my laundry.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07b.cross.crake.02",
+      "speaker": "crake",
+      "text": "At the roadside you were shaking and wouldn't look at the constable?"
+    },
+    {
+      "id": "d2-07b.cross.nolin.03",
+      "speaker": "nolin",
+      "text": "I'd never been pulled over. It was dark on the highway and he had a flashlight in my face."
+    },
+    {
+      "id": "d2-07b.cross.crake.03",
+      "speaker": "crake",
+      "text": "You knew Mr. Poitras had two convictions for theft when you borrowed his car?"
+    },
+    {
+      "id": "d2-07b.cross.nolin.04",
+      "speaker": "nolin",
+      "text": "I knew he'd been in trouble when he was younger. He said that was over."
+    },
+    {
+      "id": "d2-07b.broken.nolin.01",
+      "speaker": "nolin",
+      "text": "I thought maybe there was something in there he didn't want me to see. I thought, weed, or another girl's stuff. I didn't think tools. I didn't want to know.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07b.direct.player.04",
+      "speaker": "player",
+      "text": "Mr. Poitras, whose tools were in the trunk?"
+    },
+    {
+      "id": "d2-07b.direct.poitras.01",
+      "speaker": "poitras",
+      "text": "Castellano's. I stole them. I've pleaded guilty. They were in my trunk because it's my trunk."
+    },
+    {
+      "id": "d2-07b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you tell Ms. Nolin about the trunk?"
+    },
+    {
+      "id": "d2-07b.direct.poitras.02",
+      "speaker": "poitras",
+      "text": "Don't open it, it's a disaster. So she wouldn't see. She'd have dumped me. She did anyway."
+    },
+    {
+      "id": "d2-07b.bench.player.02",
+      "speaker": "player",
+      "text": "What would people who know Kiera say about her?"
+    },
+    {
+      "id": "d2-07b.bench.poitras.01",
+      "speaker": "poitras",
+      "text": "That she's too good for me. Everybody says it. Her mom says it to my face."
+    },
+    {
+      "id": "d2-07b.cross.crake.04",
+      "speaker": "crake",
+      "text": "You've already pleaded guilty. It costs you nothing to say she didn't know, and you'd like her back."
+    },
+    {
+      "id": "d2-07b.cross.poitras.01",
+      "speaker": "poitras",
+      "text": "It costs me plenty. I'm saying I'm a thief in front of a judge. Twice.",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-07b.cross.poitras.02",
+      "speaker": "poitras",
+      "text": "She didn't know. That's all I've got.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07b.cross.crake.05",
+      "speaker": "crake",
+      "text": "You have two prior convictions for theft. You're not a man who tells the truth for a living, are you?"
+    },
+    {
+      "id": "d2-07b.cross.poitras.03",
+      "speaker": "poitras",
+      "text": "No. I'm a framer."
+    },
+    {
+      "id": "d2-07b.broken.poitras.01",
+      "speaker": "poitras",
+      "text": "Maybe she asked once what was in the bags. Weeks before. I said work stuff. I don't know if she believed me."
+    },
+    {
+      "id": "d2-07b.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "The fourteen tools seized from the trunk."
+    },
+    {
+      "id": "d2-07b.exhibit.sinclair.01",
+      "speaker": "sinclair",
+      "text": "That's what was in the bags."
+    },
+    {
+      "id": "d2-07b.exhibit.castellano.01",
+      "speaker": "castellano",
+      "text": "Mine. All of them. That's my dad's laser level."
+    },
+    {
+      "id": "d2-07b.exhibit.crake.02",
+      "speaker": "crake",
+      "text": "The accused's texts with Mr. Poitras the afternoon of the stop."
+    },
+    {
+      "id": "d2-07b.exhibit.nolin.01",
+      "speaker": "nolin",
+      "text": "Gross, okay. That's what I said."
+    },
+    {
+      "id": "d2-07b.exhibit.poitras.01",
+      "speaker": "poitras",
+      "text": "That's me. Lol."
+    },
+    {
+      "id": "d2-07b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Constable Sinclair's body camera video of the stop."
+    },
+    {
+      "id": "d2-07b.exhibit.sinclair.02",
+      "speaker": "sinclair",
+      "text": "That's the stop.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-07b.exhibit.nolin.02",
+      "speaker": "nolin",
+      "text": "That's me. I sound about twelve."
+    },
+    {
+      "id": "d2-07b.closing.player.01",
+      "speaker": "player",
+      "text": "The tools were zipped in bags under a tarp in another man's trunk. You'd have to unzip them to know."
+    },
+    {
+      "id": "d2-07b.closing.player.02",
+      "speaker": "player",
+      "text": "The man who stole them told her not to look so she wouldn't find out. He's pleaded guilty. He has nothing to gain."
+    },
+    {
+      "id": "d2-07b.closing.player.03",
+      "speaker": "player",
+      "text": "You don't mind, right. I guess. That isn't consent. It's a young woman who didn't know she could say no."
+    },
+    {
+      "id": "d2-07b.closing.player.04",
+      "speaker": "player",
+      "text": "He searched her trunk the way he was trained to: ask like it's nothing, and never mention no."
+    },
+    {
+      "id": "d2-07b.closing.player.05",
+      "speaker": "player",
+      "text": "The bag the clerk saw was blue, soft, and full of laundry."
+    },
+    {
+      "id": "d2-07b.closing.player.06",
+      "speaker": "player",
+      "text": "She never opened that trunk. Her laundry rode on the back seat."
+    },
+    {
+      "id": "d2-07b.closing.crake.01",
+      "speaker": "crake",
+      "text": "Don't open the trunk. Nobody needs to be told that about a mess."
+    },
+    {
+      "id": "d2-07b.closing.crake.02",
+      "speaker": "crake",
+      "text": "Forty minutes before the stop, she lifted a heavy canvas bag into that car, and it clunked."
+    },
+    {
+      "id": "d2-07b.closing.crake.03",
+      "speaker": "crake",
+      "text": "Nine thousand four hundred dollars of stolen tools in the car she was driving."
+    },
+    {
+      "id": "d2-07b.closing.crake.04",
+      "speaker": "crake",
+      "text": "Shaking hands and no eye contact over a tail light."
+    },
+    {
+      "id": "d2-07b.closing.crake.05",
+      "speaker": "crake",
+      "text": "She knew her boyfriend had two theft convictions. She borrowed his car and didn't look in the trunk he told her not to open."
+    },
+    {
+      "id": "d2-07b.closing.crake.06",
+      "speaker": "crake",
+      "text": "In the end she told you: she thought there was something in there and didn't want to know. That is wilful blindness, and it is knowledge."
+    },
+    {
+      "id": "d2-07b.recall.okafor.01",
+      "speaker": "okafor",
+      "text": "Counsel. My notes from your last trial include the word badgering. Twice. Let's not have a third.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07b.recall.okafor.02",
+      "speaker": "okafor",
+      "text": "Counsel. Your last motion was well written. I read it twice, which I rarely have the time to do."
+    },
+    {
+      "id": "d2-07b.recall.okafor.03",
+      "speaker": "okafor",
+      "text": "Counsel. Last time, a lot of objections and not many good ones. Let's improve the ratio."
+    },
+    {
+      "id": "d2-07b.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I hear you've been reading Charter cases at night. So have I, now. Thanks for that."
+    },
+    {
+      "id": "d2-07b.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I don't like this case much. I'll still try to beat you with it."
+    },
+    {
+      "id": "d2-07b.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took my offer last time. There's one on the table again. I'm not sentimental, but I am efficient."
+    },
+    {
+      "id": "d2-07b.outcome.okafor.01",
+      "speaker": "okafor",
+      "text": "The tools were zipped in bags in another man's trunk, he told her not to look so she wouldn't learn what he'd done, and he has pleaded guilty to doing it. I'm not satisfied she knew they were there, still less that they were stolen. Not guilty."
+    },
+    {
+      "id": "d2-07b.outcome.nolin.01",
+      "speaker": "nolin",
+      "text": "I'm going to tell the kids at daycare you can say no to people. They already know. Four-year-olds say no all day.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-07b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "You watched the video before you trusted the notes. Remember that habit. You'll need it for a long time."
+    },
+    {
+      "id": "d2-07b.outcome.okafor.02",
+      "speaker": "okafor",
+      "text": "On the plea to possession under five thousand, a conditional discharge and a year's probation."
+    },
+    {
+      "id": "d2-07b.outcome.nolin.02",
+      "speaker": "nolin",
+      "text": "I keep my job. That's what matters. I keep the kids."
+    },
+    {
+      "id": "d2-07b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "She keeps her job. Ask yourself whether she should have had to say she knew."
+    },
+    {
+      "id": "d2-07b.outcome.okafor.03",
+      "speaker": "okafor",
+      "text": "Don't open the trunk, from a boyfriend she knew had stolen before, and a bag that clunked. If she didn't know, she took care not to. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-07b.outcome.nolin.03",
+      "speaker": "nolin",
+      "text": "I'm going to lose my job. You need a clean check to work with kids.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-07b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "When the search is the weak point, the motion is the case. Make sure you have what it takes to bring it."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-07b.recall.okafor.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:respect"
+      ],
+      "unless": [
+        "memory:okafor:bully"
+      ],
+      "lines": [
+        "d2-07b.recall.okafor.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:okafor:wary"
+      ],
+      "unless": [
+        "memory:okafor:bully",
+        "memory:okafor:respect"
+      ],
+      "lines": [
+        "d2-07b.recall.okafor.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-07b.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-07b.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:deal"
+      ],
+      "unless": [
+        "memory:crake:beaten",
+        "memory:crake:lost"
+      ],
+      "lines": [
+        "d2-07b.recall.crake.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "daycare-art",
+    "name": "A child's finger painting of a car with a red tail light",
+    "description": "From Kiera, a painting by one of the four-year-olds at her daycare: \"I told them a story about a car and a policeman. They decided the policeman should say please. I agreed.\""
+  }
+}

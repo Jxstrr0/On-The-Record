@@ -1,0 +1,2045 @@
+{
+  "id": "d2-09b-the-cigarette",
+  "title": "R. v. Yakimchuk",
+  "kind": "criminal",
+  "court": "provincial",
+  "playerParty": "defence",
+  "path": "defence",
+  "stage": 2,
+  "difficulty": 4,
+  "verdictBy": "judge",
+  "intake": {
+    "charge": "Arson by negligence (a fire behind a tavern)",
+    "summary": "At 1:32 a.m. on a February night, the dumpster corral behind the Ferry Street Tavern and Mavis Unruh's garage next to it caught fire. The garage and her late husband's car inside were destroyed. The Fire Department's investigator put the origin in the dumpster corral and the cause as \"probable discarded smoking material\". Nestor Yakimchuk, who closed the tavern that night, smoked out back at 12:45 and is charged with causing the fire by a marked departure from the care expected of someone in control of the property.",
+    "client": "yakimchuk",
+    "prepDays": 5,
+    "lines": [
+      "d2-09b.intake.amadi.01",
+      "d2-09b.intake.amadi.02",
+      "d2-09b.intake.player.01",
+      "d2-09b.intake.amadi.03"
+    ]
+  },
+  "outcomes": {
+    "win": [
+      "d2-09b.outcome.lisle.01",
+      "d2-09b.outcome.yakimchuk.01",
+      "d2-09b.outcome.amadi.01"
+    ],
+    "partial": [
+      "d2-09b.outcome.lisle.02",
+      "d2-09b.outcome.yakimchuk.02",
+      "d2-09b.outcome.amadi.02"
+    ],
+    "loss": [
+      "d2-09b.outcome.lisle.03",
+      "d2-09b.outcome.yakimchuk.03",
+      "d2-09b.outcome.amadi.03"
+    ]
+  },
+  "cast": [
+    {
+      "id": "player",
+      "name": "You",
+      "role": "associate, Ostrander Bell LLP"
+    },
+    {
+      "id": "amadi",
+      "name": "Celeste Amadi",
+      "role": "senior associate, Ostrander Bell LLP",
+      "recurring": true
+    },
+    {
+      "id": "lisle",
+      "name": "Judge Theodore Lisle",
+      "role": "Provincial Court judge",
+      "recurring": true
+    },
+    {
+      "id": "crake",
+      "name": "Fiona Crake",
+      "role": "Crown prosecutor",
+      "recurring": true
+    },
+    {
+      "id": "yakimchuk",
+      "name": "Nestor Yakimchuk",
+      "role": "your client, 41, night manager at the Ferry Street Tavern"
+    },
+    {
+      "id": "unruh",
+      "name": "Mavis Unruh",
+      "role": "the complainant, 70, owns the garage behind the tavern"
+    },
+    {
+      "id": "jutras",
+      "name": "Captain Ghislaine Jutras",
+      "role": "fire investigator, Carrow Fire Department"
+    },
+    {
+      "id": "esau",
+      "name": "Tyrel Esau",
+      "role": "former dishwasher at the tavern"
+    },
+    {
+      "id": "achtymichuk",
+      "name": "Dr. Vera Achtymichuk",
+      "role": "fire engineer and certified fire investigator"
+    },
+    {
+      "id": "karimi",
+      "name": "Farid Karimi",
+      "role": "a food delivery driver"
+    }
+  ],
+  "counsel": {
+    "player": "player",
+    "opponent": "crake"
+  },
+  "judge": {
+    "id": "lisle",
+    "patience": 45,
+    "strictness": 0.8,
+    "errorRate": 0.08
+  },
+  "opponent": {
+    "id": "crake",
+    "style": "grinder",
+    "knows": [
+      "fact:flicks",
+      "fact:no-bin-lid",
+      "fact:his-brand"
+    ],
+    "themes": [
+      {
+        "id": "dumpster",
+        "label": "A cigarette and a broken lid",
+        "issues": [
+          "cause",
+          "departure"
+        ],
+        "lines": [
+          "d2-09b.opening.crake.01"
+        ]
+      },
+      {
+        "id": "flicks",
+        "label": "He flicks them",
+        "issues": [
+          "departure"
+        ],
+        "lines": [
+          "d2-09b.opening.crake.02"
+        ]
+      },
+      {
+        "id": "widow",
+        "label": "Her husband's car",
+        "issues": [
+          "cause"
+        ],
+        "lines": [
+          "d2-09b.opening.crake.03"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "id": "control",
+      "name": "In charge of the lot",
+      "question": "Was Nestor in control of the tavern lot that night?",
+      "start": 96
+    },
+    {
+      "id": "cause",
+      "name": "His cigarette",
+      "question": "Did Nestor's cigarette start the fire?",
+      "start": 90
+    },
+    {
+      "id": "departure",
+      "name": "A marked departure",
+      "question": "Was what he did with it a marked departure from reasonable care?",
+      "start": 78
+    }
+  ],
+  "investigation": {
+    "start": [
+      "fact:cord-not-examined"
+    ],
+    "leads": [
+      {
+        "id": "meet-nestor",
+        "label": "Meet Nestor at the tavern before opening",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The kitchen door, the step, the coffee can of sand. He shows you the exact spot.",
+        "summary": "Nestor closed at 12:30 and smoked on the kitchen step at 12:45, as always, putting the butt in the coffee can of sand by the door. He locked up at 12:50 and drove home. The dumpster corral is three metres from the step; the lid had been broken since November and he'd asked the owner twice to fix it.",
+        "reveals": [
+          "fact:butt-can",
+          "fact:left-1250",
+          "fact:no-bin-lid"
+        ],
+        "lines": [
+          "d2-09b.lead.yakimchuk.01",
+          "d2-09b.lead.yakimchuk.02",
+          "d2-09b.lead.player.01",
+          "d2-09b.lead.yakimchuk.03"
+        ]
+      },
+      {
+        "id": "read-fire-report",
+        "label": "Read Captain Jutras's fire report",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The Crown's case is mostly this report. Read the parts it skips.",
+        "summary": "Origin: the dumpster corral. Cause: \"probable discarded smoking material\", by elimination. The report notes \"a block heater cord plugged into an exterior outlet on the garage's east wall\", photographs it, and says it was \"not examined\". The butt can by the kitchen door was seized.",
+        "reveals": [
+          "fact:cord-not-examined",
+          "fact:elimination",
+          "fact:can-seized"
+        ],
+        "lines": [
+          "d2-09b.lead.player.02"
+        ]
+      },
+      {
+        "id": "canvass-doorbells",
+        "label": "Canvass the lofts across the lane for cameras",
+        "kind": "records",
+        "days": 1,
+        "teaser": "Somebody across the lane has a doorbell camera. Somebody always does.",
+        "summary": "A doorbell camera across the lane: at 1:08 a.m., a man in a delivery jacket stops by the dumpster corral and smokes for two minutes, then drives off. At 1:24, a glow appears at the corner of the garage's east wall, near the outlet, eight minutes before anyone sees flames at the dumpster.",
+        "reveals": [
+          "ev:doorbell",
+          "fact:other-smoker",
+          "fact:glow-garage"
+        ],
+        "lines": [
+          "d2-09b.lead.player.03"
+        ]
+      },
+      {
+        "id": "engineer",
+        "label": "Hire a fire engineer to examine the scene photos and remains",
+        "kind": "expert",
+        "days": 2,
+        "teaser": "Dr. Achtymichuk has testified for both sides in fire cases across the province. Two days, and the evidence locker.",
+        "summary": "Dr. Achtymichuk finds a V-shaped burn pattern on the garage's east wall centred on the outlet, beads of melted copper on the block heater cord (arcing, which happens while a wire is live), and the dumpster burned worst on the side facing the garage. Her opinion: the fire most likely started at the outlet and spread to the dumpster, not the other way round.",
+        "reveals": [
+          "ev:engineer-report",
+          "fact:arc-beads",
+          "fact:burn-direction"
+        ],
+        "lines": [
+          "d2-09b.lead.achtymichuk.01",
+          "d2-09b.lead.achtymichuk.02"
+        ]
+      },
+      {
+        "id": "can",
+        "label": "View the butt can in the evidence locker",
+        "kind": "records",
+        "days": 1,
+        "teaser": "The coffee can of sand is sitting in a bag in a police locker. Somebody should look in it.",
+        "summary": "Fourteen butts in the sand, Nestor's brand, every one crushed out and cold. The can is intact, unburned, a metre from the kitchen door.",
+        "reveals": [
+          "fact:can-out"
+        ],
+        "lines": [
+          "d2-09b.lead.player.04"
+        ]
+      },
+      {
+        "id": "find-driver",
+        "label": "Track down the delivery driver from the video",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "The jacket has a logo. The app keeps every delivery.",
+        "summary": "Farid Karimi was delivering to the lofts across the lane. He admits stopping for a cigarette by the corral, and that he flicked it \"toward the dumpster\" when he left. He's frightened; he'll testify if he must.",
+        "requires": [
+          "fact:other-smoker"
+        ],
+        "reveals": [
+          "fact:driver-flicked"
+        ],
+        "lines": [
+          "d2-09b.lead.karimi.01",
+          "d2-09b.lead.karimi.02"
+        ]
+      },
+      {
+        "id": "talk-esau",
+        "label": "Find the dishwasher who gave the police a statement",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "Tyrel Esau told the police Nestor flicks his cigarettes into the dumpster. He doesn't work there anymore.",
+        "summary": "Tyrel was fired by Nestor in January for missing shifts. He told police Nestor \"always\" flicks butts in the dumpster. Asked when he last saw it, he can't say; he worked days.",
+        "reveals": [
+          "fact:fired",
+          "fact:worked-days"
+        ],
+        "lines": [
+          "d2-09b.lead.esau.01",
+          "d2-09b.lead.player.05",
+          "d2-09b.lead.esau.02"
+        ]
+      },
+      {
+        "id": "regulars",
+        "label": "Ask the tavern regulars about that night",
+        "kind": "interview",
+        "days": 1,
+        "teaser": "A tavern at closing has a few people who never leave.",
+        "summary": "Last call was at midnight; the regulars were gone by 12:20. Nobody saw anything out back.",
+        "reveals": [],
+        "deadEnd": true,
+        "lines": [
+          "d2-09b.lead.player.06"
+        ]
+      }
+    ]
+  },
+  "motions": [
+    {
+      "id": "limit-jutras",
+      "label": "Limit the fire investigator's opinion on the cause",
+      "argument": "Captain Jutras will say the cause was probably a cigarette, reached by eliminating other causes. But she never examined the block heater cord plugged into the garage wall. An expert can't eliminate what she didn't look at. Ask the judge to let her testify to what she saw, but not to give her opinion on the cause. Needs her report, which says the cord was not examined.",
+      "requires": [
+        "fact:cord-not-examined"
+      ],
+      "grantedLines": [
+        "d2-09b.motion.lisle.01"
+      ],
+      "deniedLines": [
+        "d2-09b.motion.lisle.02"
+      ]
+    }
+  ],
+  "offer": {
+    "label": "A peace bond and restitution: the charge withdrawn",
+    "result": "A peace bond and restitution; the charge withdrawn",
+    "terms": "Nestor enters a twelve-month peace bond and pays Mavis Unruh $2,500 toward her insurance deductible and the car. Crake withdraws the charge. No record, but he pays.",
+    "pressure": {
+      "ids": [
+        "ev:engineer-report",
+        "ev:doorbell",
+        "fact:can-out",
+        "fact:driver-flicked"
+      ],
+      "needed": 2
+    },
+    "lines": [
+      "d2-09b.offer.crake.01"
+    ]
+  },
+  "theories": [
+    {
+      "id": "the-can",
+      "label": "The can of sand",
+      "summary": "Nestor smoked one cigarette on the step and put it out in a can of sand, as he has every night for fifteen years. The can has fourteen cold butts in it and isn't scorched. That isn't careless. It's careful.",
+      "themes": [
+        {
+          "id": "step",
+          "label": "One cigarette on the step",
+          "issues": [
+            "departure"
+          ],
+          "lines": [
+            "d2-09b.opening.player.01"
+          ]
+        },
+        {
+          "id": "sand",
+          "label": "Into the sand",
+          "issues": [
+            "departure",
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.02"
+          ]
+        },
+        {
+          "id": "gone",
+          "label": "Gone by ten to one",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-outlet",
+      "label": "It started at the outlet",
+      "requires": [
+        "ev:engineer-report"
+      ],
+      "shift": {
+        "cause": -4
+      },
+      "summary": "The fire began at a block heater outlet on the garage wall, which the Crown's investigator photographed and never examined. The burn pattern points to it, the cord shows arcing, and a camera saw a glow there before the dumpster burned.",
+      "themes": [
+        {
+          "id": "v",
+          "label": "The V on the wall",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.04"
+          ]
+        },
+        {
+          "id": "beads",
+          "label": "Arc beads on the cord",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.05"
+          ]
+        },
+        {
+          "id": "glow",
+          "label": "A glow at one twenty-four",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "someone-else",
+      "label": "Someone else flicked a cigarette",
+      "requires": [
+        "fact:other-smoker"
+      ],
+      "shift": {
+        "cause": -4
+      },
+      "summary": "Twenty minutes after Nestor left, a delivery driver stood by the corral, smoked, and flicked his butt toward the dumpster. If a cigarette started this fire, it wasn't Nestor's.",
+      "themes": [
+        {
+          "id": "video",
+          "label": "One-oh-eight a.m.",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.07"
+          ]
+        },
+        {
+          "id": "flicked",
+          "label": "Toward the dumpster",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.08"
+          ]
+        },
+        {
+          "id": "twenty",
+          "label": "Twenty minutes later",
+          "issues": [
+            "cause"
+          ],
+          "lines": [
+            "d2-09b.opening.player.09"
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "unruh",
+      "calledBy": "claim",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 70,
+      "direct": [
+        {
+          "id": "unr-garage",
+          "topic": "Her garage",
+          "lines": [
+            "d2-09b.direct.crake.01",
+            "d2-09b.direct.unruh.01"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        },
+        {
+          "id": "unr-smokers",
+          "topic": "The smokers out back",
+          "lines": [
+            "d2-09b.direct.crake.02",
+            "d2-09b.direct.unruh.02"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        },
+        {
+          "id": "unr-bench-him",
+          "topic": "The accused",
+          "lines": [
+            "d2-09b.bench.crake.01",
+            "d2-09b.bench.unruh.01"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "unr-cord",
+          "kind": "question",
+          "topic": "The block heater",
+          "lines": [
+            "d2-09b.cross.player.01",
+            "d2-09b.cross.unruh.01"
+          ],
+          "effects": {
+            "cause": -4
+          },
+          "requires": [
+            "fact:cord-not-examined"
+          ]
+        },
+        {
+          "id": "unr-old",
+          "kind": "question",
+          "topic": "The outlet",
+          "lines": [
+            "d2-09b.cross.player.02",
+            "d2-09b.cross.unruh.02"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "unr-bench-walt",
+          "kind": "question",
+          "topic": "Her husband",
+          "lines": [
+            "d2-09b.bench.player.01",
+            "d2-09b.bench.unruh.02"
+          ],
+          "effects": {
+            "cause": -1
+          },
+          "objection": "relevance",
+          "bench": true
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": -2
+        },
+        "lines": [
+          "d2-09b.broken.unruh.01"
+        ]
+      }
+    },
+    {
+      "id": "jutras",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 70,
+      "credibility": 80,
+      "direct": [
+        {
+          "id": "jut-origin",
+          "topic": "The origin",
+          "lines": [
+            "d2-09b.direct.crake.03",
+            "d2-09b.direct.jutras.01"
+          ],
+          "effects": {
+            "cause": 5
+          }
+        },
+        {
+          "id": "jut-cause",
+          "topic": "The cause",
+          "lines": [
+            "d2-09b.direct.crake.04",
+            "d2-09b.direct.jutras.02"
+          ],
+          "effects": {
+            "cause": 7
+          },
+          "excludedBy": "limit-jutras"
+        },
+        {
+          "id": "jut-lid",
+          "topic": "The lid",
+          "lines": [
+            "d2-09b.direct.crake.05",
+            "d2-09b.direct.jutras.03"
+          ],
+          "effects": {
+            "departure": 4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "jut-cord",
+          "kind": "question",
+          "topic": "The cord she photographed",
+          "lines": [
+            "d2-09b.cross.player.03",
+            "d2-09b.cross.jutras.01"
+          ],
+          "effects": {
+            "cause": -4
+          },
+          "requires": [
+            "fact:cord-not-examined"
+          ]
+        },
+        {
+          "id": "jut-can",
+          "kind": "question",
+          "topic": "The butt can",
+          "lines": [
+            "d2-09b.cross.player.04",
+            "d2-09b.cross.jutras.02"
+          ],
+          "effects": {
+            "departure": -4,
+            "cause": -2
+          },
+          "requires": [
+            "fact:can-out"
+          ]
+        },
+        {
+          "id": "jut-video",
+          "kind": "question",
+          "topic": "The doorbell video",
+          "lines": [
+            "d2-09b.cross.player.05",
+            "d2-09b.cross.jutras.03"
+          ],
+          "effects": {
+            "cause": -3
+          },
+          "requires": [
+            "ev:doorbell"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": -3
+        },
+        "lines": [
+          "d2-09b.broken.jutras.01"
+        ]
+      }
+    },
+    {
+      "id": "esau",
+      "calledBy": "claim",
+      "sympathetic": false,
+      "composure": 45,
+      "credibility": 50,
+      "direct": [
+        {
+          "id": "esa-flicks",
+          "topic": "The habit",
+          "lines": [
+            "d2-09b.direct.crake.06",
+            "d2-09b.direct.esau.01"
+          ],
+          "effects": {
+            "departure": 6
+          }
+        },
+        {
+          "id": "esa-lid",
+          "topic": "The lid",
+          "lines": [
+            "d2-09b.direct.crake.07",
+            "d2-09b.direct.esau.02"
+          ],
+          "effects": {
+            "departure": 3
+          }
+        },
+        {
+          "id": "esa-bench-careless",
+          "topic": "What the staff think",
+          "lines": [
+            "d2-09b.bench.crake.02",
+            "d2-09b.bench.esau.01"
+          ],
+          "effects": {
+            "departure": 5
+          },
+          "objection": "hearsay",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "esa-days",
+          "kind": "question",
+          "topic": "Days, not nights",
+          "lines": [
+            "d2-09b.cross.player.06",
+            "d2-09b.cross.esau.01"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "requires": [
+            "fact:worked-days"
+          ]
+        },
+        {
+          "id": "esa-fired",
+          "kind": "press",
+          "topic": "His firing",
+          "lines": [
+            "d2-09b.cross.player.07",
+            "d2-09b.cross.esau.02"
+          ],
+          "effects": {
+            "departure": -4
+          },
+          "composure": 35,
+          "requires": [
+            "fact:fired"
+          ],
+          "holdLines": [
+            "d2-09b.cross.esau.03"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "departure": -3
+        },
+        "lines": [
+          "d2-09b.broken.esau.01"
+        ]
+      }
+    },
+    {
+      "id": "yakimchuk",
+      "calledBy": "defence",
+      "sympathetic": true,
+      "composure": 50,
+      "credibility": 60,
+      "direct": [
+        {
+          "id": "yak-can",
+          "topic": "The can",
+          "lines": [
+            "d2-09b.direct.player.01",
+            "d2-09b.direct.yakimchuk.01"
+          ],
+          "effects": {
+            "departure": -4,
+            "cause": -2
+          }
+        },
+        {
+          "id": "yak-left",
+          "topic": "Leaving",
+          "lines": [
+            "d2-09b.direct.player.02",
+            "d2-09b.direct.yakimchuk.02"
+          ],
+          "effects": {
+            "cause": -3
+          }
+        },
+        {
+          "id": "yak-lid",
+          "topic": "The lid",
+          "lines": [
+            "d2-09b.direct.player.03",
+            "d2-09b.direct.yakimchuk.03"
+          ],
+          "effects": {
+            "departure": -2
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "yak-flicks",
+          "kind": "press",
+          "topic": "Flicking",
+          "lines": [
+            "d2-09b.cross.crake.01",
+            "d2-09b.cross.yakimchuk.01"
+          ],
+          "effects": {
+            "departure": 6
+          },
+          "composure": 40,
+          "requires": [
+            "fact:flicks"
+          ],
+          "holdLines": [
+            "d2-09b.cross.yakimchuk.02"
+          ]
+        },
+        {
+          "id": "yak-brand",
+          "kind": "question",
+          "topic": "His brand",
+          "lines": [
+            "d2-09b.cross.crake.02",
+            "d2-09b.cross.yakimchuk.03"
+          ],
+          "effects": {
+            "cause": 3
+          },
+          "requires": [
+            "fact:his-brand"
+          ]
+        },
+        {
+          "id": "yak-open",
+          "kind": "question",
+          "topic": "An open dumpster",
+          "lines": [
+            "d2-09b.cross.crake.03",
+            "d2-09b.cross.yakimchuk.04"
+          ],
+          "effects": {
+            "departure": 4
+          },
+          "requires": [
+            "fact:no-bin-lid"
+          ]
+        }
+      ],
+      "broken": {
+        "effects": {
+          "departure": 5
+        },
+        "lines": [
+          "d2-09b.broken.yakimchuk.01"
+        ]
+      }
+    },
+    {
+      "id": "achtymichuk",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 80,
+      "credibility": 85,
+      "requires": [
+        "lead:engineer"
+      ],
+      "direct": [
+        {
+          "id": "ach-v",
+          "topic": "The burn pattern",
+          "lines": [
+            "d2-09b.direct.player.04",
+            "d2-09b.direct.achtymichuk.01"
+          ],
+          "effects": {
+            "cause": -5
+          }
+        },
+        {
+          "id": "ach-beads",
+          "topic": "The arc beads",
+          "lines": [
+            "d2-09b.direct.player.05",
+            "d2-09b.direct.achtymichuk.02"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "ach-direction",
+          "topic": "Which way it spread",
+          "lines": [
+            "d2-09b.direct.player.06",
+            "d2-09b.direct.achtymichuk.03"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        }
+      ],
+      "cross": [
+        {
+          "id": "ach-both",
+          "kind": "question",
+          "topic": "Arcing from the fire",
+          "lines": [
+            "d2-09b.cross.crake.04",
+            "d2-09b.cross.achtymichuk.01"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        },
+        {
+          "id": "ach-photos",
+          "kind": "question",
+          "topic": "Photos and remains",
+          "lines": [
+            "d2-09b.cross.crake.05",
+            "d2-09b.cross.achtymichuk.02"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": 3
+        },
+        "lines": [
+          "d2-09b.broken.achtymichuk.01"
+        ]
+      }
+    },
+    {
+      "id": "karimi",
+      "calledBy": "defence",
+      "sympathetic": false,
+      "composure": 40,
+      "credibility": 60,
+      "requires": [
+        "lead:find-driver"
+      ],
+      "direct": [
+        {
+          "id": "kar-smoke",
+          "topic": "His cigarette",
+          "lines": [
+            "d2-09b.direct.player.07",
+            "d2-09b.direct.karimi.01"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "kar-flick",
+          "topic": "The butt",
+          "lines": [
+            "d2-09b.direct.player.08",
+            "d2-09b.direct.karimi.02"
+          ],
+          "effects": {
+            "cause": -4
+          }
+        },
+        {
+          "id": "kar-bench-everyone",
+          "topic": "What drivers do",
+          "lines": [
+            "d2-09b.bench.player.02",
+            "d2-09b.bench.karimi.01"
+          ],
+          "effects": {
+            "cause": -2
+          },
+          "objection": "speculation",
+          "bench": true
+        }
+      ],
+      "cross": [
+        {
+          "id": "kar-out",
+          "kind": "question",
+          "topic": "Whether it was lit",
+          "lines": [
+            "d2-09b.cross.crake.06",
+            "d2-09b.cross.karimi.01"
+          ],
+          "effects": {
+            "cause": 4
+          }
+        },
+        {
+          "id": "kar-sure",
+          "kind": "question",
+          "topic": "Whether he is sure it was him on camera",
+          "lines": [
+            "d2-09b.cross.crake.07",
+            "d2-09b.cross.karimi.02"
+          ],
+          "effects": {
+            "cause": 3
+          }
+        }
+      ],
+      "broken": {
+        "effects": {
+          "cause": 2
+        },
+        "lines": [
+          "d2-09b.broken.karimi.01"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "fire-report",
+      "name": "Captain Jutras's report",
+      "description": "The Fire Department report: origin in the dumpster corral; cause \"probable discarded smoking material\" by elimination; a block heater cord plugged into the garage's east wall outlet photographed and \"not examined\".",
+      "side": "claim",
+      "through": [
+        "jutras"
+      ],
+      "effects": {
+        "cause": 5
+      },
+      "lines": [
+        "d2-09b.exhibit.crake.01",
+        "d2-09b.exhibit.jutras.01"
+      ]
+    },
+    {
+      "id": "doorbell",
+      "name": "the doorbell video",
+      "description": "A doorbell camera across the lane: 1:08 a.m., a man in a delivery jacket smokes by the corral and leaves; 1:24, a glow at the garage's east corner; 1:32, flames at the dumpster.",
+      "side": "defence",
+      "through": [
+        "jutras",
+        "karimi",
+        "unruh"
+      ],
+      "effects": {
+        "cause": -4
+      },
+      "requires": [
+        "ev:doorbell"
+      ],
+      "lines": [
+        "d2-09b.exhibit.player.01",
+        "d2-09b.exhibit.jutras.02",
+        "d2-09b.exhibit.karimi.01",
+        "d2-09b.exhibit.unruh.01"
+      ]
+    },
+    {
+      "id": "engineer-report",
+      "name": "Dr. Achtymichuk's report",
+      "description": "Dr. Achtymichuk's report: a V-pattern on the garage's east wall centred on the outlet; arc beads on the block heater cord at the outlet; the dumpster's heaviest damage facing the garage. Most likely origin: the outlet.",
+      "side": "defence",
+      "through": [
+        "achtymichuk",
+        "jutras"
+      ],
+      "effects": {
+        "cause": -5
+      },
+      "requires": [
+        "ev:engineer-report"
+      ],
+      "lines": [
+        "d2-09b.exhibit.player.02",
+        "d2-09b.exhibit.achtymichuk.01",
+        "d2-09b.exhibit.jutras.03"
+      ]
+    }
+  ],
+  "closing": [
+    {
+      "id": "d-outlet",
+      "party": "defence",
+      "label": "It started at the outlet",
+      "issue": "cause",
+      "delta": -5,
+      "needs": [
+        "exhibit:engineer-report"
+      ],
+      "lines": [
+        "d2-09b.closing.player.01"
+      ]
+    },
+    {
+      "id": "d-not-examined",
+      "party": "defence",
+      "label": "Not examined",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "said:jut-cord"
+      ],
+      "lines": [
+        "d2-09b.closing.player.02"
+      ]
+    },
+    {
+      "id": "d-glow",
+      "party": "defence",
+      "label": "A glow before the dumpster",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "exhibit:doorbell"
+      ],
+      "lines": [
+        "d2-09b.closing.player.03"
+      ]
+    },
+    {
+      "id": "d-driver",
+      "party": "defence",
+      "label": "Another cigarette, twenty minutes later",
+      "issue": "cause",
+      "delta": -4,
+      "needs": [
+        "said:kar-flick"
+      ],
+      "lines": [
+        "d2-09b.closing.player.04"
+      ]
+    },
+    {
+      "id": "d-can",
+      "party": "defence",
+      "label": "Fourteen cold butts",
+      "issue": "departure",
+      "delta": -4,
+      "needs": [
+        "said:jut-can"
+      ],
+      "lines": [
+        "d2-09b.closing.player.05"
+      ]
+    },
+    {
+      "id": "d-days",
+      "party": "defence",
+      "label": "He worked days",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "said:esa-days"
+      ],
+      "lines": [
+        "d2-09b.closing.player.06"
+      ]
+    },
+    {
+      "id": "d-asked",
+      "party": "defence",
+      "label": "He asked for the lid twice",
+      "issue": "departure",
+      "delta": -3,
+      "needs": [
+        "said:yak-lid"
+      ],
+      "lines": [
+        "d2-09b.closing.player.07"
+      ]
+    },
+    {
+      "id": "c-corral",
+      "party": "claim",
+      "label": "The origin was the corral",
+      "issue": "cause",
+      "delta": 6,
+      "needs": [
+        "said:jut-origin"
+      ],
+      "lines": [
+        "d2-09b.closing.crake.01"
+      ]
+    },
+    {
+      "id": "c-probable",
+      "party": "claim",
+      "label": "Probably a cigarette",
+      "issue": "cause",
+      "delta": 6,
+      "needs": [
+        "said:jut-cause"
+      ],
+      "lines": [
+        "d2-09b.closing.crake.02"
+      ]
+    },
+    {
+      "id": "c-open",
+      "party": "claim",
+      "label": "An open dumpster of cardboard",
+      "issue": "departure",
+      "delta": 5,
+      "needs": [
+        "said:jut-lid"
+      ],
+      "lines": [
+        "d2-09b.closing.crake.03"
+      ]
+    },
+    {
+      "id": "c-flicks",
+      "party": "claim",
+      "label": "He flicks them",
+      "issue": "departure",
+      "delta": 4,
+      "needs": [
+        "said:esa-flicks"
+      ],
+      "lines": [
+        "d2-09b.closing.crake.04"
+      ]
+    },
+    {
+      "id": "c-snow",
+      "party": "claim",
+      "label": "Into the snow by the corral",
+      "issue": "departure",
+      "delta": 6,
+      "needs": [
+        "broken:yakimchuk"
+      ],
+      "lines": [
+        "d2-09b.closing.crake.05"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "d2-09b.intake.amadi.01",
+      "speaker": "amadi",
+      "text": "Arson by negligence. Not setting a fire on purpose: causing one by being so careless it's a crime. A cigarette, a dumpster, and a seventy-year-old widow's garage."
+    },
+    {
+      "id": "d2-09b.intake.amadi.02",
+      "speaker": "amadi",
+      "text": "Nestor Yakimchuk. Night manager at the Ferry Street Tavern, fifteen years. Smokes behind the kitchen door every night at close, like half the restaurant workers in Carrow."
+    },
+    {
+      "id": "d2-09b.intake.player.01",
+      "speaker": "player",
+      "text": "What does the Crown have to prove?"
+    },
+    {
+      "id": "d2-09b.intake.amadi.03",
+      "speaker": "amadi",
+      "text": "That his cigarette started it, and that what he did with it was a marked departure from what a careful person would do. Crake has a fire investigator who says probable. Probable isn't beyond a reasonable doubt. Find out what probable is standing on."
+    },
+    {
+      "id": "d2-09b.lead.yakimchuk.01",
+      "speaker": "yakimchuk",
+      "text": "Twelve forty-five, every night. One cigarette on the step, butt in the can. Fifteen years. Coffee can, sand, I change the sand on Sundays."
+    },
+    {
+      "id": "d2-09b.lead.yakimchuk.02",
+      "speaker": "yakimchuk",
+      "text": "Locked up at ten to one. I was home in bed when it started. My wife can tell you I snore by one-fifteen."
+    },
+    {
+      "id": "d2-09b.lead.player.01",
+      "speaker": "player",
+      "text": "The dumpster lid?"
+    },
+    {
+      "id": "d2-09b.lead.yakimchuk.03",
+      "speaker": "yakimchuk",
+      "text": "Broken since November. I asked the owner twice. It's in the manager's log. That's going to look bad, isn't it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.lead.player.02",
+      "speaker": "player",
+      "text": "Cause by elimination. Then, a block heater cord plugged into the garage wall, photographed, not examined. You can't eliminate something you didn't look at."
+    },
+    {
+      "id": "d2-09b.lead.player.03",
+      "speaker": "player",
+      "text": "One-oh-eight, a delivery jacket and a cigarette by the corral. Twenty minutes after Nestor left. And one twenty-four: a glow at the garage's east corner. By the outlet. Before the dumpster."
+    },
+    {
+      "id": "d2-09b.lead.achtymichuk.01",
+      "speaker": "achtymichuk",
+      "text": "Look at the wall. The V points to the outlet. That's where it began. Fire climbs and spreads out; it draws you an arrow."
+    },
+    {
+      "id": "d2-09b.lead.achtymichuk.02",
+      "speaker": "achtymichuk",
+      "text": "And these, on the cord. Arc beads. Copper melts into little balls when a live wire shorts. A cord that was just burned by a fire from outside doesn't make those. And the dumpster's worst side faces the garage. It caught from the garage."
+    },
+    {
+      "id": "d2-09b.lead.player.04",
+      "speaker": "player",
+      "text": "Fourteen butts, his brand, every one crushed out in the sand. The can isn't even scorched."
+    },
+    {
+      "id": "d2-09b.lead.karimi.01",
+      "speaker": "karimi",
+      "text": "I had a cigarette, yes. Two minutes. The lofts take forever to buzz you in.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.lead.karimi.02",
+      "speaker": "karimi",
+      "text": "When I left I flicked it. Toward the dumpster. Like everyone does. I didn't see any fire. I didn't think. I'm sorry. Am I in trouble?"
+    },
+    {
+      "id": "d2-09b.lead.esau.01",
+      "speaker": "esau",
+      "text": "He flicks them in the dumpster. Always. Everybody knows."
+    },
+    {
+      "id": "d2-09b.lead.player.05",
+      "speaker": "player",
+      "text": "When did you last see him do it?"
+    },
+    {
+      "id": "d2-09b.lead.esau.02",
+      "speaker": "esau",
+      "text": "I worked days, mostly. But I heard. And he fired me, so, you know. I don't owe him.",
+      "emotion": "smug"
+    },
+    {
+      "id": "d2-09b.lead.player.06",
+      "speaker": "player",
+      "text": "Gone by twelve-twenty, every one of them. They know a great deal about the hockey and nothing about the fire."
+    },
+    {
+      "id": "d2-09b.motion.lisle.01",
+      "speaker": "lisle",
+      "text": "An opinion by elimination that didn't eliminate the obvious alternative isn't one I can rely on. Captain Jutras may describe the scene. She won't give an opinion on the cause."
+    },
+    {
+      "id": "d2-09b.motion.lisle.02",
+      "speaker": "lisle",
+      "text": "She's a qualified investigator. Her opinion is admissible and you can cross-examine on the cord. Denied."
+    },
+    {
+      "id": "d2-09b.offer.crake.01",
+      "speaker": "crake",
+      "text": "A peace bond, twenty-five hundred dollars to Mrs. Unruh, and I withdraw. She lost her husband's car, Counsel. Somebody ought to pay something."
+    },
+    {
+      "id": "d2-09b.opening.crake.01",
+      "speaker": "crake",
+      "text": "The accused smoked three metres from a dumpster whose lid had been broken for three months. The fire started in that dumpster forty minutes later."
+    },
+    {
+      "id": "d2-09b.opening.crake.02",
+      "speaker": "crake",
+      "text": "A coworker will tell you the accused flicks his cigarettes into that dumpster as a habit."
+    },
+    {
+      "id": "d2-09b.opening.crake.03",
+      "speaker": "crake",
+      "text": "Mrs. Unruh lost her garage and the car her late husband restored over twenty years."
+    },
+    {
+      "id": "d2-09b.opening.player.01",
+      "speaker": "player",
+      "text": "One cigarette, on the kitchen step, at twelve forty-five."
+    },
+    {
+      "id": "d2-09b.opening.player.02",
+      "speaker": "player",
+      "text": "Into a can of sand. Fourteen butts, every one crushed out cold."
+    },
+    {
+      "id": "d2-09b.opening.player.03",
+      "speaker": "player",
+      "text": "He locked up at ten to one. The fire was reported at one thirty-two."
+    },
+    {
+      "id": "d2-09b.opening.player.04",
+      "speaker": "player",
+      "text": "The burn pattern on the garage wall draws an arrow to the outlet."
+    },
+    {
+      "id": "d2-09b.opening.player.05",
+      "speaker": "player",
+      "text": "The cord has arc beads. Copper only does that when a live wire shorts."
+    },
+    {
+      "id": "d2-09b.opening.player.06",
+      "speaker": "player",
+      "text": "A camera across the lane shows a glow at the garage corner eight minutes before anyone saw the dumpster burn."
+    },
+    {
+      "id": "d2-09b.opening.player.07",
+      "speaker": "player",
+      "text": "At one-oh-eight, a man in a delivery jacket smoked by that corral."
+    },
+    {
+      "id": "d2-09b.opening.player.08",
+      "speaker": "player",
+      "text": "He'll tell you himself: he flicked it toward the dumpster."
+    },
+    {
+      "id": "d2-09b.opening.player.09",
+      "speaker": "player",
+      "text": "Twenty minutes after my client locked the door and drove home."
+    },
+    {
+      "id": "d2-09b.direct.crake.01",
+      "speaker": "crake",
+      "text": "Mrs. Unruh, what did you lose?"
+    },
+    {
+      "id": "d2-09b.direct.unruh.01",
+      "speaker": "unruh",
+      "text": "The garage, and Walt's Chevelle. He spent twenty years on that car. He used to say it was the only thing he ever finished."
+    },
+    {
+      "id": "d2-09b.direct.crake.02",
+      "speaker": "crake",
+      "text": "What did you see from your window on other nights?"
+    },
+    {
+      "id": "d2-09b.direct.unruh.02",
+      "speaker": "unruh",
+      "text": "Tavern people smoking at all hours. Flicking their butts. I've found them in my flower bed."
+    },
+    {
+      "id": "d2-09b.bench.crake.01",
+      "speaker": "crake",
+      "text": "Who do you think started the fire?"
+    },
+    {
+      "id": "d2-09b.bench.unruh.01",
+      "speaker": "unruh",
+      "text": "Him. The manager. He's out there every night with his cigarette. Who else would it be?"
+    },
+    {
+      "id": "d2-09b.cross.player.01",
+      "speaker": "player",
+      "text": "There was a block heater cord running from the outlet on your garage's east wall that night?"
+    },
+    {
+      "id": "d2-09b.cross.unruh.01",
+      "speaker": "unruh",
+      "text": "For the Chevelle. I plug it in when it's cold. Walt always did.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.cross.player.02",
+      "speaker": "player",
+      "text": "That outlet was installed when the garage was built, in 1968?"
+    },
+    {
+      "id": "d2-09b.cross.unruh.02",
+      "speaker": "unruh",
+      "text": "Walt put it in himself. He was handy. Mostly."
+    },
+    {
+      "id": "d2-09b.bench.player.01",
+      "speaker": "player",
+      "text": "How long has your husband been gone, Mrs. Unruh?"
+    },
+    {
+      "id": "d2-09b.bench.unruh.02",
+      "speaker": "unruh",
+      "text": "Six years in March. The car was what I had left of him."
+    },
+    {
+      "id": "d2-09b.broken.unruh.01",
+      "speaker": "unruh",
+      "text": "The cord was old. Walt's old cord. I kept meaning to get a new one. Oh, Lord.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09b.direct.crake.03",
+      "speaker": "crake",
+      "text": "Captain, where did the fire start?"
+    },
+    {
+      "id": "d2-09b.direct.jutras.01",
+      "speaker": "jutras",
+      "text": "My examination put the origin in the dumpster corral, based on the damage and the witness reports."
+    },
+    {
+      "id": "d2-09b.direct.crake.04",
+      "speaker": "crake",
+      "text": "And the cause?"
+    },
+    {
+      "id": "d2-09b.direct.jutras.02",
+      "speaker": "jutras",
+      "text": "Probable discarded smoking material. I eliminated the other ignition sources I identified."
+    },
+    {
+      "id": "d2-09b.direct.crake.05",
+      "speaker": "crake",
+      "text": "What did you note about the dumpster?"
+    },
+    {
+      "id": "d2-09b.direct.jutras.03",
+      "speaker": "jutras",
+      "text": "Its lid was broken and open. Full of cardboard and kitchen paper. Very good fuel."
+    },
+    {
+      "id": "d2-09b.cross.player.03",
+      "speaker": "player",
+      "text": "Your report photographs a block heater cord plugged into the garage's east wall and says, not examined. You didn't eliminate it, did you, Captain?"
+    },
+    {
+      "id": "d2-09b.cross.jutras.01",
+      "speaker": "jutras",
+      "text": "It was badly damaged. I concentrated on the corral. I didn't examine the cord.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.cross.player.04",
+      "speaker": "player",
+      "text": "The butt can by the kitchen door: fourteen butts, all extinguished in sand, and the can not even scorched?"
+    },
+    {
+      "id": "d2-09b.cross.jutras.02",
+      "speaker": "jutras",
+      "text": "That's correct. The can wasn't involved."
+    },
+    {
+      "id": "d2-09b.cross.player.05",
+      "speaker": "player",
+      "text": "You didn't canvass the lofts across the lane for cameras?"
+    },
+    {
+      "id": "d2-09b.cross.jutras.03",
+      "speaker": "jutras",
+      "text": "I didn't. The police may have."
+    },
+    {
+      "id": "d2-09b.broken.jutras.01",
+      "speaker": "jutras",
+      "text": "If the cord arced, it could have started at the wall. I'd want to examine it. I should have examined it."
+    },
+    {
+      "id": "d2-09b.direct.crake.06",
+      "speaker": "crake",
+      "text": "Mr. Esau, how did the accused dispose of his cigarettes?"
+    },
+    {
+      "id": "d2-09b.direct.esau.01",
+      "speaker": "esau",
+      "text": "Flicks them into the dumpster. Always has. Everybody knows."
+    },
+    {
+      "id": "d2-09b.direct.crake.07",
+      "speaker": "crake",
+      "text": "Did anyone complain about the dumpster lid?"
+    },
+    {
+      "id": "d2-09b.direct.esau.02",
+      "speaker": "esau",
+      "text": "Everybody. It was broken all winter. Nobody fixed it."
+    },
+    {
+      "id": "d2-09b.bench.crake.02",
+      "speaker": "crake",
+      "text": "What did the other staff think of the accused's smoking?"
+    },
+    {
+      "id": "d2-09b.bench.esau.01",
+      "speaker": "esau",
+      "text": "They all said he'd burn the place down one day."
+    },
+    {
+      "id": "d2-09b.cross.player.06",
+      "speaker": "player",
+      "text": "You worked day shifts. You never once closed with Mr. Yakimchuk at night?"
+    },
+    {
+      "id": "d2-09b.cross.esau.01",
+      "speaker": "esau",
+      "text": "Mostly days. A couple of nights. I heard about it.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.cross.player.07",
+      "speaker": "player",
+      "text": "Mr. Yakimchuk fired you in January for missing shifts. You don't like him much, do you?"
+    },
+    {
+      "id": "d2-09b.cross.esau.02",
+      "speaker": "esau",
+      "text": "He fired me for being late three times. Three times!",
+      "emotion": "angry"
+    },
+    {
+      "id": "d2-09b.cross.esau.03",
+      "speaker": "esau",
+      "text": "That's got nothing to do with his cigarettes.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09b.broken.esau.01",
+      "speaker": "esau",
+      "text": "Okay, I never actually saw him flick one in the dumpster. I've seen him smoke. I just figured."
+    },
+    {
+      "id": "d2-09b.direct.player.01",
+      "speaker": "player",
+      "text": "Mr. Yakimchuk, what did you do with your cigarette that night?"
+    },
+    {
+      "id": "d2-09b.direct.yakimchuk.01",
+      "speaker": "yakimchuk",
+      "text": "Crushed it in the coffee can of sand by the kitchen door. Like every night for fifteen years."
+    },
+    {
+      "id": "d2-09b.direct.player.02",
+      "speaker": "player",
+      "text": "When did you leave?"
+    },
+    {
+      "id": "d2-09b.direct.yakimchuk.02",
+      "speaker": "yakimchuk",
+      "text": "Ten to one. Locked the kitchen door, checked it twice, drove home. I was asleep when the fire trucks went by."
+    },
+    {
+      "id": "d2-09b.direct.player.03",
+      "speaker": "player",
+      "text": "What did you do about the broken lid?"
+    },
+    {
+      "id": "d2-09b.direct.yakimchuk.03",
+      "speaker": "yakimchuk",
+      "text": "Asked the owner to fix it twice. It's in the manager's log, November and January. I'm the manager. I'm not the owner."
+    },
+    {
+      "id": "d2-09b.cross.crake.01",
+      "speaker": "crake",
+      "text": "Every so often, you flick a cigarette into that dumpster, don't you, Mr. Yakimchuk? When the can's full, or it's minus thirty?"
+    },
+    {
+      "id": "d2-09b.cross.yakimchuk.01",
+      "speaker": "yakimchuk",
+      "text": "When it's minus thirty you don't stand around. But I don't flick them in the dumpster.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.cross.yakimchuk.02",
+      "speaker": "yakimchuk",
+      "text": "I use the can.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09b.cross.crake.02",
+      "speaker": "crake",
+      "text": "Your brand of cigarette was the only brand in that can?"
+    },
+    {
+      "id": "d2-09b.cross.yakimchuk.03",
+      "speaker": "yakimchuk",
+      "text": "It's my can. Other staff don't smoke anymore. Everybody vapes."
+    },
+    {
+      "id": "d2-09b.cross.crake.03",
+      "speaker": "crake",
+      "text": "You smoked every night three metres from an open dumpster full of cardboard?"
+    },
+    {
+      "id": "d2-09b.cross.yakimchuk.04",
+      "speaker": "yakimchuk",
+      "text": "I smoked on the step with a can of sand. The dumpster was where the owner put it."
+    },
+    {
+      "id": "d2-09b.broken.yakimchuk.01",
+      "speaker": "yakimchuk",
+      "text": "Some nights, minus thirty, maybe I flicked it into the snow by the corral. Not the dumpster. The snow. Not that night. I don't think that night.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09b.direct.player.04",
+      "speaker": "player",
+      "text": "Dr. Achtymichuk, where did the fire start?"
+    },
+    {
+      "id": "d2-09b.direct.achtymichuk.01",
+      "speaker": "achtymichuk",
+      "text": "At the outlet on the garage's east wall. The V-shaped pattern on the wall points straight to it. Fire draws you an arrow."
+    },
+    {
+      "id": "d2-09b.direct.player.05",
+      "speaker": "player",
+      "text": "What did you find on the block heater cord?"
+    },
+    {
+      "id": "d2-09b.direct.achtymichuk.02",
+      "speaker": "achtymichuk",
+      "text": "Arc beads: melted copper balls that form when a live conductor shorts. An old cord, an old outlet, a cold night and a heavy load. A classic winter fire."
+    },
+    {
+      "id": "d2-09b.direct.player.06",
+      "speaker": "player",
+      "text": "Could it have spread from the dumpster to the garage?"
+    },
+    {
+      "id": "d2-09b.direct.achtymichuk.03",
+      "speaker": "achtymichuk",
+      "text": "The dumpster's worst damage is on the side facing the garage. It caught from the garage, not the other way."
+    },
+    {
+      "id": "d2-09b.cross.crake.04",
+      "speaker": "crake",
+      "text": "A cord exposed to a fire from outside can also arc as its insulation burns, Doctor?"
+    },
+    {
+      "id": "d2-09b.cross.achtymichuk.01",
+      "speaker": "achtymichuk",
+      "text": "It can. Then you'd expect beads near the fire's approach, not at the outlet. These are at the outlet."
+    },
+    {
+      "id": "d2-09b.cross.crake.05",
+      "speaker": "crake",
+      "text": "You never saw the scene itself, only the photographs and what was in the locker?"
+    },
+    {
+      "id": "d2-09b.cross.achtymichuk.02",
+      "speaker": "achtymichuk",
+      "text": "The scene was demolished before the defence was retained. Photographs and evidence are how most of us work."
+    },
+    {
+      "id": "d2-09b.broken.achtymichuk.01",
+      "speaker": "achtymichuk",
+      "text": "I can't exclude a cigarette in the corral entirely. The physical evidence points to the outlet. I've said most likely."
+    },
+    {
+      "id": "d2-09b.direct.player.07",
+      "speaker": "player",
+      "text": "Mr. Karimi, what did you do by the dumpster corral at 1:08?"
+    },
+    {
+      "id": "d2-09b.direct.karimi.01",
+      "speaker": "karimi",
+      "text": "Smoked a cigarette while I waited for the lofts to buzz me in. Two minutes."
+    },
+    {
+      "id": "d2-09b.direct.player.08",
+      "speaker": "player",
+      "text": "What did you do with it?"
+    },
+    {
+      "id": "d2-09b.direct.karimi.02",
+      "speaker": "karimi",
+      "text": "I flicked it. Toward the dumpster. I didn't think. I'm sorry.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.bench.player.02",
+      "speaker": "player",
+      "text": "Do other drivers smoke back there?"
+    },
+    {
+      "id": "d2-09b.bench.karimi.01",
+      "speaker": "karimi",
+      "text": "Everybody. The lofts are slow. The whole lane is our ashtray."
+    },
+    {
+      "id": "d2-09b.cross.crake.06",
+      "speaker": "crake",
+      "text": "You'd smoked it right down. It may well have been out when you flicked it?"
+    },
+    {
+      "id": "d2-09b.cross.karimi.01",
+      "speaker": "karimi",
+      "text": "Maybe. I don't know. I didn't look."
+    },
+    {
+      "id": "d2-09b.cross.crake.07",
+      "speaker": "crake",
+      "text": "Lots of drivers wear that jacket. You can't be sure that's you on the video?"
+    },
+    {
+      "id": "d2-09b.cross.karimi.02",
+      "speaker": "karimi",
+      "text": "It's me. That's my car. I have the delivery on my app."
+    },
+    {
+      "id": "d2-09b.broken.karimi.01",
+      "speaker": "karimi",
+      "text": "It might have landed in the snow. I really don't know. I didn't see."
+    },
+    {
+      "id": "d2-09b.exhibit.crake.01",
+      "speaker": "crake",
+      "text": "Captain Jutras's fire investigation report."
+    },
+    {
+      "id": "d2-09b.exhibit.jutras.01",
+      "speaker": "jutras",
+      "text": "That's my report."
+    },
+    {
+      "id": "d2-09b.exhibit.player.01",
+      "speaker": "player",
+      "text": "Doorbell camera video from the lofts across the lane."
+    },
+    {
+      "id": "d2-09b.exhibit.jutras.02",
+      "speaker": "jutras",
+      "text": "I hadn't seen this.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.exhibit.karimi.01",
+      "speaker": "karimi",
+      "text": "That's me. That's my car."
+    },
+    {
+      "id": "d2-09b.exhibit.unruh.01",
+      "speaker": "unruh",
+      "text": "That's my garage. Oh. That's the corner where Walt's outlet is."
+    },
+    {
+      "id": "d2-09b.exhibit.player.02",
+      "speaker": "player",
+      "text": "Dr. Achtymichuk's report on the origin and cause."
+    },
+    {
+      "id": "d2-09b.exhibit.achtymichuk.01",
+      "speaker": "achtymichuk",
+      "text": "Figure three. The V. Figure five. The beads."
+    },
+    {
+      "id": "d2-09b.exhibit.jutras.03",
+      "speaker": "jutras",
+      "text": "That's a fair reading of my photographs.",
+      "emotion": "worried"
+    },
+    {
+      "id": "d2-09b.closing.player.01",
+      "speaker": "player",
+      "text": "The wall draws an arrow to the outlet, and the cord shows a live wire shorting. That's where this fire began."
+    },
+    {
+      "id": "d2-09b.closing.player.02",
+      "speaker": "player",
+      "text": "The Crown's investigator photographed the most likely cause and wrote two words beside it: not examined."
+    },
+    {
+      "id": "d2-09b.closing.player.03",
+      "speaker": "player",
+      "text": "A camera shows the garage corner glowing eight minutes before the dumpster burns."
+    },
+    {
+      "id": "d2-09b.closing.player.04",
+      "speaker": "player",
+      "text": "If a cigarette started it, it was the one flicked toward that dumpster twenty minutes after my client went home."
+    },
+    {
+      "id": "d2-09b.closing.player.05",
+      "speaker": "player",
+      "text": "Fourteen butts, crushed out in sand, in a can that isn't even scorched. That's not a marked departure. That's a careful man."
+    },
+    {
+      "id": "d2-09b.closing.player.06",
+      "speaker": "player",
+      "text": "The only witness to a habit worked days, and was fired by the man he's accusing."
+    },
+    {
+      "id": "d2-09b.closing.player.07",
+      "speaker": "player",
+      "text": "Mr. Yakimchuk asked twice for that lid, in writing. A man who does that isn't careless. He's the one person who wasn't."
+    },
+    {
+      "id": "d2-09b.closing.crake.01",
+      "speaker": "crake",
+      "text": "A trained investigator put the origin in that corral."
+    },
+    {
+      "id": "d2-09b.closing.crake.02",
+      "speaker": "crake",
+      "text": "And the cause: discarded smoking material. The accused discarded smoking material three metres away."
+    },
+    {
+      "id": "d2-09b.closing.crake.03",
+      "speaker": "crake",
+      "text": "He smoked every night three metres from an open dumpster full of cardboard. A careful person doesn't."
+    },
+    {
+      "id": "d2-09b.closing.crake.04",
+      "speaker": "crake",
+      "text": "His coworker told you: he flicks his butts into that dumpster."
+    },
+    {
+      "id": "d2-09b.closing.crake.05",
+      "speaker": "crake",
+      "text": "In the end he admitted it: some nights he flicks them toward the corral."
+    },
+    {
+      "id": "d2-09b.recall.lisle.01",
+      "speaker": "lisle",
+      "text": "Counsel. I remember a witness who needed a recess because of you. There's a seventy-year-old widow on this list. She will not need one.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09b.recall.lisle.02",
+      "speaker": "lisle",
+      "text": "Counsel. You were done by lunch last time. I mention it in case it becomes a habit."
+    },
+    {
+      "id": "d2-09b.recall.lisle.03",
+      "speaker": "lisle",
+      "text": "Counsel. Let's keep the objections to the ones that matter. I'll know the difference."
+    },
+    {
+      "id": "d2-09b.recall.crake.01",
+      "speaker": "crake",
+      "text": "Counsel. I've hired a fire investigator to explain fire investigators to me. Your fault."
+    },
+    {
+      "id": "d2-09b.recall.crake.02",
+      "speaker": "crake",
+      "text": "Counsel. I don't enjoy charging a man for a cigarette. I enjoy winning, though."
+    },
+    {
+      "id": "d2-09b.recall.crake.03",
+      "speaker": "crake",
+      "text": "You took my deal last time. This one's fair too. I only make fair ones; it saves time."
+    },
+    {
+      "id": "d2-09b.outcome.lisle.01",
+      "speaker": "lisle",
+      "text": "The investigator never examined the outlet the burn pattern points to, the defence engineer found a live wire shorting there, a camera shows the garage glowing first, and the accused's butts were cold in a can of sand. I can't be sure his cigarette caused this fire, still less that he was markedly careless. Not guilty."
+    },
+    {
+      "id": "d2-09b.outcome.yakimchuk.01",
+      "speaker": "yakimchuk",
+      "text": "I quit smoking. Eleven days. My wife says I'm unbearable. She also says thank you.",
+      "emotion": "happy"
+    },
+    {
+      "id": "d2-09b.outcome.amadi.01",
+      "speaker": "amadi",
+      "text": "Not examined. Two words in the Crown's own report. That's where you start, every time."
+    },
+    {
+      "id": "d2-09b.outcome.lisle.02",
+      "speaker": "lisle",
+      "text": "On the peace bond and the restitution, the charge is withdrawn."
+    },
+    {
+      "id": "d2-09b.outcome.yakimchuk.02",
+      "speaker": "yakimchuk",
+      "text": "Twenty-five hundred to Mavis. Honestly, I'd have given it to her anyway. Walt's car."
+    },
+    {
+      "id": "d2-09b.outcome.amadi.02",
+      "speaker": "amadi",
+      "text": "A fair ending for a kind man. Ask yourself whether you'd have chosen it after reading the report twice."
+    },
+    {
+      "id": "d2-09b.outcome.lisle.03",
+      "speaker": "lisle",
+      "text": "A habitual smoker, an open dumpster full of cardboard, and a fire that started where he smoked forty minutes after he did. That's a marked departure. Guilty.",
+      "emotion": "stern"
+    },
+    {
+      "id": "d2-09b.outcome.yakimchuk.03",
+      "speaker": "yakimchuk",
+      "text": "Fifteen years. One can of sand. A criminal record.",
+      "emotion": "upset"
+    },
+    {
+      "id": "d2-09b.outcome.amadi.03",
+      "speaker": "amadi",
+      "text": "When the Crown's expert works by elimination, find what she didn't eliminate. It's usually in a photograph."
+    }
+  ],
+  "recall": [
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-09b.recall.lisle.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:respect"
+      ],
+      "unless": [
+        "memory:lisle:bully"
+      ],
+      "lines": [
+        "d2-09b.recall.lisle.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:lisle:wary"
+      ],
+      "unless": [
+        "memory:lisle:bully",
+        "memory:lisle:respect"
+      ],
+      "lines": [
+        "d2-09b.recall.lisle.03"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-09b.recall.crake.01"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:lost"
+      ],
+      "unless": [
+        "memory:crake:beaten"
+      ],
+      "lines": [
+        "d2-09b.recall.crake.02"
+      ]
+    },
+    {
+      "at": "trial",
+      "requires": [
+        "memory:crake:deal"
+      ],
+      "unless": [
+        "memory:crake:beaten",
+        "memory:crake:lost"
+      ],
+      "lines": [
+        "d2-09b.recall.crake.03"
+      ]
+    }
+  ],
+  "memento": {
+    "id": "sand-can",
+    "name": "A coffee can of clean sand, with a note taped to the lid",
+    "description": "From Nestor: \"The owner fixed the lid, moved the dumpster, and put a metal ashtray on the wall. Mavis got a new garage and an electrician. I got gum. Lots of gum.\""
+  }
+}
