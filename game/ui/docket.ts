@@ -18,7 +18,7 @@ import type { PackSection } from '../rules/catalog.ts';
 import type { Junior } from '../rules/firm.ts';
 import type { Area, Health, Staff } from '../rules/practice.ts';
 import type { Progress, Review, Section } from '../rules/promotion.ts';
-import type { CaseFile } from '../rules/types.ts';
+import type { CaseMeta } from '../rules/meta.ts';
 import { el } from './dom.ts';
 import { setScene } from './scene.ts';
 import { takeButton } from '../voice/player.ts';
@@ -79,7 +79,7 @@ export interface CaseBrief {
 }
 
 /** The front page of a case file, from the case itself. */
-export function briefOf(c: CaseFile): CaseBrief {
+export function briefOf(c: Pick<CaseMeta, 'cast' | 'kind' | 'playerParty' | 'intake' | 'judge' | 'counsel' | 'difficulty'>): CaseBrief {
   const name = (id: string) => c.cast.find((m) => m.id === id)?.name ?? id;
   const label =
     c.kind === 'civil'

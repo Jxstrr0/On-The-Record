@@ -22,7 +22,7 @@ const files = readdirSync(join(ROOT, 'cases'), { withFileTypes: true })
 const cat = new Catalog(files, read<DocketManifest>('cases/career/docket.json'));
 const plans = benchPlans(cat);
 const [provincial, kingsBench, appeal] = plans as [(typeof plans)[0], (typeof plans)[0], (typeof plans)[0]];
-const get = (id: string): CaseFile => cat.get(id, 'defence')!;
+const get = (id: string): CaseFile => cat.file(id, 'defence')!;
 
 /** A record entry made by hand, for the promotion rules. */
 const entry = (caseId: string, standing: BenchEntry['standing'], points: number): BenchEntry => ({ caseId, title: caseId, standing, points, rulings: 4, right: 3, fairness: { claim: 0, defence: 0 } });

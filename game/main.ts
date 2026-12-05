@@ -9,7 +9,9 @@ import { endingFor, endingLines, type EndingScenes } from './rules/ending.ts';
 import { progress, type Progress, type Review } from './rules/promotion.ts';
 import type { CaseFile } from './rules/types.ts';
 import { TUNING } from './rules/tuning.ts';
-import { CATALOG, FIRM } from './cases.ts';
+import { CATALOG, FIRM, loadCase, prefetchCase } from './cases.ts';
+import type { CaseMeta } from './rules/meta.ts';
+import { opening } from './ui/opening.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
 import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
@@ -55,10 +57,10 @@ function lockUpright(): void {
 lockUpright();
 
 /** Every case a career on this path can open (its stages, both files of each slot, second-chance files, packs). */
-const all = (path: CareerPath): CaseFile[] => CATALOG.all(path);
+const all = (path: CareerPath): CaseMeta[] => CATALOG.all(path);
 
 /** What the judge, the rival and the firm remember going into a case. */
-function memory(career: ReturnType<typeof loadCareer>, c: CaseFile, cases: CaseFile[]) {
+function memory(career: ReturnType<typeof loadCareer>, c: CaseFile, cases: CaseMeta[]) {
   const m = memoryFor(career, c, cases);
   const firm = CATALOG.firmMemory(career, c);
   return { ...m, ids: [...m.ids, ...firm.ids], ...(firm.perks?.length ? { perks: firm.perks } : {}) };
@@ -113,6 +115,8 @@ function home(): void {
   const t = tally(career);
   const prog = progress(career, CATALOG.plans(career));
   const saved = savedCase(career.path);
+  // The case Continue is most likely to open: fetch its file now, so it opens at once.
+  prefetchCase(saved?.caseId ?? prog.next?.id);
   renderHome(app, {
     version: __GAME_VERSION__,
     career: {
@@ -169,6 +173,7 @@ function docket(showReview?: number): void {
     saveCareer(career);
   }
   const ALL = all(career.path);
+  prefetchCase(savedCase(career.path)?.caseId ?? prog.next?.id);
   renderDocket(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
     onCareer: () => renderCareer(app, docket, ALL),
@@ -264,13 +269,21 @@ function play(caseId: string, fresh: boolean): void {
   // A slot still waiting for a pick is chosen on the docket.
   if (caseId.startsWith('choice:')) return docket();
   const career = loadCareer();
-  const ALL = all(career.path);
-  const c = ALL.find((x) => x.id === caseId);
-  // What the judge, the rival and the firm remember from this career's earlier cases.
-  const plans = CATALOG.plans(career);
-  // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
-  const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
-  if (app && c) new PlayScreen(app, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+  if (!app || !CATALOG.get(caseId, career.path)) return;
+  const root = app;
+  // The case's full file is its own download (game/cases.ts).
+  opening(
+    () => loadCase(caseId, career.path),
+    (c) => {
+      const ALL = all(career.path);
+      // What the judge, the rival and the firm remember from this career's earlier cases.
+      const plans = CATALOG.plans(career);
+      // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
+      const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
+      new PlayScreen(root, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+    },
+    () => {},
+  );
 }
 
 /**
@@ -588,25 +601,39 @@ function sit(id: string, fresh: boolean): void {
   if (!app) return;
   const career = loadCareer();
   const b = (career.bench ??= newBench());
+  const root = app;
   if (id.startsWith(REVIEW_PREFIX)) {
-    const review = startReview(b, CATALOG, id);
-    if (!review) return bench();
-    saveCareer(career);
-    renderReview(app, {
-      review,
-      onFinish: (r) => {
-        finishReview(b, r);
+    const slot = reviewDocket(CATALOG).find((r) => r.id === id);
+    if (!slot) return bench();
+    opening(
+      () => loadCase(slot.caseId, 'defence'),
+      (file) => {
+        const review = startReview(b, CATALOG, id, (caseId) => (caseId === file.id ? file : undefined));
+        if (!review) return bench();
         saveCareer(career);
+        renderReview(root, {
+          review,
+          onFinish: (r) => {
+            finishReview(b, r);
+            saveCareer(career);
+          },
+          onQuit: bench,
+        });
       },
-      onQuit: bench,
-    });
+      () => {},
+    );
     return;
   }
-  const c = CATALOG.get(id, 'defence');
-  if (!c) return bench();
+  if (!CATALOG.get(id, 'defence')) return bench();
+  opening(() => loadCase(id, 'defence'), (c) => sitCase(root, career, b, c, fresh), () => {});
+}
+
+/** The sitting itself, once the case's file is here. */
+function sitCase(root: HTMLElement, career: ReturnType<typeof loadCareer>, b: NonNullable<ReturnType<typeof loadCareer>['bench']>, c: CaseFile, fresh: boolean): void {
+  const id = c.id;
   const sitting = (!fresh && resumeSitting(b, c)) || startSitting(b, c);
   saveCareer(career);
-  new BenchScreen(app, {
+  new BenchScreen(root, {
     sitting,
     court: COURTS[(courtOf(BENCH_PLANS, id) ?? 1) - 1]?.name ?? '',
     onSave: (s) => {

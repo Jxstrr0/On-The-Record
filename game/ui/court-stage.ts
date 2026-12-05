@@ -16,6 +16,7 @@ import type { Look } from '../render/person.ts';
 import { counselLook, lookFor, myLook } from '../looks.ts';
 import { voiceKey } from '../voice/lines.ts';
 import { playTake, preset, recordedTakes, stopVoice } from '../voice/player.ts';
+import { groupOf } from '../voice/timings.ts';
 import { ASK_TEXT, askKey, benchCounselKey, benchSide, clerkKey } from '../voice/extras.ts';
 import { STOCK } from '../rules/stock.ts';
 import type { Party } from '../rules/types.ts';
@@ -410,6 +411,8 @@ export class CourtStage {
         seats: courtSeats(c, people, bench ? other : mine, casting, juries[c.id] ?? [], gallery[c.id] ?? [], bench ? mine : undefined, lookFor(me)),
         judge: c.judge.id,
         bench,
+        // the word timings of this case's own lines (their ids start with the case's short id)
+        voiceGroups: [...new Set(c.lines.map((l) => groupOf(l.id)))],
         counsel: {
           crown: c.playerParty === 'claim' ? c.counsel.player : c.counsel.opponent,
           defence: c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player,

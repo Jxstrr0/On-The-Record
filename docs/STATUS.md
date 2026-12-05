@@ -50,6 +50,24 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **5 December 2026, 0.99.11.0.** Faster loading on phones (1.0 prep). The
+  game's first download carried every case's full script (about 1.3 MB
+  compressed, 5 MB to unpack), so a phone on a slow connection waited about
+  7.6 seconds for the menu. Now it carries a short card per case
+  (`game/rules/meta.ts`, made at build time by the `case-cards` plugin in
+  `vite.config.ts`), and each case's file is its own download of about
+  10 KB, fetched when the case is opened (`loadCase` in `game/cases.ts`;
+  the case Continue would open is fetched early). The first download is
+  0.16 MB. The voice list (`public/voice/timings.json`, 0.73 MB compressed)
+  was fetched whole on the title screen just to know which lines have a
+  recording; the build now splits it into `voice/recorded.json` (17 KB) and
+  one word-timing file per group of lines (`voice/words/<group>.json`, a
+  case's short id or `stock`), fetched by the court as it needs them
+  (`game/voice/timings.ts`). The title screen's live room is skipped on 3G
+  or slower, like Save-Data. Measured on an emulated mid-range phone: menu
+  in about 2 seconds on a slow connection (was 7.6) and 0.6 on 4G (was
+  2 to 2.7). A file that fails to download says so, with Try again.
+
 - **5 December 2026, 0.99.10.0.** Bench mode's writing pass and last
   tuning (Kelbo: finish Bench mode). New scenes, text only
   (`cases/career/bench-scenes.json`), each played once over chambers: the

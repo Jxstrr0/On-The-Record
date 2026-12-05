@@ -15,7 +15,7 @@
 // the first time it's sat; after that it's practice. The bench career lives
 // in the lawyer's career save as `bench` (tidied in game/rules/career.ts).
 
-import { BenchSitting, benchable, type SittingState, type Standing as Judgment } from './bench.ts';
+import { BenchSitting, type SittingState, type Standing as Judgment } from './bench.ts';
 import type { Catalog } from './catalog.ts';
 import type { Career, RecordEntry } from './career.ts';
 import { progress, type Progress, type StageCase, type StagePlan } from './promotion.ts';
@@ -74,7 +74,7 @@ export function benchPlans(catalog: Catalog): StagePlan[] {
   const seen = new Set<string>();
   const brief = (id: string): StageCase | null => {
     const c = catalog.get(id, 'defence');
-    if (!c || seen.has(id) || !benchable(c)) return null;
+    if (!c || seen.has(id) || !c.benchable) return null;
     seen.add(id);
     return { id: c.id, title: c.title, difficulty: c.difficulty };
   };
@@ -152,9 +152,9 @@ export function reviewDocket(catalog: Catalog): ReviewSlot[] {
  * back finds the same appeal (nothing needs saving). Later hearings are
  * practice, each with a trial of its own. Null if the id isn't on the docket.
  */
-export function startReview(bench: BenchCareer, catalog: Catalog, id: string): Review | null {
+export function startReview(bench: BenchCareer, catalog: Catalog, id: string, file: (caseId: string) => CaseFile | undefined = (caseId) => catalog.file(caseId, 'defence')): Review | null {
   const slot = reviewDocket(catalog).find((r) => r.id === id);
-  const c = slot && catalog.get(slot.caseId, 'defence');
+  const c = slot && file(slot.caseId);
   if (!slot || !c) return null;
   const first = !bench.record.some((e) => e.caseId === id);
   const base = first ? `review:${slot.caseId}` : `bench:${id}:${bench.sat}`;

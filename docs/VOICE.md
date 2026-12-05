@@ -31,7 +31,9 @@ and add the keys to `LIBRARY_KEYS`: ten short lines per judge.
 
 Library lines have three takes so repeats don't sound canned. The game plays a
 random recorded take (`game/voice/player.ts`); the courtroom does the same when
-it finds the extra keys in `public/voice/timings.json`.
+it finds the extra keys in `public/voice/timings.json`. (The game never
+fetches that file whole: the build splits it into `voice/recorded.json` and
+`voice/words/<group>.json`, `game/voice/timings.ts`.)
 
 ## What it costs
 

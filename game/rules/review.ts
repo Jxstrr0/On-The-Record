@@ -96,7 +96,7 @@ function trialBelow(c: CaseFile, seed: string): BenchSitting {
 }
 
 /** Can a case come up from a trial judge? A trial whose judge can make a mistake. */
-export function reviewable(c: CaseFile): boolean {
+export function reviewable(c: Pick<CaseFile, 'verdictBy' | 'judge'>): boolean {
   return c.verdictBy !== 'panel' && c.judge.errorRate > 0;
 }
 
