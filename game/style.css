@@ -2059,3 +2059,70 @@ html.has-set #app { position: relative; z-index: 1; }
 }
 .look-preview canvas { display: block; width: 100%; height: 100%; }
 .look-preview--shot { position: fixed; inset: 0; aspect-ratio: auto; border-radius: 0; }
+
+/* ---- Feedback form (game/ui/feedback.ts): a dialog over any screen ---- */
+.feedback {
+  width: min(32rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.45);
+}
+.feedback::backdrop { background: rgb(20 20 19 / 0.6); }
+.feedback__form { display: flex; flex-direction: column; gap: 0.55rem; padding: 1rem 1rem 1.1rem; }
+.feedback__title { margin: 0; font-size: 1.3rem; }
+.feedback__lead { margin: 0; color: var(--muted); }
+.feedback__kinds { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.2rem 0 0; padding: 0; border: 0; }
+.feedback__kinds legend { padding: 0; margin-bottom: 0.35rem; font-weight: 600; }
+.feedback__kind { position: relative; }
+.feedback__kind input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.feedback__kind span {
+  display: inline-block;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+/* The picked kind shows a tick as well as the colour (never colour alone). */
+.feedback__kind input:checked + span { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
+.feedback__kind input:checked + span::before { content: '✓ '; color: var(--accent-2); }
+.feedback__kind input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.feedback__label { display: block; font-weight: 600; margin-top: 0.2rem; }
+.feedback textarea,
+.feedback input[type='text'],
+.feedback input[type='email'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.feedback textarea { resize: vertical; min-height: 6.5rem; }
+.feedback__count { align-self: flex-end; font-size: 0.8rem; color: var(--muted); }
+.feedback__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+@media (max-width: 420px) { .feedback__row { grid-template-columns: 1fr; } }
+.feedback__include { display: flex; gap: 0.5rem; align-items: flex-start; }
+.feedback__include input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; flex: none; }
+.feedback__what summary { cursor: pointer; color: var(--muted); }
+.feedback__details {
+  margin: 0.4rem 0 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.feedback__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.feedback__check { min-height: 65px; }
+.feedback__hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.feedback__status { margin: 0; min-height: 1.2em; }
+.feedback__status:empty { display: none; }
+.feedback__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.verdict__feedback { width: 100%; }

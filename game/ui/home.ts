@@ -15,6 +15,7 @@ import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.t
 import { playVoice } from '../voice/player.ts';
 import { applyVolumes, setLoops, setMusic, sfx, stopSting } from '../sound/engine.ts';
 import { courtLoops } from '../sound/mix.ts';
+import { openFeedback } from './feedback.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
 import { loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
@@ -177,6 +178,9 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     b.addEventListener('click', () => open(panel));
     return b;
   };
+  // The Feedback form opens over the home screen (game/ui/feedback.ts).
+  const feedbackButton = el('button', { class: 'menu__small', type: 'button' }, 'Feedback');
+  feedbackButton.addEventListener('click', () => openFeedback('Home'));
   const more = el(
     'div',
     { class: 'menu__more' },
@@ -185,6 +189,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     small('Settings', 'settings'),
     small('Credits', 'credits'),
     small('Case packs', 'packs'),
+    feedbackButton,
   );
 
   // A career just loaded says so (playtest round 1: "Load this career" said nothing).

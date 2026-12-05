@@ -10,11 +10,15 @@ describe('page policy', () => {
     const p = pagePolicy(page) as string;
     expect(p).toMatch(/default-src 'self'/);
     expect(p).toMatch(/object-src 'none'/);
-    expect(p).toMatch(/frame-src 'none'/);
+    // The only frame is the Feedback form's human check.
+    expect(p).toMatch(/frame-src https:\/\/challenges\.cloudflare\.com(;|$)/);
     expect(p).toMatch(/media-src 'self' blob: https:\/\/assets\.longlight\.games/);
     const script = p.split('; ').find((d) => d.startsWith('script-src'))!;
     expect(script).not.toMatch(/unsafe-inline/);
-    expect(script.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://static.cloudflareinsights.com']);
+    expect(script.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://static.cloudflareinsights.com', 'https://challenges.cloudflare.com']);
+    // A note from the Feedback form goes only to the contact-form Worker.
+    const connect = p.split('; ').find((d) => d.startsWith('connect-src'))!;
+    expect(connect.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://assets.longlight.games/ontherecord/sound/', 'https://cloudflareinsights.com', 'https://contact.longlight.games']);
   });
 
   it('allows an inline script only by its fingerprint', () => {

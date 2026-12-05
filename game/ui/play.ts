@@ -13,6 +13,7 @@ import { attentionWord, leanWord } from '../rules/jury.ts';
 import { pressChance, type Action, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
+import { openFeedback } from './feedback.ts';
 import { CourtStage } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
@@ -1800,6 +1801,7 @@ export class PlayScreen {
       const optional = missed && !loss && page === 2 ? this.button('What you missed', () => go(3), 'btn btn--set') : null;
       const home = this.button('Back to your docket', quit, 'btn btn--primary');
       const replay = this.button('Play again', again, 'btn btn--set');
+      const feedback = this.button('Feedback on this case', () => openFeedback(`${this.c.title} (${this.c.id}) · ${step}`), 'btn btn--quiet btn--small verdict__feedback');
       const homeHere = page === 3 || (page === 2 && !loss);
       // On a phone: page by page, the way home on the last page. On a PC: always there.
       nav.replaceChildren(
@@ -1811,7 +1813,7 @@ export class PlayScreen {
           page < last ? next : null,
           wideToggle,
           optional,
-          el('span', { class: homeHere ? 'verdict__home' : 'verdict__home only-wide' }, home, replay),
+          el('span', { class: homeHere ? 'verdict__home' : 'verdict__home only-wide' }, home, replay, feedback),
         ),
       );
     };

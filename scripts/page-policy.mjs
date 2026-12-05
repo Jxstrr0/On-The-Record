@@ -21,6 +21,10 @@ const COUNTER_REPORT = 'https://cloudflareinsights.com';
 const ASSETS = 'https://assets.longlight.games';
 /** The one folder on it the game reads with fetch: effects and room tones decoded for Web Audio (game/sound/engine.ts). */
 const SOUND = `${ASSETS}/ontherecord/sound/`;
+/** The Feedback form (game/ui/feedback.ts): Cloudflare Turnstile's "I'm human" check (its script and its frame), loaded only when the form opens. */
+const HUMAN_CHECK = 'https://challenges.cloudflare.com';
+/** Where the Feedback form sends a note: Longlight's contact-form Worker, which emails it to Kelbo (Kelbo.Website .github/worker/contact-form.js). */
+const FEEDBACK = 'https://contact.longlight.games';
 
 /** The sha256 fingerprint of each inline script in the page, in the form the policy wants. */
 export function inlineScriptHashes(html) {
@@ -43,7 +47,8 @@ export function pagePolicy(html) {
     // transcoder (public/basis/basis_transcoder.js) builds functions from strings and every
     // room's textures fail without it (the same allowance Season Ticket makes).
     // Inline scripts and outside scripts stay refused, which is what stops injected markup.
-    ['script-src', "'self'", "'wasm-unsafe-eval'", "'unsafe-eval'", ...inlineScriptHashes(html), COUNTER_SCRIPT].join(' '),
+    // The Feedback form's human check is the one other outside script.
+    ['script-src', "'self'", "'wasm-unsafe-eval'", "'unsafe-eval'", ...inlineScriptHashes(html), COUNTER_SCRIPT, HUMAN_CHECK].join(' '),
     // Screens set sizes and colours with style attributes.
     "style-src 'self' 'unsafe-inline'",
     // The 3D kit's textures are pictures made in the browser (blob: and data:).
@@ -53,12 +58,14 @@ export function pagePolicy(html) {
     `media-src 'self' blob: ${ASSETS}`,
     // The game fetches its own files, and its sound folder on the asset host (Web Audio
     // decodes effects from there); blob: and data: are the 3D kit reading its own textures.
-    `connect-src 'self' blob: data: ${SOUND} ${COUNTER_REPORT}`,
+    // The Feedback form posts to the contact-form Worker.
+    `connect-src 'self' blob: data: ${SOUND} ${COUNTER_REPORT} ${FEEDBACK}`,
     // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
-    "frame-src 'none'",
+    // The human check draws itself in a frame from Cloudflare; no other frame.
+    `frame-src ${HUMAN_CHECK}`,
     "base-uri 'self'",
     "form-action 'none'",
   ].join('; ');

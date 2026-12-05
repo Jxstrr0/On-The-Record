@@ -83,9 +83,20 @@ own read of the diff is the real check.
   `https://assets.longlight.games/ontherecord/`. Kelbo OK'd the game loading
   from that host on 3 December 2026 (voice lines first, in `voice/`, named by
   line ID; sound effects and music in `sound/` since 4 December 2026,
-  `docs/SOUND.md`). It is the game's only outside host for files. The one
-  outside script is Cloudflare Web Analytics, the cookieless visit counter at the end
-  of `index.html`, like every Longlight game (4 December 2026).
+  `docs/SOUND.md`). It is the game's only outside host for files. The
+  outside scripts are Cloudflare Web Analytics, the cookieless visit counter at the end
+  of `index.html`, like every Longlight game (4 December 2026), and
+  Cloudflare Turnstile, the "I'm human" check, loaded only when the
+  Feedback form opens.
+- **Feedback form** (`game/ui/feedback.ts`, Kelbo's pick, 5 December
+  2026): opened from the home menu, the docket and the verdict. It posts
+  to `https://contact.longlight.games/`, Longlight's `contact-form`
+  Worker (reference copy in `Jxstrr0/Kelbo.Website`
+  `.github/worker/contact-form.js`), which emails Kelbo; the game's
+  origin is on its list and the Turnstile widget's. With the player's
+  say-so it adds where they are, the build, screen size, main settings
+  and browser; never a save code. Text the player sees about what's sent
+  must stay true to `feedbackDetails`.
 - **Page policy:** the build writes a Content-Security-Policy into
   `dist/index.html` (`scripts/page-policy.mjs`, run by `npm run build`). The
   browser refuses anything not on it, so a new outside address, or a new kind
