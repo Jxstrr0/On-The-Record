@@ -49,6 +49,7 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | Key moments for the rest of the Crown's stage 3 cases (`c3-03a` to `c3-10b`) (0.89.4.0) | 498 | 59,798 |
 | The rest: the defence's stage 3 cases, the stage 3 second-chance files, stage 4 and the stage 4 second-chance files (0.90.8.0) | 1,215 | about 119,700 |
 | Career, bench and office extras (see below) | 718 | about 41,800 |
+| The 24 file pairs of stages 1 and 2 (d1-02b to d1-05b, c1-02b to c1-05b, d2-02b to d2-09b, c2-02b to c2-09b), their witness calls and three intake variants (0.99.9.1) | 754 | about 75,300 |
 
 Every key moment, bark and library take is now recorded (0.90.8.0): 3,019
 files. The last 1,147 went through the regular ElevenLabs API instead of

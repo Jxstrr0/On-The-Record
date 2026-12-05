@@ -26,14 +26,14 @@ proof, bibles and case file format, then the rules engine and case 1 in text.
 | Crown path rules (disclosure, withdrawing, path choice) | Done (0.10.0.0) |
 | Judge and rival memory (stage 2 item) | Done (0.16.0.0): standing per judge and rival, remembered scenes in cases |
 | Promotion between stages (threshold, make-or-break, passed over, late) | Done (0.17.0.0). Shared second-chance files play from either chair (0.41.0.0); stage 1 has both (sc1-01 and sc1-02, 0.43.0.0); stage 2 has both (sc2-01 and sc2-02, 0.79.0.0); stage 3 has both (sc3-01 and sc3-02, King's Bench juries, 0.80.0.0) |
-| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). File pairs in slots 2 to 9 (1.0 prep, 4 December 2026): 8 more per path (d2-02b to d2-09b, c2-02b to c2-09b); the passed file goes to Ruiz or Achterberg. Voice lines for all 24 stage 1 and 2 pair files next. Plan: `docs/bible/STAGE2.md` |
+| Stage 2 cases (10 per path) | Defence: 10 of 10 (d2-01 to d2-10). Crown: 10 of 10 (c2-01 to c2-10). File pairs in slots 2 to 9 (1.0 prep, 4 December 2026): 8 more per path (d2-02b to d2-09b, c2-02b to c2-09b); the passed file goes to Ruiz or Achterberg. Voice recorded (0.99.9.1). Plan: `docs/bible/STAGE2.md` |
 | Stage 3 systems (King's Bench juries, two files per slot, mentored junior, case packs) | Done (0.44.0.0): `game/rules/jury.ts`, `game/rules/firm.ts`, `game/rules/catalog.ts`; plan `docs/bible/STAGE3.md` |
 | Stage 3 cases (two files per slot: 20 per path) | Defence: 20 of 20 (slots 1 to 10). Crown: 20 of 20 (slots 1 to 10) |
 | Stage 4 systems (Court of Appeal, firm phase) | Court of Appeal hearing done (0.66.0.0): `game/rules/panel.ts`, three justices, questions from the bench, majority with a dissent, fresh evidence. Firm phase done (0.68.0.0): `game/rules/practice.ts`, focus, hires, the passed client to an associate, firm health and title. Stage 4 cases: all 8 slots written (0.76.0.0); in slot 8 the passed client goes to outside counsel (a conflict of interest), not an associate. Plan `docs/bible/STAGE4.md`. The 3D Court of Appeal room is built (0.84.0.0): the panel on the bench, counsel arguing from the lectern, the four justices in their own faces and gowns |
 | Stage 4 cases (8 slots of two shared files: 16, play 8) | All 8 slots (`s4-01a` to `s4-08b`): 16 files. Slot 8, the make-or-break, puts Hask's methods on trial both ways |
 | Stage 2 review scenes | Done (0.44.0.0): `cases/career/stages.json` |
 | Menus over 3D (no page scroll, panels over the rooms) | Done (0.78.0.0): docket (a case folder over the desk), intake and investigation (subtitles, the case board with tabs), pretrial (offer, theory and motion tabs), career (the record wall). Trial (0.81.0.0): the courtroom full screen with subtitles and move buttons. Verdict (0.82.0.0): three short pages over the judge (or the desk after a deal). Every screen in the plan is done. Plan: `docs/MENUS.md` |
-| Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. Extras (0.99.2.0): the stage reviews and endings, hiring lines, court clerks, bench counsel, asks, the appeal court and the justices' votes, office chatter and all 257 witness calls, 718 more files; the courtroom crowd and office talk sounds (0.99.2.1). The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
+| Voice (key moments, silent player) | Recorded in full (0.90.8.0): case 1 in full, the shared courtroom library (3 takes a line), and the key moments of every case and second-chance file in stages 2 to 4, 3,019 files on the asset host. Extras (0.99.2.0): the stage reviews and endings, hiring lines, court clerks, bench counsel, asks, the appeal court and the justices' votes, office chatter and all 257 witness calls, 718 more files; the courtroom crowd and office talk sounds (0.99.2.1). The 24 stage 1 and 2 file pairs (0.99.9.1): 754 more files. The player stays silent; their voices are cast for later. Plan and how-to: `docs/VOICE.md` |
 | Sound and music | Done (0.99.1.0): room tones, 25 effects and 19 pieces of music from ElevenLabs, with Sound effects and Music sliders. How it works: `docs/SOUND.md` |
 | Player experience suggestions 1, 3, 5 | Done (0.99.1.0): from stage 2 the objection stop folds into the line (Next or Object); stage reviews and the ending play as scenes; each chair keeps its own career |
 | Player experience suggestion 4 (buttons that say what they do) | Done (0.99.4.0): opening themes name the issues they strengthen, each issue shows its plain question (on the issue strip through the openings, always on the Board), a press says its odds in words and warns on a sympathetic witness, and everyone's role shows under their name on their first line, on "Call" buttons and in a Who's who list (case board File tab, the Board) |
@@ -48,6 +48,13 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **5 December 2026, 0.99.9.1.** Voices for the 24 file pairs of stages 1
+  and 2. 754 files through the Voice recorder (job
+  `voice-jobs/otr-pairs.json`, about 75,300 credits, none failed): each new
+  case's key moments, its witnesses' calls and three intake variants in
+  d2-04, d2-08 and c2-03. 130 new speakers heard for the first time (39 from
+  stage 1, 91 from stage 2). Picks by measurement only.
 
 - **4 December 2026, 0.99.9.0.** Stage 2 file pairs. Slots 2 to 9 of stage
   2 now offer two files on each path, like stage 1's middle slots; the first
