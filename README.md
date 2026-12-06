@@ -5,16 +5,17 @@ from intake to verdict in the province of Northmark. Every verdict goes on
 your record, and your record is your career: junior lawyer, to your own
 firm, to the bench.
 
-**In development**, and listed on https://longlight.games/ since
-4 December 2026, ahead of 1.0.
+**Version 1.0, released 6 December 2026**: 118 hand-written cases across
+four stages, both chairs (defence and Crown), and Bench mode after the
+career. Listed on https://longlight.games/ since 4 December 2026.
 
 ## For Kelbo: editing guide
 
 - `docs/HANDOFF.md` is the plan. `docs/STATUS.md` says what's built.
 - `cases/` holds one folder per case (`case.json`); you can edit dialogue
-  there without touching code. All twelve stage 1 cases: six on the defence
-  path (one civil) and six on the Crown path. A new career picks the defence or the Crown on the title; the
-  docket opens each case after the one before it is finished.
+  there without touching code. A new career picks the defence or the Crown
+  on the title; the docket opens each case after the one before it is
+  finished.
 - `VERSION` is the build number players see. Changing it on `main` makes a
   GitHub Release.
 - `CREDITS.md` lists every outside asset and its licence.
