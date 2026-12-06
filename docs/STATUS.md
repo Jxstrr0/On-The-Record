@@ -3,10 +3,14 @@
 Where On the Record stands. Newest first. The plan is `docs/HANDOFF.md`;
 build stages are its section 11.
 
-## Current stage: 1 (pipeline proof) and 2 (bibles and first case), in parallel
+## Current stage: 1.0, released 6 December 2026
 
-The handoff's working order (section 14): repo layout, Lombard review, pipeline
-proof, bibles and case file format, then the rules engine and case 1 in text.
+Every build stage in the handoff (section 11) is done, Bench mode included:
+118 hand-written cases, four career stages on both paths, three endings, the
+judge's career after it, voice on every key moment, sound and music, 3D
+rooms and people throughout, and lighter downloads on phones. The table
+below is how it got here, step by step. What's still open is the handoff's
+section 12.
 
 | Step | State |
 | --- | --- |
@@ -49,6 +53,14 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **6 December 2026, 1.0.0.0. Version 1.0.** Kelbo: "do 1, 2, 4, and roll
+  it into 1.0". The last three pieces went in first: each step of
+  difficulty a little harder than the one before (0.99.13.0 and 0.99.14.0),
+  lighter downloads on phones and one spelling for each recurring officer
+  (0.99.15.0). Nothing else changes in this build: the version number, this
+  page, the README and the handoff's open items. The game is the same on
+  the live site, and longlight.games lists it as Released.
 
 - **6 December 2026, 0.99.15.0.** Lighter downloads on phones, and one
   spelling for each recurring officer (Kelbo: "do 1, 2, 4, and roll it into

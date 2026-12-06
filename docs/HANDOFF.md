@@ -294,8 +294,8 @@ Each stage ends in something playable and a gate Kelbo approves.
 
 ## 12. Still open (ask Kelbo)
 
-- ElevenLabs credit ceiling, once case 1 gives a real cost per case.
-- A proper store and trademark check on the name before release. A quick web search on 2 December 2026 found no courtroom game called On the Record.
+- ElevenLabs credit ceiling: settled in practice (Kelbo, 3 and 4 December 2026): each month's included credits may be spent down to zero, never into overage, with a quote and his yes for each batch. Every key moment was recorded within that.
+- A proper store and trademark check on the name before selling it in a store. A quick web search on 2 December 2026 found no courtroom game called On the Record, and the store kit (5 December 2026) checked again. 1.0 is free on the studio's own site (6 December 2026), so this stays open until a store listing (itch.io was "not yet, after 1.0", Kelbo, 5 December 2026).
 
 ## 13. Risks to test early
 
