@@ -3,6 +3,7 @@
   "id": "b_gardener_male_01",
   "source": "Microsoft Rocketbox Gardener_Male_01 (MIT)",
   "glb": "b_gardener_male_01.glb",
+  "small": "b_gardener_male_01_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

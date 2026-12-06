@@ -3,13 +3,18 @@
 // in public/proof/:
 //   court/corner.glb            meshopt-compressed, surface textures as KTX2 (ETC1S)
 //   court/corner_lightmap.ktx2  the baked light, KTX2 (UASTC + Zstd)
+//   court/corner_lightmap_small.ktx2  the same at half size, for phones
+//   court/<room>_props_small.glb      a room's props with half-size textures, for phones
 //   people/<id>.glb             meshopt-compressed, face shapes stored sparse
+//   people/<id>_small.glb       the same with half-size textures, for phones
 //   people/cast.json            who the 3D test can show (from art/people/cast.json)
 // KTX2 textures stay compressed on the phone's GPU (about a sixth of the
 // memory of a JPEG or PNG once decoded). Run after the art scripts:
 //   node tools/pack.mjs                     everything in art/out/tmp/raw/
 //   node tools/pack.mjs provincial dupuis   just these rooms or people
 // (Packing only what changed keeps the other files byte-for-byte the same.)
+// The files already packed can be squeezed again without Blender's raw
+// exports: tools/repack.mjs.
 import { copyFile, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
@@ -19,6 +24,7 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer
 import { encodeToKTX2 } from 'ktx2-encoder';
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';
+import { encodeLightmap, halfLightmap, halveKTX2Textures, halveTextures, hasSmall, quiet } from './pack-lib.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const RAW = path.join(ROOT, 'art/out/tmp/raw');
@@ -38,17 +44,6 @@ function decodeImage(buffer) {
   }
   const img = jpeg.decode(b, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 1024 });
   return { data: new Uint8Array(img.data), width: img.width, height: img.height };
-}
-
-/** The Basis encoder prints every mip level; keep the log readable. */
-async function quiet(fn) {
-  const write = process.stdout.write;
-  process.stdout.write = () => true;
-  try {
-    return await fn();
-  } finally {
-    process.stdout.write = write;
-  }
 }
 
 /** Every texture in a document to KTX2 (ETC1S). Colour maps are sRGB;
@@ -98,7 +93,10 @@ async function packProps(name) {
   );
   await toKTX2(doc);
   await io.write(path.join(OUT, 'court', `${name}.glb`), doc);
-  return [`court/${name}.glb`];
+  // The phone copy: the same props with half-size textures.
+  await halveKTX2Textures(doc);
+  await io.write(path.join(OUT, 'court', `${name}_small.glb`), doc);
+  return [`court/${name}.glb`, `court/${name}_small.glb`];
 }
 
 async function packRoom(name) {
@@ -117,25 +115,15 @@ async function packRoom(name) {
   const manifest = JSON.parse(await readFile(path.join(RAW, 'court', `${name}.json`), 'utf8'));
   if (!manifest.baked) throw new Error(`${name} has no baked light yet: run its script without --no-bake first`);
   const png = await readFile(path.join(RAW, 'court', `${name}_lightmap.png`));
-  const lightmap = await quiet(() =>
-    encodeToKTX2(new Uint8Array(png), {
-      isUASTC: true,
-      uastcLDRQualityLevel: 2,
-      needSupercompression: true,
-      isPerceptual: true,
-      isSetKTX2SRGBTransferFunc: true,
-      generateMipmap: true,
-      // Lightmaps are smooth, so rate-distortion tuning costs little and halves the size.
-      enableRDO: true,
-      rdoQualityLevel: 1,
-      imageDecoder: decodeImage,
-    }),
-  );
-  await writeFile(path.join(OUT, 'court', `${name}_lightmap.ktx2`), lightmap);
+  await writeFile(path.join(OUT, 'court', `${name}_lightmap.ktx2`), await encodeLightmap(png));
+  // Phones load the half-size copy (tools/pack-lib.mjs).
+  await writeFile(path.join(OUT, 'court', `${name}_lightmap_small.ktx2`), await encodeLightmap(await halfLightmap(png)));
 
-  manifest.files = { ...manifest.files, glb: `${name}.glb`, lightmap: `${name}_lightmap.ktx2` };
+  manifest.files = { ...manifest.files, glb: `${name}.glb`, lightmap: `${name}_lightmap.ktx2`, lightmapSmall: `${name}_lightmap_small.ktx2` };
+  // The props' phone copy (packProps); a Crown office uses its office's.
+  if (manifest.files.props) manifest.files.propsSmall = manifest.files.props.replace(/\.glb$/, '_small.glb');
   await writeFile(path.join(OUT, 'court', `${name}.json`), JSON.stringify(manifest, null, 2) + '\n');
-  return [`court/${name}.glb`, `court/${name}_lightmap.ktx2`];
+  return [`court/${name}.glb`, `court/${name}_lightmap.ktx2`, `court/${name}_lightmap_small.ktx2`];
 }
 
 /** A juror (a background person) seen from across the room needs no more
@@ -155,18 +143,28 @@ async function packPerson(id) {
     ...lighter,
     // Face shapes move only the face: store just the vertices that move.
     sparse({ ratio: 1 / 3 }),
-    quantize(),
-    meshopt({ encoder: MeshoptEncoder, level: 'medium' }),
+    // "high" quantizes like quantize() and adds meshopt's filters: normals
+    // as octahedral 8-bit, the clips' rotations as packed quaternions. A
+    // person comes out about a quarter smaller and looks the same (6 Dec 2026).
+    meshopt({ encoder: MeshoptEncoder, level: 'high' }),
   );
   await io.write(path.join(OUT, 'people', `${id}.glb`), doc);
-  await copyFile(path.join(RAW, 'people', `${id}.json`), path.join(OUT, 'people', `${id}.json`));
+  // The phone copy: the same person with half-size textures. Not for a
+  // player look: the look picker shows it up close (tools/pack-lib.mjs).
+  const small = hasSmall(id) ? `${id}_small.glb` : undefined;
+  if (small) {
+    await halveTextures(doc);
+    await io.write(path.join(OUT, 'people', small), doc);
+  }
+  await writeFile(path.join(OUT, 'people', `${id}.json`), JSON.stringify({ ...raw, ...(small ? { small } : {}) }, null, 2) + '\n');
   // A pool body's clothes and hair mask (art/people/looks.py), or a player
   // look's scalp and beard mask (makehuman.py player_looks), as it is.
   // MakeHuman pool bodies need no mask.
   const extra = raw.looks?.mask ?? raw.looks?.player?.scalp;
-  if (!extra) return [`people/${id}.glb`];
+  const files = [`people/${id}.glb`, ...(small ? [`people/${small}`] : []), `people/${id}.json`];
+  if (!extra) return files;
   await copyFile(path.join(RAW, 'people', extra), path.join(OUT, 'people', extra));
-  return [`people/${id}.glb`, `people/${extra}`];
+  return [...files, `people/${extra}`];
 }
 
 const only = new Set(process.argv.slice(2));

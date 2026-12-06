@@ -3,6 +3,7 @@
   "id": "b_police_male_07",
   "source": "Microsoft Rocketbox Police_Male_07 (MIT)",
   "glb": "b_police_male_07.glb",
+  "small": "b_police_male_07_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

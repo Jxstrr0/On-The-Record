@@ -3,6 +3,7 @@
   "id": "haddad",
   "source": "Microsoft Rocketbox Female_Adult_06 (MIT)",
   "glb": "haddad.glb",
+  "small": "haddad_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

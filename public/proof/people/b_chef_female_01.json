@@ -3,6 +3,7 @@
   "id": "b_chef_female_01",
   "source": "Microsoft Rocketbox Chef_Female_01 (MIT)",
   "glb": "b_chef_female_01.glb",
+  "small": "b_chef_female_01_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

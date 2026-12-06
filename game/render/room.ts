@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { lighterFiles } from '../settings.ts';
 
 export interface Mark {
   feet: THREE.Vector3Tuple;
@@ -24,7 +25,9 @@ export interface RoomCamera {
 export interface RoomManifest {
   lightmapScale: number;
   baked: boolean;
-  files: { glb: string; lightmap: string; props?: string };
+  /** lightmapSmall and propsSmall: the baked light and the props' textures
+   *  at half size, for phones (tools/pack-lib.mjs). */
+  files: { glb: string; lightmap: string; lightmapSmall?: string; props?: string; propsSmall?: string };
   marks?: Record<string, Mark>;
   cameras: RoomCamera[];
 }
@@ -88,10 +91,15 @@ export async function loadRoom(
   manifest: RoomManifest,
 ): Promise<THREE.Group> {
   const { loader, ktx2 } = loaders;
+  // Phones take the half-size light (the same picture, a quarter of the
+  // pixels) and the props with half-size textures.
+  const small = lighterFiles();
+  const light = (small && manifest.files.lightmapSmall) || manifest.files.lightmap;
+  const propsFile = (small && manifest.files.propsSmall) || manifest.files.props;
   const [room, lightmap, props] = await Promise.all([
     loader.loadAsync(`${dir}${manifest.files.glb}`),
-    manifest.baked ? ktx2.loadAsync(`${dir}${manifest.files.lightmap}`) : Promise.resolve(null),
-    manifest.files.props ? loader.loadAsync(`${dir}${manifest.files.props}`) : Promise.resolve(null),
+    manifest.baked ? ktx2.loadAsync(`${dir}${light}`) : Promise.resolve(null),
+    propsFile ? loader.loadAsync(`${dir}${propsFile}`) : Promise.resolve(null),
   ]);
   if (lightmap) {
     lightmap.channel = 1;

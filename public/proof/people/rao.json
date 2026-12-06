@@ -3,6 +3,7 @@
   "id": "rao",
   "source": "Microsoft Rocketbox Medical_Female_01 (MIT)",
   "glb": "rao.glb",
+  "small": "rao_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

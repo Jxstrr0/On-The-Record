@@ -3,6 +3,7 @@
   "id": "clerk",
   "source": "Microsoft Rocketbox Male_Adult_14 (MIT)",
   "glb": "clerk.glb",
+  "small": "clerk_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

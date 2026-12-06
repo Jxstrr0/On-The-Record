@@ -11,7 +11,7 @@
 import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
 import type { PackManifest } from '../rules/catalog.ts';
 import { entryName } from '../rules/docket.ts';
-import { applyTextScale, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
+import { applyTextScale, DETAILS, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { playVoice } from '../voice/player.ts';
 import { applyVolumes, setLoops, setMusic, sfx, stopSting } from '../sound/engine.ts';
 import { courtLoops } from '../sound/mix.ts';
@@ -86,7 +86,7 @@ let backdropLoading = false;
 /** Said once on the next home screen ("Career loaded: ..."), then cleared. */
 let flash = '';
 
-/** The live 3D backdrop (about 5 MB) is skipped on Save-Data and slow
+/** The live 3D backdrop (about 5 MB, 3.7 MB with phones' light files) is skipped on Save-Data and slow
  *  (3G or worse) connections, and when 3D scenes are off; the still picture
  *  stays. Browsers that don't say how fast they are get the live room. */
 function wantsLive(): boolean {
@@ -406,6 +406,21 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       else startBackdrop(stage);
     });
 
+    // 3D detail: which files the rooms and people download (lighterFiles).
+    // It takes effect from the next 3D scene; what's on screen stays.
+    const details = el(
+      'div',
+      { class: 'segmented', role: 'radiogroup', 'aria-labelledby': 'set-detail' },
+      ...DETAILS.map((d) => {
+        const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.detail === d.value) }, d.label);
+        b.addEventListener('click', () => {
+          settings.detail = d.value;
+          for (const o of details.children) o.setAttribute('aria-checked', String(o === b));
+        });
+        return b;
+      }),
+    );
+
     return [
       el(
         'div',
@@ -419,7 +434,14 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         el('p', { class: 'panel__note' }, 'Sound effects covers the rooms too: the hum of the court, the weather on the office glass. Slide either to the left to turn it off.'),
       ),
       el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title', id: 'set-text' }, 'Text size'), sizes),
-      el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title' }, 'Display'), view3d),
+      el(
+        'div',
+        { class: 'setting-group' },
+        el('h3', { class: 'setting-group__title' }, 'Display'),
+        view3d,
+        el('div', { class: 'setting' }, el('span', { class: 'setting__label', id: 'set-detail' }, '3D detail'), details),
+        el('p', { class: 'panel__note' }, 'Light downloads less than half as much and looks the same on a phone screen. Auto picks Light on phones and when your browser is saving data.'),
+      ),
       el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
     ];
   }

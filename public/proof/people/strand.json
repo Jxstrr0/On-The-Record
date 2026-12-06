@@ -3,6 +3,7 @@
   "id": "strand",
   "source": "Microsoft Rocketbox Female_Adult_05 (MIT)",
   "glb": "strand.glb",
+  "small": "strand_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

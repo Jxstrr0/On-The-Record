@@ -11,11 +11,13 @@ import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { visemeTrack, wordTimes, type VisemeKey, type WordTiming } from './visemes.ts';
 import { Hands, planGestures } from './gestures.ts';
 import type { Emotion } from '../rules/types.ts';
-import { voiceVolume } from '../settings.ts';
+import { lighterFiles, voiceVolume } from '../settings.ts';
 import { watchVoice } from '../sound/engine.ts';
 
 export interface PersonManifest {
   glb: string;
+  /** The same person with half-size textures, for phones (tools/pack-lib.mjs). */
+  small?: string;
   morphs: string[];
   clips: string[];
   /** The gown's mesh, for people who appear in a robed court (build.py add_robe). */
@@ -267,7 +269,10 @@ export class Person {
       if (!r.ok) throw new Error(`No 3D person "${id}"`);
       return r.json();
     })) as PersonManifest;
-    const gltf = await loader.loadAsync(`${dir}people/${manifest.glb}`);
+    // Phones take the copy with half-size textures. A player look has none
+    // (tools/pack-lib.mjs hasSmall): the look picker shows it up close.
+    const file = (lighterFiles() && manifest.small) || manifest.glb;
+    const gltf = await loader.loadAsync(`${dir}people/${file}`);
     const person = new Person(id, gltf, manifest);
     if (manifest.looks && (look || manifest.looks.player)) person.mask = await dressPerson(person.body, dir, manifest.looks, look ?? {});
     if (look?.face && manifest.identity?.length) person.setFace(look.face, manifest.identity, manifest.identityRange);

@@ -3,6 +3,7 @@
   "id": "b_female_adult_04",
   "source": "Microsoft Rocketbox Female_Adult_04 (MIT)",
   "glb": "b_female_adult_04.glb",
+  "small": "b_female_adult_04_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

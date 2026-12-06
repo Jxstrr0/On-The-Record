@@ -3,6 +3,7 @@
   "id": "abara",
   "source": "MakeHuman (CC0), built by art/people/makehuman.py",
   "glb": "abara.glb",
+  "small": "abara_small.glb",
   "morphs": [
     "AA_VI_10_aa",
     "AA_VI_06_CH",

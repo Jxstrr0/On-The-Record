@@ -3,6 +3,7 @@
   "id": "lisle",
   "source": "Microsoft Rocketbox Male_Adult_03 (MIT)",
   "glb": "lisle.glb",
+  "small": "lisle_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

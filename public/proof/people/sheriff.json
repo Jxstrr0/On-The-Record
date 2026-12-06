@@ -3,6 +3,7 @@
   "id": "sheriff",
   "source": "Microsoft Rocketbox Security_Male_01 (MIT)",
   "glb": "sheriff.glb",
+  "small": "sheriff_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

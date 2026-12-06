@@ -32,6 +32,18 @@ so saves and file keys still use the old id. Don't bring the old names back.
 | Hollis Breck | Rhett Breck | c3-01a |
 | Kestrel (ranch town, auction mart) | Sedgewell | c3-05a, sc2-02 |
 
+## Recurring officers' names
+
+A recurring officer's cast name is the same in every case, rank spelled out
+(6 December 2026): **Detective Sergeant Wendell Hask**, **Constable Jordan
+Reyes**, **Detective Constable Leanne Purcell**, **Detective Constable Hana
+Brightwater**, **Constable Paolo Ferreira**. The cast name is what counsel
+says when calling them ("I call Detective Sergeant Wendell Hask."), and
+that line is one recording per counsel shared by every case, so two
+spellings would give one recording two captions. The recordings say the
+full rank. Narration, summaries and documents can still write "Det. Sgt.
+Hask"; only the cast name is fixed.
+
 ## Dates and the calendar
 
 The cases never print the year the player is in, but the dates inside them

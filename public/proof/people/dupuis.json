@@ -3,6 +3,7 @@
   "id": "dupuis",
   "source": "Microsoft Rocketbox Male_Adult_08 (MIT)",
   "glb": "dupuis.glb",
+  "small": "dupuis_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

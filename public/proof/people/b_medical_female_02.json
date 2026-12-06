@@ -3,6 +3,7 @@
   "id": "b_medical_female_02",
   "source": "Microsoft Rocketbox Medical_Female_02 (MIT)",
   "glb": "b_medical_female_02.glb",
+  "small": "b_medical_female_02_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

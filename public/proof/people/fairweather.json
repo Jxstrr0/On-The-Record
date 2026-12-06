@@ -3,6 +3,7 @@
   "id": "fairweather",
   "source": "Microsoft Rocketbox Business_Male_04 (MIT)",
   "glb": "fairweather.glb",
+  "small": "fairweather_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

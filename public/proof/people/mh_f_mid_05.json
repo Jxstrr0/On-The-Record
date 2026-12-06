@@ -3,6 +3,7 @@
   "id": "mh_f_mid_05",
   "source": "MakeHuman (CC0), built by art/people/makehuman.py",
   "glb": "mh_f_mid_05.glb",
+  "small": "mh_f_mid_05_small.glb",
   "morphs": [
     "AA_VI_10_aa",
     "AA_VI_06_CH",

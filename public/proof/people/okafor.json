@@ -3,6 +3,7 @@
   "id": "okafor",
   "source": "Microsoft Rocketbox Business_Female_01 (MIT)",
   "glb": "okafor.glb",
+  "small": "okafor_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

@@ -3,6 +3,7 @@
   "id": "becker",
   "source": "Microsoft Rocketbox Female_Adult_02 (MIT)",
   "glb": "becker.glb",
+  "small": "becker_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

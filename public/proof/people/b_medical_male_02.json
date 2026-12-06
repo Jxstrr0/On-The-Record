@@ -3,6 +3,7 @@
   "id": "b_medical_male_02",
   "source": "Microsoft Rocketbox Medical_Male_02 (MIT)",
   "glb": "b_medical_male_02.glb",
+  "small": "b_medical_male_02_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",
