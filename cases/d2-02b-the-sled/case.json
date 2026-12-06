@@ -12,7 +12,7 @@
     "charge": "Small claim: $8,050 for a used snowmobile",
     "summary": "In December, Solveig Aasland paid Hrabok Powersports $7,400 for a used 2019 snowmobile advertised as \"no accidents, never raced, garage kept\". On her third ride, on a groomed trail outside Greyhorn, the tunnel cracked and the rear suspension tore loose. Under the paint there is a weld. She sues for the price, the tow and the inspection: $8,050. The dealer says the bill of sale reads \"as is, where is\", and that her nephew jumped it in a gravel pit. Each part of her claim is decided on the balance of probabilities.",
     "client": "brekke",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "d2-02b.intake.amadi.01",
       "d2-02b.intake.amadi.02",

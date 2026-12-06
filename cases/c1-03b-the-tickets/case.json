@@ -503,7 +503,7 @@
             "c1-03b.direct.mapplebeck.03"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "requires": [
             "ev:messages"
@@ -517,7 +517,7 @@
             "c1-03b.direct.mapplebeck.04"
           ],
           "effects": {
-            "knew": 5,
+            "knew": 6,
             "loss": 2
           },
           "requires": [
@@ -532,7 +532,7 @@
             "c1-03b.bench.mapplebeck.01"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "objection": "hearsay",
           "bench": true
@@ -624,7 +624,7 @@
           ],
           "effects": {
             "sold": 5,
-            "knew": 5
+            "knew": 6
           },
           "requires": [
             "fact:no-seat-ten"
@@ -649,7 +649,7 @@
             "c1-03b.bench.tennant.01"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "objection": "speculation",
           "bench": true
@@ -719,7 +719,7 @@
             "c1-03b.direct.purcell.02"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           }
         },
         {
@@ -730,7 +730,7 @@
             "c1-03b.direct.purcell.03"
           ],
           "effects": {
-            "knew": 8
+            "knew": 9
           },
           "requires": [
             "ev:order"
@@ -744,7 +744,7 @@
             "c1-03b.direct.purcell.04"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "requires": [
             "fact:no-jaybird"
@@ -758,7 +758,7 @@
             "c1-03b.direct.purcell.05"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "objection": "leading"
         }
@@ -837,7 +837,7 @@
           ],
           "effects": {
             "sold": 4,
-            "knew": 6
+            "knew": 7
           },
           "requires": [
             "fact:same-seat"
@@ -851,7 +851,7 @@
             "c1-03b.direct.quast.02"
           ],
           "effects": {
-            "knew": 8
+            "knew": 9
           },
           "requires": [
             "fact:reply"
@@ -976,7 +976,7 @@
             "c1-03b.cross.strathy.01"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "requires": [
             "ev:order"
@@ -991,7 +991,7 @@
             "c1-03b.cross.strathy.02"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "requires": [
             "fact:same-seat"
@@ -1006,7 +1006,7 @@
             "c1-03b.cross.strathy.03"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "requires": [
             "fact:no-jaybird"
@@ -1021,7 +1021,7 @@
             "c1-03b.cross.strathy.04"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "composure": 35,
           "requires": [
@@ -1034,7 +1034,7 @@
       ],
       "broken": {
         "effects": {
-          "knew": 8,
+          "knew": 9,
           "sold": 3
         },
         "lines": [
@@ -1095,7 +1095,7 @@
             "c1-03b.cross.wolfe.01"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           }
         },
         {
@@ -1107,7 +1107,7 @@
             "c1-03b.cross.wolfe.02"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           }
         },
         {
@@ -1119,7 +1119,7 @@
             "c1-03b.cross.wolfe.03"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "composure": 40,
           "holdLines": [
@@ -1129,7 +1129,7 @@
       ],
       "broken": {
         "effects": {
-          "knew": 5
+          "knew": 6
         },
         "lines": [
           "c1-03b.broken.wolfe.01"
@@ -1148,7 +1148,7 @@
         "purcell"
       ],
       "effects": {
-        "knew": 6
+        "knew": 7
       },
       "requires": [
         "ev:messages"
@@ -1189,7 +1189,7 @@
         "purcell"
       ],
       "effects": {
-        "knew": 7
+        "knew": 8
       },
       "requires": [
         "ev:order"
@@ -1209,7 +1209,7 @@
         "purcell"
       ],
       "effects": {
-        "knew": 5
+        "knew": 6
       },
       "requires": [
         "ev:gate-clip"
@@ -1240,7 +1240,7 @@
       "party": "claim",
       "label": "\"Legit, bought them at presale\"",
       "issue": "knew",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:messages"
       ],
@@ -1253,7 +1253,7 @@
       "party": "claim",
       "label": "One ticket in his order history",
       "issue": "knew",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "exhibit:order"
       ],
@@ -1266,7 +1266,7 @@
       "party": "claim",
       "label": "A ticket for a pillar",
       "issue": "knew",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "said:ten-seat"
       ],
@@ -1279,7 +1279,7 @@
       "party": "claim",
       "label": "The seller who never existed",
       "issue": "knew",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "said:pur-jaybird"
       ],
@@ -1292,7 +1292,7 @@
       "party": "claim",
       "label": "\"First one in gets it\"",
       "issue": "knew",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "said:qua-reply"
       ],
@@ -1305,7 +1305,7 @@
       "party": "claim",
       "label": "Gate B at 7:04",
       "issue": "knew",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "exhibit:gate-clip"
       ],
@@ -1318,7 +1318,7 @@
       "party": "claim",
       "label": "He told you himself",
       "issue": "knew",
-      "delta": 8,
+      "delta": 9,
       "needs": [
         "broken:strathy"
       ],

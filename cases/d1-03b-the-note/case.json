@@ -518,7 +518,7 @@
             "d1-03b.cross.brickman.02"
           ],
           "effects": {
-            "escape": -5
+            "escape": -6
           }
         },
         {
@@ -530,7 +530,7 @@
             "d1-03b.cross.brickman.03"
           ],
           "effects": {
-            "escape": -7
+            "escape": -8
           },
           "credibility": 35,
           "requires": [
@@ -557,7 +557,7 @@
       ],
       "broken": {
         "effects": {
-          "escape": -5
+          "escape": -6
         },
         "lines": [
           "d1-03b.broken.brickman.01"
@@ -737,7 +737,7 @@
             "d1-03b.cross.reyes.01"
           ],
           "effects": {
-            "escape": -7
+            "escape": -8
           }
         },
         {
@@ -764,7 +764,7 @@
             "d1-03b.cross.reyes.03"
           ],
           "effects": {
-            "escape": -4
+            "escape": -5
           }
         },
         {
@@ -784,7 +784,7 @@
       ],
       "broken": {
         "effects": {
-          "escape": -4
+          "escape": -5
         },
         "lines": [
           "d1-03b.broken.reyes.01"
@@ -831,7 +831,7 @@
             "d1-03b.direct.fediuk.03"
           ],
           "effects": {
-            "escape": -4
+            "escape": -5
           }
         },
         {
@@ -842,7 +842,7 @@
             "d1-03b.direct.fediuk.04"
           ],
           "effects": {
-            "escape": -5
+            "escape": -6
           },
           "requires": [
             "fact:wrote-note"
@@ -856,7 +856,7 @@
             "d1-03b.direct.fediuk.05"
           ],
           "effects": {
-            "escape": -6
+            "escape": -7
           },
           "objection": "leading",
           "group": "meant"
@@ -963,7 +963,7 @@
             "d1-03b.direct.martel.02"
           ],
           "effects": {
-            "escape": -6
+            "escape": -7
           }
         },
         {
@@ -985,7 +985,7 @@
             "d1-03b.bench.martel.01"
           ],
           "effects": {
-            "escape": -4
+            "escape": -5
           },
           "objection": "speculation",
           "bench": true
@@ -1095,7 +1095,7 @@
       "party": "defence",
       "label": "She left a note, and it was found",
       "issue": "escape",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "exhibit:the-note"
       ],
@@ -1108,7 +1108,7 @@
       "party": "defence",
       "label": "The note went on the truck beside his",
       "issue": "escape",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:mar-found"
       ],
@@ -1134,7 +1134,7 @@
       "party": "defence",
       "label": "She told you what she wrote",
       "issue": "escape",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:fed-note"
       ],
@@ -1160,7 +1160,7 @@
       "party": "defence",
       "label": "Mr. Brickman filled in the middle",
       "issue": "escape",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "impeached:bri-cool"
       ],
@@ -1173,7 +1173,7 @@
       "party": "defence",
       "label": "She told the officer about the note that night",
       "issue": "escape",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:rey-told"
       ],

@@ -12,7 +12,7 @@
     "charge": "Small claim: $14,500 for a broken wrist",
     "summary": "Shane Pruitt, banned from the Ballast Room since the night Marcus Thibodeau hit him, got into its kitchen through the staff door at 1 a.m. on a Friday in January. Teo Marangoni, the doorman, walked him out by the arm. On the four concrete steps down to the alley, Pruitt fell and broke his wrist. He sues the owner, Nadia Kostash, for $14,500: twelve weeks of lost wages as a drywaller and his pain. He has to prove each part on the balance of probabilities.",
     "client": "kostash",
-    "prepDays": 5,
+    "prepDays": 6,
     "lines": [
       "d2-08.intake.amadi.01",
       "d2-08.intake.player.01",
@@ -522,7 +522,7 @@
             "d2-08.cross.pruitt.01"
           ],
           "effects": {
-            "force": -7
+            "force": -8
           },
           "credibility": 30,
           "requires": [
@@ -586,7 +586,7 @@
             "d2-08.cross.pruitt.05"
           ],
           "effects": {
-            "force": -4,
+            "force": -5,
             "fall": -3
           },
           "composure": 35,
@@ -601,7 +601,7 @@
         ],
         "effects": {
           "fall": -8,
-          "force": -4
+          "force": -5
         }
       }
     },
@@ -659,7 +659,7 @@
             "d2-08.cross.brodeur.01"
           ],
           "effects": {
-            "force": -6
+            "force": -7
           },
           "credibility": 25,
           "requires": [
@@ -688,7 +688,7 @@
             "d2-08.bench.brodeur.02"
           ],
           "effects": {
-            "force": -5
+            "force": -6
           },
           "objection": "speculation",
           "bench": true
@@ -710,7 +710,7 @@
             "d2-08.direct.marangoni.01"
           ],
           "effects": {
-            "force": -6
+            "force": -7
           },
           "requires": [
             "fact:new-rule"
@@ -724,7 +724,7 @@
             "d2-08.direct.marangoni.02"
           ],
           "effects": {
-            "force": -6
+            "force": -7
           }
         },
         {
@@ -827,7 +827,7 @@
             "d2-08.direct.abernathy.01"
           ],
           "effects": {
-            "force": -7
+            "force": -8
           }
         },
         {
@@ -910,7 +910,7 @@
             "d2-08.direct.kostash.01"
           ],
           "effects": {
-            "force": -6
+            "force": -7
           },
           "requires": [
             "fact:new-rule"
@@ -994,7 +994,7 @@
         "pruitt"
       ],
       "effects": {
-        "force": -7
+        "force": -8
       },
       "requires": [
         "ev:911"
@@ -1013,7 +1013,7 @@
         "pruitt"
       ],
       "effects": {
-        "force": -5
+        "force": -6
       },
       "requires": [
         "ev:door-audio"
@@ -1086,7 +1086,7 @@
       "party": "defence",
       "label": "He called first",
       "issue": "force",
-      "delta": -6,
+      "delta": -7,
       "needs": [
         "exhibit:call-ex"
       ],
@@ -1099,7 +1099,7 @@
       "party": "defence",
       "label": "\"Like last time\"",
       "issue": "force",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "impeached:pru-x-back"
       ],
@@ -1151,7 +1151,7 @@
       "party": "defence",
       "label": "Gone home",
       "issue": "force",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "impeached:bro-x-left"
       ],

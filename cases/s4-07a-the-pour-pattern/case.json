@@ -12,7 +12,7 @@
     "charge": "Appeal from convictions for manslaughter and arson, with an application to admit fresh evidence",
     "summary": "Seven and a half years ago, on an April night, Gaudry Hardware & Feed on Main Street in Pellam burned to its foundation. Armand Gaudry, who had run it for thirty years, had locked up at six, come back at 9:04 to check the spring chicks under their heat lamps, and walked home at 9:21 without setting the alarm. Smoke was seen at 9:44. His truck was still behind the store, so the Pellam volunteers went in to look for him, and the roof came down on Dale Hamelin, 34. The province's senior fire investigator, Clement Rusnak, found a pour trail on the floor and called the fire set. A jury convicted Gaudry of arson and manslaughter, and he was sentenced to ten years. His first appeal was dropped when Legal Aid wouldn't pay for a fire expert; the court has now let him revive it. He will be out on statutory release in eight months whatever happens. He says he wants his name back.",
     "client": "gaudry",
-    "prepDays": 6,
+    "prepDays": 7,
     "lines": [
       "s4-07a.intake.player.01",
       "s4-07a.intake.gaudry.01",
@@ -183,7 +183,7 @@
       "id": "rusnak",
       "name": "Someone with a key",
       "question": "Did the trial judge let the fire investigator go beyond his expertise, into who set the fire and whether Mr. Gaudry was telling the truth, and fail to warn the jury about it?",
-      "start": 46,
+      "start": 49,
       "remedy": {
         "kind": "new-trial",
         "label": "The convictions are set aside and a new trial is ordered."
@@ -535,7 +535,7 @@
             "s4-07a.direct.kirby.01"
           ],
           "effects": {
-            "fresh": 5
+            "fresh": 7
           }
         },
         {
@@ -546,7 +546,7 @@
             "s4-07a.direct.kirby.02"
           ],
           "effects": {
-            "fresh": 3,
+            "fresh": 4,
             "rusnak": 2
           }
         },
@@ -589,7 +589,7 @@
             "s4-07a.cross.kirby.01"
           ],
           "effects": {
-            "fresh": 2
+            "fresh": 3
           }
         },
         {
@@ -618,7 +618,7 @@
             "s4-07a.cross.kirby.04"
           ],
           "effects": {
-            "fresh": 2
+            "fresh": 3
           }
         }
       ]
@@ -681,7 +681,7 @@
             "s4-07a.cross.rusnak.01"
           ],
           "effects": {
-            "fresh": 5
+            "fresh": 7
           }
         },
         {
@@ -694,7 +694,7 @@
           ],
           "effects": {
             "nocase": 3,
-            "fresh": 2
+            "fresh": 3
           }
         },
         {
@@ -734,7 +734,7 @@
           "s4-07a.broken.rusnak.01"
         ],
         "effects": {
-          "fresh": 4,
+          "fresh": 6,
           "nocase": 2
         }
       }
@@ -747,7 +747,7 @@
       "party": "claim",
       "label": "Forty minutes past flashover",
       "issue": "fresh",
-      "delta": 8,
+      "delta": 12,
       "needs": [
         "fact:report"
       ],
@@ -760,7 +760,7 @@
       "party": "claim",
       "label": "The guide",
       "issue": "fresh",
-      "delta": 7,
+      "delta": 10,
       "needs": [
         "fact:guide"
       ],
@@ -773,7 +773,7 @@
       "party": "claim",
       "label": "He voted for it",
       "issue": "fresh",
-      "delta": 6,
+      "delta": 9,
       "needs": [
         "said:rx-guide"
       ],
@@ -962,7 +962,7 @@
               "s4-07a.answer.player.01"
             ],
             "effects": {
-              "fresh": 5
+              "fresh": 7
             },
             "needs": [
               "fact:diligence"
@@ -976,7 +976,7 @@
               "s4-07a.answer.player.02"
             ],
             "effects": {
-              "fresh": 3
+              "fresh": 4
             },
             "needs": [
               "fact:guide"
@@ -1011,7 +1011,7 @@
               "s4-07a.answer.player.04"
             ],
             "effects": {
-              "fresh": 5
+              "fresh": 7
             },
             "needs": [
               "said:rx-guide"
@@ -1025,7 +1025,7 @@
               "s4-07a.answer.player.05"
             ],
             "effects": {
-              "fresh": 3
+              "fresh": 4
             },
             "needs": [
               "fact:guide"
@@ -1242,7 +1242,7 @@
               "s4-07a.answer.crake.04"
             ],
             "effects": {
-              "fresh": 3
+              "fresh": 4
             },
             "sway": 2
           }

@@ -189,7 +189,7 @@
       "id": "cause",
       "name": "Killed by the blow",
       "question": "Did that blow cause her death?",
-      "start": 66
+      "start": 63
     },
     {
       "id": "intent",

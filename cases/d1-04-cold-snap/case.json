@@ -145,7 +145,7 @@
       "id": "downstairs",
       "name": "The flood downstairs",
       "question": "Must Owen pay $6,200 for the water damage downstairs?",
-      "start": 42
+      "start": 39
     },
     {
       "id": "walls",
@@ -157,7 +157,7 @@
       "id": "carpet",
       "name": "The carpet",
       "question": "Must Owen pay $3,300 for new carpet?",
-      "start": 40
+      "start": 37
     }
   ],
   "investigation": {
@@ -557,7 +557,7 @@
           "kind": "impeach",
           "topic": "Last winter's emails about the same pipe",
           "effects": {
-            "downstairs": -9
+            "downstairs": -10
           },
           "credibility": 35,
           "after": "said:ren-first",
@@ -574,7 +574,7 @@
           "kind": "impeach",
           "topic": "The thermostat log says 18 degrees",
           "effects": {
-            "downstairs": -7
+            "downstairs": -8
           },
           "credibility": 30,
           "after": "said:ren-found",
@@ -636,7 +636,7 @@
       ],
       "broken": {
         "effects": {
-          "downstairs": -6
+          "downstairs": -7
         },
         "lines": [
           "d1-04.broken.rennick.01"
@@ -704,7 +704,7 @@
           "kind": "question",
           "topic": "Where the pipe runs",
           "effects": {
-            "downstairs": -5
+            "downstairs": -6
           },
           "requires": [
             "fact:exterior-wall"
@@ -719,7 +719,7 @@
           "kind": "question",
           "topic": "What was insulating it",
           "effects": {
-            "downstairs": -4
+            "downstairs": -5
           },
           "lines": [
             "d1-04.cross.player.07",
@@ -731,7 +731,7 @@
           "kind": "question",
           "topic": "Whether it can freeze with the heat at 18",
           "effects": {
-            "downstairs": -5
+            "downstairs": -6
           },
           "requires": [
             "ev:thermo-log"
@@ -803,7 +803,7 @@
           "kind": "question",
           "topic": "When and where she saw it",
           "effects": {
-            "downstairs": -4
+            "downstairs": -5
           },
           "requires": [
             "fact:ambrose-yard"
@@ -818,7 +818,7 @@
           "kind": "question",
           "topic": "The broken vent flap",
           "effects": {
-            "downstairs": -5
+            "downstairs": -6
           },
           "requires": [
             "fact:vent"
@@ -833,7 +833,7 @@
           "kind": "press",
           "topic": "Whether she really knows",
           "effects": {
-            "downstairs": -4
+            "downstairs": -5
           },
           "composure": 30,
           "lines": [
@@ -847,7 +847,7 @@
       ],
       "broken": {
         "effects": {
-          "downstairs": -5
+          "downstairs": -6
         },
         "lines": [
           "d1-04.broken.ambrose.01"
@@ -879,7 +879,7 @@
           "id": "owe-trip",
           "topic": "What he did before he left",
           "effects": {
-            "downstairs": -5
+            "downstairs": -6
           },
           "lines": [
             "d1-04.direct.player.02",
@@ -890,7 +890,7 @@
           "id": "owe-careful",
           "topic": "That he was a careful tenant",
           "effects": {
-            "downstairs": -6
+            "downstairs": -7
           },
           "objection": "leading",
           "group": "careful",
@@ -903,7 +903,7 @@
           "id": "owe-told",
           "topic": "Whether anyone warned him about the pipe",
           "effects": {
-            "downstairs": -4
+            "downstairs": -5
           },
           "group": "careful",
           "lines": [
@@ -941,7 +941,7 @@
             "d1-04.bench.fairbairn.01"
           ],
           "effects": {
-            "downstairs": -5
+            "downstairs": -6
           },
           "objection": "speculation",
           "bench": true
@@ -1023,7 +1023,7 @@
           "id": "lam-wall",
           "topic": "Why the pipe froze",
           "effects": {
-            "downstairs": -6
+            "downstairs": -7
           },
           "lines": [
             "d1-04.direct.player.08",
@@ -1128,7 +1128,7 @@
         "rennick"
       ],
       "effects": {
-        "downstairs": -5
+        "downstairs": -6
       },
       "requires": [
         "ev:thermo-log"
@@ -1166,7 +1166,7 @@
         "rennick"
       ],
       "effects": {
-        "downstairs": -5
+        "downstairs": -6
       },
       "requires": [
         "ev:complaint"
@@ -1182,7 +1182,7 @@
       "party": "defence",
       "label": "\"I'll get to it in the spring\"",
       "issue": "downstairs",
-      "delta": -6,
+      "delta": -7,
       "needs": [
         "impeached:ren-email"
       ],
@@ -1195,7 +1195,7 @@
       "party": "defence",
       "label": "Eighteen degrees, four days straight",
       "issue": "downstairs",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "impeached:ren-log"
       ],
@@ -1208,7 +1208,7 @@
       "party": "defence",
       "label": "A pipe in the north wall",
       "issue": "downstairs",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:woz-wall"
       ],
@@ -1221,7 +1221,7 @@
       "party": "defence",
       "label": "It freezes even with the heat on",
       "issue": "downstairs",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:woz-18"
       ],
@@ -1234,7 +1234,7 @@
       "party": "defence",
       "label": "The flapping was the broken vent",
       "issue": "downstairs",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:amb-vent"
       ],
@@ -1247,7 +1247,7 @@
       "party": "defence",
       "label": "It's the wall, not the tenant",
       "issue": "downstairs",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:lam-wall"
       ],

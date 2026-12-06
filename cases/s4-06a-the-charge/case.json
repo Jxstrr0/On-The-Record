@@ -158,7 +158,7 @@
       "id": "selfdefence",
       "name": "The pool cue",
       "question": "Was the trial judge wrong to keep self-defence from the jury?",
-      "start": 42,
+      "start": 45,
       "remedy": {
         "kind": "new-trial",
         "label": "The conviction is set aside and a new trial is ordered, with self-defence left to the jury."
@@ -168,7 +168,7 @@
       "id": "silence",
       "name": "He chose not to tell you",
       "question": "Did the Crown's comment on Luc's choice not to testify, left uncorrected by the judge, make the trial unfair?",
-      "start": 47,
+      "start": 53,
       "remedy": {
         "kind": "new-trial",
         "label": "The conviction is set aside and a new trial is ordered."

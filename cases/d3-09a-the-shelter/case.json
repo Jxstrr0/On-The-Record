@@ -503,7 +503,7 @@
           "d3-09a.broken.sandhu.01"
         ],
         "effects": {
-          "force": -5
+          "force": -6
         }
       }
     },
@@ -548,7 +548,7 @@
             "d3-09a.cross.fenwick.01"
           ],
           "effects": {
-            "force": -5
+            "force": -6
           },
           "requires": [
             "fact:swing"
@@ -575,7 +575,7 @@
             "d3-09a.bench.fenwick.01"
           ],
           "effects": {
-            "force": -5
+            "force": -6
           },
           "objection": "speculation",
           "bench": true
@@ -622,7 +622,7 @@
             "d3-09a.cross.kincaid.01"
           ],
           "effects": {
-            "force": -6
+            "force": -7
           },
           "composure": 30,
           "credibility": 35,
@@ -738,7 +738,7 @@
             "d3-09a.direct.vukovic.01"
           ],
           "effects": {
-            "force": -5
+            "force": -6
           }
         },
         {
@@ -820,7 +820,7 @@
             "d3-09a.direct.wiebe.02"
           ],
           "effects": {
-            "force": -5
+            "force": -6
           },
           "requires": [
             "fact:bite"
@@ -942,7 +942,7 @@
         "wiebe"
       ],
       "effects": {
-        "force": -5
+        "force": -6
       },
       "requires": [
         "ev:bitelog"
@@ -962,7 +962,7 @@
         "wiebe"
       ],
       "effects": {
-        "force": -5
+        "force": -6
       },
       "requires": [
         "ev:training"
@@ -997,7 +997,7 @@
       "party": "defence",
       "label": "He did this last time",
       "issue": "force",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "exhibit:log-ex"
       ],

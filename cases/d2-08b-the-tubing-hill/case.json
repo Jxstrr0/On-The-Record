@@ -12,7 +12,7 @@
     "charge": "Small claim: $16,000 for a broken ankle on a tubing hill",
     "summary": "On a Friday night in January, Celine Belcourt and her friend went down lane 4 of Sundqvist Hill Tubing with their tubes linked together. At the bottom their tubes spun past the hay bales and into a fence post. Celine broke her ankle. She sues the park for ten weeks of lost wages and her pain: $16,000. She had checked a box agreeing to a release when she bought the tickets online. Two bales on lane 4 had been moved by the groomer that evening and not put back. Each part of the claim is decided on the balance of probabilities.",
     "client": "sundqvist",
-    "prepDays": 5,
+    "prepDays": 6,
     "lines": [
       "d2-08b.intake.amadi.01",
       "d2-08b.intake.amadi.02",
@@ -156,7 +156,7 @@
       "id": "damages",
       "name": "The damages",
       "question": "Did the ankle cost Celine ten weeks of wages and $8,500 in pain?",
-      "start": 54
+      "start": 45
     }
   ],
   "investigation": {
@@ -513,7 +513,7 @@
             "d2-08b.cross.belcourt.01"
           ],
           "effects": {
-            "care": -7,
+            "care": -8,
             "damages": -2
           },
           "composure": 40,
@@ -563,7 +563,7 @@
             "d2-08b.cross.belcourt.05"
           ],
           "effects": {
-            "care": -5
+            "care": -6
           },
           "requires": [
             "fact:flask"
@@ -572,7 +572,7 @@
       ],
       "broken": {
         "effects": {
-          "care": -5,
+          "care": -6,
           "damages": -5
         },
         "lines": [
@@ -633,7 +633,7 @@
             "d2-08b.cross.kowalski.01"
           ],
           "effects": {
-            "care": -7
+            "care": -8
           },
           "requires": [
             "ev:story"
@@ -648,7 +648,7 @@
             "d2-08b.cross.kowalski.02"
           ],
           "effects": {
-            "care": -4
+            "care": -5
           },
           "requires": [
             "fact:linked"
@@ -663,7 +663,7 @@
             "d2-08b.cross.kowalski.03"
           ],
           "effects": {
-            "care": -4
+            "care": -5
           },
           "requires": [
             "fact:rules"
@@ -672,7 +672,7 @@
       ],
       "broken": {
         "effects": {
-          "care": -5
+          "care": -6
         },
         "lines": [
           "d2-08b.broken.kowalski.01"
@@ -694,7 +694,7 @@
             "d2-08b.direct.sundqvist.01"
           ],
           "effects": {
-            "care": -6
+            "care": -7
           }
         },
         {
@@ -716,7 +716,7 @@
             "d2-08b.direct.sundqvist.03"
           ],
           "effects": {
-            "care": -5
+            "care": -6
           }
         }
       ],
@@ -797,7 +797,7 @@
             "d2-08b.direct.ruzicka.01"
           ],
           "effects": {
-            "care": -7
+            "care": -8
           }
         },
         {
@@ -808,7 +808,7 @@
             "d2-08b.direct.ruzicka.02"
           ],
           "effects": {
-            "care": -5,
+            "care": -6,
             "damages": -2
           }
         },
@@ -820,7 +820,7 @@
             "d2-08b.bench.ruzicka.01"
           ],
           "effects": {
-            "care": -4
+            "care": -5
           },
           "objection": "speculation",
           "bench": true
@@ -882,7 +882,7 @@
             "d2-08b.direct.gillespie.01"
           ],
           "effects": {
-            "care": -7
+            "care": -8
           }
         },
         {
@@ -893,7 +893,7 @@
             "d2-08b.direct.gillespie.02"
           ],
           "effects": {
-            "care": -8
+            "care": -9
           }
         },
         {
@@ -904,7 +904,7 @@
             "d2-08b.direct.gillespie.03"
           ],
           "effects": {
-            "care": -4
+            "care": -5
           }
         }
       ],
@@ -998,7 +998,7 @@
         "ruzicka"
       ],
       "effects": {
-        "care": -7,
+        "care": -8,
         "damages": -2
       },
       "requires": [
@@ -1020,7 +1020,7 @@
         "gillespie"
       ],
       "effects": {
-        "care": -6
+        "care": -7
       },
       "requires": [
         "ev:expert-report"
@@ -1057,7 +1057,7 @@
       "party": "defence",
       "label": "They linked under the sign",
       "issue": "care",
-      "delta": -7,
+      "delta": -8,
       "needs": [
         "exhibit:story"
       ],
@@ -1070,7 +1070,7 @@
       "party": "defence",
       "label": "Forty percent faster",
       "issue": "care",
-      "delta": -7,
+      "delta": -8,
       "needs": [
         "said:gil-linked"
       ],
@@ -1122,7 +1122,7 @@
       "party": "defence",
       "label": "Rum at minus twenty-two",
       "issue": "care",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:ruz-rum"
       ],
@@ -1135,7 +1135,7 @@
       "party": "defence",
       "label": "Eleven incidents in twenty-eight years",
       "issue": "care",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:sun-record"
       ],

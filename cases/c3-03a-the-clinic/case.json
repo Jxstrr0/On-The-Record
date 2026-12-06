@@ -12,7 +12,7 @@
     "charge": "Fraud over $5,000",
     "summary": "Pearl Lacroix drives the night 9 for Carrow Transit. In March her benefits statement showed fourteen physiotherapy visits at Somers Physio & Sport in Westbank, $1,190 of them, over the three weeks she spent in Westbank General after her knee replacement. She hadn't been to the clinic since the autumn. Borealis Group Benefits, which runs the transit workers' plan, pulled sixty patient files from the clinic and found visits billed with no appointment behind them in forty-one. Their investigator puts the loss over three years at about $212,000. The clinic's owner, Meredith Somers, 46, says every visit billed was a real treatment, including the weekly phone check-ins on patients' home exercise programs, and that her front desk did the billing anyway.",
     "client": "lacroix",
-    "prepDays": 7,
+    "prepDays": 8,
     "lines": [
       "c3-03a.intake.crake.01",
       "c3-03a.intake.player.01",
@@ -178,19 +178,19 @@
       "id": "billed",
       "name": "Phantom visits",
       "question": "Did the clinic bill Borealis more than $5,000 for visits that never happened?",
-      "start": 53
+      "start": 62
     },
     {
       "id": "who",
       "name": "Whose hand",
       "question": "Was it Meredith Somers who submitted the false claims?",
-      "start": 48
+      "start": 51
     },
     {
       "id": "dishonest",
       "name": "Dishonest",
       "question": "Did she know the claims were false, rather than honestly believe they were proper?",
-      "start": 55
+      "start": 58
     }
   ],
   "investigation": {

@@ -12,7 +12,7 @@
     "charge": "Theft over $5,000 (fuel cards)",
     "summary": "Over the winter, the fuel cards for two Northline Grain Terminal trucks were used 63 times at the Ironbridge Cardlock: $11,800 of diesel. Both trucks were parked in the yard all winter with their batteries out. Kent Brennan, 52, the terminal's yard foreman for eighteen years, keeps the key to the box where the cards live. His lawyer says the yard ran on loose fuel all winter, and everybody knew it.",
     "client": "brennan",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-06.intake.crake.01",
       "c2-06.intake.player.01",
@@ -152,13 +152,13 @@
       "id": "identity",
       "name": "He took it",
       "question": "Was it Kent Brennan at the pump?",
-      "start": 66
+      "start": 69
     },
     {
       "id": "dishonest",
       "name": "Dishonestly",
       "question": "Did he know he had no right to it, rather than following the yard's own practice?",
-      "start": 60
+      "start": 63
     }
   ],
   "investigation": {

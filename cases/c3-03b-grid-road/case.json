@@ -12,7 +12,7 @@
     "charge": "Dangerous driving causing death",
     "summary": "At 7:50 on a Tuesday evening in late September, Gord Penfold's loaded tandem grain truck went through the uncontrolled corner of Range Road 219 and Township Road 352, eleven kilometres west of Greyhorn, and hit the driver's side of Elsie Burkhart's car as she came from his right. Elsie, 44, a home-care aide on her way back from her last client, died at the scene. A neighbour was combining the field at the corner and his dust was across both roads. Penfold, 56, has farmed there for thirty years. He told the first officer he never saw her car and never saw the dust until he was in it. His lawyer says this is a terrible accident at a blind corner, not a crime.",
     "client": "corbin",
-    "prepDays": 7,
+    "prepDays": 8,
     "lines": [
       "c3-03b.intake.crake.01",
       "c3-03b.intake.player.01",
@@ -175,7 +175,7 @@
       "id": "speed",
       "name": "Into the dust",
       "question": "Did Penfold drive into a dust cloud he could see without slowing down?",
-      "start": 50
+      "start": 56
     },
     {
       "id": "marked",
@@ -582,7 +582,7 @@
             "c3-03b.direct.mbeki.03"
           ],
           "effects": {
-            "cause": 7,
+            "cause": 8,
             "marked": 2
           },
           "requires": [
@@ -759,7 +759,7 @@
             "c3-03b.cross.ivey.01"
           ],
           "effects": {
-            "cause": 6,
+            "cause": 7,
             "marked": 2
           }
         },
@@ -1017,7 +1017,7 @@
         "ivey"
       ],
       "effects": {
-        "cause": 8
+        "cause": 9
       },
       "requires": [
         "ev:autopsy"
@@ -1088,7 +1088,7 @@
       "party": "claim",
       "label": "The force came from his truck",
       "issue": "cause",
-      "delta": 8,
+      "delta": 9,
       "needs": [
         "exhibit:autopsy-ex"
       ],

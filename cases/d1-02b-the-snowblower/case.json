@@ -161,7 +161,7 @@
       "id": "knowledge",
       "name": "Knowledge",
       "question": "Did he know it was stolen, or shut his eyes to it?",
-      "start": 89
+      "start": 83
     }
   ],
   "investigation": {
@@ -693,7 +693,7 @@
             "d1-02b.cross.purcell.03"
           ],
           "effects": {
-            "knowledge": -6
+            "knowledge": -7
           },
           "credibility": 30,
           "requires": [
@@ -736,7 +736,7 @@
       ],
       "broken": {
         "effects": {
-          "knowledge": -4
+          "knowledge": -5
         },
         "lines": [
           "d1-02b.broken.purcell.01"
@@ -783,7 +783,7 @@
             "d1-02b.direct.bhullar.03"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "requires": [
             "fact:asked"
@@ -797,7 +797,7 @@
             "d1-02b.direct.bhullar.04"
           ],
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "objection": "leading",
           "group": "believed"
@@ -912,7 +912,7 @@
             "d1-02b.direct.hrynchuk.02"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           }
         },
         {
@@ -923,7 +923,7 @@
             "d1-02b.bench.hrynchuk.01"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "objection": "hearsay",
           "bench": true
@@ -993,7 +993,7 @@
             "d1-02b.direct.petrenko.02"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           }
         },
         {
@@ -1015,7 +1015,7 @@
             "d1-02b.bench.petrenko.01"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "objection": "speculation",
           "bench": true
@@ -1085,7 +1085,7 @@
             "d1-02b.direct.mensah.02"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           }
         },
         {
@@ -1165,7 +1165,7 @@
         "mensah"
       ],
       "effects": {
-        "knowledge": -4
+        "knowledge": -5
       },
       "requires": [
         "ev:chat"
@@ -1186,7 +1186,7 @@
         "purcell"
       ],
       "effects": {
-        "knowledge": -4
+        "knowledge": -5
       },
       "requires": [
         "ev:warranty"
@@ -1223,7 +1223,7 @@
       "party": "defence",
       "label": "He asked if it was stolen, before he paid",
       "issue": "knowledge",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:rav-asked"
       ],
@@ -1236,7 +1236,7 @@
       "party": "defence",
       "label": "The question is in writing",
       "issue": "knowledge",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "exhibit:chat-log"
       ],
@@ -1249,7 +1249,7 @@
       "party": "defence",
       "label": "He registered it in his own name",
       "issue": "knowledge",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "exhibit:warranty"
       ],
@@ -1288,7 +1288,7 @@
       "party": "defence",
       "label": "The seller fooled fourteen buyers",
       "issue": "knowledge",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:mensah-seller"
       ],
@@ -1301,7 +1301,7 @@
       "party": "defence",
       "label": "The officer never looked past him",
       "issue": "knowledge",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "impeached:pur-banned"
       ],

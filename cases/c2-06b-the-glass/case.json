@@ -12,7 +12,7 @@
     "charge": "Break and enter (a cannabis store)",
     "summary": "At 3:14 on a Sunday morning in March, someone kicked in the lower pane of Tallgrass Cannabis's glass door on Gault Street, crawled through, and left seventy seconds later with $3,400 of product and the till drawer. Whoever it was bled on the broken glass and the floor. The blood is Jarrod Kuzma's, 31, a line cook who lives two blocks away. He says he cut his hand on Saturday night at his sister's, and he shops there.",
     "client": "kuzma",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-06b.intake.crake.01",
       "c2-06b.intake.crake.02",
@@ -164,7 +164,7 @@
       "id": "when",
       "name": "When it got there",
       "question": "Was the blood left during the break-in, not some other time?",
-      "start": 64
+      "start": 70
     }
   ],
   "investigation": {
@@ -526,7 +526,7 @@
           ],
           "effects": {
             "entry": 3,
-            "when": 3
+            "when": 5
           },
           "requires": [
             "ev:store-video"
@@ -551,7 +551,7 @@
             "c2-06b.bench.patel.01"
           ],
           "effects": {
-            "when": 4
+            "when": 6
           },
           "objection": "hearsay",
           "bench": true
@@ -627,7 +627,7 @@
             "c2-06b.direct.mazurek.01"
           ],
           "effects": {
-            "when": 8,
+            "when": 13,
             "blood": 2
           },
           "requires": [
@@ -642,7 +642,7 @@
             "c2-06b.direct.mazurek.02"
           ],
           "effects": {
-            "when": 5,
+            "when": 8,
             "blood": 2
           },
           "requires": [
@@ -778,7 +778,7 @@
             "c2-06b.direct.oleksyn.03"
           ],
           "effects": {
-            "when": 4
+            "when": 6
           },
           "requires": [
             "fact:floor-match"
@@ -792,7 +792,7 @@
             "c2-06b.bench.oleksyn.01"
           ],
           "effects": {
-            "when": 5
+            "when": 8
           },
           "objection": "speculation",
           "bench": true
@@ -864,7 +864,7 @@
           ],
           "effects": {
             "entry": 2,
-            "when": 5
+            "when": 8
           },
           "requires": [
             "fact:dumpster"
@@ -878,7 +878,7 @@
             "c2-06b.direct.stobbe.02"
           ],
           "effects": {
-            "when": 4,
+            "when": 6,
             "blood": 2
           },
           "requires": [
@@ -893,7 +893,7 @@
             "c2-06b.bench.stobbe.01"
           ],
           "effects": {
-            "when": 4
+            "when": 6
           },
           "objection": "hearsay",
           "bench": true
@@ -1000,7 +1000,7 @@
             "c2-06b.cross.kuzma.01"
           ],
           "effects": {
-            "when": 7
+            "when": 11
           },
           "requires": [
             "fact:fracture-face"
@@ -1015,7 +1015,7 @@
             "c2-06b.cross.kuzma.02"
           ],
           "effects": {
-            "when": 8
+            "when": 13
           },
           "requires": [
             "ev:er-record"
@@ -1030,7 +1030,7 @@
             "c2-06b.cross.kuzma.03"
           ],
           "effects": {
-            "when": 5
+            "when": 8
           },
           "composure": 35,
           "requires": [
@@ -1049,7 +1049,7 @@
             "c2-06b.cross.kuzma.05"
           ],
           "effects": {
-            "when": 4
+            "when": 6
           },
           "requires": [
             "fact:right-hand"
@@ -1058,7 +1058,7 @@
       ],
       "broken": {
         "effects": {
-          "when": 7,
+          "when": 11,
           "blood": 4
         },
         "lines": [
@@ -1120,7 +1120,7 @@
             "c2-06b.cross.shawna.01"
           ],
           "effects": {
-            "when": 7
+            "when": 11
           },
           "requires": [
             "ev:er-record"
@@ -1135,7 +1135,7 @@
             "c2-06b.cross.shawna.02"
           ],
           "effects": {
-            "when": 4
+            "when": 6
           }
         },
         {
@@ -1147,13 +1147,13 @@
             "c2-06b.cross.shawna.03"
           ],
           "effects": {
-            "when": 3
+            "when": 5
           }
         }
       ],
       "broken": {
         "effects": {
-          "when": 5
+          "when": 8
         },
         "lines": [
           "c2-06b.broken.shawna.01"
@@ -1172,7 +1172,7 @@
         "patel"
       ],
       "effects": {
-        "when": 5,
+        "when": 8,
         "entry": 3
       },
       "requires": [
@@ -1213,7 +1213,7 @@
       ],
       "effects": {
         "entry": 4,
-        "when": 4
+        "when": 6
       },
       "requires": [
         "ev:store-video"
@@ -1232,7 +1232,7 @@
         "kuzma"
       ],
       "effects": {
-        "when": 7
+        "when": 11
       },
       "requires": [
         "ev:er-record"
@@ -1249,7 +1249,7 @@
       "party": "claim",
       "label": "Blood on the broken edge",
       "issue": "when",
-      "delta": 7,
+      "delta": 11,
       "needs": [
         "said:maz-edge"
       ],
@@ -1275,7 +1275,7 @@
       "party": "claim",
       "label": "A trail inside the store",
       "issue": "when",
-      "delta": 5,
+      "delta": 8,
       "needs": [
         "said:maz-trail"
       ],
@@ -1288,7 +1288,7 @@
       "party": "claim",
       "label": "He held his right hand",
       "issue": "when",
-      "delta": 4,
+      "delta": 6,
       "needs": [
         "exhibit:store-video"
       ],
@@ -1301,7 +1301,7 @@
       "party": "claim",
       "label": "Stitched an hour later",
       "issue": "when",
-      "delta": 7,
+      "delta": 11,
       "needs": [
         "exhibit:er-record"
       ],
@@ -1314,7 +1314,7 @@
       "party": "claim",
       "label": "The drawer two doors down",
       "issue": "when",
-      "delta": 4,
+      "delta": 6,
       "needs": [
         "said:sto-drawer"
       ],
@@ -1340,7 +1340,7 @@
       "party": "claim",
       "label": "He admitted it",
       "issue": "when",
-      "delta": 7,
+      "delta": 11,
       "needs": [
         "broken:kuzma"
       ],

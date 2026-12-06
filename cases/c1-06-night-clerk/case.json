@@ -12,7 +12,7 @@
     "charge": "Robbery",
     "summary": "At 11 p.m. a hooded man held something up to the night clerk at the Ferry Street Market, in the Flats, and took $340 from the till. Twenty minutes later and six blocks east, Constable Reyes stopped Brett Vantassel, 29, in a jacket with a torn reflective strip, with twenties and a roll of loonies in his pockets.",
     "client": "vantassel",
-    "prepDays": 5,
+    "prepDays": 6,
     "lines": [
       "c1-06.intake.crake.01",
       "c1-06.intake.crake.02",

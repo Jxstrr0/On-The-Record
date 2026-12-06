@@ -176,7 +176,7 @@
       "id": "identity",
       "name": "The man in the lot",
       "question": "Was Danh Tran the man who stabbed Wes Kalinowski?",
-      "start": 90
+      "start": 93
     },
     {
       "id": "unlawful",
@@ -188,7 +188,7 @@
       "id": "intent",
       "name": "Murder",
       "question": "Did the killer mean to kill, or mean to cause harm he knew was likely to kill?",
-      "start": 84
+      "start": 87
     }
   ],
   "investigation": {

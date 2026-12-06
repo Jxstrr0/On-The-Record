@@ -147,7 +147,7 @@
       "id": "act",
       "name": "The act",
       "question": "Did the person at the truck break the windshield?",
-      "start": 79
+      "start": 76
     },
     {
       "id": "intent",

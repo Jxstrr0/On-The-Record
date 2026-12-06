@@ -504,7 +504,7 @@
             "c2-02b.direct.nakamura.03"
           ],
           "effects": {
-            "same": 5
+            "same": 6
           },
           "requires": [
             "fact:etched"
@@ -742,7 +742,7 @@
             "c2-02b.direct.jankowski.02"
           ],
           "effects": {
-            "same": 4,
+            "same": 5,
             "identity": 3
           },
           "requires": [
@@ -847,7 +847,7 @@
             "c2-02b.direct.fehr.01"
           ],
           "effects": {
-            "same": 8
+            "same": 9
           },
           "requires": [
             "ev:lab-match"
@@ -861,7 +861,7 @@
             "c2-02b.direct.fehr.02"
           ],
           "effects": {
-            "same": 6
+            "same": 7
           },
           "requires": [
             "fact:raised"
@@ -978,7 +978,7 @@
             "c2-02b.direct.zayac.02"
           ],
           "effects": {
-            "same": 5,
+            "same": 6,
             "identity": 3
           },
           "requires": [
@@ -1099,7 +1099,7 @@
           ],
           "effects": {
             "identity": 6,
-            "same": 4
+            "same": 5
           },
           "requires": [
             "fact:october"
@@ -1114,7 +1114,7 @@
             "c2-02b.cross.wiens.02"
           ],
           "effects": {
-            "same": 6
+            "same": 7
           },
           "requires": [
             "fact:bolted"
@@ -1129,7 +1129,7 @@
             "c2-02b.cross.wiens.03"
           ],
           "effects": {
-            "same": 5,
+            "same": 6,
             "identity": 3
           },
           "composure": 35,
@@ -1159,7 +1159,7 @@
       "broken": {
         "effects": {
           "identity": 6,
-          "same": 4
+          "same": 5
         },
         "lines": [
           "c2-02b.broken.wiens.01"
@@ -1288,7 +1288,7 @@
         "fehr"
       ],
       "effects": {
-        "same": 4
+        "same": 5
       },
       "requires": [
         "ev:etch-card"
@@ -1308,7 +1308,7 @@
         "fehr"
       ],
       "effects": {
-        "same": 7
+        "same": 8
       },
       "requires": [
         "ev:lab-match"
@@ -1359,7 +1359,7 @@
       "party": "claim",
       "label": "Ground off where the etching was",
       "issue": "same",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:jan-ends"
       ],
@@ -1372,7 +1372,7 @@
       "party": "claim",
       "label": "The cut fits her car",
       "issue": "same",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "said:feh-match"
       ],
@@ -1385,7 +1385,7 @@
       "party": "claim",
       "label": "Her plate under the grinding",
       "issue": "same",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:feh-raised"
       ],
@@ -1424,7 +1424,7 @@
       "party": "claim",
       "label": "Her etching card",
       "issue": "same",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "exhibit:etch-card"
       ],

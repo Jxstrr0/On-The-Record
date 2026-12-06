@@ -172,19 +172,19 @@
       "id": "who",
       "name": "His part",
       "question": "Did Mason drop the rock himself, or help and encourage the one who did?",
-      "start": 40
+      "start": 37
     },
     {
       "id": "reckless",
       "name": "Reckless disregard",
       "question": "Was it wanton or reckless disregard for the lives and safety of drivers below?",
-      "start": 53
+      "start": 50
     },
     {
       "id": "harm",
       "name": "Bodily harm",
       "question": "Did the rock cause Wanda Haskett bodily harm?",
-      "start": 74
+      "start": 71
     }
   ],
   "investigation": {

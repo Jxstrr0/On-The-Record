@@ -489,7 +489,7 @@
             "c1-02b.direct.bachand.02"
           ],
           "effects": {
-            "identity": 5,
+            "identity": 7,
             "intent": 2
           },
           "requires": [
@@ -504,7 +504,7 @@
             "c1-02b.direct.bachand.03"
           ],
           "effects": {
-            "identity": 7
+            "identity": 9
           },
           "objection": "speculation"
         },
@@ -516,7 +516,7 @@
             "c1-02b.bench.bachand.01"
           ],
           "effects": {
-            "identity": 7
+            "identity": 9
           },
           "objection": "hearsay",
           "bench": true
@@ -616,7 +616,7 @@
           ],
           "effects": {
             "intent": 7,
-            "identity": 5
+            "identity": 7
           }
         },
         {
@@ -627,7 +627,7 @@
             "c1-02b.direct.trudel.02"
           ],
           "effects": {
-            "identity": 3
+            "identity": 4
           }
         },
         {
@@ -725,7 +725,7 @@
             "c1-02b.direct.purcell.02"
           ],
           "effects": {
-            "identity": 8
+            "identity": 10
           },
           "requires": [
             "ev:deposits"
@@ -739,7 +739,7 @@
             "c1-02b.direct.purcell.03"
           ],
           "effects": {
-            "identity": 3,
+            "identity": 4,
             "intent": 3
           }
         },
@@ -751,7 +751,7 @@
             "c1-02b.direct.purcell.04"
           ],
           "effects": {
-            "identity": 7
+            "identity": 9
           },
           "objection": "leading"
         }
@@ -861,7 +861,7 @@
             "c1-02b.cross.varden.01"
           ],
           "effects": {
-            "identity": 7
+            "identity": 9
           },
           "requires": [
             "ev:deposits"
@@ -876,7 +876,7 @@
             "c1-02b.cross.varden.02"
           ],
           "effects": {
-            "identity": 6
+            "identity": 8
           },
           "requires": [
             "ev:deposits"
@@ -910,7 +910,7 @@
             "c1-02b.cross.varden.05"
           ],
           "effects": {
-            "identity": 5
+            "identity": 7
           },
           "requires": [
             "fact:at-close"
@@ -919,7 +919,7 @@
       ],
       "broken": {
         "effects": {
-          "identity": 7,
+          "identity": 9,
           "intent": 5
         },
         "lines": [
@@ -980,7 +980,7 @@
             "c1-02b.cross.dubois.01"
           ],
           "effects": {
-            "identity": 6
+            "identity": 8
           }
         },
         {
@@ -992,13 +992,13 @@
             "c1-02b.cross.dubois.02"
           ],
           "effects": {
-            "identity": 2
+            "identity": 3
           }
         }
       ],
       "broken": {
         "effects": {
-          "identity": 3
+          "identity": 4
         },
         "lines": [
           "c1-02b.broken.dubois.01"
@@ -1018,7 +1018,7 @@
       ],
       "effects": {
         "shortfall": 5,
-        "identity": 5
+        "identity": 7
       },
       "requires": [
         "ev:void-log"
@@ -1038,7 +1038,7 @@
         "purcell"
       ],
       "effects": {
-        "identity": 7
+        "identity": 9
       },
       "requires": [
         "ev:deposits"
@@ -1058,7 +1058,7 @@
         "purcell"
       ],
       "effects": {
-        "identity": 5
+        "identity": 7
       },
       "requires": [
         "ev:camera"
@@ -1079,7 +1079,7 @@
         "purcell"
       ],
       "effects": {
-        "identity": 5
+        "identity": 7
       },
       "requires": [
         "ev:shift-book"
@@ -1097,7 +1097,7 @@
       "party": "claim",
       "label": "Thirty-one of thirty-eight under her login",
       "issue": "identity",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "exhibit:void-log"
       ],
@@ -1110,7 +1110,7 @@
       "party": "claim",
       "label": "Cash every Monday since October",
       "issue": "identity",
-      "delta": 7,
+      "delta": 9,
       "needs": [
         "said:pur-deposits"
       ],
@@ -1123,7 +1123,7 @@
       "party": "claim",
       "label": "She was at the till for twenty-two of them",
       "issue": "identity",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "exhibit:camera"
       ],
@@ -1136,7 +1136,7 @@
       "party": "claim",
       "label": "The coworker's two nights are explained",
       "issue": "identity",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "exhibit:shift-book"
       ],
@@ -1149,7 +1149,7 @@
       "party": "claim",
       "label": "Tips go on the card",
       "issue": "identity",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "said:bachand-tips"
       ],
@@ -1175,7 +1175,7 @@
       "party": "claim",
       "label": "Almost nothing before October",
       "issue": "identity",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "said:oak-before"
       ],

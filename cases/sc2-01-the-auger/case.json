@@ -325,7 +325,7 @@
           "kind": "question",
           "topic": "Before the sale",
           "effects": {
-            "right": 3
+            "right": 7
           },
           "requires": [
             "fact:take-whatever"
@@ -1224,7 +1224,7 @@
       },
       "issueStart": {
         "owned": 76,
-        "right": 72
+        "right": 74
       },
       "investigation": {
         "start": [

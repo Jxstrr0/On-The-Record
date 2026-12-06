@@ -165,7 +165,7 @@
       "id": "knew",
       "name": "He knew",
       "question": "Did Silvio know room 14-7 had been flagged?",
-      "start": 85
+      "start": 94
     },
     {
       "id": "departure",
@@ -177,7 +177,7 @@
       "id": "cause",
       "name": "The cause",
       "question": "Did his order cause Kristof's death?",
-      "start": 92
+      "start": 95
     }
   ],
   "investigation": {

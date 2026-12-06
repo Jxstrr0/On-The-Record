@@ -188,7 +188,7 @@
             "sc1-01.direct.vass.02"
           ],
           "effects": {
-            "identity": 6
+            "identity": 8
           },
           "requires": [
             "ev:door-cam"
@@ -202,7 +202,7 @@
             "sc1-01.direct.vass.03"
           ],
           "effects": {
-            "identity": 5,
+            "identity": 7,
             "wilful": 3
           },
           "requires": [
@@ -644,7 +644,7 @@
       "party": "claim",
       "label": "Silver on her key",
       "issue": "identity",
-      "delta": 4,
+      "delta": 6,
       "needs": [
         "said:vas-paint"
       ],
@@ -1460,7 +1460,7 @@
         "charge": "Mischief under $5,000 (a keyed truck)",
         "summary": "Overnight in October, someone keyed Grant Dufresne's new silver pickup from headlight to tailgate in the Quarter Street Lofts parkade. His neighbour Denise Ruud, 52, had been trading angry windshield notes with him for weeks, and her fob opened the parkade door at 2:13 a.m. She says she went down for her reading glasses.",
         "client": "ruud",
-        "prepDays": 3,
+        "prepDays": 4,
         "lines": [
           "sc1-01.intake.amadi.01",
           "sc1-01.intake.amadi.02"
@@ -1516,7 +1516,7 @@
         ]
       },
       "issueStart": {
-        "identity": 92,
+        "identity": 80,
         "wilful": 70
       },
       "investigation": {
@@ -1849,7 +1849,7 @@
         ]
       },
       "issueStart": {
-        "identity": 70,
+        "identity": 74,
         "wilful": 64
       },
       "investigation": {

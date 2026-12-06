@@ -12,7 +12,7 @@
     "charge": "Assault (a minor hockey referee)",
     "summary": "At his son's game at the Ironbridge rink, Wade Kostiuk, 44, came through the bench gate onto the ice and put the referee, Mateo Oduya, 16, on his back. He says he slipped on a wet mat and grabbed the boy to stay up, and that the referee was jabbing a finger in his face.",
     "client": "kostiuk",
-    "prepDays": 3,
+    "prepDays": 4,
     "lines": [
       "c1-02.intake.crake.01",
       "c1-02.intake.crake.02",
@@ -432,7 +432,7 @@
           "id": "odu-eject",
           "topic": "Sending him out of the bench area",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "lines": [
             "c1-02.direct.player.01",
@@ -443,7 +443,7 @@
           "id": "odu-push",
           "topic": "The push",
           "effects": {
-            "push": 6
+            "push": 9
           },
           "lines": [
             "c1-02.direct.player.02",
@@ -454,7 +454,7 @@
           "id": "odu-why-point",
           "topic": "Why he pointed",
           "effects": {
-            "threat": 5
+            "threat": 6
           },
           "requires": [
             "fact:pointed"
@@ -468,7 +468,7 @@
           "id": "odu-why-bump",
           "topic": "Why he first said \"bumped\"",
           "effects": {
-            "push": 5
+            "push": 7
           },
           "requires": [
             "fact:bumped-first"
@@ -482,7 +482,7 @@
           "id": "odu-hurt",
           "topic": "How he was hurt",
           "effects": {
-            "push": 3
+            "push": 4
           },
           "lines": [
             "c1-02.direct.player.05",
@@ -497,7 +497,7 @@
             "c1-02.bench.oduya.01"
           ],
           "effects": {
-            "meant": 7
+            "meant": 9
           },
           "objection": "leading",
           "bench": true
@@ -510,7 +510,7 @@
             "c1-02.bench.oduya.02"
           ],
           "effects": {
-            "meant": 6
+            "meant": 8
           },
           "objection": "hearsay",
           "bench": true
@@ -603,7 +603,7 @@
           "id": "dha-sort",
           "topic": "What Kostiuk said at the gate",
           "effects": {
-            "meant": 7
+            "meant": 9
           },
           "lines": [
             "c1-02.direct.player.06",
@@ -614,7 +614,7 @@
           "id": "dha-saw",
           "topic": "What he saw",
           "effects": {
-            "push": 4
+            "push": 6
           },
           "lines": [
             "c1-02.direct.player.07",
@@ -625,7 +625,7 @@
           "id": "dha-gate",
           "topic": "How the gate works",
           "effects": {
-            "meant": 3
+            "meant": 4
           },
           "lines": [
             "c1-02.direct.player.08",
@@ -636,7 +636,7 @@
           "id": "dha-think",
           "topic": "Whether he meant it",
           "effects": {
-            "meant": 3
+            "meant": 4
           },
           "objection": "speculation",
           "lines": [
@@ -686,7 +686,7 @@
           "id": "jes-dry",
           "topic": "The mats at the gate",
           "effects": {
-            "meant": 6
+            "meant": 8
           },
           "lines": [
             "c1-02.direct.player.10",
@@ -697,7 +697,7 @@
           "id": "jes-saw",
           "topic": "What he saw from the bay",
           "effects": {
-            "push": 3
+            "push": 4
           },
           "lines": [
             "c1-02.direct.player.11",
@@ -783,7 +783,7 @@
           "kind": "question",
           "topic": "Unlatching the gate",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "lines": [
             "c1-02.cross.player.01",
@@ -795,7 +795,7 @@
           "kind": "question",
           "topic": "Already told to leave",
           "effects": {
-            "meant": 3
+            "meant": 4
           },
           "requires": [
             "fact:ejected"
@@ -810,7 +810,7 @@
           "kind": "impeach",
           "topic": "\"I'll sort that kid out myself\"",
           "effects": {
-            "meant": 8
+            "meant": 10
           },
           "credibility": 30,
           "after": "said:kos-slip",
@@ -827,7 +827,7 @@
           "kind": "impeach",
           "topic": "The mats were dry",
           "effects": {
-            "meant": 6
+            "meant": 8
           },
           "credibility": 25,
           "after": "said:kos-slip",
@@ -844,7 +844,7 @@
           "kind": "press",
           "topic": "A finger against a grown man",
           "effects": {
-            "threat": 5
+            "threat": 6
           },
           "composure": 35,
           "lines": [
@@ -864,7 +864,7 @@
             "c1-02.bench.kostiuk.01"
           ],
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "objection": "relevance",
           "bench": true
@@ -872,7 +872,7 @@
       ],
       "broken": {
         "effects": {
-          "meant": 6
+          "meant": 8
         },
         "lines": [
           "c1-02.broken.kostiuk.01"
@@ -928,7 +928,7 @@
           "kind": "question",
           "topic": "Where she was sitting",
           "effects": {
-            "meant": 3
+            "meant": 4
           },
           "lines": [
             "c1-02.cross.player.06",
@@ -940,7 +940,7 @@
           "kind": "impeach",
           "topic": "The arena's stream shows his feet",
           "effects": {
-            "meant": 6
+            "meant": 8
           },
           "credibility": 30,
           "after": "said:dan-slip",
@@ -966,8 +966,8 @@
         "dhaliwal"
       ],
       "effects": {
-        "push": 8,
-        "meant": 3
+        "push": 12,
+        "meant": 4
       },
       "requires": [
         "ev:phone-video"
@@ -986,8 +986,8 @@
         "brandvold"
       ],
       "effects": {
-        "meant": 6,
-        "push": 3
+        "meant": 8,
+        "push": 4
       },
       "requires": [
         "ev:rinkcast"
@@ -1039,7 +1039,7 @@
       "party": "claim",
       "label": "Two hands, flat on his back",
       "issue": "push",
-      "delta": 4,
+      "delta": 6,
       "needs": [
         "said:odu-push"
       ],
@@ -1052,7 +1052,7 @@
       "party": "claim",
       "label": "The phone video",
       "issue": "push",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "exhibit:phone-video"
       ],
@@ -1065,7 +1065,7 @@
       "party": "claim",
       "label": "\"Sort that kid out\"",
       "issue": "meant",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "said:dha-sort"
       ],
@@ -1078,7 +1078,7 @@
       "party": "claim",
       "label": "He lifted the latch",
       "issue": "meant",
-      "delta": 3,
+      "delta": 4,
       "needs": [
         "said:kos-latch"
       ],
@@ -1091,7 +1091,7 @@
       "party": "claim",
       "label": "No answer for his own words",
       "issue": "meant",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "impeached:kos-said"
       ],
@@ -1104,7 +1104,7 @@
       "party": "claim",
       "label": "There was no wet mat",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:jes-dry"
       ],
@@ -1117,7 +1117,7 @@
       "party": "claim",
       "label": "Watch his feet",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "exhibit:stream-clip"
       ],
@@ -1130,7 +1130,7 @@
       "party": "claim",
       "label": "A finger is not a threat",
       "issue": "threat",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:kos-size"
       ],

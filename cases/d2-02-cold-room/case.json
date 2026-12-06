@@ -12,7 +12,7 @@
     "charge": "Small claim: $4,400 for a dead cooler",
     "summary": "Grace Abernathy, who runs the Midnight Perogy food truck, rents a walk-in cooler in the basement commissary of Rennick Holdings' old bakery building on Ferry Street. Over the August long weekend the cooler's compressor died and $2,900 of perogies spoiled. When she moved out, Carl Rennick kept her $1,500 deposit \"for the door\". This time you're suing: she has to prove each part on the balance of probabilities.",
     "client": "abernathy",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "d2-02.intake.ostrander.01",
       "d2-02.intake.ostrander.02",
@@ -150,7 +150,7 @@
       "id": "compressor",
       "name": "The compressor",
       "question": "Does Rennick answer for the compressor that died?",
-      "start": 39
+      "start": 42
     },
     {
       "id": "stock",
@@ -486,7 +486,7 @@
             "d2-02.direct.abernathy.03"
           ],
           "effects": {
-            "compressor": 6
+            "compressor": 7
           }
         },
         {
@@ -511,7 +511,7 @@
             "d2-02.direct.abernathy.05"
           ],
           "effects": {
-            "compressor": 4
+            "compressor": 5
           },
           "objection": "hearsay"
         }
@@ -582,7 +582,7 @@
             "d2-02.direct.wozniak.01"
           ],
           "effects": {
-            "compressor": 6
+            "compressor": 7
           }
         },
         {
@@ -593,7 +593,7 @@
             "d2-02.direct.wozniak.02"
           ],
           "effects": {
-            "compressor": 6
+            "compressor": 7
           },
           "requires": [
             "ev:maint-log"
@@ -676,7 +676,7 @@
             "d2-02.direct.lacasse.01"
           ],
           "effects": {
-            "compressor": 7
+            "compressor": 8
           }
         },
         {
@@ -790,7 +790,7 @@
             "d2-02.cross.rennick.01"
           ],
           "effects": {
-            "compressor": 6
+            "compressor": 7
           },
           "credibility": 35,
           "requires": [
@@ -824,7 +824,7 @@
             "d2-02.cross.rennick.03"
           ],
           "effects": {
-            "compressor": 5
+            "compressor": 6
           },
           "requires": [
             "ev:lease"
@@ -839,7 +839,7 @@
             "d2-02.cross.rennick.04"
           ],
           "effects": {
-            "compressor": 5,
+            "compressor": 6,
             "stock": 3
           },
           "composure": 40,
@@ -853,7 +853,7 @@
           "d2-02.broken.rennick.01"
         ],
         "effects": {
-          "compressor": 7
+          "compressor": 8
         }
       }
     },
@@ -899,7 +899,7 @@
             "d2-02.cross.prentice.01"
           ],
           "effects": {
-            "compressor": 6
+            "compressor": 7
           },
           "requires": [
             "fact:crate"
@@ -926,7 +926,7 @@
             "d2-02.cross.prentice.03"
           ],
           "effects": {
-            "compressor": 5
+            "compressor": 6
           },
           "composure": 35,
           "holdLines": [
@@ -942,7 +942,7 @@
             "d2-02.bench.prentice.01"
           ],
           "effects": {
-            "compressor": 5
+            "compressor": 6
           },
           "objection": "speculation",
           "bench": true
@@ -953,7 +953,7 @@
           "d2-02.broken.prentice.01"
         ],
         "effects": {
-          "compressor": 5
+          "compressor": 6
         }
       }
     }
@@ -969,7 +969,7 @@
         "rennick"
       ],
       "effects": {
-        "compressor": 5,
+        "compressor": 6,
         "deposit": 3
       },
       "requires": [
@@ -1027,7 +1027,7 @@
         "rennick"
       ],
       "effects": {
-        "compressor": 5,
+        "compressor": 6,
         "deposit": 3
       },
       "requires": [
@@ -1078,7 +1078,7 @@
       "party": "claim",
       "label": "Clause nine",
       "issue": "compressor",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "exhibit:lease-ex"
       ],
@@ -1091,7 +1091,7 @@
       "party": "claim",
       "label": "\"Next spring\"",
       "issue": "compressor",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:log-ex"
       ],
@@ -1104,7 +1104,7 @@
       "party": "claim",
       "label": "Old age",
       "issue": "compressor",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:lac-age"
       ],
@@ -1156,7 +1156,7 @@
       "party": "claim",
       "label": "At the lake",
       "issue": "compressor",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "broken:rennick"
       ],

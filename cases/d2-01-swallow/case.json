@@ -152,7 +152,7 @@
       "id": "dishonest",
       "name": "Dishonest",
       "question": "Was it dishonest to take the money, or was he owed it?",
-      "start": 83
+      "start": 80
     }
   ],
   "investigation": {
@@ -565,7 +565,7 @@
             "d2-01.cross.ostby.04"
           ],
           "effects": {
-            "knew": -6,
+            "knew": -7,
             "forged": -2
           },
           "composure": 40,
@@ -582,7 +582,7 @@
           "d2-01.broken.ostby.01"
         ],
         "effects": {
-          "knew": -6,
+          "knew": -7,
           "dishonest": -5
         }
       }
@@ -651,7 +651,7 @@
             "d2-01.cross.purcell.01"
           ],
           "effects": {
-            "knew": -5
+            "knew": -6
           }
         },
         {
@@ -663,7 +663,7 @@
             "d2-01.cross.purcell.02"
           ],
           "effects": {
-            "knew": -4
+            "knew": -5
           },
           "requires": [
             "fact:told-purcell"
@@ -678,7 +678,7 @@
             "d2-01.cross.purcell.03"
           ],
           "effects": {
-            "knew": -5
+            "knew": -6
           },
           "composure": 40,
           "requires": [
@@ -771,7 +771,7 @@
             "d2-01.cross.kyle.01"
           ],
           "effects": {
-            "knew": -6
+            "knew": -7
           },
           "credibility": 40,
           "requires": [
@@ -789,7 +789,7 @@
           ],
           "effects": {
             "forged": -2,
-            "knew": -7
+            "knew": -8
           },
           "credibility": 30,
           "requires": [
@@ -851,7 +851,7 @@
           "d2-01.broken.kyle.01"
         ],
         "effects": {
-          "knew": -8,
+          "knew": -9,
           "dishonest": -4,
           "forged": 4
         }
@@ -875,7 +875,7 @@
             "d2-01.direct.lusk.01"
           ],
           "effects": {
-            "knew": -6
+            "knew": -7
           }
         },
         {
@@ -897,7 +897,7 @@
             "d2-01.direct.lusk.03"
           ],
           "effects": {
-            "knew": -4
+            "knew": -5
           }
         },
         {
@@ -908,7 +908,7 @@
             "d2-01.direct.lusk.04"
           ],
           "effects": {
-            "knew": -6
+            "knew": -7
           },
           "objection": "leading",
           "group": "idea"
@@ -1010,7 +1010,7 @@
             "d2-01.direct.halvorsen.01"
           ],
           "effects": {
-            "knew": -6
+            "knew": -7
           }
         },
         {
@@ -1106,7 +1106,7 @@
         "kyle"
       ],
       "effects": {
-        "knew": -4
+        "knew": -5
       },
       "requires": [
         "ev:texts"
@@ -1143,7 +1143,7 @@
         "halvorsen"
       ],
       "effects": {
-        "knew": -4
+        "knew": -5
       },
       "requires": [
         "ev:mitch-cheque"
@@ -1205,7 +1205,7 @@
       "party": "defence",
       "label": "\"Not our bank\"",
       "issue": "knew",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "exhibit:texts-ex"
       ],
@@ -1218,7 +1218,7 @@
       "party": "defence",
       "label": "Kyle lied",
       "issue": "knew",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "impeached:kyl-x-texts"
       ],
@@ -1231,7 +1231,7 @@
       "party": "defence",
       "label": "The same hand",
       "issue": "knew",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "impeached:kyl-x-hand"
       ],
@@ -1257,7 +1257,7 @@
       "party": "defence",
       "label": "Mitch got one too",
       "issue": "knew",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:hal-cheque"
       ],
