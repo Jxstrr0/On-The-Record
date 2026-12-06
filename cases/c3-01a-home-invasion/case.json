@@ -180,7 +180,7 @@
       "id": "identity",
       "name": "Who was in the house",
       "question": "Was Dylan Prokop part of the break-in at Russ Demchuk's house?",
-      "start": 49
+      "start": 52
     },
     {
       "id": "coins",
@@ -192,7 +192,7 @@
       "id": "force",
       "name": "The flashlight",
       "question": "Did the intruder use violence on Russ Demchuk to get into the safe?",
-      "start": 65
+      "start": 68
     }
   ],
   "investigation": {
@@ -463,7 +463,7 @@
             "c3-01a.direct.demchuk.02"
           ],
           "effects": {
-            "identity": 8,
+            "identity": 9,
             "force": 3
           }
         },
@@ -475,7 +475,7 @@
             "c3-01a.direct.demchuk.03"
           ],
           "effects": {
-            "identity": 4
+            "identity": 5
           },
           "requires": [
             "fact:not-big"
@@ -489,7 +489,7 @@
             "c3-01a.direct.demchuk.04"
           ],
           "effects": {
-            "identity": 6
+            "identity": 7
           },
           "requires": [
             "fact:barbecue"
@@ -632,8 +632,8 @@
             "c3-01a.direct.breck.01"
           ],
           "effects": {
-            "coins": 6,
-            "identity": 4
+            "coins": 7,
+            "identity": 5
           }
         },
         {
@@ -644,8 +644,8 @@
             "c3-01a.direct.breck.02"
           ],
           "effects": {
-            "coins": 6,
-            "identity": 4
+            "coins": 7,
+            "identity": 5
           },
           "requires": [
             "granted:admit-sale"
@@ -699,7 +699,7 @@
             "c3-01a.direct.kenzie.01"
           ],
           "effects": {
-            "coins": 10
+            "coins": 12
           }
         },
         {
@@ -710,7 +710,7 @@
             "c3-01a.direct.kenzie.02"
           ],
           "effects": {
-            "coins": 5
+            "coins": 6
           }
         }
       ],
@@ -774,7 +774,7 @@
             "c3-01a.direct.brightwater.01"
           ],
           "effects": {
-            "coins": 4
+            "coins": 5
           }
         },
         {
@@ -796,7 +796,7 @@
             "c3-01a.bench.brightwater.01"
           ],
           "effects": {
-            "identity": 6,
+            "identity": 7,
             "coins": 2
           },
           "objection": "hearsay",
@@ -847,7 +847,7 @@
             "c3-01a.cross.shaylene.01"
           ],
           "effects": {
-            "identity": 6
+            "identity": 7
           },
           "requires": [
             "ev:phone"
@@ -862,7 +862,7 @@
             "c3-01a.cross.shaylene.02"
           ],
           "effects": {
-            "identity": 4
+            "identity": 5
           },
           "composure": 30,
           "holdLines": [
@@ -878,7 +878,7 @@
             "c3-01a.bench.shaylene.01"
           ],
           "effects": {
-            "identity": 5
+            "identity": 6
           },
           "objection": "speculation",
           "bench": true
@@ -889,7 +889,7 @@
           "c3-01a.broken.shaylene.01"
         ],
         "effects": {
-          "identity": 14
+          "identity": 16
         }
       }
     },
@@ -933,7 +933,7 @@
             "c3-01a.cross.prokop.01"
           ],
           "effects": {
-            "coins": 9
+            "coins": 10
           },
           "composure": 25,
           "credibility": 35,
@@ -951,7 +951,7 @@
             "c3-01a.cross.prokop.02"
           ],
           "effects": {
-            "coins": 8,
+            "coins": 9,
             "identity": 3
           },
           "composure": 25,
@@ -970,7 +970,7 @@
             "c3-01a.cross.prokop.03"
           ],
           "effects": {
-            "identity": 4
+            "identity": 5
           },
           "requires": [
             "fact:barbecue"
@@ -985,7 +985,7 @@
             "c3-01a.cross.prokop.04"
           ],
           "effects": {
-            "coins": 4
+            "coins": 5
           },
           "composure": 30,
           "holdLines": [
@@ -998,7 +998,7 @@
           "c3-01a.broken.prokop.01"
         ],
         "effects": {
-          "identity": 6,
+          "identity": 7,
           "force": 2
         }
       }
@@ -1033,8 +1033,8 @@
         "prokop"
       ],
       "effects": {
-        "coins": 8,
-        "identity": 4
+        "coins": 9,
+        "identity": 5
       },
       "requires": [
         "ev:sale"
@@ -1054,7 +1054,7 @@
         "shaylene"
       ],
       "effects": {
-        "identity": 10
+        "identity": 12
       },
       "requires": [
         "ev:phone"
@@ -1108,7 +1108,7 @@
       "party": "claim",
       "label": "\"Russ\"",
       "issue": "identity",
-      "delta": 8,
+      "delta": 9,
       "needs": [
         "said:dem-name"
       ],
@@ -1121,7 +1121,7 @@
       "party": "claim",
       "label": "Two hours dark",
       "issue": "identity",
-      "delta": 9,
+      "delta": 10,
       "needs": [
         "exhibit:phone-ex"
       ],
@@ -1134,7 +1134,7 @@
       "party": "claim",
       "label": "Two stories",
       "issue": "coins",
-      "delta": 9,
+      "delta": 10,
       "needs": [
         "impeached:pro-x-grandpa"
       ],

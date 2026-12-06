@@ -150,7 +150,7 @@
       "id": "harm",
       "name": "The broken wrist",
       "question": "Did Reuben Dueck suffer bodily harm?",
-      "start": 96
+      "start": 93
     },
     {
       "id": "force",
@@ -541,7 +541,7 @@
             "d2-03b.cross.dueck.03"
           ],
           "effects": {
-            "force": -4
+            "force": -5
           },
           "composure": 40,
           "requires": [
@@ -1004,7 +1004,7 @@
             "d2-03b.direct.laliberte.01"
           ],
           "effects": {
-            "force": -5
+            "force": -6
           }
         },
         {
@@ -1015,7 +1015,7 @@
             "d2-03b.direct.laliberte.02"
           ],
           "effects": {
-            "force": -4
+            "force": -5
           }
         },
         {
@@ -1123,7 +1123,7 @@
         "laliberte"
       ],
       "effects": {
-        "force": -4
+        "force": -5
       },
       "requires": [
         "ev:xray-report"
@@ -1215,7 +1215,7 @@
       "party": "defence",
       "label": "The fall broke the wrist",
       "issue": "force",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "exhibit:xray-report"
       ],

@@ -4,6 +4,8 @@
 - `bots.ts`: balance bots. `node tools/bots.ts cases/<id>/case.json --runs 500`
   plays the case with every skill level and investigation strategy and prints
   win, partial and loss rates.
+- `lead-sets.ts`: how forgiving an investigation is. `node tools/lead-sets.ts cases/<id>/case.json [more] [--each]`
+  tries every set of leads a player can end up with after spending all their prep days, gives each its best theory, and prints "blind" (what a player picking leads by their teasers wins, a partial counting 0.4) and the share of lead sets that win at least half the time. `--each` lists every set.
 - `bench.ts`: Bench mode balance. `node tools/bench.ts --runs 20 [--each]`
   sits every trial case from the bench with four judge bots (making the judge-alone findings, charging the juries, stepping in and voting in the Court of Appeal too) and prints how
   often each judge's judgments stand, survive with a harmless error, or are

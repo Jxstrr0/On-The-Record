@@ -12,7 +12,7 @@
     "charge": "Arson to defraud an insurer",
     "summary": "At 2:20 a.m. on a minus-twenty night in February, the detached garage behind Gordon Holloway's house on Gault Street in the Flats burned to the slab. Holloway, 46, runs Holloway Yard & Snow, a landscaping and snow-clearing business. In October he nearly tripled the contents coverage on the garage with Northmark Mutual. Four days after the fire he claimed $91,000. His lawyer says it was a block heater cord.",
     "client": "holloway",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-05.intake.crake.01",
       "c2-05.intake.player.01",
@@ -150,13 +150,13 @@
       "id": "set",
       "name": "Set on purpose",
       "question": "Was the fire deliberately set?",
-      "start": 66
+      "start": 69
     },
     {
       "id": "identity",
       "name": "He set it",
       "question": "Did Gordon Holloway set it?",
-      "start": 62
+      "start": 66
     },
     {
       "id": "defraud",
@@ -277,7 +277,7 @@
         "id": "books",
         "label": "Get the business's bank records",
         "kind": "records",
-        "days": 2,
+        "days": 1,
         "teaser": "How was Holloway Yard & Snow doing?",
         "summary": "Three payments behind on the loan for two skid steers, and a demand letter from the lender dated October 3rd. A dry autumn and a late first snow.",
         "reveals": [
@@ -668,7 +668,7 @@
             "c2-05.direct.kaminski.01"
           ],
           "effects": {
-            "identity": 7
+            "identity": 9
           },
           "requires": [
             "ev:dashcam"
@@ -683,7 +683,7 @@
           ],
           "effects": {
             "set": 4,
-            "identity": 3
+            "identity": 5
           },
           "requires": [
             "ev:dashcam"
@@ -1155,7 +1155,7 @@
         "holloway"
       ],
       "effects": {
-        "identity": 6
+        "identity": 8
       },
       "requires": [
         "ev:dashcam"
@@ -1211,7 +1211,8 @@
         "holloway"
       ],
       "effects": {
-        "defraud": 5
+        "defraud": 5,
+        "identity": 3
       },
       "requires": [
         "ev:demand-letter"

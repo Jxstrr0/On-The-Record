@@ -51,6 +51,16 @@ impeachment or a broken witness 8 to 12. Tune with `node tools/bots.ts`:
 an expert who prepared well should win most of the time, an average player
 about half, a passive one almost never.
 
+Then check how forgiving the investigation is with `node tools/lead-sets.ts`:
+it tries every set of leads a player can end up with and reports "blind",
+roughly what a player who picks leads by their teasers wins. A case where one
+wrong lead loses the trial reads as unfair, however well it plays for the
+bots that know the dead ends. Difficulty 3 cases sit at about 60 to 70 blind,
+none under 40 (balance pass, 6 December 2026); the other difficulties haven't
+had that pass yet. A lead's cost in days is part of its text ("Two days
+gone."), and so is the prep total when a line names it: change them together,
+and never change a recorded line's words.
+
 ## Continuity
 
 Update `docs/continuity.md` in the same PR as the case: who appeared, what

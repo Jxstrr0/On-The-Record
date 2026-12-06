@@ -168,7 +168,7 @@
       "id": "dishonest",
       "name": "Dishonest",
       "question": "Would a reasonable person see paying herself this way as dishonest?",
-      "start": 57
+      "start": 63
     },
     {
       "id": "knew",
@@ -446,7 +446,7 @@
             "c3-01b.direct.haines.02"
           ],
           "effects": {
-            "knew": 7,
+            "knew": 9,
             "dishonest": 3
           },
           "requires": [
@@ -557,7 +557,7 @@
           ],
           "effects": {
             "dishonest": 5,
-            "knew": 4
+            "knew": 5
           }
         },
         {
@@ -568,7 +568,7 @@
             "c3-01b.bench.halberg.01"
           ],
           "effects": {
-            "knew": 4,
+            "knew": 5,
             "dishonest": 2
           },
           "objection": "hearsay",
@@ -666,7 +666,7 @@
             "c3-01b.cross.sopko.01"
           ],
           "effects": {
-            "knew": 6,
+            "knew": 8,
             "dishonest": 3
           },
           "requires": [
@@ -682,7 +682,7 @@
             "c3-01b.cross.sopko.02"
           ],
           "effects": {
-            "knew": 2
+            "knew": 3
           }
         },
         {
@@ -694,7 +694,7 @@
             "c3-01b.bench.sopko.01"
           ],
           "effects": {
-            "knew": 5
+            "knew": 7
           },
           "objection": "speculation",
           "bench": true
@@ -741,7 +741,7 @@
             "c3-01b.cross.lavallee.01"
           ],
           "effects": {
-            "knew": 6
+            "knew": 8
           },
           "composure": 20,
           "credibility": 30,
@@ -759,7 +759,7 @@
             "c3-01b.cross.lavallee.02"
           ],
           "effects": {
-            "knew": 8,
+            "knew": 10,
             "dishonest": 4
           },
           "composure": 30,
@@ -778,7 +778,7 @@
             "c3-01b.cross.lavallee.03"
           ],
           "effects": {
-            "knew": 6
+            "knew": 8
           },
           "requires": [
             "fact:stamp"
@@ -793,7 +793,7 @@
             "c3-01b.cross.lavallee.04"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           },
           "composure": 30,
           "holdLines": [
@@ -806,7 +806,7 @@
           "c3-01b.broken.lavallee.01"
         ],
         "effects": {
-          "knew": 12,
+          "knew": 16,
           "dishonest": 5
         }
       }
@@ -841,7 +841,7 @@
         "haines"
       ],
       "effects": {
-        "knew": 6,
+        "knew": 8,
         "dishonest": 3
       },
       "requires": [
@@ -863,7 +863,7 @@
       ],
       "effects": {
         "dishonest": 5,
-        "knew": 4
+        "knew": 5
       },
       "requires": [
         "ev:bylaws"
@@ -882,7 +882,7 @@
         "haines"
       ],
       "effects": {
-        "knew": 8,
+        "knew": 10,
         "dishonest": 4
       },
       "requires": [
@@ -903,7 +903,7 @@
         "haines"
       ],
       "effects": {
-        "knew": 3
+        "knew": 4
       },
       "requires": [
         "granted:admit-daybook"
@@ -919,7 +919,7 @@
       "party": "claim",
       "label": "Fence posts",
       "issue": "knew",
-      "delta": 7,
+      "delta": 9,
       "needs": [
         "exhibit:tax-ex"
       ],
@@ -932,7 +932,7 @@
       "party": "claim",
       "label": "\"Declined\"",
       "issue": "knew",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "exhibit:minutes-ex"
       ],

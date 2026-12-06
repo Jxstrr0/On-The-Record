@@ -12,7 +12,7 @@
     "charge": "Assault causing bodily harm (a house party)",
     "summary": "At 1:10 a.m. on an April Saturday, on the front porch of a student house in Westbank, Isaiah Quinlan, 24, was knocked down the steps and left with a broken eye socket and two broken teeth. At 4 a.m. Brodie Eberle's roommate, Dawson Hanowski, swore on video that Brodie hit him three times, the last two while he was down. Last week Dawson told the Crown he was drunk and didn't see a thing.",
     "client": "eberle",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-03b.intake.crake.01",
       "c2-03b.intake.crake.02",
@@ -174,7 +174,7 @@
       "id": "force",
       "name": "Beyond self-defence",
       "question": "Was it more force than self-defence allows?",
-      "start": 64
+      "start": 67
     }
   ],
   "investigation": {

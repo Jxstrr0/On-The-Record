@@ -12,7 +12,7 @@
     "charge": "Fraud over $5,000 (an online fundraiser)",
     "summary": "In January, a space heater set fire to Delia Okimaw's house on Quarter Street. The next morning her neighbour, Robyn Goertzen, 38, started an online fundraiser, \"Every dollar goes straight to Delia and the kids,\" and raised $14,620 from 212 donors. The Okimaws got about $3,100 in motel nights, groceries and gift cards. Robyn says the rest went on real expenses and a loan to herself she always meant to pay back.",
     "client": "goertzen",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-04b.intake.crake.01",
       "c2-04b.intake.crake.02",
@@ -511,7 +511,7 @@
             "c2-04b.direct.okimaw.02"
           ],
           "effects": {
-            "dishonest": 7
+            "dishonest": 10
           },
           "requires": [
             "fact:hold-lie"
@@ -525,7 +525,7 @@
             "c2-04b.direct.okimaw.03"
           ],
           "effects": {
-            "dishonest": 5
+            "dishonest": 7
           }
         },
         {
@@ -536,7 +536,7 @@
             "c2-04b.bench.okimaw.01"
           ],
           "effects": {
-            "dishonest": 4
+            "dishonest": 6
           },
           "objection": "hearsay",
           "bench": true
@@ -644,7 +644,7 @@
           ],
           "effects": {
             "diverted": 7,
-            "dishonest": 3
+            "dishonest": 4
           },
           "requires": [
             "ev:bank"
@@ -669,7 +669,7 @@
             "c2-04b.bench.purcell.01"
           ],
           "effects": {
-            "dishonest": 5
+            "dishonest": 7
           },
           "objection": "leading",
           "bench": true
@@ -761,7 +761,7 @@
           ],
           "effects": {
             "purpose": 4,
-            "dishonest": 3
+            "dishonest": 4
           },
           "requires": [
             "fact:edit"
@@ -835,7 +835,7 @@
           ],
           "effects": {
             "diverted": 5,
-            "dishonest": 5
+            "dishonest": 7
           },
           "requires": [
             "fact:no-storage"
@@ -860,7 +860,7 @@
             "c2-04b.bench.reimer.01"
           ],
           "effects": {
-            "dishonest": 4
+            "dishonest": 6
           },
           "objection": "speculation",
           "bench": true
@@ -953,7 +953,7 @@
             "c2-04b.cross.goertzen.01"
           ],
           "effects": {
-            "dishonest": 7
+            "dishonest": 10
           },
           "requires": [
             "fact:hold-lie"
@@ -968,7 +968,7 @@
             "c2-04b.cross.goertzen.02"
           ],
           "effects": {
-            "dishonest": 6,
+            "dishonest": 9,
             "purpose": 2
           },
           "requires": [
@@ -984,7 +984,7 @@
             "c2-04b.cross.goertzen.03"
           ],
           "effects": {
-            "dishonest": 6,
+            "dishonest": 9,
             "diverted": 4
           },
           "composure": 35,
@@ -1013,7 +1013,7 @@
       ],
       "broken": {
         "effects": {
-          "dishonest": 7,
+          "dishonest": 10,
           "diverted": 4
         },
         "lines": [
@@ -1077,7 +1077,7 @@
             "c2-04b.cross.lucyk.01"
           ],
           "effects": {
-            "dishonest": 3,
+            "dishonest": 4,
             "diverted": 3
           }
         },
@@ -1090,7 +1090,7 @@
             "c2-04b.cross.lucyk.02"
           ],
           "effects": {
-            "dishonest": 4
+            "dishonest": 6
           },
           "requires": [
             "fact:no-storage"
@@ -1105,13 +1105,13 @@
             "c2-04b.cross.lucyk.03"
           ],
           "effects": {
-            "dishonest": 2
+            "dishonest": 3
           }
         }
       ],
       "broken": {
         "effects": {
-          "dishonest": 3
+          "dishonest": 4
         },
         "lines": [
           "c2-04b.broken.lucyk.01"
@@ -1171,7 +1171,7 @@
         "reimer"
       ],
       "effects": {
-        "dishonest": 4
+        "dishonest": 6
       },
       "requires": [
         "fact:no-storage"
@@ -1228,7 +1228,7 @@
       "party": "claim",
       "label": "The site holds it for ninety days",
       "issue": "dishonest",
-      "delta": 6,
+      "delta": 9,
       "needs": [
         "said:oki-ninety"
       ],
@@ -1241,7 +1241,7 @@
       "party": "claim",
       "label": "The page changed when they asked",
       "issue": "dishonest",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "exhibit:platform"
       ],
@@ -1254,7 +1254,7 @@
       "party": "claim",
       "label": "Storage that never existed",
       "issue": "dishonest",
-      "delta": 6,
+      "delta": 9,
       "needs": [
         "said:rei-none"
       ],
@@ -1267,7 +1267,7 @@
       "party": "claim",
       "label": "She admitted she spent it",
       "issue": "dishonest",
-      "delta": 7,
+      "delta": 10,
       "needs": [
         "broken:goertzen"
       ],

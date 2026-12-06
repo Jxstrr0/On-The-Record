@@ -833,7 +833,8 @@
       },
       "issueStart": {
         "care": 90,
-        "wilful": 70
+        "wilful": 70,
+        "hurt": 85
       },
       "investigation": {
         "start": [

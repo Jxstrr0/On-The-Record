@@ -12,7 +12,7 @@
     "charge": "Civil: a claim to set aside a will",
     "summary": "Elsa Mahler, 88, died in March in her Calder Heights bungalow. For thirty years her will left everything to her only child, Annelise. Eight months before she died she signed a new one: the house and nearly all of the $900,000 estate to Dolores Fontaine, her live-in caregiver for three years, and $20,000 to Annelise. Annelise asks the court to set the new will aside. She carries the burden, on the balance of probabilities.",
     "client": "annelise",
-    "prepDays": 5,
+    "prepDays": 6,
     "lines": [
       "d3-01b.intake.ostrander.01",
       "d3-01b.intake.player.01",
@@ -427,7 +427,7 @@
             "d3-01b.direct.annelise.02"
           ],
           "effects": {
-            "knowledge": 4
+            "knowledge": 5
           }
         },
         {
@@ -438,7 +438,7 @@
             "d3-01b.direct.annelise.03"
           ],
           "effects": {
-            "influence": 4
+            "influence": 5
           }
         },
         {
@@ -449,7 +449,7 @@
             "d3-01b.direct.annelise.04"
           ],
           "effects": {
-            "influence": 7
+            "influence": 8
           },
           "objection": "leading"
         }
@@ -553,7 +553,7 @@
           ],
           "effects": {
             "capacity": 5,
-            "knowledge": 4
+            "knowledge": 5
           }
         },
         {
@@ -564,7 +564,7 @@
             "d3-01b.direct.osei.03"
           ],
           "effects": {
-            "influence": 6
+            "influence": 7
           },
           "objection": "hearsay"
         }
@@ -648,7 +648,7 @@
             "d3-01b.cross.fontaine.01"
           ],
           "effects": {
-            "influence": 7
+            "influence": 8
           },
           "composure": 20,
           "credibility": 35,
@@ -666,7 +666,7 @@
             "d3-01b.cross.fontaine.02"
           ],
           "effects": {
-            "influence": 5
+            "influence": 6
           },
           "requires": [
             "ev:bank"
@@ -681,7 +681,7 @@
             "d3-01b.cross.fontaine.03"
           ],
           "effects": {
-            "influence": 4
+            "influence": 5
           },
           "requires": [
             "fact:phone-apron"
@@ -696,7 +696,7 @@
             "d3-01b.cross.fontaine.04"
           ],
           "effects": {
-            "influence": 7
+            "influence": 8
           },
           "composure": 35,
           "holdLines": [
@@ -709,8 +709,8 @@
           "d3-01b.broken.fontaine.01"
         ],
         "effects": {
-          "influence": 9,
-          "knowledge": 5
+          "influence": 10,
+          "knowledge": 6
         }
       }
     },
@@ -767,8 +767,8 @@
             "d3-01b.cross.ogilvie.01"
           ],
           "effects": {
-            "influence": 6,
-            "knowledge": 4
+            "influence": 7,
+            "knowledge": 5
           },
           "composure": 25,
           "credibility": 40,
@@ -802,7 +802,7 @@
             "d3-01b.cross.ogilvie.03"
           ],
           "effects": {
-            "influence": 4
+            "influence": 5
           },
           "requires": [
             "ev:lawyer-file"
@@ -877,7 +877,7 @@
             "d3-01b.cross.rioux.02"
           ],
           "effects": {
-            "influence": 4
+            "influence": 5
           },
           "requires": [
             "fact:phone-apron"
@@ -892,7 +892,7 @@
             "d3-01b.bench.rioux.01"
           ],
           "effects": {
-            "influence": 5
+            "influence": 6
           },
           "objection": "speculation",
           "bench": true
@@ -929,8 +929,8 @@
         "fontaine"
       ],
       "effects": {
-        "knowledge": 6,
-        "influence": 4
+        "knowledge": 7,
+        "influence": 5
       },
       "requires": [
         "ev:lawyer-file"
@@ -949,7 +949,7 @@
         "annelise"
       ],
       "effects": {
-        "influence": 7
+        "influence": 8
       },
       "requires": [
         "ev:bank"
@@ -967,7 +967,7 @@
         "fontaine"
       ],
       "effects": {
-        "influence": 4
+        "influence": 5
       },
       "requires": [
         "ev:agency-warning"
@@ -1000,7 +1000,7 @@
       "party": "claim",
       "label": "In the room",
       "issue": "influence",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "impeached:ogi-x-room"
       ],
@@ -1013,7 +1013,7 @@
       "party": "claim",
       "label": "Five thousand before",
       "issue": "influence",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "impeached:fon-x-warning"
       ],
@@ -1026,7 +1026,7 @@
       "party": "claim",
       "label": "The joint account",
       "issue": "influence",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "exhibit:bank-ex"
       ],
@@ -1052,7 +1052,7 @@
       "party": "claim",
       "label": "Who does your banking?",
       "issue": "knowledge",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "said:osei-banking"
       ],
@@ -1065,7 +1065,7 @@
       "party": "claim",
       "label": "Forty minutes, no questions",
       "issue": "knowledge",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:ogi-x-questions"
       ],

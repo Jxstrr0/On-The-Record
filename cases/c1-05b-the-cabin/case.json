@@ -518,7 +518,7 @@
             "c1-05b.direct.nordstrom.03"
           ],
           "effects": {
-            "who": 5
+            "who": 7
           },
           "requires": [
             "fact:new-bottle"
@@ -532,7 +532,7 @@
             "c1-05b.bench.nordstrom.01"
           ],
           "effects": {
-            "who": 6
+            "who": 8
           },
           "objection": "speculation",
           "bench": true
@@ -622,7 +622,7 @@
             "c1-05b.direct.janzen.02"
           ],
           "effects": {
-            "who": 7
+            "who": 9
           },
           "requires": [
             "fact:print"
@@ -636,7 +636,7 @@
             "c1-05b.direct.janzen.03"
           ],
           "effects": {
-            "who": 3
+            "who": 4
           },
           "requires": [
             "ev:scene-report"
@@ -650,7 +650,7 @@
             "c1-05b.direct.janzen.04"
           ],
           "effects": {
-            "who": 7
+            "who": 9
           },
           "objection": "leading"
         }
@@ -740,7 +740,7 @@
             "c1-05b.direct.desjarlais.01"
           ],
           "effects": {
-            "who": 8
+            "who": 10
           }
         },
         {
@@ -751,7 +751,7 @@
             "c1-05b.direct.desjarlais.02"
           ],
           "effects": {
-            "who": 5,
+            "who": 7,
             "nolicence": 3
           }
         },
@@ -763,7 +763,7 @@
             "c1-05b.bench.desjarlais.01"
           ],
           "effects": {
-            "who": 6
+            "who": 8
           },
           "objection": "speculation",
           "bench": true
@@ -841,7 +841,7 @@
             "c1-05b.direct.finn.01"
           ],
           "effects": {
-            "who": 5
+            "who": 7
           }
         },
         {
@@ -852,7 +852,7 @@
             "c1-05b.direct.finn.02"
           ],
           "effects": {
-            "who": 5
+            "who": 7
           }
         },
         {
@@ -864,7 +864,7 @@
           ],
           "effects": {
             "nolicence": 6,
-            "who": 2
+            "who": 3
           },
           "requires": [
             "fact:finn-texts"
@@ -878,7 +878,7 @@
             "c1-05b.bench.finn.01"
           ],
           "effects": {
-            "who": 5
+            "who": 7
           },
           "objection": "relevance",
           "bench": true
@@ -974,7 +974,7 @@
             "c1-05b.cross.hiebert.01"
           ],
           "effects": {
-            "who": 7
+            "who": 9
           },
           "requires": [
             "ev:trail-cam"
@@ -989,7 +989,7 @@
             "c1-05b.cross.hiebert.02"
           ],
           "effects": {
-            "who": 7
+            "who": 9
           },
           "requires": [
             "fact:sold-motor"
@@ -1005,7 +1005,7 @@
           ],
           "effects": {
             "nolicence": 6,
-            "who": 3
+            "who": 4
           },
           "composure": 35,
           "requires": [
@@ -1018,7 +1018,7 @@
       ],
       "broken": {
         "effects": {
-          "who": 7,
+          "who": 9,
           "nolicence": 5
         },
         "lines": [
@@ -1079,7 +1079,7 @@
             "c1-05b.cross.lloyd.01"
           ],
           "effects": {
-            "who": 6
+            "who": 8
           }
         },
         {
@@ -1091,7 +1091,7 @@
             "c1-05b.cross.lloyd.02"
           ],
           "effects": {
-            "who": 5
+            "who": 7
           }
         },
         {
@@ -1103,7 +1103,7 @@
             "c1-05b.cross.lloyd.03"
           ],
           "effects": {
-            "who": 5
+            "who": 7
           },
           "composure": 40,
           "holdLines": [
@@ -1113,7 +1113,7 @@
       ],
       "broken": {
         "effects": {
-          "who": 5
+          "who": 7
         },
         "lines": [
           "c1-05b.broken.lloyd.01"
@@ -1133,7 +1133,7 @@
       ],
       "effects": {
         "broke": 5,
-        "who": 3
+        "who": 4
       },
       "requires": [
         "ev:scene-report"
@@ -1153,7 +1153,7 @@
         "janzen"
       ],
       "effects": {
-        "who": 6
+        "who": 8
       },
       "requires": [
         "ev:trail-cam"
@@ -1196,7 +1196,7 @@
       "party": "claim",
       "label": "His thumb on the bottle",
       "issue": "who",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "said:jan-print"
       ],
@@ -1209,7 +1209,7 @@
       "party": "claim",
       "label": "He sold a 9.9 four days later",
       "issue": "who",
-      "delta": 7,
+      "delta": 9,
       "needs": [
         "said:des-bought"
       ],
@@ -1222,7 +1222,7 @@
       "party": "claim",
       "label": "The serial scratched off",
       "issue": "who",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "said:des-serial"
       ],
@@ -1235,7 +1235,7 @@
       "party": "claim",
       "label": "His truck on the point road",
       "issue": "who",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "exhibit:trail-cam"
       ],
@@ -1248,7 +1248,7 @@
       "party": "claim",
       "label": "His grandfather was asleep",
       "issue": "who",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "said:llo-sleep"
       ],
@@ -1261,7 +1261,7 @@
       "party": "claim",
       "label": "He told you himself",
       "issue": "who",
-      "delta": 8,
+      "delta": 10,
       "needs": [
         "broken:hiebert"
       ],

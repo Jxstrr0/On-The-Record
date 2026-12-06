@@ -12,7 +12,7 @@
     "charge": "Fraud over $5,000 (three renovation deposits)",
     "summary": "Brock Sandvik, 52, registered a new company, BSR Contracting, and in one month took three deposits: $6,800 for a kitchen, $5,500 for a deck and $4,900 for a basement. No work was started and nothing was repaid. Gideon Marr says it's the same as last time: a business that failed, not a crime.",
     "client": "sandvik",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-03.intake.crake.01",
       "c2-03.intake.player.01",
@@ -471,7 +471,7 @@
             "c2-03.direct.quintero.02"
           ],
           "effects": {
-            "deceit": 6
+            "deceit": 7
           }
         },
         {
@@ -482,7 +482,7 @@
             "c2-03.direct.quintero.03"
           ],
           "effects": {
-            "deceit": 5
+            "deceit": 6
           },
           "requires": [
             "ev:website"
@@ -496,7 +496,7 @@
             "c2-03.direct.quintero.04"
           ],
           "effects": {
-            "deceit": 4
+            "deceit": 5
           },
           "objection": "hearsay"
         }
@@ -573,7 +573,7 @@
             "c2-03.direct.fyfe.01"
           ],
           "effects": {
-            "intent": 8
+            "intent": 9
           }
         },
         {
@@ -584,7 +584,7 @@
             "c2-03.direct.fyfe.02"
           ],
           "effects": {
-            "intent": 5,
+            "intent": 6,
             "deceit": 3
           },
           "requires": [
@@ -670,7 +670,7 @@
             "c2-03.direct.sutter.01"
           ],
           "effects": {
-            "intent": 5
+            "intent": 6
           }
         },
         {
@@ -681,7 +681,7 @@
             "c2-03.direct.sutter.02"
           ],
           "effects": {
-            "intent": 5,
+            "intent": 6,
             "deprived": 4
           }
         }
@@ -749,7 +749,7 @@
             "c2-03.direct.varga.01"
           ],
           "effects": {
-            "intent": 6,
+            "intent": 7,
             "deceit": 3
           }
         },
@@ -761,7 +761,7 @@
             "c2-03.direct.varga.02"
           ],
           "effects": {
-            "intent": 4
+            "intent": 5
           }
         }
       ],
@@ -851,7 +851,7 @@
             "c2-03.cross.ormsby.01"
           ],
           "effects": {
-            "intent": 8
+            "intent": 9
           },
           "credibility": 35,
           "requires": [
@@ -868,7 +868,7 @@
             "c2-03.cross.ormsby.02"
           ],
           "effects": {
-            "intent": 5
+            "intent": 6
           },
           "requires": [
             "ev:declined"
@@ -883,7 +883,7 @@
             "c2-03.cross.ormsby.03"
           ],
           "effects": {
-            "intent": 5,
+            "intent": 6,
             "deceit": 3
           },
           "composure": 35,
@@ -903,7 +903,7 @@
             "c2-03.bench.ormsby.01"
           ],
           "effects": {
-            "deceit": 5
+            "deceit": 6
           },
           "objection": "hearsay",
           "bench": true
@@ -914,7 +914,7 @@
           "c2-03.broken.ormsby.01"
         ],
         "effects": {
-          "intent": 8
+          "intent": 9
         }
       }
     },
@@ -958,7 +958,7 @@
             "c2-03.cross.lund.01"
           ],
           "effects": {
-            "intent": 4
+            "intent": 5
           }
         },
         {
@@ -982,7 +982,7 @@
             "c2-03.bench.lund.01"
           ],
           "effects": {
-            "intent": 5
+            "intent": 6
           },
           "objection": "speculation",
           "bench": true
@@ -1000,7 +1000,7 @@
         "quintero"
       ],
       "effects": {
-        "deceit": 6
+        "deceit": 7
       },
       "requires": [
         "ev:texts"
@@ -1018,7 +1018,7 @@
         "fyfe"
       ],
       "effects": {
-        "intent": 7
+        "intent": 8
       },
       "requires": [
         "ev:declined"
@@ -1037,7 +1037,7 @@
         "ormsby"
       ],
       "effects": {
-        "intent": 6
+        "intent": 7
       },
       "requires": [
         "ev:refund"
@@ -1055,7 +1055,7 @@
         "quintero"
       ],
       "effects": {
-        "deceit": 5
+        "deceit": 6
       },
       "requires": [
         "ev:website"
@@ -1108,7 +1108,7 @@
       "party": "claim",
       "label": "\"Monday for sure\"",
       "issue": "deceit",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "exhibit:texts-ex"
       ],
@@ -1134,7 +1134,7 @@
       "party": "claim",
       "label": "Declined",
       "issue": "intent",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:decline-ex"
       ],
@@ -1147,7 +1147,7 @@
       "party": "claim",
       "label": "A refund to himself",
       "issue": "intent",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:refund-ex"
       ],
@@ -1160,7 +1160,7 @@
       "party": "claim",
       "label": "The same script",
       "issue": "intent",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "said:var-same"
       ],
@@ -1173,7 +1173,7 @@
       "party": "claim",
       "label": "\"Fully bonded\"",
       "issue": "deceit",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "exhibit:website-ex"
       ],
@@ -1186,7 +1186,7 @@
       "party": "claim",
       "label": "The next deposit",
       "issue": "intent",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "broken:ormsby"
       ],

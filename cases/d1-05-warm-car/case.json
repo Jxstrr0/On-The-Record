@@ -142,7 +142,7 @@
       "id": "impaired",
       "name": "Over the limit",
       "question": "Was she over the legal limit while in the car?",
-      "start": 84
+      "start": 78
     },
     {
       "id": "procedure",

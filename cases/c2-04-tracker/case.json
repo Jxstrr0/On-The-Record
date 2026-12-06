@@ -12,7 +12,7 @@
     "charge": "Criminal harassment (a GPS tag on a car)",
     "summary": "Mara Solberg, 27, a graduate student at the university, broke up with Trevor Fisk in February. By May he was turning up wherever she went: her gym, the lab parking lot, her sister's street. Then she found a GPS tag taped inside her car's rear wheel well. Fisk, 31, an HVAC technician, says Carrow is a small city and the tag dates from when they shared the car.",
     "client": "fisk",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-04.intake.crake.01",
       "c2-04.intake.crake.02",
@@ -155,13 +155,13 @@
       "id": "fear",
       "name": "Her fear",
       "question": "Did she reasonably fear for her safety?",
-      "start": 70
+      "start": 73
     },
     {
       "id": "knew",
       "name": "He knew",
       "question": "Did he know she was afraid, or not care?",
-      "start": 64
+      "start": 67
     }
   ],
   "investigation": {
@@ -506,8 +506,8 @@
             "c2-04.cross.solberg.01"
           ],
           "effects": {
-            "fear": -8,
-            "knew": -6
+            "fear": -5,
+            "knew": -3
           },
           "credibility": 30,
           "group": "the-dog",
@@ -808,7 +808,7 @@
           ],
           "effects": {
             "conduct": 8,
-            "knew": 5
+            "knew": 8
           },
           "credibility": 35,
           "requires": [
@@ -1016,7 +1016,7 @@
       ],
       "effects": {
         "conduct": 7,
-        "knew": 3
+        "knew": 5
       },
       "requires": [
         "ev:tag-account"
