@@ -12,7 +12,7 @@
     "charge": "Possession of property obtained by crime over $5,000 (three vehicles)",
     "summary": "At 2:20 on a Sunday morning in October, Marcy Owusu woke to her truck alarm and watched her grey work pickup, with fourteen thousand dollars of tools in the box, leave her driveway in Calder Heights. At 2:51 a night guard at the Northline Grain Terminal called 911: a grey pickup with no plates had just backed into bay 6 of the shop strip across Coupler Road in Ironbridge, and a flatbed was idling at the back. Cst. Paolo Ferreira and his partner got there at 2:58. The bay door was down, the lights were on, and a grinder was running inside. They knocked and shouted \"Police\". The grinder stopped, started again, and a back door banged. At 3:02 they went in without a warrant. Inside were Marcy's truck with its windshield out and the frame number half ground away, a stripped white SUV, the cab of a one-ton farm truck, and Darren Garnet, 38, holding the grinder. The flatbed and whoever left by the back door were gone.",
     "client": "okonkwo",
-    "prepDays": 6,
+    "prepDays": 7,
     "lines": [
       "c3-02a.intake.crake.01",
       "c3-02a.intake.player.01",
@@ -190,7 +190,7 @@
       "id": "control",
       "name": "Whose bay",
       "question": "Did Garnet have the three vehicles in his possession and control?",
-      "start": 66
+      "start": 69
     },
     {
       "id": "knew",
@@ -470,7 +470,7 @@
             "c3-02a.direct.ferreira.01"
           ],
           "effects": {
-            "entry": 6
+            "entry": 7
           }
         },
         {
@@ -481,7 +481,7 @@
             "c3-02a.direct.ferreira.02"
           ],
           "effects": {
-            "entry": 7
+            "entry": 8
           }
         },
         {
@@ -492,7 +492,7 @@
             "c3-02a.direct.ferreira.03"
           ],
           "effects": {
-            "control": 6
+            "control": 8
           }
         },
         {
@@ -504,7 +504,7 @@
           ],
           "effects": {
             "knew": 7,
-            "control": 3
+            "control": 4
           },
           "requires": [
             "granted:admit-statement"
@@ -590,7 +590,7 @@
             "c3-02a.direct.engstrom.01"
           ],
           "effects": {
-            "entry": 5
+            "entry": 6
           }
         },
         {
@@ -601,7 +601,7 @@
             "c3-02a.direct.engstrom.02"
           ],
           "effects": {
-            "entry": 5
+            "entry": 6
           }
         }
       ],
@@ -664,7 +664,7 @@
             "c3-02a.direct.petrosyan.02"
           ],
           "effects": {
-            "entry": 6
+            "entry": 7
           }
         },
         {
@@ -676,7 +676,7 @@
           ],
           "effects": {
             "knew": 5,
-            "control": 2
+            "control": 3
           },
           "objection": "hearsay",
           "bench": true
@@ -779,7 +779,7 @@
             "c3-02a.direct.tessier.01"
           ],
           "effects": {
-            "control": 8
+            "control": 10
           }
         },
         {
@@ -790,7 +790,7 @@
             "c3-02a.direct.tessier.02"
           ],
           "effects": {
-            "control": 3,
+            "control": 4,
             "knew": 2
           }
         }
@@ -840,7 +840,7 @@
           ],
           "effects": {
             "knew": 5,
-            "control": 2
+            "control": 3
           },
           "requires": [
             "ev:vins"
@@ -855,7 +855,7 @@
           ],
           "effects": {
             "knew": 7,
-            "control": 4
+            "control": 5
           },
           "requires": [
             "ev:vins"
@@ -870,7 +870,7 @@
           ],
           "effects": {
             "knew": 7,
-            "control": 3
+            "control": 4
           },
           "requires": [
             "ev:texts"
@@ -1025,7 +1025,7 @@
           ],
           "effects": {
             "knew": 10,
-            "control": 4
+            "control": 5
           },
           "composure": 25,
           "credibility": 35,
@@ -1062,7 +1062,7 @@
           ],
           "effects": {
             "knew": 5,
-            "control": 3
+            "control": 4
           },
           "requires": [
             "ev:vins"
@@ -1077,7 +1077,7 @@
             "c3-02a.cross.garnet.04"
           ],
           "effects": {
-            "entry": 4,
+            "entry": 5,
             "knew": 3
           },
           "composure": 30,
@@ -1092,7 +1092,7 @@
         ],
         "effects": {
           "knew": 14,
-          "control": 5
+          "control": 7
         }
       }
     }
@@ -1124,7 +1124,7 @@
         "ferreira"
       ],
       "effects": {
-        "entry": 8
+        "entry": 9
       },
       "requires": [
         "ev:bodycam"
@@ -1143,7 +1143,7 @@
         "ferreira"
       ],
       "effects": {
-        "entry": 5
+        "entry": 6
       },
       "requires": [
         "ev:call"
@@ -1162,7 +1162,7 @@
         "ferreira"
       ],
       "effects": {
-        "entry": 7
+        "entry": 8
       },
       "requires": [
         "ev:tw-log"
@@ -1182,7 +1182,7 @@
         "garnet"
       ],
       "effects": {
-        "control": 8
+        "control": 10
       },
       "requires": [
         "ev:lease"
@@ -1202,7 +1202,7 @@
       ],
       "effects": {
         "knew": 8,
-        "control": 3
+        "control": 4
       },
       "requires": [
         "ev:vins"
@@ -1222,7 +1222,7 @@
       ],
       "effects": {
         "knew": 10,
-        "control": 5
+        "control": 7
       },
       "requires": [
         "ev:texts"
@@ -1238,7 +1238,7 @@
       "party": "claim",
       "label": "The grinder started again",
       "issue": "entry",
-      "delta": 9,
+      "delta": 10,
       "needs": [
         "exhibit:bodycam-ex"
       ],
@@ -1251,7 +1251,7 @@
       "party": "claim",
       "label": "An hour and forty minutes",
       "issue": "entry",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:tw-ex"
       ],
@@ -1264,7 +1264,7 @@
       "party": "claim",
       "label": "His bay",
       "issue": "control",
-      "delta": 8,
+      "delta": 10,
       "needs": [
         "exhibit:lease-ex"
       ],

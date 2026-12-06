@@ -50,6 +50,27 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **6 December 2026, 0.99.13.0.** Balance pass on the difficulty 3 cases
+  (Kelbo: "even 3 of 5 seems like a struggle"). The bots in `tools/bots.ts`
+  tune a case by following every useful lead, which a player can't do, so a
+  new tool, `tools/lead-sets.ts`, plays every set of leads a player can end
+  up with. A player picking leads by their teasers won about 44% of the
+  difficulty 3 cases, less than at difficulty 4 (57%), and about 33% of the
+  Crown ones: most hung on two or three must-have leads, so one wrong pick
+  lost the trial (R. v. Semenko, the referee, 7%). After the pass:
+  65% on average, Crown 62%, defence 68%, every case 55% or more except the
+  Crown chair of the auger second-chance file (42%, five leads for four
+  days; one more day would hand over every lead). The levers, case by case:
+  a prep day more in ten cases, issue starting values a few points the
+  player's way, the player's evidence on the issue that kept failing
+  counting 15 to 60% more, and by hand in three cases: the dashcam and the
+  bank records give the garage fire a second road to "He set it" (the bank
+  records now take a day), the tracker's tag account helps "He knew" and
+  the dog text hurts less, and the bus shelter's toxicologist takes one day
+  (its note and the player's line now say "A day"). No recorded line
+  changed: c1-05 keeps four prep days because Crake's recorded debrief says
+  "the four days". Difficulties 1, 2, 4 and 5 haven't had this pass.
+
 - **5 December 2026, 0.99.12.0.** A Feedback form inside the game (1.0
   prep; Kelbo's pick: an in-game form that emails him). "Feedback" on the
   home menu, a third button on the docket's dock, and "Feedback on this

@@ -12,7 +12,7 @@
     "charge": "Small claim: $10,000 for a fallen tree",
     "summary": "On a June night, a thirty-metre poplar in Greta Gerwing's back yard snapped in a windstorm and came down across Navdeep Grewal's garage and the car inside it. He sues her for the garage roof, his insurance deductible and the cleanup: $10,000. Her insurer has hired Pamela Strand. The defence: a freak storm that brought down trees all over Calder Heights, and nobody could have known. Each part of the claim is decided on the balance of probabilities.",
     "client": "grewal",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "d2-04b.intake.amadi.01",
       "d2-04b.intake.amadi.02",

@@ -137,19 +137,19 @@
       "id": "driver",
       "name": "The driver",
       "question": "Was Kayla Strom driving?",
-      "start": 64
+      "start": 67
     },
     {
       "id": "impaired",
       "name": "Impaired",
       "question": "Was her ability to drive impaired by cannabis?",
-      "start": 72
+      "start": 74
     },
     {
       "id": "cause",
       "name": "Not the road",
       "question": "Was the crash down to her driving, not the road?",
-      "start": 76
+      "start": 78
     }
   ],
   "investigation": {
@@ -268,9 +268,9 @@
         "id": "tox-expert",
         "label": "Hire a toxicologist for the THC level",
         "kind": "expert",
-        "days": 2,
+        "days": 1,
         "teaser": "What does seven nanograms actually mean?",
-        "summary": "Not much, on its own: THC levels don't track impairment reliably. The toxicologist won't go further than \"consistent with recent use\". Two days for nothing new.",
+        "summary": "Not much, on its own: THC levels don't track impairment reliably. The toxicologist won't go further than \"consistent with recent use\". A day for nothing new.",
         "reveals": [],
         "deadEnd": true,
         "lines": [
@@ -453,8 +453,8 @@
           "id": "ros-crash",
           "topic": "The crash",
           "effects": {
-            "impaired": 4,
-            "cause": 2
+            "impaired": 6,
+            "cause": 3
           },
           "lines": [
             "c1-05.direct.player.01",
@@ -1090,7 +1090,7 @@
       "party": "claim",
       "label": "Through a red light",
       "issue": "impaired",
-      "delta": 3,
+      "delta": 5,
       "needs": [
         "said:ros-crash"
       ],
@@ -1231,7 +1231,7 @@
     {
       "id": "c1-05.lead.player.04",
       "speaker": "player",
-      "text": "Consistent with recent use. That's all anyone honest can say about a number. Two days gone."
+      "text": "Consistent with recent use. That's all anyone honest can say about a number. A day gone."
     },
     {
       "id": "c1-05.motion.lisle.01",

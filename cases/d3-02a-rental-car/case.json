@@ -460,7 +460,7 @@
             "d3-02a.cross.vickery.01"
           ],
           "effects": {
-            "knowledge": -6
+            "knowledge": -7
           },
           "composure": 25,
           "credibility": 40,
@@ -505,7 +505,7 @@
             "d3-02a.bench.vickery.01"
           ],
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "objection": "speculation",
           "bench": true
@@ -564,7 +564,7 @@
             "d3-02a.cross.beaudry.01"
           ],
           "effects": {
-            "knowledge": -6
+            "knowledge": -7
           },
           "requires": [
             "fact:kody-runner"
@@ -579,7 +579,7 @@
             "d3-02a.cross.beaudry.02"
           ],
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "requires": [
             "fact:asked"
@@ -618,7 +618,7 @@
             "d3-02a.direct.nyberg.01"
           ],
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           }
         },
         {
@@ -629,7 +629,7 @@
             "d3-02a.direct.nyberg.02"
           ],
           "effects": {
-            "knowledge": -6
+            "knowledge": -7
           }
         },
         {
@@ -727,7 +727,7 @@
             "d3-02a.direct.morin.01"
           ],
           "effects": {
-            "knowledge": -4,
+            "knowledge": -5,
             "control": -2
           }
         },
@@ -739,7 +739,7 @@
             "d3-02a.direct.morin.02"
           ],
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           }
         },
         {
@@ -750,7 +750,7 @@
             "d3-02a.direct.morin.03"
           ],
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "objection": "hearsay"
         }
@@ -882,7 +882,7 @@
       "party": "defence",
       "label": "\"In a minute\"",
       "issue": "knowledge",
-      "delta": -6,
+      "delta": -7,
       "needs": [
         "impeached:vic-x-lawyer"
       ],
@@ -921,7 +921,7 @@
       "party": "defence",
       "label": "He asked",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:nyb-asked"
       ],
@@ -934,7 +934,7 @@
       "party": "defence",
       "label": "Kody's trick",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:mor-never-told"
       ],
@@ -947,7 +947,7 @@
       "party": "defence",
       "label": "Blind couriers",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:bea-x-blind"
       ],

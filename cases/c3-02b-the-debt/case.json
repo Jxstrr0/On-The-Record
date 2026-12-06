@@ -179,7 +179,7 @@
       "id": "words",
       "name": "The words",
       "question": "Would a reasonable person take Moberly's messages as threats of harm, not of a lien or a lawsuit?",
-      "start": 52
+      "start": 58
     },
     {
       "id": "purpose",
@@ -467,7 +467,7 @@
             "c3-02b.direct.annika.01"
           ],
           "effects": {
-            "words": 4,
+            "words": 5,
             "purpose": 2
           },
           "requires": [
@@ -493,7 +493,7 @@
             "c3-02b.direct.annika.03"
           ],
           "effects": {
-            "words": 4,
+            "words": 5,
             "purpose": 3
           }
         }
@@ -571,7 +571,7 @@
             "c3-02b.direct.nate.01"
           ],
           "effects": {
-            "words": 3,
+            "words": 4,
             "purpose": 1
           }
         },
@@ -583,7 +583,7 @@
             "c3-02b.bench.nate.01"
           ],
           "effects": {
-            "words": 5
+            "words": 7
           },
           "objection": "hearsay",
           "bench": true
@@ -634,7 +634,7 @@
             "c3-02b.direct.teagan.02"
           ],
           "effects": {
-            "words": 4,
+            "words": 5,
             "purpose": 3
           }
         }
@@ -761,7 +761,7 @@
             "c3-02b.direct.purcell.01"
           ],
           "effects": {
-            "words": 2
+            "words": 3
           }
         },
         {
@@ -772,7 +772,7 @@
             "c3-02b.direct.purcell.02"
           ],
           "effects": {
-            "words": 5,
+            "words": 7,
             "purpose": 4
           },
           "requires": [
@@ -853,7 +853,7 @@
             "c3-02b.cross.iwasiw.02"
           ],
           "effects": {
-            "words": 2
+            "words": 3
           },
           "composure": 30,
           "holdLines": [
@@ -870,7 +870,7 @@
           ],
           "effects": {
             "purpose": 5,
-            "words": 2
+            "words": 3
           },
           "objection": "speculation",
           "bench": true
@@ -931,7 +931,7 @@
             "c3-02b.cross.moberly.01"
           ],
           "effects": {
-            "words": 5,
+            "words": 7,
             "purpose": 4
           },
           "composure": 25,
@@ -950,7 +950,7 @@
             "c3-02b.cross.moberly.02"
           ],
           "effects": {
-            "words": 4,
+            "words": 5,
             "purpose": 4
           },
           "composure": 25,
@@ -969,7 +969,7 @@
             "c3-02b.cross.moberly.03"
           ],
           "effects": {
-            "words": 2,
+            "words": 3,
             "purpose": 1
           },
           "requires": [
@@ -1015,7 +1015,7 @@
         ],
         "effects": {
           "purpose": 7,
-          "words": 4
+          "words": 5
         }
       }
     }
@@ -1032,7 +1032,7 @@
         "purcell"
       ],
       "effects": {
-        "words": 3,
+        "words": 4,
         "purpose": 3
       },
       "lines": [
@@ -1050,7 +1050,7 @@
         "purcell"
       ],
       "effects": {
-        "words": 5,
+        "words": 7,
         "purpose": 4
       },
       "requires": [
@@ -1090,7 +1090,7 @@
         "moberly"
       ],
       "effects": {
-        "words": 3
+        "words": 4
       },
       "requires": [
         "ev:doorbell"
@@ -1109,7 +1109,7 @@
         "moberly"
       ],
       "effects": {
-        "words": 4,
+        "words": 5,
         "purpose": 2
       },
       "requires": [
@@ -1143,7 +1143,7 @@
       "party": "claim",
       "label": "Level two",
       "issue": "words",
-      "delta": 7,
+      "delta": 9,
       "needs": [
         "exhibit:voicemail-ex"
       ],

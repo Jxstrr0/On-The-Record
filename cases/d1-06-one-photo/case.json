@@ -147,7 +147,7 @@
       "id": "admission",
       "name": "His words at the door",
       "question": "Did Jesse admit cashing these cheques?",
-      "start": 84
+      "start": 81
     }
   ],
   "investigation": {
@@ -717,7 +717,7 @@
           "kind": "question",
           "topic": "Which cheques she asked about",
           "effects": {
-            "admission": -4
+            "admission": -5
           },
           "lines": [
             "d1-06.cross.player.08",
@@ -729,7 +729,7 @@
           "kind": "impeach",
           "topic": "One line, written in the car",
           "effects": {
-            "admission": -8
+            "admission": -9
           },
           "credibility": 30,
           "after": "said:pur-admit",
@@ -794,7 +794,7 @@
       ],
       "broken": {
         "effects": {
-          "admission": -5
+          "admission": -6
         },
         "lines": [
           "d1-06.broken.purcell.01"
@@ -837,7 +837,7 @@
           "id": "jes-june",
           "topic": "The one cheque he did cash",
           "effects": {
-            "admission": -5
+            "admission": -6
           },
           "lines": [
             "d1-06.direct.player.03",
@@ -1088,7 +1088,7 @@
         "purcell"
       ],
       "effects": {
-        "admission": -5
+        "admission": -6
       },
       "requires": [
         "ev:june-slip"
@@ -1156,7 +1156,7 @@
       "party": "defence",
       "label": "Any cheque, not these cheques",
       "issue": "admission",
-      "delta": -6,
+      "delta": -7,
       "needs": [
         "impeached:pur-car"
       ],
@@ -1169,7 +1169,7 @@
       "party": "defence",
       "label": "His own pay, in June",
       "issue": "admission",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "exhibit:june-receipt"
       ],

@@ -444,7 +444,7 @@
             "d2-04.direct.bly.01"
           ],
           "effects": {
-            "cause": 6
+            "cause": 7
           }
         },
         {
@@ -455,7 +455,7 @@
             "d2-04.direct.bly.02"
           ],
           "effects": {
-            "cause": 6
+            "cause": 7
           },
           "requires": [
             "ev:boot-texts"
@@ -497,7 +497,7 @@
             "d2-04.direct.bly.05"
           ],
           "effects": {
-            "cause": 4
+            "cause": 5
           },
           "objection": "hearsay"
         }
@@ -571,7 +571,7 @@
             "d2-04.direct.beaulieu.01"
           ],
           "effects": {
-            "cause": 8
+            "cause": 9
           }
         },
         {
@@ -582,7 +582,7 @@
             "d2-04.direct.beaulieu.02"
           ],
           "effects": {
-            "cause": 6,
+            "cause": 7,
             "wages": 3
           }
         },
@@ -594,7 +594,7 @@
             "d2-04.direct.beaulieu.03"
           ],
           "effects": {
-            "cause": 6
+            "cause": 7
           },
           "requires": [
             "fact:voss-started"
@@ -650,7 +650,7 @@
             "d2-04.direct.dacosta.01"
           ],
           "effects": {
-            "cause": 10
+            "cause": 12
           }
         },
         {
@@ -661,7 +661,7 @@
             "d2-04.direct.dacosta.02"
           ],
           "effects": {
-            "cause": 4
+            "cause": 5
           }
         }
       ],
@@ -712,7 +712,7 @@
             "d2-04.direct.rourke.01"
           ],
           "effects": {
-            "cause": 4
+            "cause": 5
           }
         },
         {
@@ -723,7 +723,7 @@
             "d2-04.direct.rourke.02"
           ],
           "effects": {
-            "cause": 7
+            "cause": 8
           }
         }
       ],
@@ -826,7 +826,7 @@
             "d2-04.cross.voss.01"
           ],
           "effects": {
-            "cause": 8
+            "cause": 9
           },
           "credibility": 35,
           "requires": [
@@ -843,7 +843,7 @@
             "d2-04.cross.voss.02"
           ],
           "effects": {
-            "cause": 7
+            "cause": 8
           },
           "credibility": 30,
           "requires": [
@@ -860,7 +860,7 @@
             "d2-04.cross.voss.03"
           ],
           "effects": {
-            "cause": 4
+            "cause": 5
           }
         },
         {
@@ -872,7 +872,7 @@
             "d2-04.cross.voss.04"
           ],
           "effects": {
-            "cause": 5
+            "cause": 6
           },
           "composure": 40,
           "holdLines": [
@@ -885,7 +885,7 @@
           "d2-04.broken.voss.01"
         ],
         "effects": {
-          "cause": 8
+          "cause": 9
         }
       }
     },
@@ -1004,7 +1004,7 @@
             "d2-04.bench.ostapchuk.01"
           ],
           "effects": {
-            "cause": 5
+            "cause": 6
           },
           "objection": "speculation",
           "bench": true
@@ -1032,7 +1032,7 @@
         "beaulieu"
       ],
       "effects": {
-        "cause": 7
+        "cause": 8
       },
       "requires": [
         "ev:boot-texts"
@@ -1050,7 +1050,7 @@
         "dacosta"
       ],
       "effects": {
-        "cause": 8
+        "cause": 9
       },
       "requires": [
         "ev:boot-log"
@@ -1124,7 +1124,7 @@
       "party": "claim",
       "label": "He was asked",
       "issue": "cause",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:texts-ex"
       ],
@@ -1137,7 +1137,7 @@
       "party": "claim",
       "label": "Attendant 0417",
       "issue": "cause",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:journal-ex"
       ],
@@ -1150,7 +1150,7 @@
       "party": "claim",
       "label": "\"That kid cost me\"",
       "issue": "cause",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "impeached:vos-x-cost"
       ],

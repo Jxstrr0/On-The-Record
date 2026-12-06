@@ -12,7 +12,7 @@
     "charge": "Uttering threats (to a teenage referee)",
     "summary": "At 9:52 on a Friday night in February, after a U15 game at the Ironbridge rink, Riley Fiddler, a 17-year-old referee, got three direct messages from an account called dsroofing_46: \"I know where you work.\" \"You'll be picking your teeth up off the lot.\" \"Enjoy your shift tomorrow.\" The account belongs to Duane Semenko, 46, whose son played that night. He says his son has the password and it was hockey talk anyway.",
     "client": "semenko",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-05b.intake.crake.01",
       "c2-05b.intake.crake.02",
@@ -165,7 +165,7 @@
       "id": "meant",
       "name": "Meant to frighten",
       "question": "Did he mean them to intimidate, or to be taken seriously?",
-      "start": 63
+      "start": 69
     }
   ],
   "investigation": {
@@ -506,7 +506,7 @@
             "c2-05b.direct.fiddler.03"
           ],
           "effects": {
-            "meant": 5
+            "meant": 6
           },
           "requires": [
             "fact:car-wash"
@@ -613,8 +613,8 @@
             "c2-05b.direct.vandale.01"
           ],
           "effects": {
-            "meant": 6,
-            "sent": 3
+            "meant": 7,
+            "sent": 5
           },
           "requires": [
             "fact:find-out"
@@ -628,7 +628,7 @@
             "c2-05b.direct.vandale.02"
           ],
           "effects": {
-            "sent": 7
+            "sent": 11
           },
           "requires": [
             "fact:phone-bin"
@@ -642,7 +642,7 @@
             "c2-05b.bench.vandale.01"
           ],
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "objection": "hearsay",
           "bench": true
@@ -713,7 +713,7 @@
             "c2-05b.direct.brassard.01"
           ],
           "effects": {
-            "meant": 7,
+            "meant": 8,
             "threat": 3
           },
           "requires": [
@@ -728,7 +728,7 @@
             "c2-05b.direct.brassard.02"
           ],
           "effects": {
-            "meant": 4
+            "meant": 5
           }
         },
         {
@@ -739,7 +739,7 @@
             "c2-05b.bench.brassard.01"
           ],
           "effects": {
-            "meant": 5
+            "meant": 6
           },
           "objection": "speculation",
           "bench": true
@@ -795,7 +795,7 @@
             "c2-05b.direct.reyes.01"
           ],
           "effects": {
-            "sent": 5
+            "sent": 8
           }
         },
         {
@@ -806,7 +806,7 @@
             "c2-05b.direct.reyes.02"
           ],
           "effects": {
-            "sent": 2,
+            "sent": 3,
             "meant": 2
           }
         },
@@ -818,7 +818,7 @@
             "c2-05b.direct.reyes.03"
           ],
           "effects": {
-            "sent": 3
+            "sent": 5
           },
           "requires": [
             "fact:home-ip"
@@ -832,7 +832,7 @@
             "c2-05b.bench.reyes.01"
           ],
           "effects": {
-            "sent": 5
+            "sent": 8
           },
           "objection": "leading",
           "bench": true
@@ -960,7 +960,7 @@
             "c2-05b.cross.semenko.01"
           ],
           "effects": {
-            "sent": 7
+            "sent": 11
           },
           "requires": [
             "ev:league-email"
@@ -975,7 +975,7 @@
             "c2-05b.cross.semenko.02"
           ],
           "effects": {
-            "sent": 7
+            "sent": 11
           },
           "requires": [
             "fact:phone-bin"
@@ -990,7 +990,7 @@
             "c2-05b.cross.semenko.03"
           ],
           "effects": {
-            "meant": 6
+            "meant": 7
           },
           "composure": 35,
           "requires": [
@@ -1009,7 +1009,7 @@
             "c2-05b.cross.semenko.05"
           ],
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "requires": [
             "ev:carwash-video"
@@ -1018,8 +1018,8 @@
       ],
       "broken": {
         "effects": {
-          "sent": 6,
-          "meant": 5
+          "sent": 10,
+          "meant": 6
         },
         "lines": [
           "c2-05b.broken.semenko.01"
@@ -1079,7 +1079,7 @@
             "c2-05b.cross.landon.01"
           ],
           "effects": {
-            "sent": 6
+            "sent": 10
           },
           "requires": [
             "fact:phone-bin"
@@ -1094,7 +1094,7 @@
             "c2-05b.cross.landon.02"
           ],
           "effects": {
-            "sent": 5
+            "sent": 8
           }
         },
         {
@@ -1106,14 +1106,14 @@
             "c2-05b.cross.landon.03"
           ],
           "effects": {
-            "sent": 4,
+            "sent": 6,
             "meant": 2
           }
         }
       ],
       "broken": {
         "effects": {
-          "sent": 6
+          "sent": 10
         },
         "lines": [
           "c2-05b.broken.landon.01"
@@ -1133,7 +1133,7 @@
       ],
       "effects": {
         "threat": 5,
-        "sent": 2
+        "sent": 3
       },
       "lines": [
         "c2-05b.exhibit.player.01",
@@ -1151,7 +1151,7 @@
         "vandale"
       ],
       "effects": {
-        "sent": 6
+        "sent": 10
       },
       "requires": [
         "ev:league-email"
@@ -1172,7 +1172,7 @@
         "fiddler"
       ],
       "effects": {
-        "meant": 6
+        "meant": 7
       },
       "requires": [
         "ev:carwash-video"
@@ -1216,7 +1216,7 @@
       "party": "claim",
       "label": "\"I said things to the ref\"",
       "issue": "sent",
-      "delta": 6,
+      "delta": 10,
       "needs": [
         "exhibit:league-email"
       ],
@@ -1229,7 +1229,7 @@
       "party": "claim",
       "label": "The son's phone was in a locked bin",
       "issue": "sent",
-      "delta": 6,
+      "delta": 10,
       "needs": [
         "said:van-bin"
       ],
@@ -1242,7 +1242,7 @@
       "party": "claim",
       "label": "Find out where that kid works",
       "issue": "meant",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:van-lobby"
       ],
@@ -1255,7 +1255,7 @@
       "party": "claim",
       "label": "Fourteen minutes across the lot",
       "issue": "meant",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:carwash-video"
       ],
@@ -1268,7 +1268,7 @@
       "party": "claim",
       "label": "He admitted he wanted Riley scared",
       "issue": "meant",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "broken:semenko"
       ],
