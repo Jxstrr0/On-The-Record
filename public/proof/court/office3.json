@@ -9,7 +9,9 @@
   "files": {
     "glb": "office3.glb",
     "props": "office3_props.glb",
-    "lightmap": "office3_lightmap.ktx2"
+    "lightmap": "office3_lightmap.ktx2",
+    "lightmapSmall": "office3_lightmap_small.ktx2",
+    "propsSmall": "office3_props_small.glb"
   },
   "cameras": [
     {

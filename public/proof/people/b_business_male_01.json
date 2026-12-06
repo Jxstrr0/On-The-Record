@@ -3,6 +3,7 @@
   "id": "b_business_male_01",
   "source": "Microsoft Rocketbox Business_Male_01 (MIT)",
   "glb": "b_business_male_01.glb",
+  "small": "b_business_male_01_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

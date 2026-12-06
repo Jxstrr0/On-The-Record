@@ -3,6 +3,7 @@
   "id": "j_b_female_adult_12",
   "source": "Microsoft Rocketbox Female_Adult_12 (MIT)",
   "glb": "j_b_female_adult_12.glb",
+  "small": "j_b_female_adult_12_small.glb",
   "morphs": [
     "AK_01_BrowDownLeft",
     "AK_02_BrowDownRight",

@@ -104,13 +104,13 @@
     },
     {
       "id": "hask",
-      "name": "Det. Sgt. Wendell Hask",
+      "name": "Detective Sergeant Wendell Hask",
       "role": "Carrow Police Service, Major Crimes",
       "recurring": true
     },
     {
       "id": "purcell",
-      "name": "Det. Cst. Leanne Purcell",
+      "name": "Detective Constable Leanne Purcell",
       "role": "Carrow Police Service, the Crown's investigator",
       "recurring": true
     },

@@ -50,6 +50,35 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **6 December 2026, 0.99.15.0.** Lighter downloads on phones, and one
+  spelling for each recurring officer (Kelbo: "do 1, 2, 4, and roll it into
+  1.0"; these are 2 and 4). Phones now load light copies of the 3D files:
+  each room's baked light at half size (1024 instead of 2048, about 0.65 MB
+  instead of 2.2 MB), each room's props and every person with half-size
+  textures. Everyone is also packed tighter (meshopt's "high" level, which
+  stores normals and the motion clips with filters), so computers save too.
+  A trial's 3D, as the wire carries it: Provincial Court (R. v. Dupuis,
+  case 1) 13.9 MB before, now 11.8 MB on a computer and 5.8 MB on a
+  phone; King's Bench with a jury (R. v. Achebe) 20.7 MB before, now 17.3
+  MB and 10.2 MB; the Court of Appeal 18.2 MB before, now 15.4 MB and 8.7
+  MB. Checked side by side at phone size: the courtroom, its chairs and
+  papers, and close-ups of people look the same. The player's own looks
+  keep full textures everywhere: the look picker shows them up close,
+  where half-size textures lost a suit's pinstripes. Auto picks the light
+  files on a phone-sized screen (shorter side under 600 pixels) or when the
+  browser asks to save data; Settings → Display → 3D detail (Auto, Sharp,
+  Light) overrides it. `tools/pack.mjs` makes the light copies for every
+  new build; `tools/repack.mjs` made them from the files already packed
+  (the raw Blender exports aren't kept). The officer whose name had two
+  spellings under one recording: Hask is "Detective Sergeant Wendell Hask"
+  in all ten cases now. The four recorded calls (Crake, Marr, Duquette,
+  Achterberg) all say the full rank, checked by transcribing the audio, so
+  the captions now match what's said; the three recordings written "Det.
+  Sgt." have their caption text and word timings updated to the spoken
+  words. Reyes, Purcell, Brightwater and Ferreira had the same split (only
+  in the player's silent lines) and are spelled out the same way. No voice
+  credits spent.
+
 - **6 December 2026, 0.99.14.0.** Balance pass on difficulties 1, 2, 4 and
   5, so each step up is a little harder (Kelbo: "do 1, 2, 4, and roll it
   into 1.0"). Measured with `tools/lead-sets.ts` ("blind": a player

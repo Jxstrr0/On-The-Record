@@ -3,6 +3,7 @@
   "id": "b_male_child_02",
   "source": "Microsoft Rocketbox Male_Child_02 (MIT)",
   "glb": "b_male_child_02.glb",
+  "small": "b_male_child_02_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

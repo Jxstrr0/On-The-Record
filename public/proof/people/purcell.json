@@ -3,6 +3,7 @@
   "id": "purcell",
   "source": "Microsoft Rocketbox Female_Adult_14 (MIT)",
   "glb": "purcell.glb",
+  "small": "purcell_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

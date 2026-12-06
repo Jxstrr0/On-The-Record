@@ -9,7 +9,9 @@
   "files": {
     "glb": "chambers1.glb",
     "props": "office2_props.glb",
-    "lightmap": "chambers1_lightmap.ktx2"
+    "lightmap": "chambers1_lightmap.ktx2",
+    "lightmapSmall": "chambers1_lightmap_small.ktx2",
+    "propsSmall": "office2_props_small.glb"
   },
   "cameras": [
     {

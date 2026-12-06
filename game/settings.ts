@@ -10,6 +10,7 @@
 //   otr.music     music, 0 to 100 (default 50)
 //   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
 //   otr.alllines  "on" shows a scene's lines as one list ("All lines") until switched back
+//   otr.detail    "sharp" or "light": the 3D files to download (lighterFiles); unset is Auto
 
 const VIEW_KEY = 'otr.view3d';
 const SOUND_KEY = 'otr.sound';
@@ -18,6 +19,7 @@ const SFX_KEY = 'otr.sfx';
 const MUSIC_KEY = 'otr.music';
 const TEXT_KEY = 'otr.textsize';
 const ALL_LINES_KEY = 'otr.alllines';
+const DETAIL_KEY = 'otr.detail';
 
 function read(key: string): string | null {
   try {
@@ -48,6 +50,15 @@ export const TEXT_SIZES = [
   { scale: 1.125, label: 'Large' },
   { scale: 1.25, label: 'Larger' },
 ] as const;
+
+/** Which 3D files to download. "auto" takes the light ones on a phone-sized
+ *  screen or when the browser asks to save data (lighterFiles). */
+export const DETAILS = [
+  { value: 'auto', label: 'Auto' },
+  { value: 'sharp', label: 'Sharp' },
+  { value: 'light', label: 'Light' },
+] as const;
+export type Detail = (typeof DETAILS)[number]['value'];
 
 export const settings = {
   /** 3D scenes (court, office, the home screen's live backdrop). */
@@ -93,6 +104,14 @@ export const settings = {
   set allLines(on: boolean) {
     write(ALL_LINES_KEY, on ? 'on' : 'off');
   },
+  /** 3D detail, one of DETAILS. */
+  get detail(): Detail {
+    const v = read(DETAIL_KEY);
+    return v === 'sharp' || v === 'light' ? v : 'auto';
+  },
+  set detail(v: Detail) {
+    write(DETAIL_KEY, v);
+  },
   /** The text scale, one of TEXT_SIZES. */
   get textScale(): number {
     const n = Number(read(TEXT_KEY) ?? 1);
@@ -114,4 +133,25 @@ export function applyTextScale(): void {
 /** The volume a recorded line should play at right now: 0 when voices are off. */
 export function voiceVolume(): number {
   return settings.sound ? settings.volume : 0;
+}
+
+/** A phone-sized screen: its shorter side under 600 CSS pixels (a tablet's is 744 or more). */
+const PHONE_SIDE = 600;
+
+/**
+ * Whether to load the light 3D files: each room's baked light at half size,
+ * and its props and the people with half-size textures (tools/pack-lib.mjs).
+ * A trial downloads about half as much (6 December 2026: 13.9 MB to 5.8 MB
+ * in Provincial Court, 20.7 MB to 10.2 MB with a jury), with a quarter of
+ * the graphics memory for those textures, and a phone's screen shows no
+ * difference. Auto takes them on a phone-sized screen or when
+ * the browser asks to save data; Sharp and Light in Settings override it.
+ */
+export function lighterFiles(): boolean {
+  const pick = settings.detail;
+  if (pick !== 'auto') return pick === 'light';
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (conn?.saveData) return true;
+  const side = Math.min(window.screen?.width ?? Infinity, window.screen?.height ?? Infinity);
+  return side < PHONE_SIDE;
 }

@@ -3,6 +3,7 @@
   "id": "natarajan",
   "source": "Microsoft Rocketbox Female_Adult_11 (MIT)",
   "glb": "natarajan.glb",
+  "small": "natarajan_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

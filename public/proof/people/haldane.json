@@ -3,6 +3,7 @@
   "id": "haldane",
   "source": "Microsoft Rocketbox Business_Female_02 (MIT)",
   "glb": "haldane.glb",
+  "small": "haldane_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

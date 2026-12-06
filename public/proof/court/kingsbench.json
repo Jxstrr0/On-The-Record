@@ -9,7 +9,9 @@
   "files": {
     "glb": "kingsbench.glb",
     "props": "kingsbench_props.glb",
-    "lightmap": "kingsbench_lightmap.ktx2"
+    "lightmap": "kingsbench_lightmap.ktx2",
+    "lightmapSmall": "kingsbench_lightmap_small.ktx2",
+    "propsSmall": "kingsbench_props_small.glb"
   },
   "marks": {
     "judge": {

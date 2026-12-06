@@ -3,6 +3,7 @@
   "id": "amadi",
   "source": "Microsoft Rocketbox Business_Female_03 (MIT)",
   "glb": "amadi.glb",
+  "small": "amadi_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

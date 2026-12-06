@@ -3,6 +3,7 @@
   "id": "j_b_male_adult_07",
   "source": "Microsoft Rocketbox Male_Adult_07 (MIT)",
   "glb": "j_b_male_adult_07.glb",
+  "small": "j_b_male_adult_07_small.glb",
   "morphs": [
     "AK_01_BrowDownLeft",
     "AK_02_BrowDownRight",

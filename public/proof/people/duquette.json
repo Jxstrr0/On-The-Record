@@ -3,6 +3,7 @@
   "id": "duquette",
   "source": "Microsoft Rocketbox Business_Male_06 (MIT)",
   "glb": "duquette.glb",
+  "small": "duquette_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

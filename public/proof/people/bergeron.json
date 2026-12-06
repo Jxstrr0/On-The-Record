@@ -3,6 +3,7 @@
   "id": "bergeron",
   "source": "Microsoft Rocketbox Female_Adult_09 (MIT)",
   "glb": "bergeron.glb",
+  "small": "bergeron_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

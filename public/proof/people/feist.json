@@ -3,6 +3,7 @@
   "id": "feist",
   "source": "Microsoft Rocketbox Female_Adult_07 (MIT)",
   "glb": "feist.glb",
+  "small": "feist_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

@@ -3,6 +3,7 @@
   "id": "crake",
   "source": "Microsoft Rocketbox Business_Female_04 (MIT)",
   "glb": "crake.glb",
+  "small": "crake_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

@@ -23,6 +23,21 @@ compresses them into `public/proof/`: meshopt geometry, face shapes stored
 sparse, room textures and the lightmap as KTX2 (they stay compressed on the
 phone's GPU). That cut the test from 4.4 MB to 2.1 MB.
 
+Phones get lighter copies (6 December 2026, `tools/pack-lib.mjs`): each
+room's lightmap at half size (`<room>_lightmap_small.ktx2`, about 0.6 MB
+instead of 2.2 MB) and each person with half-size textures
+(`<id>_small.glb`; not the player looks, which the look picker shows up
+close), and each room's props with half-size textures
+(`<x>_props_small.glb`). A trial on a phone downloads about half as much
+(Provincial Court 13.9 MB to 5.8 MB, King's Bench with a jury 20.7 MB to
+10.2 MB). The game picks them on a phone-sized screen or when the
+browser asks to save data, and Settings → 3D detail can override it
+(`lighterFiles` in `game/settings.ts`). People are packed with meshopt's
+"high" level, which stores normals and the clips' rotations with filters: a
+quarter smaller than before for the same look. `node tools/repack.mjs`
+does all of this to files already in `public/proof/`, without the raw
+exports (it reads the lightmap back from its KTX2).
+
 ### Without a computer
 
 Actions → **Build 3D** → Run workflow, on any branch except `main`. It runs

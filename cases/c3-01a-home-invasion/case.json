@@ -75,13 +75,13 @@
     },
     {
       "id": "reyes",
-      "name": "Cst. Jordan Reyes",
+      "name": "Constable Jordan Reyes",
       "role": "Carrow Police Service patrol",
       "recurring": true
     },
     {
       "id": "brightwater",
-      "name": "Det. Cst. Hana Brightwater",
+      "name": "Detective Constable Hana Brightwater",
       "role": "Carrow Police Service, major crimes",
       "recurring": true
     },

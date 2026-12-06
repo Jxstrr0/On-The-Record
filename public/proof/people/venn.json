@@ -3,6 +3,7 @@
   "id": "venn",
   "source": "Microsoft Rocketbox Male_Adult_13 (MIT)",
   "glb": "venn.glb",
+  "small": "venn_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

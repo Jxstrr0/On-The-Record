@@ -9,7 +9,9 @@
   "files": {
     "glb": "appeal.glb",
     "props": "appeal_props.glb",
-    "lightmap": "appeal_lightmap.ktx2"
+    "lightmap": "appeal_lightmap.ktx2",
+    "lightmapSmall": "appeal_lightmap_small.ktx2",
+    "propsSmall": "appeal_props_small.glb"
   },
   "marks": {
     "judge": {

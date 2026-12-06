@@ -3,6 +3,7 @@
   "id": "achterberg",
   "source": "Microsoft Rocketbox Business_Male_07 (MIT)",
   "glb": "achterberg.glb",
+  "small": "achterberg_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

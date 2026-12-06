@@ -3,6 +3,7 @@
   "id": "marr",
   "source": "Microsoft Rocketbox Business_Male_03 (MIT)",
   "glb": "marr.glb",
+  "small": "marr_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",

@@ -3,6 +3,7 @@
   "id": "j_mh_m_old_02",
   "source": "MakeHuman (CC0), built by art/people/makehuman.py",
   "glb": "j_mh_m_old_02.glb",
+  "small": "j_mh_m_old_02_small.glb",
   "morphs": [
     "AK_01_BrowDownLeft",
     "AK_02_BrowDownRight",

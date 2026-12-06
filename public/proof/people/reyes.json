@@ -3,6 +3,7 @@
   "id": "reyes",
   "source": "Microsoft Rocketbox Police_Male_01 (MIT)",
   "glb": "reyes.glb",
+  "small": "reyes_small.glb",
   "morphs": [
     "AA_VI_00_Sil",
     "AA_VI_01_PP",
