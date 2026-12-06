@@ -181,7 +181,7 @@
       "id": "killed",
       "name": "Who killed Corey",
       "question": "Did Garrett cause Corey's death?",
-      "start": 88
+      "start": 79
     },
     {
       "id": "unlawful",

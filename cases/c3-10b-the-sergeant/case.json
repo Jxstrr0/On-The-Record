@@ -192,13 +192,13 @@
       "id": "meant",
       "name": "To steer the case",
       "question": "Did he do it on purpose, to steer the investigation away from the cruiser and his own order?",
-      "start": 45
+      "start": 42
     },
     {
       "id": "mattered",
       "name": "It could mislead",
       "question": "Was the statement something the investigation and the courts would rely on?",
-      "start": 74
+      "start": 71
     }
   ],
   "investigation": {

@@ -541,7 +541,7 @@
           "kind": "question",
           "topic": "The handheld scanner",
           "effects": {
-            "knowledge": -4,
+            "knowledge": -5,
             "taking": -2
           },
           "requires": [
@@ -577,7 +577,7 @@
           "kind": "impeach",
           "topic": "The camera shows the attendant at her lane",
           "effects": {
-            "knowledge": -9
+            "knowledge": -10
           },
           "credibility": 35,
           "after": "said:voss-saw",
@@ -624,7 +624,7 @@
       ],
       "broken": {
         "effects": {
-          "knowledge": -6
+          "knowledge": -7
         },
         "lines": [
           "d1-02.broken.voss.01"
@@ -690,7 +690,7 @@
           "kind": "question",
           "topic": "What he said to her",
           "effects": {
-            "knowledge": -6
+            "knowledge": -7
           },
           "lines": [
             "d1-02.cross.player.07",
@@ -702,7 +702,7 @@
           "kind": "question",
           "topic": "What he pressed on the screen",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "lines": [
             "d1-02.cross.player.08",
@@ -714,7 +714,7 @@
           "kind": "question",
           "topic": "Line three, voided under his number",
           "effects": {
-            "knowledge": -7,
+            "knowledge": -8,
             "taking": -2
           },
           "requires": [
@@ -731,7 +731,7 @@
           "kind": "press",
           "topic": "Whether he's afraid for his job",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "composure": 30,
           "lines": [
@@ -751,7 +751,7 @@
             "d1-02.bench.bly.01"
           ],
           "effects": {
-            "knowledge": -6
+            "knowledge": -7
           },
           "objection": "speculation",
           "bench": true
@@ -759,7 +759,7 @@
       ],
       "broken": {
         "effects": {
-          "knowledge": -6
+          "knowledge": -7
         },
         "lines": [
           "d1-02.broken.bly.01"
@@ -852,7 +852,7 @@
           "kind": "impeach",
           "topic": "Her notes match the store report word for word",
           "effects": {
-            "knowledge": -8
+            "knowledge": -9
           },
           "credibility": 30,
           "after": "said:nat-notes",
@@ -881,7 +881,7 @@
           "kind": "question",
           "topic": "Whether she spoke to the attendant",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "requires": [
             "fact:attendant"
@@ -896,7 +896,7 @@
           "kind": "press",
           "topic": "Whether she investigated at all",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "composure": 40,
           "lines": [
@@ -910,7 +910,7 @@
       ],
       "broken": {
         "effects": {
-          "knowledge": -5
+          "knowledge": -6
         },
         "lines": [
           "d1-02.broken.natarajan.01"
@@ -942,7 +942,7 @@
           "id": "pel-scan",
           "topic": "How she scanned the heater",
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "requires": [
             "fact:handheld"
@@ -956,7 +956,7 @@
           "id": "pel-froze",
           "topic": "What happened at the machine",
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "lines": [
             "d1-02.direct.player.03",
@@ -967,7 +967,7 @@
           "id": "pel-believed",
           "topic": "That she believed she'd paid",
           "effects": {
-            "knowledge": -7
+            "knowledge": -8
           },
           "objection": "leading",
           "group": "thought",
@@ -980,7 +980,7 @@
           "id": "pel-thought",
           "topic": "What she thought she'd paid for",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "group": "thought",
           "lines": [
@@ -1079,7 +1079,7 @@
           "id": "dac-log",
           "topic": "What the journal shows",
           "effects": {
-            "knowledge": -5
+            "knowledge": -6
           },
           "lines": [
             "d1-02.direct.player.08",
@@ -1090,7 +1090,7 @@
           "id": "dac-screen",
           "topic": "What a void looks like to a customer",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "lines": [
             "d1-02.direct.player.09",
@@ -1101,7 +1101,7 @@
           "id": "dac-why",
           "topic": "Why the attendant voided it",
           "effects": {
-            "knowledge": -4
+            "knowledge": -5
           },
           "objection": "speculation",
           "lines": [
@@ -1221,7 +1221,7 @@
         "bly"
       ],
       "effects": {
-        "knowledge": -4
+        "knowledge": -5
       },
       "requires": [
         "ev:void-log"
@@ -1239,7 +1239,7 @@
       "party": "defence",
       "label": "She scanned the heater with the handheld",
       "issue": "knowledge",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "said:pel-scan"
       ],
@@ -1252,7 +1252,7 @@
       "party": "defence",
       "label": "The attendant told her \"you're good\"",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:bly-said"
       ],
@@ -1265,7 +1265,7 @@
       "party": "defence",
       "label": "The store's own journal shows the void",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "exhibit:void-log"
       ],
@@ -1278,7 +1278,7 @@
       "party": "defence",
       "label": "Attendant 0417 took it off her bill",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "said:bly-void"
       ],
@@ -1291,7 +1291,7 @@
       "party": "defence",
       "label": "Mr. Voss said she was alone. The camera disagrees",
       "issue": "knowledge",
-      "delta": -6,
+      "delta": -7,
       "needs": [
         "impeached:voss-alone"
       ],
@@ -1317,7 +1317,7 @@
       "party": "defence",
       "label": "The officer's notes are the store's report",
       "issue": "knowledge",
-      "delta": -5,
+      "delta": -6,
       "needs": [
         "impeached:nat-copied"
       ],

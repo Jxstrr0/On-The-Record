@@ -12,7 +12,7 @@
     "charge": "Driving over 80 (breath)",
     "summary": "Leaving the Bluffside School fundraiser at 11:40 p.m., Dr. Philippa Ashby, 52, a Calder Heights dentist, was stopped at a check stop on Tamblyn Road. Constable Natarajan failed her on the roadside device; at the station Constable Amundsen's instrument read 120 and then 110. The legal limit is 80. Her lawyer says mouthwash.",
     "client": "ashby",
-    "prepDays": 4,
+    "prepDays": 5,
     "lines": [
       "c2-02.intake.crake.01",
       "c2-02.intake.player.01",
@@ -445,7 +445,7 @@
           ],
           "effects": {
             "driving": 3,
-            "readings": 4
+            "readings": 5
           }
         },
         {
@@ -456,7 +456,7 @@
             "c2-02.direct.natarajan.02"
           ],
           "effects": {
-            "readings": 4
+            "readings": 5
           }
         },
         {
@@ -467,7 +467,7 @@
             "c2-02.direct.natarajan.03"
           ],
           "effects": {
-            "readings": 4
+            "readings": 5
           }
         },
         {
@@ -478,7 +478,7 @@
             "c2-02.direct.natarajan.04"
           ],
           "effects": {
-            "readings": 4
+            "readings": 5
           },
           "objection": "hearsay"
         },
@@ -490,7 +490,7 @@
             "c2-02.bench.natarajan.01"
           ],
           "effects": {
-            "readings": 5
+            "readings": 7
           },
           "objection": "speculation",
           "bench": true
@@ -573,7 +573,7 @@
             "c2-02.direct.amundsen.01"
           ],
           "effects": {
-            "readings": 7
+            "readings": 9
           }
         },
         {
@@ -584,7 +584,7 @@
             "c2-02.direct.amundsen.02"
           ],
           "effects": {
-            "procedure": 5
+            "procedure": 7
           }
         },
         {
@@ -595,8 +595,8 @@
             "c2-02.direct.amundsen.03"
           ],
           "effects": {
-            "procedure": 6,
-            "readings": 3
+            "procedure": 8,
+            "readings": 4
           },
           "requires": [
             "fact:asked-mouth"
@@ -610,8 +610,8 @@
             "c2-02.direct.amundsen.04"
           ],
           "effects": {
-            "procedure": 7,
-            "readings": 4
+            "procedure": 9,
+            "readings": 5
           },
           "requires": [
             "fact:second-test"
@@ -693,8 +693,8 @@
             "c2-02.direct.tolland.01"
           ],
           "effects": {
-            "readings": 8,
-            "procedure": 4
+            "readings": 10,
+            "procedure": 5
           }
         },
         {
@@ -705,7 +705,7 @@
             "c2-02.direct.tolland.02"
           ],
           "effects": {
-            "readings": 7
+            "readings": 9
           }
         }
       ],
@@ -761,7 +761,7 @@
             "c2-02.direct.okonjo.01"
           ],
           "effects": {
-            "readings": 4
+            "readings": 5
           }
         },
         {
@@ -772,7 +772,7 @@
             "c2-02.direct.okonjo.02"
           ],
           "effects": {
-            "readings": 3
+            "readings": 4
           }
         },
         {
@@ -783,7 +783,7 @@
             "c2-02.bench.okonjo.01"
           ],
           "effects": {
-            "readings": 6
+            "readings": 8
           },
           "objection": "hearsay",
           "bench": true
@@ -896,7 +896,7 @@
             "c2-02.cross.ashby.01"
           ],
           "effects": {
-            "readings": 6
+            "readings": 8
           },
           "credibility": 35,
           "requires": [
@@ -913,7 +913,7 @@
             "c2-02.cross.ashby.02"
           ],
           "effects": {
-            "readings": 6
+            "readings": 8
           },
           "credibility": 30,
           "requires": [
@@ -930,8 +930,8 @@
             "c2-02.cross.ashby.03"
           ],
           "effects": {
-            "procedure": 4,
-            "readings": 3
+            "procedure": 5,
+            "readings": 4
           },
           "requires": [
             "fact:asked-mouth"
@@ -946,7 +946,7 @@
             "c2-02.cross.ashby.04"
           ],
           "effects": {
-            "readings": 4
+            "readings": 5
           },
           "composure": 40,
           "holdLines": [
@@ -959,8 +959,8 @@
           "c2-02.broken.ashby.01"
         ],
         "effects": {
-          "readings": 8,
-          "procedure": 4
+          "readings": 10,
+          "procedure": 5
         }
       }
     }
@@ -975,7 +975,7 @@
         "amundsen"
       ],
       "effects": {
-        "readings": 6
+        "readings": 8
       },
       "requires": [
         "ev:certificate"
@@ -993,8 +993,8 @@
         "amundsen"
       ],
       "effects": {
-        "procedure": 5,
-        "readings": 2
+        "procedure": 7,
+        "readings": 3
       },
       "requires": [
         "ev:breath-video"
@@ -1013,7 +1013,7 @@
         "ashby"
       ],
       "effects": {
-        "readings": 6
+        "readings": 8
       },
       "requires": [
         "ev:sealed-bottle"
@@ -1032,7 +1032,7 @@
         "ashby"
       ],
       "effects": {
-        "readings": 4
+        "readings": 5
       },
       "requires": [
         "ev:bar-tab"
@@ -1085,7 +1085,7 @@
       "party": "claim",
       "label": "Two readings",
       "issue": "readings",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "exhibit:certificate-ex"
       ],
@@ -1098,7 +1098,7 @@
       "party": "claim",
       "label": "Half an hour in",
       "issue": "procedure",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "said:amu-second"
       ],
@@ -1111,7 +1111,7 @@
       "party": "claim",
       "label": "Seal intact",
       "issue": "readings",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "exhibit:bottle-ex"
       ],
@@ -1124,7 +1124,7 @@
       "party": "claim",
       "label": "That's wine",
       "issue": "readings",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "said:tol-fall"
       ],
@@ -1137,7 +1137,7 @@
       "party": "claim",
       "label": "Four large reds",
       "issue": "readings",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "exhibit:tab-ex"
       ],
@@ -1150,7 +1150,7 @@
       "party": "claim",
       "label": "\"Anything in your mouth?\"",
       "issue": "procedure",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:amu-asked"
       ],

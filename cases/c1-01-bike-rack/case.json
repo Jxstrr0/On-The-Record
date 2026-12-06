@@ -12,7 +12,7 @@
     "charge": "Theft under $5,000 (an e-bike)",
     "summary": "A $3,400 e-bike was cut off the staff rack at Westbank General at 6:12 p.m. Forty minutes later Constable Reyes stopped Dallas Pruden, 26, riding it across the bridge. A nurse identified him at the corner. He says he bought it for $200 from a stranger by a food truck.",
     "client": "pruden",
-    "prepDays": 3,
+    "prepDays": 5,
     "lines": [
       "c1-01.intake.crake.01",
       "c1-01.intake.crake.02",
@@ -478,7 +478,7 @@
           "id": "ing-permission",
           "topic": "Whether anyone could take it",
           "effects": {
-            "knew": 4
+            "knew": 5
           },
           "lines": [
             "c1-01.direct.player.03",
@@ -538,7 +538,7 @@
           "id": "nel-saw",
           "topic": "What she saw at the rack",
           "effects": {
-            "identity": 5
+            "identity": 6
           },
           "lines": [
             "c1-01.direct.player.04",
@@ -549,7 +549,7 @@
           "id": "nel-backpack",
           "topic": "The yellow backpack",
           "effects": {
-            "identity": 5
+            "identity": 6
           },
           "requires": [
             "fact:backpack-seen"
@@ -563,7 +563,7 @@
           "id": "nel-picked",
           "topic": "Picking him out at the corner",
           "effects": {
-            "identity": 7
+            "identity": 8
           },
           "lines": [
             "c1-01.direct.player.06",
@@ -578,7 +578,7 @@
             "c1-01.bench.abbey.01"
           ],
           "effects": {
-            "identity": 7
+            "identity": 8
           },
           "objection": "leading",
           "bench": true
@@ -654,7 +654,7 @@
           "id": "rey-stop",
           "topic": "Stopping the accused",
           "effects": {
-            "identity": 5,
+            "identity": 6,
             "bike": 3
           },
           "lines": [
@@ -666,8 +666,8 @@
           "id": "rey-bag",
           "topic": "What was in the backpack",
           "effects": {
-            "identity": 6,
-            "knew": 3
+            "identity": 7,
+            "knew": 4
           },
           "requires": [
             "ev:inventory"
@@ -681,7 +681,7 @@
           "id": "rey-match",
           "topic": "Whether he matched the video",
           "effects": {
-            "identity": 6
+            "identity": 7
           },
           "requires": [
             "ev:rack-video"
@@ -695,7 +695,7 @@
           "id": "rey-said",
           "topic": "What the accused told him",
           "effects": {
-            "knew": 3
+            "knew": 4
           },
           "lines": [
             "c1-01.direct.player.10",
@@ -710,7 +710,7 @@
             "c1-01.bench.reyes.01"
           ],
           "effects": {
-            "identity": 6
+            "identity": 7
           },
           "objection": "hearsay",
           "bench": true
@@ -791,7 +791,7 @@
           "id": "gra-alone",
           "topic": "How he arrived at the truck",
           "effects": {
-            "knew": 7
+            "knew": 9
           },
           "lines": [
             "c1-01.direct.player.11",
@@ -802,7 +802,7 @@
           "id": "gra-sale",
           "topic": "Whether anyone sold a bike there",
           "effects": {
-            "knew": 5
+            "knew": 7
           },
           "lines": [
             "c1-01.direct.player.12",
@@ -813,7 +813,7 @@
           "id": "gra-guess",
           "topic": "Whether she thinks he stole it",
           "effects": {
-            "knew": 3
+            "knew": 4
           },
           "objection": "speculation",
           "lines": [
@@ -911,7 +911,7 @@
           "kind": "question",
           "topic": "Two hundred dollars",
           "effects": {
-            "knew": 5
+            "knew": 7
           },
           "lines": [
             "c1-01.cross.player.01",
@@ -923,7 +923,7 @@
           "kind": "press",
           "topic": "Describe the seller",
           "effects": {
-            "knew": 5
+            "knew": 7
           },
           "composure": 35,
           "lines": [
@@ -939,8 +939,8 @@
           "kind": "impeach",
           "topic": "The bolt cutters in his backpack",
           "effects": {
-            "identity": 7,
-            "knew": 3
+            "identity": 8,
+            "knew": 4
           },
           "credibility": 30,
           "after": "said:pru-bought",
@@ -957,7 +957,7 @@
           "kind": "impeach",
           "topic": "Nobody sold anything at the truck",
           "effects": {
-            "knew": 7
+            "knew": 9
           },
           "credibility": 30,
           "after": "said:pru-bought",
@@ -978,7 +978,7 @@
             "c1-01.bench.pruden.02"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           },
           "objection": "relevance",
           "bench": true
@@ -986,7 +986,7 @@
       ],
       "broken": {
         "effects": {
-          "knew": 6
+          "knew": 8
         },
         "lines": [
           "c1-01.broken.pruden.01"
@@ -1005,7 +1005,7 @@
         "brisbois"
       ],
       "effects": {
-        "identity": 5
+        "identity": 6
       },
       "requires": [
         "ev:rack-video"
@@ -1023,8 +1023,8 @@
         "reyes"
       ],
       "effects": {
-        "identity": 4,
-        "knew": 2
+        "identity": 5,
+        "knew": 3
       },
       "requires": [
         "ev:inventory"
@@ -1074,7 +1074,7 @@
       "party": "claim",
       "label": "On the bike forty minutes later",
       "issue": "identity",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:rey-stop"
       ],
@@ -1087,7 +1087,7 @@
       "party": "claim",
       "label": "The hoodie and the cutters",
       "issue": "identity",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "said:rey-bag"
       ],
@@ -1100,7 +1100,7 @@
       "party": "claim",
       "label": "No answer for the cutters",
       "issue": "identity",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "impeached:pru-cutters"
       ],
@@ -1113,7 +1113,7 @@
       "party": "claim",
       "label": "Nobody sold it to him",
       "issue": "knew",
-      "delta": 6,
+      "delta": 8,
       "needs": [
         "impeached:pru-truck"
       ],
@@ -1126,7 +1126,7 @@
       "party": "claim",
       "label": "Two hundred dollars",
       "issue": "knew",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:pru-price"
       ],
@@ -1152,7 +1152,7 @@
       "party": "claim",
       "label": "The camera and the backpack",
       "issue": "identity",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:rey-match"
       ],

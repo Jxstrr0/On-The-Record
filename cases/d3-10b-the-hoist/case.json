@@ -174,13 +174,13 @@
       "id": "control",
       "name": "Took control",
       "question": "Did Corrigan take control of how the hoist was inspected, rather than leaving it to Talbot?",
-      "start": 57
+      "start": 60
     },
     {
       "id": "knew",
       "name": "Knew the risk",
       "question": "Did Corrigan know, or should it have known, that the hoist was unsafe to keep running?",
-      "start": 50
+      "start": 53
     },
     {
       "id": "cause",

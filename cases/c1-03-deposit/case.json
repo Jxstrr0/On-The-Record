@@ -459,7 +459,7 @@
           "id": "hil-mondays",
           "topic": "The start dates",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "lines": [
             "c1-03.direct.player.02",
@@ -481,7 +481,7 @@
           "id": "hil-estimates",
           "topic": "The \"estimates only\" clause",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "requires": [
             "fact:estimates-only"
@@ -499,7 +499,7 @@
             "c1-03.bench.varga.01"
           ],
           "effects": {
-            "meant": 7
+            "meant": 8
           },
           "objection": "hearsay",
           "bench": true
@@ -587,7 +587,7 @@
           "id": "pur-money",
           "topic": "Where the deposit went",
           "effects": {
-            "meant": 5
+            "meant": 6
           },
           "requires": [
             "ev:bank"
@@ -620,7 +620,7 @@
             "c1-03.bench.purcell.01"
           ],
           "effects": {
-            "meant": 6
+            "meant": 7
           },
           "objection": "speculation",
           "bench": true
@@ -686,7 +686,7 @@
           "id": "nor-frozen",
           "topic": "His account at the yard",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "lines": [
             "c1-03.direct.player.08",
@@ -724,7 +724,7 @@
             "c1-03.bench.sutter.01"
           ],
           "effects": {
-            "meant": 6
+            "meant": 7
           },
           "objection": "leading",
           "bench": true
@@ -866,7 +866,7 @@
           "kind": "impeach",
           "topic": "The deposit paid a judgment that afternoon",
           "effects": {
-            "meant": 6
+            "meant": 7
           },
           "credibility": 30,
           "after": "said:san-meant",
@@ -883,7 +883,7 @@
           "kind": "impeach",
           "topic": "No credit at the yard",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "credibility": 25,
           "after": "said:san-meant",
@@ -915,7 +915,7 @@
           "kind": "press",
           "topic": "Why he kept promising Monday",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "composure": 35,
           "lines": [
@@ -929,7 +929,7 @@
       ],
       "broken": {
         "effects": {
-          "meant": 6
+          "meant": 7
         },
         "lines": [
           "c1-03.broken.sandvik.01"
@@ -975,7 +975,7 @@
           "kind": "question",
           "topic": "When she paid",
           "effects": {
-            "meant": 4
+            "meant": 5
           },
           "lines": [
             "c1-03.cross.player.05",
@@ -1008,7 +1008,7 @@
         "purcell"
       ],
       "effects": {
-        "meant": 4,
+        "meant": 5,
         "deposit": 2
       },
       "requires": [
@@ -1027,7 +1027,7 @@
         "purcell"
       ],
       "effects": {
-        "meant": 4
+        "meant": 5
       },
       "requires": [
         "ev:bank"
@@ -1104,7 +1104,7 @@
       "party": "claim",
       "label": "Gone the same afternoon",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:pur-money"
       ],
@@ -1117,7 +1117,7 @@
       "party": "claim",
       "label": "\"One pot\"",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "impeached:san-judgment"
       ],
@@ -1130,7 +1130,7 @@
       "party": "claim",
       "label": "No credit to buy tile",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:nor-frozen"
       ],
@@ -1143,7 +1143,7 @@
       "party": "claim",
       "label": "The lumber went back",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:nor-return"
       ],
@@ -1156,7 +1156,7 @@
       "party": "claim",
       "label": "Not the only one",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:gwe-deposit"
       ],
@@ -1169,7 +1169,7 @@
       "party": "claim",
       "label": "A third Monday",
       "issue": "meant",
-      "delta": 4,
+      "delta": 5,
       "needs": [
         "said:san-mondays"
       ],

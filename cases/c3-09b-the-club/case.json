@@ -527,7 +527,7 @@
             "c3-09b.bench.sobczak.01"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           },
           "objection": "hearsay",
           "bench": true
@@ -591,7 +591,7 @@
           ],
           "effects": {
             "deceit": 4,
-            "knew": 4
+            "knew": 5
           }
         }
       ],
@@ -665,7 +665,7 @@
             "c3-09b.direct.pruett.03"
           ],
           "effects": {
-            "knew": 8
+            "knew": 9
           }
         }
       ],
@@ -772,7 +772,7 @@
             "c3-09b.direct.haugland.01"
           ],
           "effects": {
-            "knew": 7,
+            "knew": 8,
             "loss": 4
           }
         },
@@ -785,7 +785,7 @@
           ],
           "effects": {
             "deceit": 6,
-            "knew": 6
+            "knew": 7
           }
         },
         {
@@ -854,7 +854,7 @@
             "c3-09b.direct.wexford.02"
           ],
           "effects": {
-            "knew": 6,
+            "knew": 7,
             "deceit": 3
           }
         }
@@ -922,7 +922,7 @@
           ],
           "effects": {
             "deceit": 5,
-            "knew": 4
+            "knew": 5
           }
         },
         {
@@ -934,7 +934,7 @@
             "c3-09b.cross.dunsmore.02"
           ],
           "effects": {
-            "knew": 5,
+            "knew": 6,
             "deceit": 3
           },
           "requires": [
@@ -950,7 +950,7 @@
             "c3-09b.bench.dunsmore.01"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           },
           "objection": "speculation",
           "bench": true
@@ -998,7 +998,7 @@
             "c3-09b.cross.ellery.01"
           ],
           "effects": {
-            "knew": 9,
+            "knew": 10,
             "deceit": 5
           },
           "composure": 20,
@@ -1018,7 +1018,7 @@
           ],
           "effects": {
             "deceit": 8,
-            "knew": 5
+            "knew": 6
           },
           "composure": 15,
           "credibility": 25,
@@ -1036,7 +1036,7 @@
             "c3-09b.cross.ellery.03"
           ],
           "effects": {
-            "knew": 6,
+            "knew": 7,
             "loss": 2
           },
           "requires": [
@@ -1052,7 +1052,7 @@
             "c3-09b.cross.ellery.04"
           ],
           "effects": {
-            "knew": 6,
+            "knew": 7,
             "deceit": 4
           },
           "composure": 30,
@@ -1066,7 +1066,7 @@
           "c3-09b.broken.ellery.01"
         ],
         "effects": {
-          "knew": 10,
+          "knew": 12,
           "deceit": 6
         }
       }
@@ -1106,7 +1106,7 @@
       ],
       "effects": {
         "deceit": 7,
-        "knew": 4
+        "knew": 5
       },
       "requires": [
         "ev:audit"
@@ -1126,7 +1126,7 @@
       ],
       "effects": {
         "deceit": 7,
-        "knew": 4
+        "knew": 5
       },
       "requires": [
         "ev:recording"
@@ -1164,7 +1164,7 @@
         "ellery"
       ],
       "effects": {
-        "knew": 6,
+        "knew": 7,
         "loss": 4
       },
       "requires": [
@@ -1184,7 +1184,7 @@
         "ellery"
       ],
       "effects": {
-        "knew": 7,
+        "knew": 8,
         "loss": 2
       },
       "requires": [
@@ -1240,7 +1240,7 @@
       "party": "claim",
       "label": "He'd typed real ones",
       "issue": "knew",
-      "delta": 9,
+      "delta": 10,
       "needs": [
         "said:pru-junior"
       ],
@@ -1253,7 +1253,7 @@
       "party": "claim",
       "label": "One name on every account",
       "issue": "knew",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "exhibit:tracing-ex"
       ],

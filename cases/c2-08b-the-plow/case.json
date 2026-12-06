@@ -494,7 +494,7 @@
             "c2-08b.direct.villeneuve.02"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "requires": [
             "fact:yelled"
@@ -508,7 +508,7 @@
             "c2-08b.direct.villeneuve.03"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           }
         },
         {
@@ -608,7 +608,7 @@
             "c2-08b.direct.warkentin.01"
           ],
           "effects": {
-            "knew": 7,
+            "knew": 8,
             "struck": 3
           },
           "requires": [
@@ -623,7 +623,7 @@
             "c2-08b.direct.warkentin.02"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           }
         },
         {
@@ -645,7 +645,7 @@
             "c2-08b.bench.warkentin.01"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           },
           "objection": "speculation",
           "bench": true
@@ -705,7 +705,7 @@
           ],
           "effects": {
             "struck": 6,
-            "knew": 4
+            "knew": 5
           },
           "requires": [
             "ev:gps"
@@ -719,7 +719,7 @@
             "c2-08b.direct.yee.02"
           ],
           "effects": {
-            "knew": 6,
+            "knew": 7,
             "struck": 4
           },
           "requires": [
@@ -734,7 +734,7 @@
             "c2-08b.direct.yee.03"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "requires": [
             "fact:ticked-none"
@@ -748,7 +748,7 @@
             "c2-08b.bench.yee.01"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           },
           "objection": "leading",
           "bench": true
@@ -848,7 +848,7 @@
           ],
           "effects": {
             "struck": 5,
-            "knew": 5
+            "knew": 6
           },
           "requires": [
             "fact:scarf"
@@ -862,7 +862,7 @@
             "c2-08b.direct.zaharia.03"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           },
           "requires": [
             "fact:blade-check"
@@ -876,7 +876,7 @@
             "c2-08b.bench.zaharia.01"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           },
           "objection": "leading",
           "bench": true
@@ -974,7 +974,7 @@
             "c2-08b.cross.teichroeb.01"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "requires": [
             "ev:gps"
@@ -989,7 +989,7 @@
             "c2-08b.cross.teichroeb.02"
           ],
           "effects": {
-            "knew": 7
+            "knew": 8
           },
           "requires": [
             "fact:scarf"
@@ -1004,7 +1004,7 @@
             "c2-08b.cross.teichroeb.03"
           ],
           "effects": {
-            "knew": 6
+            "knew": 7
           },
           "composure": 35,
           "requires": [
@@ -1023,7 +1023,7 @@
             "c2-08b.cross.teichroeb.05"
           ],
           "effects": {
-            "knew": 5
+            "knew": 6
           },
           "requires": [
             "fact:shout"
@@ -1032,7 +1032,7 @@
       ],
       "broken": {
         "effects": {
-          "knew": 7,
+          "knew": 8,
           "struck": 3
         },
         "lines": [
@@ -1093,7 +1093,7 @@
             "c2-08b.cross.sych.01"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           }
         },
         {
@@ -1105,7 +1105,7 @@
             "c2-08b.cross.sych.02"
           ],
           "effects": {
-            "knew": 4
+            "knew": 5
           }
         },
         {
@@ -1163,7 +1163,7 @@
         "yee"
       ],
       "effects": {
-        "knew": 6
+        "knew": 7
       },
       "requires": [
         "ev:radio"
@@ -1183,7 +1183,7 @@
       ],
       "effects": {
         "struck": 6,
-        "knew": 4
+        "knew": 5
       },
       "requires": [
         "ev:inspection"
@@ -1213,7 +1213,7 @@
       "party": "claim",
       "label": "Twelve seconds, then on",
       "issue": "knew",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:yee-gps"
       ],
@@ -1226,7 +1226,7 @@
       "party": "claim",
       "label": "Hit something solid",
       "issue": "knew",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:radio"
       ],
@@ -1239,7 +1239,7 @@
       "party": "claim",
       "label": "A shout through glass",
       "issue": "knew",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:war-shout"
       ],
@@ -1252,7 +1252,7 @@
       "party": "claim",
       "label": "Her scarf on his blade",
       "issue": "knew",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "said:zah-scarf"
       ],
@@ -1265,7 +1265,7 @@
       "party": "claim",
       "label": "Incidents: none",
       "issue": "knew",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "said:yee-sheet"
       ],
@@ -1291,7 +1291,7 @@
       "party": "claim",
       "label": "He admitted he saw red",
       "issue": "knew",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "broken:teichroeb"
       ],

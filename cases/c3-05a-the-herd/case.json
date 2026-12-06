@@ -12,7 +12,7 @@
     "charge": "Theft over $5,000",
     "summary": "Some time between October 8 and 11, forty-one weaned calves disappeared from Barb Hovland's north quarter, thirty kilometres north of Greyhorn. On October 10, forty-one calves went through the Sedgewell Auction Mart, 240 kilometres west, consigned by her neighbour Dalton Ingram. The brand inspector at the sale didn't like the fresh brands or the empty tag holes in their ears, and held the $92,300 in proceeds. Ingram, 49, admits they were Hovland calves. He says Barb's husband Gus, who died in May, promised him that fall's calves for two winters of unpaid hay, so they were his to take. Twelve jurors will decide.",
     "client": "hovland",
-    "prepDays": 7,
+    "prepDays": 8,
     "lines": [
       "c3-05a.intake.crake.01",
       "c3-05a.intake.player.01",
@@ -182,7 +182,7 @@
       "id": "took",
       "name": "Taken from her",
       "question": "Did Ingram take them from her pasture without her consent?",
-      "start": 61
+      "start": 64
     },
     {
       "id": "right",
@@ -489,7 +489,7 @@
             "c3-05a.direct.hovland.03"
           ],
           "effects": {
-            "right": 5
+            "right": 6
           },
           "requires": [
             "ev:letter"
@@ -635,7 +635,7 @@
           ],
           "effects": {
             "theirs": 5,
-            "right": 4
+            "right": 5
           },
           "requires": [
             "ev:tags"
@@ -779,7 +779,7 @@
             "c3-05a.bench.baptiste.01"
           ],
           "effects": {
-            "right": 5
+            "right": 6
           },
           "objection": "speculation",
           "bench": true
@@ -827,7 +827,7 @@
             "c3-05a.cross.ingram.01"
           ],
           "effects": {
-            "right": 7
+            "right": 8
           },
           "composure": 25,
           "credibility": 35,
@@ -845,7 +845,7 @@
             "c3-05a.cross.ingram.02"
           ],
           "effects": {
-            "right": 5,
+            "right": 6,
             "theirs": 3
           },
           "composure": 25,
@@ -892,7 +892,7 @@
             "c3-05a.cross.ingram.05"
           ],
           "effects": {
-            "right": 4
+            "right": 5
           },
           "composure": 30,
           "holdLines": [
@@ -905,7 +905,7 @@
           "c3-05a.broken.ingram.01"
         ],
         "effects": {
-          "right": 8,
+          "right": 9,
           "took": 5
         }
       }
@@ -964,7 +964,7 @@
       ],
       "effects": {
         "theirs": 6,
-        "right": 4
+        "right": 5
       },
       "requires": [
         "ev:tags"
@@ -1002,7 +1002,7 @@
         "ingram"
       ],
       "effects": {
-        "right": 6
+        "right": 7
       },
       "requires": [
         "ev:letter"
@@ -1036,7 +1036,7 @@
       "party": "claim",
       "label": "Four in the morning",
       "issue": "right",
-      "delta": 6,
+      "delta": 7,
       "needs": [
         "exhibit:dashcam-ex"
       ],
@@ -1049,7 +1049,7 @@
       "party": "claim",
       "label": "The hay bill",
       "issue": "right",
-      "delta": 7,
+      "delta": 8,
       "needs": [
         "exhibit:letter-ex"
       ],
@@ -1062,7 +1062,7 @@
       "party": "claim",
       "label": "Burned",
       "issue": "right",
-      "delta": 5,
+      "delta": 6,
       "needs": [
         "exhibit:tags-ex"
       ],

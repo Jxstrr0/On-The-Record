@@ -13,7 +13,7 @@
     "charge": "Civil appeal from a $9.4 million judgment for a contaminated village well",
     "summary": "Four years ago the Village of Merrin, 1,400 people in the oil country southwest of Carrow, shut its only drinking-water well when benzene came up over the safe limit. Since then the school and every kitchen in town have run on trucked water. Up the slope from the well run two things: Corbel Resources' produced-water line, carrying the salty water that comes up with oil, and the village's own old landfill. Justice Sunita Rao found Corbel liable and awarded $9.4 million: $5.1 million for a pipeline to the regional water system, $2.3 million for a new treatment plant, $0.5 million for the investigation and $1.5 million in punitive damages. Corbel, your firm's biggest corporate client, has appealed. An appeal court doesn't try the case again: it corrects errors of law, and overturns a finding of fact only for a palpable and overriding error.",
     "client": "babineau",
-    "prepDays": 6,
+    "prepDays": 7,
     "lines": [
       "s4-07b.intake.player.01",
       "s4-07b.intake.babineau.01",
@@ -167,7 +167,7 @@
       "id": "limitation",
       "name": "Out of time",
       "question": "Was the village's claim started after the two-year limitation period had run?",
-      "start": 43,
+      "start": 52,
       "remedy": {
         "kind": "acquittal",
         "label": "The judgment is set aside and the village's action is dismissed as out of time."
@@ -527,7 +527,7 @@
       "party": "claim",
       "label": "Line suspected",
       "issue": "limitation",
-      "delta": 7,
+      "delta": 9,
       "needs": [
         "fact:minutes"
       ],
@@ -540,7 +540,7 @@
       "party": "claim",
       "label": "In their own words",
       "issue": "limitation",
-      "delta": 9,
+      "delta": 12,
       "needs": [
         "fact:letter"
       ],
@@ -553,7 +553,7 @@
       "party": "claim",
       "label": "Pleaded, argued, one paragraph",
       "issue": "limitation",
-      "delta": 5,
+      "delta": 7,
       "needs": [
         "fact:pleaded"
       ],
@@ -763,7 +763,7 @@
               "s4-07b.answer.player.04"
             ],
             "effects": {
-              "limitation": 5
+              "limitation": 7
             },
             "needs": [
               "fact:letter"
@@ -777,7 +777,7 @@
               "s4-07b.answer.player.05"
             ],
             "effects": {
-              "limitation": 3
+              "limitation": 4
             },
             "needs": [
               "fact:minutes"
@@ -959,7 +959,7 @@
               "s4-07b.answer.strand.04"
             ],
             "effects": {
-              "limitation": 3
+              "limitation": 4
             },
             "sway": 2
           }

@@ -186,7 +186,7 @@
       "id": "wilful",
       "name": "He meant it",
       "question": "Has the Crown proved that he wrote and repeated them meaning to mislead, not because it was how he had been trained?",
-      "start": 96
+      "start": 90
     }
   ],
   "investigation": {
@@ -525,7 +525,7 @@
             "s4-08b.cross.nkemelu.01"
           ],
           "effects": {
-            "wilful": -5
+            "wilful": -6
           }
         },
         {
@@ -620,7 +620,7 @@
             "s4-08b.cross.hask.01"
           ],
           "effects": {
-            "wilful": -5
+            "wilful": -6
           }
         },
         {
@@ -638,7 +638,7 @@
             "s4-08b.cross.hask.02"
           ],
           "effects": {
-            "wilful": -5,
+            "wilful": -6,
             "false": -2
           }
         },
@@ -671,7 +671,7 @@
             "s4-08b.cross.hask.05"
           ],
           "effects": {
-            "wilful": -4
+            "wilful": -5
           }
         }
       ],
@@ -680,7 +680,7 @@
           "s4-08b.broken.hask.01"
         ],
         "effects": {
-          "wilful": -5,
+          "wilful": -6,
           "false": -2
         }
       }
@@ -839,7 +839,7 @@
             "s4-08b.direct.reyes.01"
           ],
           "effects": {
-            "wilful": -4
+            "wilful": -5
           }
         },
         {
@@ -1007,7 +1007,7 @@
         "reyes"
       ],
       "effects": {
-        "wilful": -4
+        "wilful": -5
       },
       "requires": [
         "ev:binder"
@@ -1133,7 +1133,7 @@
       "party": "defence",
       "label": "\"Fix\"",
       "issue": "wilful",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "exhibit:eval-ex"
       ],
@@ -1159,7 +1159,7 @@
       "party": "defence",
       "label": "Whose words",
       "issue": "wilful",
-      "delta": -4,
+      "delta": -5,
       "needs": [
         "impeached:hk-x-page14"
       ],

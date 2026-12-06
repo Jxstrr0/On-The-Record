@@ -50,6 +50,26 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **6 December 2026, 0.99.14.0.** Balance pass on difficulties 1, 2, 4 and
+  5, so each step up is a little harder (Kelbo: "do 1, 2, 4, and roll it
+  into 1.0"). Measured with `tools/lead-sets.ts` ("blind": a player
+  picking leads by their teasers), the averages went from 52 / 47 / 44 /
+  57 / 47 (difficulty 1 to 5, before both passes) to 81 / 71 / 65 / 64 /
+  57. The stage 4 shared files went from 36 to 53 (R. v. Penhallow, the
+  corner, was at 6). Cases below their target got the same levers as
+  difficulty 3 (a prep day more where no line names the total, issue
+  starting values, the player's evidence on the failing issue counting
+  more); the easiest difficulty 4 and 5 cases (up to 96 blind) had starting
+  values moved a few points against the player, never below the expert
+  bot's 85%. Second-chance files by hand: the parkade's Crown chair gets
+  more from the door camera and the key paint (47 to 65), the coat room's
+  defence chair starts lower on self-defence (12 to 64), and the auger's
+  Crown chair gets more from Gretchen's statement (42 to 53; it still
+  needs both Toews and the auction). The night clerk (c1-06) only gets a
+  prep day: leaning on "I tossed it" still loses, as Kelbo chose in
+  playtest round 2. The two lowest left are second-chance Crown chairs,
+  the auger (53) and the balcony (54).
+
 - **6 December 2026, 0.99.13.0.** Balance pass on the difficulty 3 cases
   (Kelbo: "even 3 of 5 seems like a struggle"). The bots in `tools/bots.ts`
   tune a case by following every useful lead, which a player can't do, so a

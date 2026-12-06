@@ -171,13 +171,13 @@
       "id": "knew",
       "name": "He knew",
       "question": "Did Nolan know the crew had broken in and stolen, or deliberately shut his eyes to it?",
-      "start": 86
+      "start": 77
     },
     {
       "id": "purpose",
       "name": "To help them",
       "question": "Did he drive for the purpose of helping them carry it out?",
-      "start": 88
+      "start": 79
     }
   ],
   "investigation": {

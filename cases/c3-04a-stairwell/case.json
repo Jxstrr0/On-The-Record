@@ -12,7 +12,7 @@
     "charge": "Aggravated assault",
     "summary": "At about 6:05 on a February morning, Gareth Fennell, 52, a letter carrier on his way to work, was struck on the head in the back stairwell of the Harbison, a six-storey walk-up on Ferry Street in the Flats. A neighbour found him minutes later between the third and fourth floors with a fractured skull. Three days later, in Westbank General, he told Det. Cst. Brightwater on video that the man who hit him with a steel bar was Nik Dobrev from 5B, who had been served an eviction notice the day before after Gareth's complaints. That was ten months ago. Gareth's brain injury has been taking his memory with it ever since. At the preliminary inquiry he thought it was Dobrev. Today he remembers locking his door and nothing after. Dobrev, 31, says he was leaving for work. Twelve jurors will decide.",
     "client": "glenda",
-    "prepDays": 7,
+    "prepDays": 8,
     "lines": [
       "c3-04a.intake.crake.01",
       "c3-04a.intake.player.01",
@@ -476,7 +476,7 @@
           ],
           "effects": {
             "harm": 4,
-            "word": 2
+            "word": 3
           }
         },
         {
@@ -487,7 +487,7 @@
             "c3-04a.direct.fennell.02"
           ],
           "effects": {
-            "word": 5
+            "word": 7
           }
         }
       ],
@@ -540,7 +540,7 @@
             "c3-04a.direct.holm.01"
           ],
           "effects": {
-            "word": 6,
+            "word": 8,
             "who": 2
           }
         },
@@ -607,7 +607,7 @@
             "c3-04a.direct.brightwater.01"
           ],
           "effects": {
-            "word": 5
+            "word": 7
           }
         },
         {
@@ -618,7 +618,7 @@
             "c3-04a.direct.brightwater.02"
           ],
           "effects": {
-            "word": 9,
+            "word": 12,
             "who": 8
           },
           "requires": [
@@ -805,7 +805,7 @@
           ],
           "effects": {
             "who": 5,
-            "word": 5
+            "word": 7
           }
         },
         {
@@ -817,7 +817,7 @@
             "c3-04a.cross.lumsden.02"
           ],
           "effects": {
-            "word": 4
+            "word": 5
           }
         },
         {
@@ -956,7 +956,7 @@
         ],
         "effects": {
           "who": 14,
-          "word": 6,
+          "word": 8,
           "harm": 4
         }
       }
@@ -973,7 +973,7 @@
         "fennell"
       ],
       "effects": {
-        "word": 8,
+        "word": 10,
         "who": 6
       },
       "requires": [
@@ -992,7 +992,7 @@
         "holm"
       ],
       "effects": {
-        "word": 4,
+        "word": 5,
         "harm": 5
       },
       "requires": [
@@ -1068,7 +1068,7 @@
         "brightwater"
       ],
       "effects": {
-        "word": 6
+        "word": 8
       },
       "requires": [
         "ev:notebook"
@@ -1088,7 +1088,7 @@
       ],
       "effects": {
         "harm": 8,
-        "word": 4
+        "word": 5
       },
       "requires": [
         "ev:chart"
@@ -1104,7 +1104,7 @@
       "party": "claim",
       "label": "\"The bar\"",
       "issue": "word",
-      "delta": 8,
+      "delta": 10,
       "needs": [
         "said:hol-words"
       ],
@@ -1117,7 +1117,7 @@
       "party": "claim",
       "label": "Three days after",
       "issue": "word",
-      "delta": 9,
+      "delta": 12,
       "needs": [
         "exhibit:video-ex"
       ],

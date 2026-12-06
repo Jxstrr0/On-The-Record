@@ -13,7 +13,7 @@
     "charge": "Civil: wrongful dismissal, a safety manager fired after a dust report",
     "summary": "Vaughn Lockhart, 54, was the safety manager at Prairie Gate Grain's terminal in Ironbridge for fourteen years. Last September, in the middle of harvest, he warned the plant manager in writing that grain dust in the gallery above the bins was far past the company's own limit, and that a spark could set off an explosion. The answer was no. He called Northmark Occupational Safety, and an inspector shut the gallery belt for three days. Three days after that, Prairie Gate fired him for cause, with no notice and no severance, for \"falsifying a safety record\": his initials on a lockout sheet from a day he was out of town. He sues for eighteen months' pay, about $170,000, and for damages for the way he was fired, and has to prove it on the balance of probabilities.",
     "client": "lockhart",
-    "prepDays": 7,
+    "prepDays": 8,
     "lines": [
       "s4-02b.intake.player.01",
       "s4-02b.intake.lockhart.01",

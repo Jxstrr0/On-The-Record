@@ -13,7 +13,7 @@
     "charge": "Appeal from a conviction for robbery, with an extension of time and an application to admit fresh evidence",
     "summary": "Eight years ago, at 10:51 on a November night, a man in a dark hoodie and a grey ball cap walked into the Tannery Street Confectionery in the Flats, took $160 from the till and hit the clerk, Esther Mercredi, 71, twice when she reached for the phone. His cap fell off at the door as he ran. Twelve minutes later Cst. Jordan Reyes stopped Darnell Penhallow, 23, four blocks away on Gault Street in a dark hoodie, cuffed him and walked him to the store window under the cruiser's spotlight. Mrs. Mercredi said \"That's him.\" Reyes's notes call it a spontaneous identification. A jury convicted, and Darnell was sentenced to nine years. Nobody appealed. He served six and has been out on statutory release since the spring. Last month, in a review of old robbery exhibits, the provincial lab retested the cap with methods that didn't exist at his trial, and the profile matched another man in the convicted offender databank. The court has given him time to appeal. He wants his name back, and he wants the man who trained Reyes under oath. Cst. Reyes, charged over the same notes, has asked your firm to defend him; you can't act for both.",
     "client": "darnell",
-    "prepDays": 6,
+    "prepDays": 7,
     "lines": [
       "s4-08a.intake.player.01",
       "s4-08a.intake.darnell.01",
@@ -191,7 +191,7 @@
       "id": "dna",
       "name": "The cap",
       "question": "With the DNA results and the record, could a jury, properly instructed and acting reasonably, convict Mr. Penhallow?",
-      "start": 34,
+      "start": 37,
       "remedy": {
         "kind": "acquittal",
         "label": "The fresh evidence is admitted. The conviction is set aside and an acquittal is entered."
@@ -211,7 +211,7 @@
       "id": "tip",
       "name": "The phone call",
       "question": "Did the failure to disclose the tip naming another man create a reasonable possibility that the result, or the fairness of the trial, was affected?",
-      "start": 39,
+      "start": 45,
       "remedy": {
         "kind": "new-trial",
         "label": "The conviction is set aside and a new trial is ordered."
@@ -555,7 +555,7 @@
             "s4-08a.direct.raman.01"
           ],
           "effects": {
-            "dna": 4
+            "dna": 6
           }
         },
         {
@@ -566,7 +566,7 @@
             "s4-08a.direct.raman.02"
           ],
           "effects": {
-            "dna": 6
+            "dna": 10
           }
         },
         {
@@ -580,7 +580,7 @@
             "s4-08a.direct.raman.03"
           ],
           "effects": {
-            "dna": 4
+            "dna": 6
           }
         }
       ],
@@ -594,7 +594,7 @@
             "s4-08a.cross.raman.01"
           ],
           "effects": {
-            "dna": 1
+            "dna": 2
           }
         },
         {
@@ -606,7 +606,7 @@
             "s4-08a.cross.raman.02"
           ],
           "effects": {
-            "dna": 2
+            "dna": 3
           }
         },
         {
@@ -622,7 +622,7 @@
             "s4-08a.cross.raman.04"
           ],
           "effects": {
-            "dna": 2
+            "dna": 3
           }
         }
       ]
@@ -657,7 +657,7 @@
           ],
           "effects": {
             "showup": 3,
-            "dna": 2
+            "dna": 3
           }
         },
         {
@@ -775,7 +775,7 @@
             "s4-08a.cross.reyes.02"
           ],
           "effects": {
-            "dna": 3,
+            "dna": 5,
             "showup": 2
           }
         },
@@ -864,7 +864,7 @@
           ],
           "effects": {
             "tip": 7,
-            "dna": 2
+            "dna": 3
           }
         },
         {
@@ -880,7 +880,7 @@
           ],
           "effects": {
             "tip": 4,
-            "dna": 3
+            "dna": 5
           }
         },
         {
@@ -933,7 +933,7 @@
       "party": "claim",
       "label": "The sweatband",
       "issue": "dna",
-      "delta": 8,
+      "delta": 13,
       "needs": [
         "fact:profile"
       ],
@@ -946,7 +946,7 @@
       "party": "claim",
       "label": "Off his head",
       "issue": "dna",
-      "delta": 7,
+      "delta": 11,
       "needs": [
         "fact:cap-fall"
       ],
@@ -959,7 +959,7 @@
       "party": "claim",
       "label": "Two doors down",
       "issue": "dna",
-      "delta": 7,
+      "delta": 11,
       "needs": [
         "fact:maddock"
       ],
@@ -972,7 +972,7 @@
       "party": "claim",
       "label": "One in a billion",
       "issue": "dna",
-      "delta": 6,
+      "delta": 10,
       "needs": [
         "said:ra-major"
       ],
@@ -1174,7 +1174,7 @@
               "s4-08a.answer.player.01"
             ],
             "effects": {
-              "dna": 5
+              "dna": 8
             },
             "needs": [
               "fact:cap-fall"
@@ -1188,7 +1188,7 @@
               "s4-08a.answer.player.02"
             ],
             "effects": {
-              "dna": 4
+              "dna": 6
             },
             "needs": [
               "fact:maddock"
@@ -1202,7 +1202,7 @@
               "s4-08a.answer.player.03"
             ],
             "effects": {
-              "dna": 1
+              "dna": 2
             },
             "sway": 2
           }
@@ -1370,7 +1370,7 @@
               "s4-08a.answer.player.13"
             ],
             "effects": {
-              "dna": 4
+              "dna": 6
             },
             "needs": [
               "fact:darnell"
@@ -1384,7 +1384,7 @@
               "s4-08a.answer.player.14"
             ],
             "effects": {
-              "dna": 1
+              "dna": 2
             },
             "sway": 2
           }
@@ -1489,7 +1489,7 @@
               "s4-08a.answer.crake.06"
             ],
             "effects": {
-              "dna": 3
+              "dna": 5
             },
             "sway": 2
           }

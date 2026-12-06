@@ -55,9 +55,11 @@ Then check how forgiving the investigation is with `node tools/lead-sets.ts`:
 it tries every set of leads a player can end up with and reports "blind",
 roughly what a player who picks leads by their teasers wins. A case where one
 wrong lead loses the trial reads as unfair, however well it plays for the
-bots that know the dead ends. Difficulty 3 cases sit at about 60 to 70 blind,
-none under 40 (balance pass, 6 December 2026); the other difficulties haven't
-had that pass yet. A lead's cost in days is part of its text ("Two days
+bots that know the dead ends. The curve (balance passes, 6 December 2026):
+about 75 to 80 blind at difficulty 1, 70 at 2, 65 at 3, 60 at 4 and 55 at
+5, each harder than the one before. The night clerk (c1-06) sits lower on
+purpose: leaning on "I tossed it" loses (playtest round 2), so judge it by
+its routes. A lead's cost in days is part of its text ("Two days
 gone."), and so is the prep total when a line names it: change them together,
 and never change a recorded line's words.
 

@@ -170,13 +170,13 @@
       "id": "sold",
       "name": "The two sales",
       "question": "Did Pratt sell methamphetamine to Corbett on March 4 and March 11?",
-      "start": 48
+      "start": 42
     },
     {
       "id": "stash",
       "name": "The trunk",
       "question": "Did Pratt know about, and control, the methamphetamine in the trunk?",
-      "start": 57
+      "start": 54
     },
     {
       "id": "purpose",
