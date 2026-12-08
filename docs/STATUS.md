@@ -23,7 +23,7 @@ section 12.
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
-| Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file |
+| Saves and save codes (stage 4 item) | Done (0.3.0.0): career record, `OTR1:` codes, backup file. Tidier Saves tab and cloud backup (1.1.0.0) |
 | Home screen, settings, credits, app icon | Done (0.45.0.0): live courtroom backdrop, Continue / new career / load / settings / credits / case packs, installable with its own icon |
 | Appeals (stage 4 item) | Done (0.4.0.0): one appeal after a lost trial |
 | Stage 1 cases (6 per path) | Defence: 6 of 6 (d1-01 to d1-06). Crown: 6 of 6 (c1-01 to c1-06). File pairs in slots 2 to 5 (1.0 prep, 4 December 2026): 4 more per path (d1-02b to d1-05b, c1-02b to c1-05b); the file the player passes goes to an early colleague (Ruiz or Achterberg) |
@@ -53,6 +53,22 @@ installs from pip on Python 3.13; ffmpeg is installed. `api.polyhaven.com`,
 Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
+
+- **8 December 2026, 1.1.0.0. A tidier Saves tab and cloud backup.** Kelbo
+  asked for easier save screens and free cloud saves in every game. Your
+  career › Saves is now four parts: On this phone (what each chair holds),
+  Backup code (the code with Copy and Save a backup file side by side, then
+  paste or pick a file to bring one back), Cloud backup and Start over.
+  Cloud backup is off until the player switches it on; then both chairs'
+  `OTR1:` codes, joined by a `$`, go to Longlight's shared cloud saves
+  Worker (`https://saves.longlight.games/v1/ontherecord/<cloud code>`,
+  Kelbo.Website `.github/worker/saves.js`) once the game goes quiet, and
+  only when something changed (`game/ui/cloud.ts`, `cloudCopy` in
+  `game/ui/save.ts`). Restore from cloud reads each part through
+  `decodeSave`, so every save check runs (`readCloudCopy`,
+  `game/rules/career.ts`). The 16-character cloud code lives under
+  `otr.cloud` on this phone only: never in a save, a code or anything sent.
+  The page policy allows the one new address. Tests: `tests/cloud.test.ts`.
 
 - **8 December 2026, 1.0.3.0. A Support Longlight link on the verdict.**
   Kelbo asked for one on every game's end screen. On the verdict's last

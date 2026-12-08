@@ -7,7 +7,8 @@
 // and never clears anything else. Every read and write is wrapped: private
 // windows and full storage must never crash the game.
 
-import { newCareer, tally, tidyCareer, type Career, type CareerPath, type SavedRun } from '../rules/career.ts';
+import { joinCloudCopy, newCareer, tally, tidyCareer, type Career, type CareerPath, type SavedRun } from '../rules/career.ts';
+import { Cloud } from './cloud.ts';
 import { syncPassport } from './passport.ts';
 
 export type { SavedRun } from '../rules/career.ts';
@@ -100,7 +101,25 @@ export function saveCareer(career: Career): void {
   // career of the two, so switching chairs doesn't swap the stamp back and forth.
   const other = readSlot(career.path === 'crown' ? 'defence' : 'crown');
   syncPassport(other && ahead(other, career) ? other : career);
+  // Cloud backup, when switched on: a copy goes up once the game goes quiet.
+  cloud.soon();
 }
+
+/** Both chairs' careers that have begun, as one cloud copy (null when neither has). */
+export function cloudCopy(): string | null {
+  migrate();
+  const careers = (['defence', 'crown'] as const).map(readSlot).filter((c): c is Career => c !== null && started(c));
+  return careers.length ? joinCloudCopy(careers) : null;
+}
+
+/** Cloud backup (game/ui/cloud.ts): off until the player switches it on. Its
+ *  settings and cloud code live under `otr.cloud` on this phone only, never in
+ *  a save or a save code. */
+export const cloud = new Cloud({
+  url: 'https://saves.longlight.games/v1/ontherecord/',
+  key: 'otr.cloud',
+  backup: cloudCopy,
+});
 
 /** Further along: the higher stage, then more points on the record. */
 function ahead(a: Career, b: Career): boolean {

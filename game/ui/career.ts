@@ -1,13 +1,15 @@
 // "Your career": the record so far, who remembers you, how you look in
-// court, and moving the career between devices with a save code or a
-// backup file. On the set: panels with tabs over the record wall in your
+// court, and the Saves tab: what is on this phone, the backup code (and
+// file), cloud backup (game/ui/cloud.ts) and starting over. On the set: panels with tabs over the record wall in your
 // office (game/ui/scene.ts), where every verdict hangs in a frame.
 
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
+import { showCloudCode } from './cloud.ts';
+import { cloudRestoreBlock } from './cloud-restore.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
 import { lookPanel } from './look-picker.ts';
-import { loadCareer, loadedWords, loadSlot, saveCareer, started } from './save.ts';
+import { cloud, loadCareer, loadedWords, loadSlot, saveCareer, slotSummaries, started } from './save.ts';
 import { setScene } from './scene.ts';
 
 type CareerCase = CaseFacts & { cast?: { id: string; name: string }[]; memento?: { id: string } };
@@ -16,6 +18,8 @@ type Tab = 'record' | 'people' | 'look' | 'saves';
 let shown: Tab = 'record';
 /** Said once under "Load this career" after a career loads, then cleared. */
 let justLoaded = '';
+/** The same, under "Restore from cloud". */
+let justCloud = '';
 
 const OUTCOME = { win: 'Win', partial: 'Partial', loss: 'Loss' } as const;
 
@@ -75,10 +79,10 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     : el('p', { class: 'board__empty' }, 'No finished cases yet. Every verdict goes up on this wall, win or lose.');
 
   // ---- export ----
-  const codeBox = el('textarea', { class: 'code', readonly: '', rows: '4', 'aria-label': 'Your save code', spellcheck: 'false' }) as HTMLTextAreaElement;
+  const codeBox = el('textarea', { class: 'code', readonly: '', rows: '3', 'aria-label': 'Your save code', spellcheck: 'false' }) as HTMLTextAreaElement;
   codeBox.value = code;
   const copyNote = el('p', { class: 'saves__note', role: 'status' });
-  const copy = el('button', { class: 'btn btn--primary', type: 'button' }, 'Copy the save code');
+  const copy = el('button', { class: 'btn btn--primary', type: 'button' }, 'Copy the code');
   copy.addEventListener('click', async () => {
     const done = 'Copied. Paste it into the game on your other device.';
     try {
@@ -98,7 +102,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
       copyNote.textContent = copied ? done : 'This browser won’t let the game copy. The code is selected above: copy it from there.';
     }
   });
-  const download = el('button', { class: 'btn', type: 'button' }, 'Download a backup file');
+  const download = el('button', { class: 'btn', type: 'button' }, 'Save a backup file');
   download.addEventListener('click', () => {
     const blob = new Blob([`${code}\n`], { type: 'text/plain' });
     const a = el('a', { href: URL.createObjectURL(blob), download: backupFileName(new Date().toISOString()) }) as HTMLAnchorElement;
@@ -107,11 +111,11 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     // Say it happened, and where (playtest round 2, finding 33: the button gave no sign).
-    copyNote.textContent = `Backup saved as ${a.download}, usually in your Downloads. To restore it, choose the file under "Load a career".`;
+    copyNote.textContent = `Backup saved as ${a.download}, usually in your Downloads. To restore it, pick the file below.`;
   });
 
   // ---- import ----
-  const paste = el('textarea', { class: 'code', rows: '4', 'aria-label': 'Paste a save code', placeholder: 'OTR1:…', spellcheck: 'false' }) as HTMLTextAreaElement;
+  const paste = el('textarea', { class: 'code', rows: '3', 'aria-label': 'Paste a save code', placeholder: 'OTR1:…', spellcheck: 'false' }) as HTMLTextAreaElement;
   const file = el('input', { type: 'file', accept: '.txt,text/plain', class: 'file' }) as HTMLInputElement;
   const importNote = el('p', { class: 'saves__note', role: 'status' }, justLoaded);
   justLoaded = '';
@@ -143,7 +147,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   const chairName = career.path === 'crown' ? 'Crown' : 'Defence';
   const restart = el('button', { class: 'btn btn--quiet', type: 'button' }, `Start the ${chairName} career over`);
   restart.addEventListener('click', () => {
-    const ok = window.confirm(`Start your ${chairName} career over? Its record on this device is replaced; the other chair’s career is kept. Copy your save code first if you want to keep this one.`);
+    const ok = window.confirm(`Start your ${chairName} career over? Its record on this device is replaced; the other chair’s career is kept. Copy your backup code first if you want to keep this one.`);
     if (!ok) return;
     saveCareer(newCareer(career.path));
     shown = 'record';
@@ -152,23 +156,82 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   // How the player looks in the 3D courtroom (game/looks.ts, read by court-stage.ts).
   const looks = lookPanel();
 
+  // ---- on this phone ----
+  const chairLine = (sum: ReturnType<typeof slotSummaries>[number]) => {
+    const name = sum.path === 'crown' ? 'Crown' : 'Defence';
+    const what = !sum.started ? 'not started' : sum.finished === 0 ? 'no finished cases yet' : `${sum.finished} finished case${sum.finished === 1 ? '' : 's'}`;
+    return el('li', {}, el('b', {}, name), ` · ${what}${sum.inProgress ? ', a case open' : ''}${sum.path === career.path ? ' (in play)' : ''}`);
+  };
+  const phone = el('ul', { class: 'saves__chairs' }, ...slotSummaries().map(chairLine));
+
+  // ---- cloud backup ----
+  const cloudBox = el('div', { class: 'saves__cloud' });
+  const cloudHead = el('h2', { class: 'saves__h' });
+  const [cloudFind, cloudRestore, cloudNote] = cloudRestoreBlock((words) => {
+    justCloud = words;
+    renderCareer(root, onBack, cases);
+  }, justCloud);
+  justCloud = '';
+  const drawCloud = () => {
+    const c = cloud.state;
+    cloudHead.replaceChildren('Cloud backup', el('span', { class: 'saves__status' }, cloud.status()));
+    const sw = el('button', { class: 'switch', type: 'button', role: 'switch', 'aria-checked': String(c.on), 'aria-labelledby': 'cloud-sw' }, el('span', { class: 'switch__knob' }));
+    sw.addEventListener('click', () => cloud.setOn(!cloud.state.on));
+    const parts: HTMLElement[] = [el('div', { class: 'setting setting--switch' }, el('div', {}, el('span', { class: 'setting__label', id: 'cloud-sw' }, 'Back up to the cloud'), el('span', { class: 'setting__help' }, cloud.info())), sw)];
+    if (c.code) {
+      const shown = showCloudCode(c.code);
+      const copyNote2 = el('p', { class: 'saves__note', role: 'status' });
+      const copyCode = el('button', { class: 'btn btn--small', type: 'button' }, 'Copy');
+      copyCode.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(shown);
+          copyNote2.textContent = 'Cloud code copied.';
+        } catch {
+          copyNote2.textContent = 'Copy it from the box by hand.';
+        }
+      });
+      parts.push(el('div', { class: 'saves__cloudcode' }, el('span', {}, 'Your cloud code'), el('b', { class: 'saves__code', 'aria-label': `Cloud code ${shown}` }, shown), copyCode), copyNote2);
+    }
+    if (c.on) {
+      const now = el('button', { class: 'btn', type: 'button' }, 'Back up now');
+      now.addEventListener('click', () => {
+        now.disabled = true;
+        cloud.now();
+      });
+      parts.push(now);
+    }
+    cloudBox.replaceChildren(...parts);
+  };
+  drawCloud();
+  cloud.onChange = () => {
+    if (cloudBox.isConnected) drawCloud();
+    else cloud.onChange = null;
+  };
+
   const saves = el(
     'div',
     { class: 'note-list saves' },
-    el('h2', { class: 'saves__h' }, 'Move to another device'),
-    el('p', { class: 'saves__text' }, 'Your career is saved on this device. To play on another, copy this code and paste it there, or keep the backup file somewhere safe.'),
+    el('h2', { class: 'saves__h' }, 'On this phone'),
+    el('p', { class: 'saves__text' }, 'Each chair keeps its own career, saved here as you play.'),
+    phone,
+    el('h2', { class: 'saves__h' }, 'Backup code'),
+    el('p', { class: 'saves__text' }, `This code holds your ${chairName} career. Paste it into the game on another device, or keep the file somewhere safe.`),
     codeBox,
-    copy,
+    el('div', { class: 'saves__row' }, copy, download),
     copyNote,
-    download,
-    el('h2', { class: 'saves__h' }, 'Load a career'),
-    el('p', { class: 'saves__text' }, 'Paste a save code, or pick a backup file.'),
+    el('p', { class: 'saves__text saves__text--gap' }, 'To bring a career back, paste its code or pick its backup file.'),
     paste,
     file,
     load,
     importNote,
+    cloudHead,
+    cloudBox,
+    el('p', { class: 'saves__text saves__text--gap' }, 'On a new phone, type the cloud code from your other one.'),
+    cloudFind!,
+    cloudRestore!,
+    cloudNote!,
     el('h2', { class: 'saves__h' }, 'Start over'),
-    el('p', { class: 'saves__text' }, 'A new career starts with an empty record, and you can pick the defence or the Crown again.'),
+    el('p', { class: 'saves__text' }, `Starts your ${chairName} career over with an empty record. Your other chair’s career is kept.`),
     restart,
   );
 

@@ -1,0 +1,54 @@
+// "Restore from cloud": type the cloud code from another phone and the
+// careers kept under it come back. Shown in Your career › Saves and in the
+// home screen's Load a career panel (a new phone has no career yet). The copy
+// is someone else's data until the game's own checks pass: each chair's code
+// goes through decodeSave (readCloudCopy, game/rules/career.ts).
+
+import { readCloudCopy, type Career } from '../rules/career.ts';
+import { el } from './dom.ts';
+import { activePath, cloud, loadedWords, loadSlot, saveCareer, started } from './save.ts';
+
+const chair = (c: Career): string => (c.path === 'crown' ? 'Crown' : 'Defence');
+
+/** The code box, the button and its note. `done` gets the words to show once the careers are in. */
+export function cloudRestoreBlock(done: (words: string) => void, note = ''): HTMLElement[] {
+  const input = el('input', {
+    class: 'code code--line',
+    type: 'text',
+    autocomplete: 'off',
+    autocapitalize: 'characters',
+    spellcheck: 'false',
+    placeholder: 'XXXX-XXXX-XXXX-XXXX',
+    'aria-label': 'Cloud code from your other device',
+  }) as HTMLInputElement;
+  const status = el('p', { class: 'saves__note panel__status', role: 'status' }, note);
+  const button = el('button', { class: 'btn', type: 'button' }, 'Restore from cloud');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    status.textContent = 'Fetching…';
+    const found = await cloud.find(input.value);
+    button.disabled = false;
+    if (!found.ok) {
+      status.textContent = found.reason;
+      return;
+    }
+    const read = readCloudCopy(found.backup);
+    if (!read.ok) {
+      status.textContent = read.reason;
+      return;
+    }
+    const replaced = read.careers.filter((c) => started(loadSlot(c.path)));
+    const words = (c: Career) => `${chair(c)} (${c.record.length} finished case${c.record.length === 1 ? '' : 's'})`;
+    if (replaced.length && !window.confirm(`Replace your ${replaced.map(chair).join(' and ')} career on this device with the cloud copy: ${read.careers.map(words).join(' and ')}? This can’t be undone.`)) {
+      status.textContent = '';
+      return;
+    }
+    // The chair in play stays in play when the copy has it: it is saved last,
+    // because saving a career puts its chair in play.
+    const now = activePath();
+    for (const c of [...read.careers.filter((x) => x.path !== now), ...read.careers.filter((x) => x.path === now)]) saveCareer(c);
+    cloud.adopt(input.value, found.savedAt);
+    done(`${read.careers.map(loadedWords).join(' ')} This phone now backs up to the same cloud code.`);
+  });
+  return [input, button, status];
+}

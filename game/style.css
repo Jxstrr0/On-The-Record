@@ -1432,6 +1432,23 @@ html.has-set #app { position: relative; z-index: 1; }
 .saves__h:first-child { margin-top: 0.1rem; }
 .saves__text, .saves__note { margin: 0; font-size: 0.85rem; color: var(--set-muted); }
 .saves__note:empty { display: none; }
+/* The Saves tab's parts (December 2026 tidy-up): a heading per part, buttons side by side. */
+.saves__h + .saves__text { margin-top: -0.2rem; }
+.saves__h { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--glass-edge); }
+.saves__h:first-child { border-top: 0; padding-top: 0; }
+.saves__status { font-size: 0.8rem; font-weight: 500; color: var(--set-muted); }
+.saves__text--gap { margin-top: 0.4rem; }
+.saves__chairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; font-size: 0.88rem; color: var(--set-muted); }
+.saves__chairs b { color: var(--set-text); }
+.saves__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.saves__cloud { display: grid; gap: 0.5rem; }
+.saves .setting__help { color: var(--set-muted); }
+.saves .switch { border-color: var(--glass-edge); }
+.saves__cloudcode { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.1rem 0.6rem; padding: 0.5rem 0.6rem; border: 1px dashed var(--glass-edge); border-radius: 10px; }
+.saves__cloudcode span { grid-column: 1; font-size: 0.78rem; color: var(--set-muted); }
+.saves__code { grid-column: 1; font: 700 1rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; color: var(--set-text); }
+.saves__cloudcode .btn { grid-column: 2; grid-row: 1 / span 2; }
+.code--line { min-height: 0; resize: none; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .screen--set .code { background: rgb(20 20 19 / 0.6); color: var(--set-text); border-color: var(--glass-edge); }
 .screen--set .btn:not(.btn--primary):not(.btn--quiet) { background: rgb(250 249 245 / 0.08); border-color: var(--glass-edge); color: var(--set-text); }
 .screen--set .look { color: var(--set-text); }
