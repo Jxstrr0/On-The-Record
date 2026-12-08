@@ -155,6 +155,35 @@ export function decodeSave(code: string): DecodeResult {
   return { ok: true, career };
 }
 
+// ---- The cloud copy ----------------------------------------------------------
+// Cloud backup (game/ui/cloud.ts) keeps both chairs: each career's own save
+// code, joined by a "$", which no code contains. Each part is read back
+// through decodeSave, so a cloud copy passes every check a pasted code does.
+
+const CLOUD_JOIN = '$';
+
+/** Both chairs' save codes as one cloud copy. */
+export function joinCloudCopy(careers: Career[]): string {
+  return careers.map(encodeSave).join(CLOUD_JOIN);
+}
+
+export type CloudCopyResult = { ok: true; careers: Career[] } | { ok: false; reason: string };
+
+/** Read a cloud copy: one career per chair, at most one each. */
+export function readCloudCopy(text: string): CloudCopyResult {
+  if (typeof text !== 'string' || text.length > MAX_CODE) return { ok: false, reason: 'That copy is far too big to be an On the Record save.' };
+  const parts = text.split(CLOUD_JOIN);
+  if (parts.length > 2) return { ok: false, reason: 'That copy holds more careers than the game has chairs.' };
+  const careers: Career[] = [];
+  for (const part of parts) {
+    const r = decodeSave(part);
+    if (!r.ok) return r;
+    if (careers.some((c) => c.path === r.career.path)) return { ok: false, reason: 'That copy holds the same chair twice.' };
+    careers.push(r.career);
+  }
+  return { ok: true, careers };
+}
+
 // ---- Save safety -----------------------------------------------------------
 // A save can come from anyone (a pasted code, a hand-edited phone), so it is
 // rebuilt field by field before the game uses it. Only the fields the game

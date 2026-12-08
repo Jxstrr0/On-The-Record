@@ -9,6 +9,7 @@
 // docs/CASE-FORMAT.md "Packs"): a new pack shows up here with no edit.
 
 import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
+import { cloudRestoreBlock } from './cloud-restore.ts';
 import type { PackManifest } from '../rules/catalog.ts';
 import { entryName } from '../rules/docket.ts';
 import { applyTextScale, DETAILS, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
@@ -156,7 +157,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   if (c.started) {
     const desk = menuButton('Your desk', ['The office, your record wall and mementos']);
     desk.addEventListener('click', leave(opts.onDesk));
-    const career = menuButton('Your record', [c.record ? `${c.record} · your save code` : 'Your verdicts, who remembers you, your save code']);
+    const career = menuButton('Your record', [c.record ? `${c.record} · saves and backups` : 'Your verdicts, who remembers you, saves and backups']);
     career.addEventListener('click', leave(opts.onCareer));
     items.push(desk, career);
     // Each chair keeps its own career: offer the other one when it has begun.
@@ -345,11 +346,16 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       leave(opts.onLoaded)();
     });
     return [
-      el('p', { class: 'panel__note' }, 'Playing on another device? Paste the save code from there, or pick a backup file (on-the-record-backup-….txt).'),
+      el('p', { class: 'panel__note' }, 'Playing on another device? Paste the backup code from there, or pick a backup file (on-the-record-backup-….txt).'),
       paste,
       file,
       load,
       status,
+      el('p', { class: 'panel__note' }, 'Backed up to the cloud? Type the cloud code from your other device.'),
+      ...cloudRestoreBlock((words) => {
+        flash = words;
+        leave(opts.onLoaded)();
+      }),
     ];
   }
 

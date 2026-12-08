@@ -18,7 +18,7 @@ describe('page policy', () => {
     expect(script.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://static.cloudflareinsights.com', 'https://challenges.cloudflare.com']);
     // A note from the Feedback form goes only to the contact-form Worker.
     const connect = p.split('; ').find((d) => d.startsWith('connect-src'))!;
-    expect(connect.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://assets.longlight.games/ontherecord/sound/', 'https://assets.longlight.games/ontherecord/voice/', 'https://cloudflareinsights.com', 'https://contact.longlight.games']);
+    expect(connect.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://assets.longlight.games/ontherecord/sound/', 'https://assets.longlight.games/ontherecord/voice/', 'https://cloudflareinsights.com', 'https://contact.longlight.games', 'https://saves.longlight.games/v1/ontherecord/']);
   });
 
   it('allows an inline script only by its fingerprint', () => {

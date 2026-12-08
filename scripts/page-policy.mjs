@@ -28,6 +28,9 @@ const VOICE = `${ASSETS}/ontherecord/voice/`;
 const HUMAN_CHECK = 'https://challenges.cloudflare.com';
 /** Where the Feedback form sends a note: Longlight's contact-form Worker, which emails it to Kelbo (Kelbo.Website .github/worker/contact-form.js). */
 const FEEDBACK = 'https://contact.longlight.games';
+/** Cloud backup (game/ui/cloud.ts), off until the player switches it on: Longlight's shared cloud
+ *  saves Worker, which keeps a copy of the backup code (Kelbo.Website .github/worker/saves.js). */
+const CLOUD = 'https://saves.longlight.games/v1/ontherecord/';
 
 /** The sha256 fingerprint of each inline script in the page, in the form the policy wants. */
 export function inlineScriptHashes(html) {
@@ -62,8 +65,8 @@ export function pagePolicy(html) {
     // The game fetches its own files, and its sound and voice folders on the asset host (Web
     // Audio decodes effects from there; music and the next voice lines are fetched ahead so they
     // start on cue); blob: and data: are the 3D kit reading its own textures.
-    // The Feedback form posts to the contact-form Worker.
-    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK}`,
+    // The Feedback form posts to the contact-form Worker, and cloud backup to the saves Worker.
+    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK} ${CLOUD}`,
     // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
     "worker-src 'self' blob:",
     "manifest-src 'self'",

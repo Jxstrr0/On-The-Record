@@ -73,6 +73,14 @@ own read of the diff is the real check.
   play), IndexedDB `otr`, caches `otr-`, save code `OTR1:`, backup file
   `on-the-record-backup-YYYY-MM-DD.txt`.
   Never clear anything outside the `otr` prefix.
+- **Cloud backup** (`game/ui/cloud.ts`, 1.1.0.0, Kelbo 8 December 2026):
+  off until the player switches it on in Your career › Saves. Then both
+  chairs' `OTR1:` codes, joined by `$`, go to Longlight's shared cloud saves
+  Worker at `https://saves.longlight.games/v1/ontherecord/` (source and
+  tests in `Jxstrr0/Kelbo.Website` `.github/worker/saves.js`), and Restore
+  from cloud reads each part through `decodeSave`. The cloud code lives
+  under `otr.cloud` on this phone only: never in a save, a backup code, or a
+  request body.
 - **Longlight Passport:** the stamp lives under `otr.passport`
   (`game/ui/passport.ts`), rebuilt from the career on every save; it is not
   a save and not in backups. `game/ui/passportStamp.ts` and
