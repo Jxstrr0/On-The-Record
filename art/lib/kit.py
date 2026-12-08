@@ -517,7 +517,9 @@ THREE_TO_BLENDER = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 
 def gallery_marks(rows: list[float], benches: list[tuple[float, float]], spacing: float = 0.62) -> dict:
     """A seat mark on every gallery bench place ("gallery1", "gallery2", ...,
     front row first), for the spectators the game seats there: each sits
-    at the place's centre, facing the bench (+y)."""
+    at the place's centre, facing the bench (+y). `back`: the bench's
+    backrest is 0.23 m behind the mark (its front face at y - 0.25), and the
+    game keeps a sitter's back and hair clear of it (person.ts)."""
     marks = {}
     n = 0
     for y in rows:
@@ -527,7 +529,7 @@ def gallery_marks(rows: list[float], benches: list[tuple[float, float]], spacing
             for i in range(k):
                 x = round(x0 + 0.1 + (room - k * spacing) / 2 + spacing * (i + 0.5), 3)
                 n += 1
-                marks[f"gallery{n}"] = {"feet": (x, y - 0.02, 0.0), "face": (x, y + 4.0, 1.2), "seated": True}
+                marks[f"gallery{n}"] = {"feet": (x, y - 0.02, 0.0), "face": (x, y + 4.0, 1.2), "seated": True, "back": 0.23}
     return marks
 
 

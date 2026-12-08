@@ -13,6 +13,9 @@ export interface Mark {
   feet: THREE.Vector3Tuple;
   face: THREE.Vector3Tuple;
   seated: boolean;
+  /** A seated mark with a backrest: how far behind the mark (metres) the
+   *  backrest's front face is, so the person sits clear of it. */
+  back?: number;
 }
 
 export interface RoomCamera {
