@@ -294,7 +294,7 @@ def build_witness_box(b: kit.Builder) -> None:
 def juror_chair(b: kit.Builder, x: float, y: float, z: float) -> None:
     """A fixed upholstered chair facing +x, a little turned to the witness.
     Drawn facing its own -y, with the backrest at +y; turned so the back is
-    behind the juror (-x). It was turned the other way until 1.3.2.0, which
+    behind the juror (-x). It was turned the other way until 1.4.1.0, which
     put the backrest in front of each juror's chest (Kelbo, 8 Dec 2026)."""
     m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(90 + 4), 4, "Z")
     seat = [(-0.24, -0.22), (0.24, -0.22), (0.24, 0.24), (-0.24, 0.24)]

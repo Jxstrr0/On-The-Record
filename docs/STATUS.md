@@ -54,13 +54,23 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **8 December 2026, 1.3.2.0. The jury chairs face the room.** The King's
+- **8 December 2026, 1.4.1.0. The jury chairs face the room.** The King's
   Bench juror chairs were built turned the wrong way round, so each
   backrest stood in front of its juror and the jury shot showed its edge
   across their chests. `juror_chair` (`art/court/kingsbench.py`) now turns
   them to face the witness box, the juror marks carry `back` (0.25 m) so
   jurors sit clear of the backrest like the gallery, and the room is rebaked
   at full quality (Build 3D, kingsbench).
+
+- **8 December 2026, 1.4.0.0. The shared start screen layout.** Kelbo
+  asked for one start screen layout in every Longlight game, each keeping its
+  own look. The home screen keeps its court, title and big Continue (or Start
+  your career), then this game's doors (Your desk, Your record, New career,
+  Credits, Case packs, Feedback), then the row every game shares: Saves (Your
+  record's Saves tab, or Load a career before there is one; a dot shows how
+  safe the careers are, the Settings Saves badge's count), Settings and Help
+  (a new "How a case runs" panel, four steps). The foot reads "A Longlight
+  Interactive game · v…" and shows the Supporter sign-in link.
 
 - **8 December 2026, 1.3.1.0. The public sit clear of the benches.**
   Kelbo saw long hair going through a gallery bench. The public in each
