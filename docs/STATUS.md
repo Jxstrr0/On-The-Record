@@ -54,6 +54,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.0.3.0. A Support Longlight link on the verdict.**
+  Kelbo asked for one on every game's end screen. On the verdict's last
+  page, where Back to your docket is (always there on a PC), a quiet
+  underlined link opens the studio's tip page,
+  https://longlight.games/support.html, in a new tab. It is an ordinary
+  link built with `el`, so the page policy needs nothing new, and nothing
+  in the game depends on it. It is not shown during a case.
 - **8 December 2026, 1.0.2.0. Sound keeps up with quick taps.** Kelbo:
   "make sure all the audio syncs and plays if you jump through menus
   snappily and on time". Leaving a screen now stops its voice line, drops

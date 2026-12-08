@@ -2126,3 +2126,9 @@ html.has-set #app { position: relative; z-index: 1; }
 .feedback__status:empty { display: none; }
 .feedback__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .verdict__feedback { width: 100%; }
+/* The Support Longlight link under the verdict's buttons: quiet, underlined, a full 44 px tall on a phone. */
+.verdict__support { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 0.85rem; color: var(--ll-lilac); text-decoration: underline; }
+.verdict__support:focus-visible { outline: 2px solid var(--ll-lilac); outline-offset: 2px; border-radius: 6px; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .verdict__support { justify-content: flex-end; min-height: 0; }
+}

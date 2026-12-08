@@ -26,6 +26,9 @@ import { subtitles, type TalkLine } from './talk.ts';
 import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
 
+/** The studio's tip page, linked from the verdict's last page. */
+const SUPPORT_URL = 'https://longlight.games/support.html';
+
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
   records: 'Records',
@@ -1817,6 +1820,9 @@ export class PlayScreen {
           optional,
           el('span', { class: homeHere ? 'verdict__home' : 'verdict__home only-wide' }, home, replay, feedback),
         ),
+        // A quiet link to the studio's tip page, where the way home is (Kelbo asked for
+        // one on every game's end screen, 8 December 2026). It opens in a new tab.
+        el('a', { class: homeHere ? 'verdict__support' : 'verdict__support only-wide', href: SUPPORT_URL, target: '_blank', rel: 'noopener' }, 'Support Longlight'),
       );
     };
     // Larger text can push a page (the appeal card, the debrief) past the
