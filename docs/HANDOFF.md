@@ -260,7 +260,7 @@ Static browser game: three.js and TypeScript.
 - **Rules engine.** Trial, investigation, record and firm rules in a pure logic module with no graphics. Unit tested. Bots must be able to play any case thousands of times for balance checks.
 - **Case data.** One file per case. A validator checks each: every line has a voice file, every evidence item is findable, no path dead-ends.
 - **Presentation.** three.js takes cues from the rules engine: speaker, camera, expression.
-- **Interface.** HTML over the 3D view, in Longlight's brand: Space Grotesk; clay `#D97757`, purple `#7B3FC4`, slate `#141413`, ivory `#FAF9F5`, lilac `#B48CE8`. Official values are in `style.css` of `Jxstrr0/Kelbo.Website`.
+- **Interface.** HTML over the 3D view. Changed 8 December 2026 (Kelbo, 1.6.0.0): the game's own courthouse look, ink navy, parchment, brass and steel blue with Source Serif 4 and Public Sans (see `CLAUDE.md` and the top of `game/style.css`). Longlight's brand (Space Grotesk; clay `#D97757`, purple `#7B3FC4`, slate, ivory, lilac) stays on studio pieces only.
 
 Repo layout:
 

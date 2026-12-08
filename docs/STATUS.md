@@ -54,6 +54,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.6.0.0. The courthouse look.** Kelbo felt the game
+  read as "made by Claude" next to the top itch.io games, and picked its own
+  look and words (the close-the-gap review). The interface leaves the
+  Longlight colours and Space Grotesk for a provincial courthouse after
+  hours: ink navy, parchment, brass for the Defence chair and the main
+  buttons, steel blue for the Crown chair and links, Source Serif 4 titles
+  and Public Sans text (both OFL, self-hosted, in `CREDITS.md`). Square
+  corners and hairline rules in place of rounded app cards. The start screen
+  keeps the shared order, but the extras are a line of links, Saves,
+  Settings and Help are one ruled strip, and the studio foot is one line
+  (the copyright moved to Settings and Credits, the sign-in link to
+  Credits). New start-screen line and why-support lines in the game's own
+  voice. Kelbo: clay and purple stay the studio's colours, on studio pieces
+  (the logo, the studio line, the Supporter badge and lilac menus).
+
 - **8 December 2026, 1.5.0.0. Why support, in three quiet lines.** Kelbo
   picked three short lines that say why someone might back Longlight, each a
   link to the studio's tip page (`game/ui/support-lines.ts`): one at the foot
