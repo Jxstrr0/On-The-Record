@@ -118,6 +118,16 @@ export function identityMix(seed: string, ranges: ([number, number] | undefined)
 const SEATED_HIPS = 0.62;
 /** How far in front of the chair's centre a seated person's toes may reach. */
 const FEET_REACH = 0.42;
+/**
+ * A seated person's back, hair and elbows stay this far (metres) in front
+ * of the chair's backrest (a mark's `back`), and are moved forward at most
+ * BACK_SHIFT to manage it. Long hair and the backs of MakeHuman bodies went
+ * through the gallery pews' backrests (Kelbo, 8 Dec 2026).
+ */
+const BACK_CLEAR = 0.025;
+const BACK_SHIFT = 0.16;
+/** Every how-many vertices are looked at to find how far back someone reaches. */
+const BACK_STRIDE = 5;
 
 const VISEME_MORPHS: Record<VisemeKey, string> = {
   sil: 'AA_VI_00_Sil', PP: 'AA_VI_01_PP', FF: 'AA_VI_02_FF', TH: 'AA_VI_03_TH', DD: 'AA_VI_04_DD',
@@ -295,8 +305,10 @@ export class Person {
   }
 
   /** Stand (or sit) at a spot, facing a point (three.js coordinates).
-   *  Seated people use the seated clip for everything they do. */
-  place(feet: THREE.Vector3Tuple, face: THREE.Vector3Tuple, seated = false): void {
+   *  Seated people use the seated clip for everything they do. `back`: how
+   *  far behind a seated mark the chair's backrest starts (metres), if the
+   *  room file says; they are kept in front of it. */
+  place(feet: THREE.Vector3Tuple, face: THREE.Vector3Tuple, seated = false, back?: number): void {
     this.body.position.set(...feet);
     this.body.lookAt(face[0], feet[1], face[2]);
     this.seated = seated && 'sit' in this.actions;
@@ -305,7 +317,35 @@ export class Person {
       // pose them once (a still view shows them seated), then fit the chair
       this.update(0.01);
       this.settleInChair(feet, face);
+      if (back !== undefined) this.clearBackrest(feet, face, back);
     }
+  }
+
+  /**
+   * Keep a seated person out of the backrest behind them: find how far
+   * behind the chair's centre their body, hair and arms reach in the seated
+   * pose (every few vertices, as posed), and if that is into the backrest,
+   * sit them further forward on the seat.
+   */
+  private clearBackrest(mark: THREE.Vector3Tuple, face: THREE.Vector3Tuple, back: number): void {
+    this.body.updateMatrixWorld(true);
+    const behind = new THREE.Vector3(mark[0] - face[0], 0, mark[2] - face[2]).normalize();
+    const origin = new THREE.Vector3(...mark);
+    const v = new THREE.Vector3();
+    let reach = -Infinity;
+    this.body.traverseVisible((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const count = mesh.geometry.getAttribute('position')?.count ?? 0;
+      for (let i = 0; i < count; i += BACK_STRIDE) {
+        // posed by the skeleton (and face shapes) as drawn
+        mesh.getVertexPosition(i, v);
+        v.applyMatrix4(mesh.matrixWorld).sub(origin);
+        reach = Math.max(reach, v.dot(behind));
+      }
+    });
+    const over = reach - (back - BACK_CLEAR);
+    if (Number.isFinite(over) && over > 0) this.body.position.addScaledVector(behind, -Math.min(over, BACK_SHIFT));
   }
 
   /**

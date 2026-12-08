@@ -181,7 +181,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery2": {
       "feet": [
@@ -194,7 +195,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery3": {
       "feet": [
@@ -207,7 +209,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery4": {
       "feet": [
@@ -220,7 +223,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery5": {
       "feet": [
@@ -233,7 +237,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery6": {
       "feet": [
@@ -246,7 +251,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery7": {
       "feet": [
@@ -259,7 +265,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery8": {
       "feet": [
@@ -272,7 +279,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery9": {
       "feet": [
@@ -285,7 +293,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery10": {
       "feet": [
@@ -298,7 +307,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery11": {
       "feet": [
@@ -311,7 +321,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery12": {
       "feet": [
@@ -324,7 +335,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery13": {
       "feet": [
@@ -337,7 +349,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery14": {
       "feet": [
@@ -350,7 +363,8 @@
         1.2,
         1.7
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery15": {
       "feet": [
@@ -363,7 +377,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery16": {
       "feet": [
@@ -376,7 +391,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery17": {
       "feet": [
@@ -389,7 +405,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery18": {
       "feet": [
@@ -402,7 +419,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery19": {
       "feet": [
@@ -415,7 +433,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery20": {
       "feet": [
@@ -428,7 +447,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery21": {
       "feet": [
@@ -441,7 +461,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery22": {
       "feet": [
@@ -454,7 +475,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery23": {
       "feet": [
@@ -467,7 +489,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery24": {
       "feet": [
@@ -480,7 +503,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery25": {
       "feet": [
@@ -493,7 +517,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery26": {
       "feet": [
@@ -506,7 +531,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery27": {
       "feet": [
@@ -519,7 +545,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery28": {
       "feet": [
@@ -532,7 +559,8 @@
         1.2,
         2.6
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery29": {
       "feet": [
@@ -545,7 +573,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery30": {
       "feet": [
@@ -558,7 +587,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery31": {
       "feet": [
@@ -571,7 +601,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery32": {
       "feet": [
@@ -584,7 +615,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery33": {
       "feet": [
@@ -597,7 +629,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery34": {
       "feet": [
@@ -610,7 +643,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery35": {
       "feet": [
@@ -623,7 +657,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery36": {
       "feet": [
@@ -636,7 +671,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery37": {
       "feet": [
@@ -649,7 +685,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery38": {
       "feet": [
@@ -662,7 +699,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery39": {
       "feet": [
@@ -675,7 +713,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery40": {
       "feet": [
@@ -688,7 +727,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery41": {
       "feet": [
@@ -701,7 +741,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     },
     "gallery42": {
       "feet": [
@@ -714,7 +755,8 @@
         1.2,
         3.5
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.23
     }
   },
   "cameras": [
