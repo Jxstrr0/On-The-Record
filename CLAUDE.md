@@ -135,5 +135,12 @@ own read of the diff is the real check.
   `#B48CE8`. Logo files in `public/brand/` are the official press-kit copies:
   never redraw or recolour them. Footer line: `© <year> Kelbo / Longlight
   Interactive`. The issues board never relies on colour alone.
+- **Start screen** (1.4.0.0, Kelbo 8 December 2026: one start screen layout
+  in every Longlight game, each keeping its own look): `renderHome`
+  (`game/ui/home.ts`) has the title, one big Continue / Start your career,
+  this game's own doors, then the row every game shares, **Saves** (a dot
+  from `savePlaces`, the Settings Saves badge's count), **Settings** and
+  **Help** (`helpPanel`), in that order, and the studio foot. Keep new doors
+  out of the shared row.
 - Studio-wide facts (names already taken, reusable systems in other games):
   `Jxstrr0/Kelbo.Website` `.github/LONGLIGHT-STUDIO.md`.

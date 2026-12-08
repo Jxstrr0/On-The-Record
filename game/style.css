@@ -2217,3 +2217,32 @@ html.has-set #app { position: relative; z-index: 1; }
 .supporter__sun { width: 0.9rem; height: 0.45rem; border-radius: 0.45rem 0.45rem 0 0; background: #d97757; box-shadow: 0 1px 0 #faf9f5; }
 .supporter__signin { color: #b48ce8; min-height: 44px; display: inline-flex; align-items: center; }
 .supporter__thanks { flex-basis: 100%; }
+
+/* The start screen's shared row (1.4.0.0): Saves, Settings, Help, always in that order, the same
+   in every Longlight game; icon over label, 56 px tall. The dot on Saves: lilac when the careers
+   are kept in two places or more, clay when only on this phone (the button's name says it in words). */
+.menu__shared { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.15rem; }
+.menu__sharedbtn {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+  min-height: 56px;
+  padding: 0.4rem 0.3rem;
+  border: 1px solid var(--home-line);
+  border-radius: 12px;
+  background: rgb(20 20 19 / 0.55);
+  color: var(--home-text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.menu__sharedbtn:hover { border-color: var(--ll-lilac); }
+.menu__icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu__dot { position: absolute; top: 0.45rem; right: calc(50% - 1.15rem); width: 9px; height: 9px; border-radius: 50%; background: var(--ll-clay); box-shadow: 0 0 0 2px rgb(20 20 19 / 0.9); }
+.menu__dot--ok { background: var(--ll-lilac); }
+.help-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.6rem; line-height: 1.45; }

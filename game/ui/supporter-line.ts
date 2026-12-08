@@ -1,6 +1,7 @@
 // The Longlight Supporter line: a studio piece, shown in Credits and at the
 // foot of the home screen. A Supporter sees a small "Longlight Supporter"
-// badge and a thank-you; everyone else sees a quiet sign-in link. Everyone
+// badge and a thank-you; everyone else sees a quiet sign-in link (Credits and,
+// since 1.4.0.0, the home foot). Everyone
 // sees "Thanks to everyone who supports Longlight." in Credits.
 //
 // One self-contained element, so it can move to another screen without
@@ -10,7 +11,7 @@
 import { el } from './dom.ts';
 import { isSupporter, onSupporter, SIGN_IN_URL } from './supporter.ts';
 
-/** What the line says, by where it sits: the home foot shows only the badge. */
+/** What the line says, by where it sits: the home foot shows the badge or the sign-in link, no thanks line. */
 type Where = 'credits' | 'foot';
 
 function fill(box: HTMLElement): void {
@@ -19,7 +20,8 @@ function fill(box: HTMLElement): void {
   if (isSupporter()) {
     parts.push(el('span', { class: 'supporter__badge' }, el('span', { class: 'supporter__sun', 'aria-hidden': 'true' }), 'Longlight Supporter'));
     if (where === 'credits') parts.push(el('span', { class: 'supporter__note' }, 'Thank you for supporting Longlight.'));
-  } else if (where === 'credits') {
+  } else {
+    // The quiet sign-in link, in Credits and (1.4.0.0, the shared start screen) at the home foot.
     parts.push(el('a', { class: 'supporter__signin', href: SIGN_IN_URL, target: '_blank', rel: 'noopener' }, 'Longlight Supporter? Sign in'));
   }
   if (where === 'credits') parts.push(el('span', { class: 'supporter__thanks' }, 'Thanks to everyone who supports Longlight.'));
