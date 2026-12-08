@@ -1,3 +1,9 @@
+// One start screen layout in every Longlight game (1.4.0.0, Kelbo 8 December
+// 2026), each keeping its own look: the title, one big Continue (or Start your
+// career), this game's own doors, then the row every game shares, Saves (with
+// a dot for how safe the careers are, the Settings Saves card's count),
+// Settings and Help, in that order, and the studio foot.
+//
 // The home screen: the game's front door. The empty Provincial Court behind
 // (a still picture at once, then the live 3D room drifting slowly), the
 // title, and the menu: Continue (or Start your career), your desk, record
@@ -189,17 +195,27 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     'div',
     { class: 'menu__more' },
     c.started ? small('New career', 'path') : null,
-    small('Load a career', 'load'),
-    small('Settings', 'settings'),
     small('Credits', 'credits'),
     small('Case packs', 'packs'),
     feedbackButton,
   );
 
+  // The row every Longlight game shares: Saves, Settings, Help, always in that order.
+  const places = savePlaces();
+  const savesDot = c.started ? el('span', { class: `menu__dot${places > 1 ? ' menu__dot--ok' : ''}`, 'aria-hidden': 'true' }) : null;
+  const savesBtn = sharedButton('Saves', SAVES_ICON, savesDot);
+  savesBtn.setAttribute('aria-label', !c.started ? 'Saves' : places > 1 ? `Saves, safe in ${places} places` : 'Saves, only on this phone');
+  savesBtn.addEventListener('click', openSaves);
+  const settingsBtn = sharedButton('Settings', SETTINGS_ICON);
+  settingsBtn.addEventListener('click', () => open('settings'));
+  const helpBtn = sharedButton('Help', HELP_ICON);
+  helpBtn.addEventListener('click', () => open('help'));
+  const shared = el('div', { class: 'menu__shared' }, savesBtn, settingsBtn, helpBtn);
+
   // A career just loaded says so (playtest round 1: "Load this career" said nothing).
   const said = flash ? el('p', { class: 'home__flash menu__more', role: 'status' }, flash) : null;
   flash = '';
-  const menu = el('nav', { class: 'home__menu', 'aria-label': 'Main menu' }, said, hero, ...items, more);
+  const menu = el('nav', { class: 'home__menu', 'aria-label': 'Main menu' }, said, hero, ...items, more, shared);
   const panel = el('section', { class: 'home__panel', 'aria-live': 'polite' });
   panel.hidden = true;
 
@@ -208,7 +224,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     { class: 'home__foot' },
     // The official logo file from the press kit (never redrawn or recoloured).
     el('img', { class: 'home__logo', src: `${base}brand/longlight-logo-dark.svg`, alt: 'Longlight Interactive', width: '208', height: '67' }),
-    el('span', {}, `Build ${opts.version}`),
+    el('span', {}, `A Longlight Interactive game · v${opts.version}`),
     el('span', {}, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
     // A Longlight Supporter's badge (game/ui/supporter-line.ts); hidden for everyone else.
     supporterLine('foot'),
@@ -219,7 +235,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   window.scrollTo(0, 0);
 
   // ---- panels ----
-  type Panel = 'path' | 'load' | 'settings' | 'credits' | 'packs';
+  type Panel = 'path' | 'load' | 'settings' | 'credits' | 'packs' | 'help';
   let lastOpener: HTMLElement | null = null;
 
   function open(name: Panel): void {
@@ -269,7 +285,38 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         return creditsPanel();
       case 'packs':
         return packsPanel();
+      case 'help':
+        return helpPanel();
     }
+  }
+
+  /** Saves: Your record's Saves tab for a career in play, or Load a career before there is one. */
+  function openSaves(): void {
+    if (c.started) {
+      openOnSaves();
+      leave(opts.onCareer)();
+    } else open('load');
+  }
+
+  /** Help: how a case runs, in four steps, for a first visit or a long gap. */
+  function helpPanel(): HTMLElement[] {
+    const steps = el(
+      'ol',
+      { class: 'help-steps' },
+      el('li', {}, el('b', {}, 'Pick a file. '), 'Your docket lists the cases for this stage of your career. Continue opens the one that needs you.'),
+      el('li', {}, el('b', {}, 'Build the case. '), 'Intake and investigation: talk to people, follow leads and choose what to spend your time on.'),
+      el('li', {}, el('b', {}, 'Go to court. '), 'Pretrial, then the trial: pick your moves and watch how the court is leaning.'),
+      el('li', {}, el('b', {}, 'Live with the verdict. '), 'Every result goes on your record, and your record decides how far your career goes.'),
+    );
+    return [
+      steps,
+      el('p', { class: 'panel__note' }, 'Captions are always on. Voices, music, text size and 3D are in Settings; backups are in Saves.'),
+      el('div', { class: 'row' }, ...(['settings', 'credits'] as const).map((p) => {
+        const b = el('button', { class: 'btn btn--small', type: 'button' }, PANEL_TITLES[p]);
+        b.addEventListener('click', () => open(p));
+        return b;
+      })),
+    ];
   }
 
   function pathPanel(): HTMLElement[] {
@@ -523,13 +570,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     const slots = slotSummaries().filter((x) => x.started);
     const st = cloud.state;
     const cloudOk = st.on && !cloud.error;
-    const places = 1 + (cloudOk && st.code && st.last ? 1 : 0);
-    const go = (): void => {
-      if (c.started) {
-        openOnSaves();
-        leave(opts.onCareer)();
-      } else open('load');
-    };
+    const places = savePlaces();
+    const go = openSaves;
     const row = (name: string, state: string, warn = false): HTMLElement => {
       const b = el('button', { class: 'mrow', type: 'button' }, el('span', {}, el('b', {}, name), el('small', { class: warn ? 'mrow__warn' : '' }, state)));
       b.addEventListener('click', go);
@@ -614,7 +656,32 @@ const PANEL_TITLES = {
   settings: 'Settings',
   credits: 'Credits',
   packs: 'Case packs',
+  help: 'How a case runs',
 } as const;
+
+/** How many places the careers are kept: this phone, plus a working cloud copy (the game keeps
+ *  no backup date). The Settings Saves badge and the dot on the start screen's Saves both read it. */
+function savePlaces(): number {
+  const st = cloud.state;
+  return 1 + (st.on && !cloud.error && st.code && st.last ? 1 : 0);
+}
+
+// The shared row's icons, the same three in every Longlight game (static markup, no player text).
+const SAVES_ICON = '<path d="M4 8h16v11H4z"/><path d="M5 8l2-3h10l2 3"/><path d="M10 12h4"/>';
+const SETTINGS_ICON = '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>';
+const HELP_ICON = '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>';
+
+/** One button of the shared row: an icon over its label. */
+function sharedButton(label: string, icon: string, extra: HTMLElement | null = null): HTMLButtonElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'menu__icon');
+  // DOMParser keeps the page free of innerHTML; the paths are our own constants.
+  const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${icon}</svg>`, 'image/svg+xml');
+  svg.append(...Array.from(doc.documentElement.childNodes).map((n) => document.importNode(n, true)));
+  return el('button', { class: 'menu__sharedbtn', type: 'button' }, svg, el('span', {}, label), extra);
+}
 
 function startBackdrop(stage: HTMLElement): void {
   if (backdrop || backdropLoading) return;

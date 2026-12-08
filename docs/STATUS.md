@@ -54,6 +54,15 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.4.0.0. The shared start screen layout.** Kelbo
+  asked for one start screen layout in every Longlight game, each keeping its
+  own look. The home screen keeps its court, title and big Continue (or Start
+  your career), then this game's doors (Your desk, Your record, New career,
+  Credits, Case packs, Feedback), then the row every game shares: Saves (Your
+  record's Saves tab, or Load a career before there is one; a dot shows how
+  safe the careers are, the Settings Saves badge's count), Settings and Help
+  (a new "How a case runs" panel, four steps). The foot reads "A Longlight
+  Interactive game · v…" and shows the Supporter sign-in link.
 - **8 December 2026, 1.3.1.0. The public sit clear of the benches.**
   Kelbo saw long hair going through a gallery bench. The public in each
   court's gallery sat with their backs, hair and elbows inside the bench's
