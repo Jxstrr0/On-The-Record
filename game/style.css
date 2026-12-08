@@ -22,6 +22,7 @@
 :root {
   /* The five Longlight colours. */
   --ll-clay: #d97757;
+  --ll-clay-rgb: 217 119 87; /* the same clay, for see-through tints */
   --ll-purple: #7b3fc4;
   --ll-slate: #141413;
   --ll-ivory: #faf9f5;
@@ -57,6 +58,25 @@
     --focus: var(--ll-purple);
     color-scheme: light;
   }
+}
+
+/* Lilac menus: a thank-you for Longlight Supporters (Settings › Display,
+   game/settings.ts applyMenuTheme). Clay and lilac swap places, so the two
+   chairs (clay Defence, lilac Crown) stay told apart; the logo files and the
+   3D rooms stay the same. */
+:root[data-menu="lilac"] {
+  --ll-clay: #b48ce8;
+  --ll-clay-rgb: 180 140 232;
+  --ll-lilac: #d97757;
+  --accent: #b48ce8;
+  --accent-2: #d97757;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-menu="lilac"] {
+    --accent: #6a33ad; /* purple, dark enough for text on ivory */
+    --accent-2: #a8482a;
+  }
+  :root[data-menu="lilac"] .btn--primary:not(.home .btn--primary) { color: var(--ll-ivory); }
 }
 
 * { box-sizing: border-box; }
@@ -557,7 +577,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
   inset: 0;
   background:
     linear-gradient(to bottom, rgb(20 20 19 / 0.9) 0%, rgb(20 20 19 / 0.55) 22%, rgb(20 20 19 / 0.05) 34%, rgb(20 20 19 / 0.05) 50%, rgb(20 20 19 / 0.82) 64%, rgb(20 20 19 / 0.96) 80%),
-    linear-gradient(to bottom, rgb(123 63 196 / 0.16), rgb(217 119 87 / 0.08));
+    linear-gradient(to bottom, rgb(123 63 196 / 0.16), rgb(var(--ll-clay-rgb) / 0.08));
 }
 @keyframes home-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
 
@@ -598,7 +618,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
   height: 0.62em;
   border-radius: 50%;
   background: var(--ll-clay);
-  box-shadow: 0 0 0 0.16em rgb(217 119 87 / 0.25), 0 0 18px rgb(217 119 87 / 0.7);
+  box-shadow: 0 0 0 0.16em rgb(var(--ll-clay-rgb) / 0.25), 0 0 18px rgb(var(--ll-clay-rgb) / 0.7);
   animation: rec 2.4s ease-in-out infinite;
 }
 @keyframes rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -726,7 +746,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .panel__note { color: var(--home-muted); font-size: 0.92rem; }
 .credits__passport { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-top: 0.75rem; }
 .panel__status { color: var(--ll-lilac); font-size: 0.9rem; }
-.panel__warn { display: grid; gap: 0.5rem; padding: 0.7rem 0.8rem; border-left: 3px solid var(--ll-clay); background: rgb(217 119 87 / 0.1); border-radius: 6px; }
+.panel__warn { display: grid; gap: 0.5rem; padding: 0.7rem 0.8rem; border-left: 3px solid var(--ll-clay); background: rgb(var(--ll-clay-rgb) / 0.1); border-radius: 6px; }
 .home .btn { background: rgb(36 35 31 / 0.9); border-color: var(--home-line); color: var(--home-text); }
 .home .btn--primary { background: var(--ll-clay); border-color: var(--ll-clay); color: var(--ll-slate); margin-top: 0; }
 .home .btn--small { width: auto; }
@@ -790,6 +810,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .switch[aria-checked='true'] .switch__knob::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.75rem; color: var(--ll-purple); font-weight: 700; }
 .slider { width: 100%; accent-color: var(--ll-clay); min-height: 32px; }
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--home-line); border-radius: 10px; overflow: hidden; }
+.segmented--two { grid-template-columns: repeat(2, 1fr); }
 .segmented button {
   min-height: 46px;
   border: 0;
@@ -828,7 +849,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
     background:
       linear-gradient(to right, rgb(20 20 19 / 0.94) 0%, rgb(20 20 19 / 0.86) 30%, rgb(20 20 19 / 0.25) 56%, rgb(20 20 19 / 0.05) 75%),
       linear-gradient(to top, rgb(20 20 19 / 0.5), transparent 40%),
-      linear-gradient(to bottom, rgb(123 63 196 / 0.14), rgb(217 119 87 / 0.08));
+      linear-gradient(to bottom, rgb(123 63 196 / 0.14), rgb(var(--ll-clay-rgb) / 0.08));
   }
   .home__menu { grid-template-columns: 1fr; margin-top: 0; }
   .home__menu > .menu__item:not(.menu__hero) { text-align: left; }
@@ -887,7 +908,7 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
   /* the plain set (3D off, or no WebGL): a dim office at night */
   background:
     radial-gradient(120% 80% at 30% 20%, rgb(123 63 196 / 0.18), transparent 60%),
-    radial-gradient(90% 70% at 80% 90%, rgb(217 119 87 / 0.12), transparent 60%),
+    radial-gradient(90% 70% at 80% 90%, rgb(var(--ll-clay-rgb) / 0.12), transparent 60%),
     #1f1d1a;
 }
 .set .office__view { opacity: 0; transition: opacity 0.9s ease; }
@@ -1132,7 +1153,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .folder__file b { font-size: 0.85rem; }
 .folder__file span { font-size: 0.75rem; color: var(--set-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .folder__file:hover { border-color: var(--ll-lilac); }
-.folder__file--now { border-color: var(--ll-clay); background: rgb(217 119 87 / 0.16); }
+.folder__file--now { border-color: var(--ll-clay); background: rgb(var(--ll-clay-rgb) / 0.16); }
 .folder__file--now span { color: #f0a084; }
 .folder__file--locked { opacity: 0.55; }
 .folder__file--unwritten { opacity: 0.35; border-style: dashed; cursor: default; }
@@ -1482,7 +1503,7 @@ html.has-set #app { position: relative; z-index: 1; }
   min-height: 0;
   background:
     radial-gradient(120% 80% at 50% 10%, rgb(123 63 196 / 0.16), transparent 60%),
-    radial-gradient(90% 70% at 80% 90%, rgb(217 119 87 / 0.1), transparent 60%),
+    radial-gradient(90% 70% at 80% 90%, rgb(var(--ll-clay-rgb) / 0.1), transparent 60%),
     #1f1d1a;
 }
 .stage--set .court__view, .stage--set > canvas, .stage--set > div:not(.stage__scrim) { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
@@ -1674,7 +1695,7 @@ html.has-set #app { position: relative; z-index: 1; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.move__tag--impeach, .move__tag--object { background: rgb(217 119 87 / 0.32); color: #f8d3c4; }
+.move__tag--impeach, .move__tag--object { background: rgb(var(--ll-clay-rgb) / 0.32); color: #f8d3c4; }
 /* Pin: ask the other side's witness the question they were never asked, so an impeachment can follow */
 .move__tag--pin { background: rgb(250 249 245 / 0.16); color: var(--ll-ivory); }
 .move__label { flex: 1; min-width: 0; }
@@ -2149,3 +2170,25 @@ html.has-set #app { position: relative; z-index: 1; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   .verdict__support { justify-content: flex-end; min-height: 0; }
 }
+
+/* The Longlight Supporter line (game/ui/supporter-line.ts), a studio piece:
+   Longlight colours only, written out so the lilac menus don't change them. */
+.supporter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--home-muted, var(--muted)); }
+.supporter--foot { margin: 0; flex-basis: 100%; }
+.supporter__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+  border: 1px solid #b48ce8;
+  border-radius: 999px;
+  background: rgb(123 63 196 / 0.28);
+  color: #faf9f5;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+/* A half-set clay sun on a line, after the studio mark (not the logo itself). */
+.supporter__sun { width: 0.9rem; height: 0.45rem; border-radius: 0.45rem 0.45rem 0 0; background: #d97757; box-shadow: 0 1px 0 #faf9f5; }
+.supporter__signin { color: #b48ce8; min-height: 44px; display: inline-flex; align-items: center; }
+.supporter__thanks { flex-basis: 100%; }

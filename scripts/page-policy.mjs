@@ -31,6 +31,8 @@ const FEEDBACK = 'https://contact.longlight.games';
 /** Cloud backup (game/ui/cloud.ts), off until the player switches it on: Longlight's shared cloud
  *  saves Worker, which keeps a copy of the backup code (Kelbo.Website .github/worker/saves.js). */
 const CLOUD = 'https://saves.longlight.games/v1/ontherecord/';
+// The Longlight Supporter check (game/ui/supporter.ts): a yes or a no, never an email.
+const SUPPORTER = 'https://account.longlight.games/api/me';
 
 /** The sha256 fingerprint of each inline script in the page, in the form the policy wants. */
 export function inlineScriptHashes(html) {
@@ -65,8 +67,9 @@ export function pagePolicy(html) {
     // The game fetches its own files, and its sound and voice folders on the asset host (Web
     // Audio decodes effects from there; music and the next voice lines are fetched ahead so they
     // start on cue); blob: and data: are the 3D kit reading its own textures.
-    // The Feedback form posts to the contact-form Worker, and cloud backup to the saves Worker.
-    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK} ${CLOUD}`,
+    // The Feedback form posts to the contact-form Worker, cloud backup to the saves Worker, and
+    // the Supporter check asks the account Worker for a yes or a no.
+    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK} ${CLOUD} ${SUPPORTER}`,
     // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
     "worker-src 'self' blob:",
     "manifest-src 'self'",

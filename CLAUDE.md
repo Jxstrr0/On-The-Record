@@ -81,6 +81,16 @@ own read of the diff is the real check.
   from cloud reads each part through `decodeSave`. The cloud code lives
   under `otr.cloud` on this phone only: never in a save, a backup code, or a
   request body.
+- **Longlight Supporter perks** (1.2.0.0, Kelbo 8 December 2026):
+  `game/ui/supporter.ts` asks `https://account.longlight.games/api/me`
+  (a yes or a no, never an email) and keeps a yes under `otr.supporter`
+  on this phone (60 days while signed out, because Safari may end the
+  sign-in after about a week; a signed-in "no" clears it). Never in a save,
+  a backup code or the cloud copy. Supporters see a certificate and a desk
+  nameplate in the office (`game/render/supporter-props.ts`), lilac menus
+  as a Settings choice (`otr.menu`) and a badge on the home screen
+  (`game/ui/supporter-line.ts`); Credits thanks every supporter for
+  everyone. Looks only: never gate anything that is free.
 - **Longlight Passport:** the stamp lives under `otr.passport`
   (`game/ui/passport.ts`), rebuilt from the career on every save; it is not
   a save and not in backups. `game/ui/passportStamp.ts` and
