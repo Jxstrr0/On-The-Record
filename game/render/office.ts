@@ -10,6 +10,8 @@ import * as THREE from 'three';
 import { Person } from './person.ts';
 import { StaffLife } from './staff-life.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
+import { buildSupporterProps } from './supporter-props.ts';
+import { isSupporter, onSupporter } from '../ui/supporter.ts';
 
 export interface OfficeObject {
   name: string;
@@ -105,6 +107,9 @@ export class OfficeView {
   private lift = 0;
   /** How far the shot's subject is moved left on wide screens, clear of a panel on the right. */
   private shift = 0;
+  /** A Longlight Supporter's certificate and nameplate (supporter-props.ts), while shown. */
+  private supporterProps: ReturnType<typeof buildSupporterProps> | null = null;
+  private stopSupporter: (() => void) | null = null;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, manifest: OfficeManifest) {
     this.el = el;
@@ -145,6 +150,9 @@ export class OfficeView {
     const group = await loadRoom(view.renderer, loaders, dir, manifest);
     view.scene.add(group);
     addLiveLight(view.scene, new THREE.Vector3(0, 1, 0), view.renderer);
+    // A Longlight Supporter's thank-you, kept in step with the answer.
+    view.setSupporter(isSupporter());
+    view.stopSupporter = onSupporter((yes) => view.setSupporter(yes));
     view.go('wide', true);
     view.start();
     return view;
@@ -208,6 +216,20 @@ export class OfficeView {
       }
     }
     if (best) this.pick(best.name);
+  }
+
+  /** Show or take away a Longlight Supporter's certificate and nameplate. Looks only. */
+  setSupporter(on: boolean): void {
+    if (this.disposed || on === !!this.supporterProps) return;
+    if (on) {
+      this.supporterProps = buildSupporterProps(this.manifest, this.base, () => (this.dirty = true));
+      this.scene.add(this.supporterProps.group);
+    } else if (this.supporterProps) {
+      this.scene.remove(this.supporterProps.group);
+      this.supporterProps.dispose();
+      this.supporterProps = null;
+    }
+    this.dirty = true;
   }
 
   /** Hang a frame on the record wall for every case on the record. */
@@ -522,6 +544,8 @@ export class OfficeView {
   }
 
   dispose(): void {
+    this.stopSupporter?.();
+    this.stopSupporter = null;
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
     for (const p of this.staff.values()) p.dispose();

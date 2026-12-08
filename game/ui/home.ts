@@ -12,7 +12,7 @@ import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
 import { cloudRestoreBlock } from './cloud-restore.ts';
 import type { PackManifest } from '../rules/catalog.ts';
 import { entryName } from '../rules/docket.ts';
-import { applyTextScale, DETAILS, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
+import { applyMenuTheme, applyTextScale, DETAILS, MENU_COLOURS, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { playVoice } from '../voice/player.ts';
 import { applyVolumes, setLoops, setMusic, sfx, stopSting } from '../sound/engine.ts';
 import { courtLoops } from '../sound/mix.ts';
@@ -20,6 +20,8 @@ import { openFeedback } from './feedback.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
 import { loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
+import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
+import { supporterLine } from './supporter-line.ts';
 
 type Backdrop = import('../render/backdrop.ts').Backdrop;
 
@@ -207,6 +209,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     el('img', { class: 'home__logo', src: `${base}brand/longlight-logo-dark.svg`, alt: 'Longlight Interactive', width: '208', height: '67' }),
     el('span', {}, `Build ${opts.version}`),
     el('span', {}, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
+    // A Longlight Supporter's badge (game/ui/supporter-line.ts); hidden for everyone else.
+    supporterLine('foot'),
   );
 
   const main = el('main', { class: 'home__main' }, brand, menu, panel, foot);
@@ -427,6 +431,27 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       }),
     );
 
+    // Menu colour: a thank-you for Longlight Supporters, so only they see it.
+    const menuColour = isSupporter()
+      ? el(
+          'div',
+          { class: 'setting' },
+          el('span', { class: 'setting__label', id: 'set-menu' }, 'Menu colour'),
+          el(
+            'div',
+            { class: 'segmented segmented--two', role: 'radiogroup', 'aria-labelledby': 'set-menu' },
+            ...MENU_COLOURS.map((m) => {
+              const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.menu === m.value) }, m.label);
+              b.addEventListener('click', () => {
+                settings.menu = m.value;
+                for (const o of b.parentElement!.children) o.setAttribute('aria-checked', String(o === b));
+              });
+              return b;
+            }),
+          ),
+        )
+      : null;
+
     return [
       el(
         'div',
@@ -447,6 +472,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         view3d,
         el('div', { class: 'setting' }, el('span', { class: 'setting__label', id: 'set-detail' }, '3D detail'), details),
         el('p', { class: 'panel__note' }, 'Light downloads less than half as much and looks the same on a phone screen. Auto picks Light on phones and when your browser is saving data.'),
+        menuColour,
+        menuColour ? el('p', { class: 'panel__note' }, 'Lilac menus are a thank-you for supporting Longlight.') : null,
       ),
       el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
     ];
@@ -479,6 +506,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         el('p', {}, 'A Longlight Interactive game by Kelbo.'),
         el('p', { class: 'panel__note' }, 'Northmark, Carrow and everyone in these cases are made up. Any likeness to real people or cases is a coincidence.'),
         passportBlock(),
+        supporterLine('credits'),
       ),
       list,
     ];
@@ -570,3 +598,8 @@ function toggle(label: string, help: string, get: () => boolean, set: (on: boole
 
 // Settings apply from the first screen on.
 applyTextScale();
+applyMenuTheme();
+// Ask whether this player is a Longlight Supporter (game/ui/supporter.ts);
+// the menu colour follows the answer.
+onSupporter(applyMenuTheme);
+void checkSupporter();

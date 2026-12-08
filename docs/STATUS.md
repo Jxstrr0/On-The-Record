@@ -54,6 +54,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.2.0.0. Longlight Supporter perks.** Kelbo picked
+  them: the game asks Longlight's account service whether the player is a
+  Longlight Supporter (`game/ui/supporter.ts`, `https://account.longlight.games/api/me`,
+  a yes or a no, never an email) and keeps a yes on this phone under
+  `otr.supporter` for 60 days while signed out. Supporters get a framed
+  Certificate of Thanks over the record board in every office (standing on
+  the judgments' bookcase in chambers) and a brass LONGLIGHT SUPPORTER
+  nameplate on the desk (`game/render/supporter-props.ts`, built in code
+  over the baked rooms and placed from each room's own manifest), lilac
+  menus in Settings › Display (`otr.menu`, `applyMenuTheme`: clay and lilac
+  swap, so the two chairs stay told apart) and a badge at the foot of the
+  home screen. Credits says "Thanks to everyone who supports Longlight." to
+  everyone, with a sign-in link for non-Supporters (`game/ui/supporter-line.ts`).
+  Looks only: nothing that is free is behind it. The page policy allows the
+  one new address.
 - **8 December 2026, 1.1.0.0. A tidier Saves tab and cloud backup.** Kelbo
   asked for easier save screens and free cloud saves in every game. Your
   career › Saves is now four parts: On this phone (what each chair holds),

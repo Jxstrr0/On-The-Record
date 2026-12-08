@@ -11,6 +11,9 @@
 //   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
 //   otr.alllines  "on" shows a scene's lines as one list ("All lines") until switched back
 //   otr.detail    "sharp" or "light": the 3D files to download (lighterFiles); unset is Auto
+//   otr.menu      "lilac" turns the menus lilac, for a Longlight Supporter (applyMenuTheme)
+
+import { isSupporter } from './ui/supporter.ts';
 
 const VIEW_KEY = 'otr.view3d';
 const SOUND_KEY = 'otr.sound';
@@ -20,6 +23,7 @@ const MUSIC_KEY = 'otr.music';
 const TEXT_KEY = 'otr.textsize';
 const ALL_LINES_KEY = 'otr.alllines';
 const DETAIL_KEY = 'otr.detail';
+const MENU_KEY = 'otr.menu';
 
 function read(key: string): string | null {
   try {
@@ -59,6 +63,14 @@ export const DETAILS = [
   { value: 'light', label: 'Light' },
 ] as const;
 export type Detail = (typeof DETAILS)[number]['value'];
+
+/** The menus' accent colour. Lilac is a thank-you for Longlight Supporters;
+ *  everyone else keeps clay, and nothing else about the game changes. */
+export const MENU_COLOURS = [
+  { value: 'clay', label: 'Clay' },
+  { value: 'lilac', label: 'Lilac' },
+] as const;
+export type MenuColour = (typeof MENU_COLOURS)[number]['value'];
 
 export const settings = {
   /** 3D scenes (court, office, the home screen's live backdrop). */
@@ -112,6 +124,14 @@ export const settings = {
   set detail(v: Detail) {
     write(DETAIL_KEY, v);
   },
+  /** The menus' colour, one of MENU_COLOURS (lilac shows only for a Supporter). */
+  get menu(): MenuColour {
+    return read(MENU_KEY) === 'lilac' ? 'lilac' : 'clay';
+  },
+  set menu(v: MenuColour) {
+    write(MENU_KEY, v);
+    applyMenuTheme();
+  },
   /** The text scale, one of TEXT_SIZES. */
   get textScale(): number {
     const n = Number(read(TEXT_KEY) ?? 1);
@@ -128,6 +148,13 @@ export function applyTextScale(): void {
   document.documentElement.style.setProperty('--text-scale', String(settings.textScale));
   // For the few layouts that change with the size, not just scale (style.css).
   document.documentElement.dataset.textsize = settings.textScale > 1 ? 'large' : 'standard';
+}
+
+/** Put the menu colour on the page (style.css reads data-menu). A player who
+ *  stops being a Supporter goes back to clay, with the choice kept. */
+export function applyMenuTheme(): void {
+  if (settings.menu === 'lilac' && isSupporter()) document.documentElement.dataset.menu = 'lilac';
+  else delete document.documentElement.dataset.menu;
 }
 
 /** The volume a recorded line should play at right now: 0 when voices are off. */
