@@ -485,6 +485,7 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
         "files": {"glb": f"{NAME}.glb", "props": f"{NAME}_props.glb", "lightmap": f"{NAME}_lightmap.png"},
         "marks": {
             k: {"feet": kit.to_three(v["feet"]), "face": kit.to_three(v["face"]), "seated": bool(v.get("seated"))}
+            | ({"back": v["back"]} if "back" in v else {})
             for k, v in MARKS.items()
         },
         "cameras": [

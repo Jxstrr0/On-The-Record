@@ -197,7 +197,7 @@ export class CourtView {
           return null;
         }
         const mark = this.marks[seat.mark];
-        if (mark) person.place(mark.feet, mark.face, mark.seated);
+        if (mark) person.place(mark.feet, mark.face, mark.seated, mark.back);
         person.setRobe(!!this.opts.robed && ROBED_MARK.test(seat.mark));
         if (this.opts.bench && castId === this.opts.judge && this.shot && isChair(this.shot.name)) person.body.visible = false;
         this.people.set(castId, person);
@@ -257,7 +257,7 @@ export class CourtView {
       old.stop();
       const seat = this.seats.get(oldId);
       const home = seat ? this.marks[seat.mark] : undefined;
-      if (seat && seat.mark !== 'witness' && home) old.place(home.feet, home.face, home.seated);
+      if (seat && seat.mark !== 'witness' && home) old.place(home.feet, home.face, home.seated, home.back);
       else old.body.removeFromParent();
     }
     this.stand = castId;
@@ -266,7 +266,7 @@ export class CourtView {
       if (!p || this.stand !== castId) return;
       const box = this.marks.witness;
       // a witness box is stood in; the Court of Appeal's witness table is sat at
-      if (box) p.place(box.feet, box.face, box.seated);
+      if (box) p.place(box.feet, box.face, box.seated, box.back);
       this.scene.add(p.body);
       if (this.subjects.includes(castId)) this.fit(true);
     });
@@ -349,7 +349,7 @@ export class CourtView {
     if (!lectern || (castId !== crown && castId !== defence) || castId === this.atLectern) return;
     const prev = this.atLectern ? this.people.get(this.atLectern) : undefined;
     const home = this.atLectern ? this.marks[this.seats.get(this.atLectern)?.mark ?? ''] : undefined;
-    if (prev && home) prev.place(home.feet, home.face, home.seated);
+    if (prev && home) prev.place(home.feet, home.face, home.seated, home.back);
     const p = this.people.get(castId);
     if (p) p.place(lectern.feet, lectern.face, false);
     this.atLectern = p ? castId : null;

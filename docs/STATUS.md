@@ -54,6 +54,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.3.1.0. The public sit clear of the benches.**
+  Kelbo saw long hair going through a gallery bench. The public in each
+  court's gallery sat with their backs, hair and elbows inside the bench's
+  backrest (on MakeHuman bodies by up to 11 cm). Gallery places now say
+  where the backrest is (`back` on the mark, 0.23 m behind it, written by
+  `kit.gallery_marks`), and a seated person with one is moved forward on
+  the seat until the furthest-back part of them, hair included, is 2.5 cm
+  clear of it (`clearBackrest` in `game/render/person.ts`). The papers on
+  the counsel tables were already fixed in 0.99.3.0; the site's picture of
+  the courtroom was older than that fix.
+
 - **8 December 2026, 1.3.0.0. Settings in the shared Longlight layout.**
   Kelbo asked for one settings layout in every Longlight game, each keeping
   its own look. Settings (home screen) now opens on a Saves card (On this
