@@ -33,6 +33,8 @@ import { renderReview } from './ui/review-screen.ts';
 import { playMoment, type MomentLine, type MomentStep } from './ui/moment.ts';
 import type { Frame } from './render/office.ts';
 import { stageMusic, type MusicId } from './sound/mix.ts';
+import { changeScreen, screenNow } from './sound/screen.ts';
+import { preloadMusic } from './sound/engine.ts';
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
@@ -107,9 +109,17 @@ function savedCase(path: CareerPath): { caseId: string; title: string; appeal: b
   return null;
 }
 
+/** The career screens (the record wall); `back` is the screen they were opened from. */
+function showCareer(back: () => void, cases: CaseMeta[]): void {
+  if (!app) return;
+  changeScreen('career');
+  renderCareer(app, back, cases);
+}
+
 /** The home screen: title, live courtroom, and the menu. */
 function home(): void {
   if (!app) return;
+  changeScreen('home');
   setScene(null);
   const career = loadCareer();
   const t = tally(career);
@@ -117,6 +127,9 @@ function home(): void {
   const saved = savedCase(career.path);
   // The case Continue is most likely to open: fetch its file now, so it opens at once.
   prefetchCase(saved?.caseId ?? prog.next?.id);
+  // And the office's music Continue lands on, once the theme has had a few
+  // seconds' head start, so the docket's music starts on time too.
+  if (career.record.length || saved) window.setTimeout(() => screenNow() === 'home' && preloadMusic([stageMusic(prog.stage)]), 4000);
   renderHome(app, {
     version: __GAME_VERSION__,
     career: {
@@ -132,7 +145,7 @@ function home(): void {
     onBench: bench,
     onContinue: () => (saved ? play(saved.caseId, false) : docket()),
     onDesk: desk,
-    onCareer: () => renderCareer(app, home, all(career.path)),
+    onCareer: () => showCareer(home, all(career.path)),
     onNewCareer: (path) => {
       saveCareer(newCareer(path));
       docket();
@@ -165,6 +178,7 @@ function reviewAfter(caseId: string): number | undefined {
 /** The docket: every case on this career's path, stage by stage. `showReview`: open on that stage's review. */
 function docket(showReview?: number): void {
   if (!app) return;
+  changeScreen('docket');
   const career = loadCareer();
   const t = tally(career);
   const prog = progress(career, CATALOG.plans(career));
@@ -176,7 +190,7 @@ function docket(showReview?: number): void {
   prefetchCase(savedCase(career.path)?.caseId ?? prog.next?.id);
   renderDocket(app, {
     recordLine: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost · ${t.points} points` : '',
-    onCareer: () => renderCareer(app, docket, ALL),
+    onCareer: () => showCareer(docket, ALL),
     path: career.path,
     // The path can change until the first case is started.
     paths: canChoosePath(career) ? ['defence', 'crown'] : null,
@@ -270,6 +284,7 @@ function play(caseId: string, fresh: boolean): void {
   if (caseId.startsWith('choice:')) return docket();
   const career = loadCareer();
   if (!app || !CATALOG.get(caseId, career.path)) return;
+  changeScreen('case');
   const root = app;
   // The case's full file is its own download (game/cases.ts).
   opening(
@@ -418,6 +433,7 @@ function newSeed(): string {
 /** The 3D office: the career's home (docs/HANDOFF.md section 6). */
 function desk(): void {
   if (!app) return;
+  changeScreen('desk');
   setScene(null);
   const career = loadCareer();
   const prog = progress(career, CATALOG.plans(career));
@@ -432,7 +448,7 @@ function desk(): void {
     next: prog.next ?? null,
     saved: savedCase(career.path),
     onPlay: play,
-    onCareer: () => renderCareer(app, desk, ALL),
+    onCareer: () => showCareer(desk, ALL),
     onBack: home,
   });
   window.scrollTo(0, 0);
@@ -565,6 +581,7 @@ function benchMomentSteps(moments: BenchMoment[], path: CareerPath, b: BenchCare
 /** Chambers: the bench career's home. Only open once the lawyer's career is over. */
 function bench(): void {
   if (!app) return;
+  changeScreen('chambers');
   const career = loadCareer();
   if (!benchOpen(progress(career, CATALOG.plans(career)))) return home();
   const b = (career.bench ??= newBench());
@@ -599,6 +616,7 @@ function bench(): void {
 /** Sit a case from chambers (or pick up the sitting in progress), or hear an appeal from another judge. */
 function sit(id: string, fresh: boolean): void {
   if (!app) return;
+  changeScreen('sitting');
   const career = loadCareer();
   const b = (career.bench ??= newBench());
   const root = app;

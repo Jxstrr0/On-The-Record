@@ -19,8 +19,11 @@ const COUNTER_SCRIPT = 'https://static.cloudflareinsights.com';
 const COUNTER_REPORT = 'https://cloudflareinsights.com';
 /** The studio's asset host: the recorded voice lines, sound effects and music (CLAUDE.md, Tech). */
 const ASSETS = 'https://assets.longlight.games';
-/** The one folder on it the game reads with fetch: effects and room tones decoded for Web Audio (game/sound/engine.ts). */
+/** The folders on it the game reads with fetch: effects and room tones decoded for Web Audio, and
+ *  music fetched ahead of its cue (game/sound/engine.ts); voice lines fetched ahead of their turn
+ *  (game/voice/player.ts, primeVoice). */
 const SOUND = `${ASSETS}/ontherecord/sound/`;
+const VOICE = `${ASSETS}/ontherecord/voice/`;
 /** The Feedback form (game/ui/feedback.ts): Cloudflare Turnstile's "I'm human" check (its script and its frame), loaded only when the form opens. */
 const HUMAN_CHECK = 'https://challenges.cloudflare.com';
 /** Where the Feedback form sends a note: Longlight's contact-form Worker, which emails it to Kelbo (Kelbo.Website .github/worker/contact-form.js). */
@@ -56,10 +59,11 @@ export function pagePolicy(html) {
     "font-src 'self'",
     // Voice lines, effects and music play from the asset host.
     `media-src 'self' blob: ${ASSETS}`,
-    // The game fetches its own files, and its sound folder on the asset host (Web Audio
-    // decodes effects from there); blob: and data: are the 3D kit reading its own textures.
+    // The game fetches its own files, and its sound and voice folders on the asset host (Web
+    // Audio decodes effects from there; music and the next voice lines are fetched ahead so they
+    // start on cue); blob: and data: are the 3D kit reading its own textures.
     // The Feedback form posts to the contact-form Worker.
-    `connect-src 'self' blob: data: ${SOUND} ${COUNTER_REPORT} ${FEEDBACK}`,
+    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK}`,
     // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
     "worker-src 'self' blob:",
     "manifest-src 'self'",

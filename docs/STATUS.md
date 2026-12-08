@@ -54,6 +54,24 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.0.2.0. Sound keeps up with quick taps.** Kelbo:
+  "make sure all the audio syncs and plays if you jump through menus
+  snappily and on time". Leaving a screen now stops its voice line, drops
+  the effects it hadn't played yet (the gallery's sob after a verdict, the
+  stamp on the result) and fades out its sting; before, they carried on
+  over the next screen. Fades are shorter (about 1 s), and a room tone or
+  music bed you come straight back to picks up where it was instead of a
+  second copy starting. Effects play on their moment or not at all (a
+  delay used to count from when the file finished downloading). In court
+  the next three lines are fetched while one plays, so each starts on its
+  cue with the mouth: in a 3D run of case 1 every line played from memory
+  except the ones that follow a tap (the player's own question, the first
+  line of the opening). The trial's higher music beds and the verdict
+  stings are fetched ahead too, and the music no longer swells in the gap
+  between two lines. The page policy lets the game fetch from the voice
+  folder for this. How it works: `docs/SOUND.md`, "Keeping up with quick
+  taps".
+
 - **8 December 2026, 1.0.1.0. A bigger-feeling courtroom.** Kelbo: "zoom
   the court cam out a touch or pan around a bit to give the courtroom more
   vibe and seem bigger". Both. Every court shot is a touch wider than the

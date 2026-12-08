@@ -15,12 +15,12 @@ import { partyInCourt, type Casting, type Gallery, type GallerySeat, type Juries
 import type { Look } from '../render/person.ts';
 import { counselLook, lookFor, myLook } from '../looks.ts';
 import { voiceKey } from '../voice/lines.ts';
-import { playTake, preset, recordedTakes, stopVoice } from '../voice/player.ts';
-import { groupOf } from '../voice/timings.ts';
+import { playTake, preset, primeVoice, recordedTakes, stopVoice } from '../voice/player.ts';
+import { groupOf, loadWords } from '../voice/timings.ts';
 import { ASK_TEXT, askKey, benchCounselKey, benchSide, clerkKey } from '../voice/extras.ts';
 import { STOCK } from '../rules/stock.ts';
 import type { Party } from '../rules/types.ts';
-import { preload, setLoops, setMusic, sfx } from '../sound/engine.ts';
+import { preload, preloadMusic, setLoops, setMusic, sfx } from '../sound/engine.ts';
 import { courtLoops, REST_SECS, type MusicId } from '../sound/mix.ts';
 import { threshold } from '../rules/verdict.ts';
 
@@ -62,6 +62,26 @@ export function courtRoom(c: CaseFile): string {
 
 /** The court's clerk, by court (cases/career/bench-voice.json). */
 const CLERK_COURT: Record<string, string> = { provincial: 'provincial', kingsbench: 'kings-bench', appeal: 'appeal' };
+
+/** This court's clerk's key for a line ('open', 'recess', ...), when it's recorded. */
+function clerkLine(c: CaseFile, line: string): string | null {
+  const key = clerkKey(CLERK_COURT[courtRoom(c)] ?? '', line);
+  return key && recordedTakes(key).length ? key : null;
+}
+
+/** The 3D room will show in court (3D on in Settings, and the phone isn't saving data). */
+export function courtShows(): boolean {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  return stored(VIEW_KEY) !== 'off' && !conn?.saveData;
+}
+
+/**
+ * Before court (the pretrial screen): fetch the clerk's opening lines, so the
+ * trial's first sounds start on time when the player walks in.
+ */
+export function primeCourtOpening(c: CaseFile): void {
+  if (courtShows()) primeVoice(['open', 'seated'].map((l) => clerkLine(c, l)));
+}
 
 /** Counsel and the bench are robed in King's Bench and the Court of
  *  Appeal; the Provincial Court sits in suits. */
@@ -215,6 +235,8 @@ export class CourtStage {
   private events: StageEvents;
   /** A phone turned on its side changes how high the speaker should sit. */
   private onResize = (): void => this.refit();
+  /** The verdict's music and the gallery's answer have been fetched ahead. */
+  private verdictAhead = false;
 
   constructor(c: CaseFile, events: StageEvents) {
     this.c = c;
@@ -226,7 +248,41 @@ export class CourtStage {
     // The room's hum (with the public gallery's murmur where there's a gallery)
     // and the trial's music, quiet until the case tightens (trialBed).
     setLoops(courtLoops(courtRoom(c), this.gallery));
-    preload(['shot.allrise', 'shot.gavel', 'shot.gavel2', 'shot.sustained', 'shot.overruled', 'shot.exhibit', 'shot.steps.wood', 'shot.chair']);
+    // Everything the trial plays on cue, fetched now so each lands on its moment:
+    // the effects, the gallery's, the two higher music beds (the low one starts
+    // straight away, streamed) and the clerk's lines.
+    preload(['shot.allrise', 'shot.gavel', 'shot.gavel2', 'shot.sustained', 'shot.overruled', 'shot.exhibit', 'shot.steps.wood', 'shot.chair', 'shot.papers', 'shot.gasp']);
+    if (this.gallery) preload(['shot.gallery.hush', 'shot.gallery.stir', 'shot.gallery.whisper', 'shot.gallery.gasp.small']);
+    preloadMusic(['music.trial.mid', 'music.trial.high']);
+    primeVoice(['open', 'seated', 'recess'].map((l) => this.clerk(l)));
+  }
+
+  /**
+   * Fetch the voices of the next few lines while the room plays this one, so
+   * each starts on its cue and the mouth and voice start together. Only with
+   * the room showing: with 3D off the lines are read, not heard.
+   */
+  private primeAhead(): void {
+    if (!this.view) return;
+    const keys: string[] = [];
+    for (const { e } of this.queue.slice(0, 3)) {
+      if (e.kind === 'ruling' || e.kind === 'note' || e.kind === 'phase' || e.kind === 'jury' || !e.speaker) continue;
+      const key = this.voiceFor(e, this.events.bench && e.speaker === 'bench' ? this.c.judge.id : e.speaker);
+      if (key) keys.push(key);
+    }
+    if (!keys.length) return;
+    primeVoice(keys);
+    // and their word timings, so the mouth doesn't wait on them either
+    void loadWords(keys.flatMap((k) => [k, `${k}.t2`, `${k}.t3`]));
+  }
+
+  /** Closings have started: fetch the verdict's stings and the gallery's answer to it. */
+  private verdictComing(): void {
+    if (this.verdictAhead) return;
+    this.verdictAhead = true;
+    preloadMusic(['music.verdict.win', 'music.verdict.partial', 'music.verdict.loss']);
+    if (this.gallery) preload(['shot.murmur', 'shot.verdict.split', 'shot.verdict.shock', 'shot.verdict.relief', 'shot.gallery.sob', 'shot.gallery.outburst', 'shot.gallery.leave']);
+    primeVoice(['adjourn', 'order'].map((l) => this.clerk(l)));
   }
 
   /**
@@ -286,8 +342,7 @@ export class CourtStage {
 
   /** This court's clerk's key for a line ('open', 'recess', ...), when it's recorded. */
   private clerk(line: string): string | null {
-    const key = clerkKey(CLERK_COURT[courtRoom(this.c)] ?? '', line);
-    return key && recordedTakes(key).length ? key : null;
+    return clerkLine(this.c, line);
   }
 
   /** The counsel for a side, as cast in this case. */
@@ -353,8 +408,7 @@ export class CourtStage {
 
   /** 3D on in Settings (the same switch as the office and home screen). */
   private get live(): boolean {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    return stored(VIEW_KEY) !== 'off' && !conn?.saveData;
+    return courtShows();
   }
 
   /** True while lines are still playing (the choices wait). */
@@ -511,6 +565,8 @@ export class CourtStage {
     this.seen = log.length;
     this.view?.setStand(t.state.stand);
     this.queue.push(...fresh);
+    if (phase === 'closing' || phase === 'verdict') this.verdictComing();
+    this.primeAhead();
     if (!this.playing) this.next();
   }
 
@@ -548,6 +604,7 @@ export class CourtStage {
     }
     const e = item.e;
     this.playing = true;
+    this.primeAhead();
     this.soundsFor(e, item.from, item.upTo);
     this.events.onShow(e, item.upTo);
     const view = this.view;

@@ -15,10 +15,11 @@
 
 import { el } from './dom.ts';
 import { setScene, type SceneRequest } from './scene.ts';
-import { setMusic, sfx, sting, stopSting } from '../sound/engine.ts';
+import { cancelShots, preload, preloadMusic, setMusic, sfx, sting, stopSting } from '../sound/engine.ts';
 import type { MusicId, ShotId } from '../sound/mix.ts';
-import { playTake, stopVoice } from '../voice/player.ts';
+import { playTake, primeVoice, stopVoice } from '../voice/player.ts';
 import { holdChatter } from '../sound/chatter.ts';
+import { changeScreen } from '../sound/screen.ts';
 
 export interface MomentLine {
   speaker: string;
@@ -68,6 +69,11 @@ function readingMs(text: string): number {
 }
 
 export function playMoment(root: HTMLElement, opts: MomentOptions): void {
+  changeScreen('moment');
+  // Everything the scene will play, fetched now so each piece lands on its step
+  // (the first step's music starts at once, streamed).
+  preload([...new Set(opts.steps.flatMap((s) => (s.sfx ?? []).map((x) => x.id)))]);
+  preloadMusic([...new Set(opts.steps.slice(1).flatMap((s) => [s.music, s.sting].filter((m): m is MusicId => !!m)))]);
   let step = -1;
   let line = 0;
   let timer = 0;
@@ -96,6 +102,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     document.removeEventListener('keydown', onKey);
     stopVoice();
     stopSting();
+    cancelShots();
     holdChatter(false);
     opts.onDone();
   };
@@ -146,6 +153,9 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     // fallback if it never starts). The guard drops a late end from a line
     // the player already skipped past.
     const at = { step, line };
+    // The line after this one (or the next step's first), fetched while this one plays.
+    const after = s.lines[line + 1] ?? nextTalk(step + 1);
+    primeVoice([l.voice, after?.voice]);
     const spoken =
       !!l.voice &&
       playTake(l.voice, (played) => {
@@ -202,9 +212,17 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     });
   };
 
+  /** The first line of the next talk step from `from` on, if any. */
+  function nextTalk(from: number): MomentLine | undefined {
+    const s = opts.steps.slice(from).find((x) => x.kind === 'talk');
+    return s?.kind === 'talk' ? s.lines[0] : undefined;
+  }
+
   function begin(i: number): void {
     if (done) return;
     if (i >= opts.steps.length) return finish();
+    // Skipped ahead: the last step's effects that haven't played yet are dropped.
+    if (step >= 0) cancelShots({ playing: false });
     step = i;
     line = 0;
     const s = opts.steps[i] as MomentStep;
