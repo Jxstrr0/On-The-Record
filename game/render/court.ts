@@ -14,7 +14,7 @@ import { Person, type Look, type Reaction } from './person.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack } from './visemes.ts';
 import { isRecorded, loadGroup, loadWords, wordsOf, wordsReady } from '../voice/timings.ts';
-import { frameShot, screenWindow, type ScreenGap } from './framing.ts';
+import { driftPose, frameShot, planDrift, screenWindow, type Drift, type ScreenGap } from './framing.ts';
 
 /** Recorded lines live on the studio's asset host, named by line ID
  *  (Kelbo OK'd loading voice from there on 3 December 2026). */
@@ -60,6 +60,29 @@ const ROBED_MARK = /^(judge|crown|defence)\d*$/;
 /** The bench view's cameras (art/court/*.py): from the judge's chair, out at the well, the witness box or the jury. */
 const isChair = (shot: string): boolean => shot === 'chair' || shot.startsWith('chair_');
 
+/**
+ * A touch wider than the room files draw them (Kelbo, 8 Dec 2026: "zoom the
+ * court cam out a touch"): every shot's lens is widened by this share of
+ * tan(fov / 2), the tight close-ups (a long lens) the most, so more of the
+ * room shows round whoever is speaking.
+ */
+const WIDER = { close: 1.16, wide: 1.06 };
+/** A shot drawn narrower than this (degrees) is a close-up. */
+const CLOSE_FOV = 34;
+/**
+ * The slow drift while a shot holds (framing.ts planDrift): how far the
+ * camera travels along its arc (metres) and how much a wide shot pushes in,
+ * reached after `secs`. The view from the judge's chair is the player's own
+ * eyes, so it drifts least.
+ */
+const DRIFT = {
+  close: { travel: 0.32, push: 0, secs: 14 },
+  wide: { travel: 1, push: 0.05, secs: 18 },
+  chair: { travel: 0.18, push: 0, secs: 16 },
+};
+/** Keep the camera this far (metres) off a wall when it drifts. */
+const WALL_ROOM = 0.25;
+
 export class CourtView {
   readonly el: HTMLElement;
   private renderer: THREE.WebGLRenderer;
@@ -96,6 +119,20 @@ export class CourtView {
   private nextGapCheck = 0;
   /** The framing the camera eases to when the screen changes mid-shot. */
   private aim = { q: new THREE.Quaternion(), at: new THREE.Vector3(), fov: 40, easing: false };
+  /** What the screen shows: the framed camera above, carried along its slow drift (drawn each frame). */
+  private eye = new THREE.PerspectiveCamera(40, 1, 0.05, 60);
+  /** The shot's drift, when it started (seconds on this.time), how long it
+   *  takes, and which way the last one went (cuts take turns). */
+  private drift: { plan: Drift | null; start: number; secs: number; dir: 1 | -1 } = { plan: null, start: 0, secs: 14, dir: 1 };
+  /** The drift as shown: it follows the plan, easing over when the plan
+   *  changes mid-shot (the panels moved) rather than jumping; set at once on
+   *  a cut. */
+  private shown: Drift & { snap: boolean } = { pivot: new THREE.Vector3(), angle: 0, push: 0, snap: true };
+  /** The room itself (no people), to keep a drifting camera off its walls. */
+  private room: THREE.Object3D | null = null;
+  private ray = new THREE.Raycaster();
+  /** Players who asked their system for less motion get still cameras. */
+  private still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, opts: CourtOptions, manifest: RoomManifest) {
     this.el = el;
@@ -136,6 +173,7 @@ export class CourtView {
       ...opts.seats.filter((s) => s.mark !== 'witness' && !isJuror(s) && !isSpectator(s)).map((s) => view.bring(s.castId)),
     ]);
     view.scene.add(group);
+    view.room = group;
     view.cut('wide');
     view.start();
     return view;
@@ -350,6 +388,9 @@ export class CourtView {
     const me = this.opts.bench ? this.people.get(this.opts.judge) : undefined;
     if (me) me.body.visible = !isChair(c.name);
     this.subjects = subjects ?? this.subjectsFor(c.name);
+    // a new shot drifts afresh, the other way from the last
+    this.drift.start = this.time;
+    this.drift.dir = this.drift.dir === 1 ? -1 : 1;
     this.fit(true);
   }
 
@@ -395,7 +436,8 @@ export class CourtView {
     const c = this.shot;
     if (c) {
       const designed = c.aspect ?? 16 / 9;
-      const v = THREE.MathUtils.degToRad(c.fov);
+      const wider = c.fov < CLOSE_FOV ? WIDER.close : WIDER.wide;
+      const v = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(c.fov) / 2) * wider);
       // keep at least 80% of the designed horizontal view
       const hDesigned = 2 * Math.atan(Math.tan(v / 2) * designed);
       const need = 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
@@ -430,6 +472,8 @@ export class CourtView {
     this.aim.at.copy(r.position);
     this.aim.fov = r.fov;
     this.aim.easing = !snap;
+    if (snap) this.shown.snap = true;
+    this.planDrift(r, subjects.map((id) => heads.get(id)!), [...heads].filter(([id]) => !subjects.includes(id)).map(([, h]) => h));
     if (snap) {
       this.camera.quaternion.copy(r.quaternion);
       this.camera.position.copy(r.position);
@@ -440,6 +484,73 @@ export class CourtView {
       this.camera.fov = was.fov;
     }
     this.camera.updateProjectionMatrix();
+  }
+
+  /** Work out the shot's slow drift from its framing (framing.ts planDrift):
+   *  round the subjects' heads, or round the middle of what a wide shot
+   *  looks at. */
+  private planDrift(pose: { quaternion: THREE.Quaternion; position: THREE.Vector3; fov: number }, subjects: THREE.Vector3[], others: THREE.Vector3[]): void {
+    const c = this.shot;
+    this.drift.plan = null;
+    if (!c || this.still) return;
+    const kind = isChair(c.name) ? DRIFT.chair : c.fov < CLOSE_FOV || subjects.length ? DRIFT.close : DRIFT.wide;
+    this.drift.secs = kind.secs;
+    let pivot: THREE.Vector3;
+    if (subjects.length) {
+      pivot = new THREE.Vector3();
+      for (const h of subjects) pivot.add(h);
+      pivot.divideScalar(subjects.length);
+    } else pivot = new THREE.Vector3(...c.target);
+    // from the judge's chair the player turns their head, not walks: the pivot is their own eyes, a little behind
+    if (isChair(c.name)) pivot = new THREE.Vector3(0, 0, 1).applyQuaternion(pose.quaternion).multiplyScalar(0.6).add(pose.position);
+    this.drift.plan = planDrift({
+      camera: this.camera,
+      subjects,
+      others,
+      window: screenWindow(this.el.getBoundingClientRect(), this.gap?.() ?? null),
+      pose,
+      pivot,
+      travel: kind.travel,
+      push: kind.push,
+      prefer: this.drift.dir,
+      clear: (from, to) => this.clear(from, to),
+    });
+  }
+
+  /** Nothing of the room (a wall, a pillar, the bench) between two points, with a little room to spare. */
+  private clear(from: THREE.Vector3, to: THREE.Vector3): boolean {
+    if (!this.room) return true;
+    const d = to.clone().sub(from);
+    const len = d.length();
+    if (len < 1e-4) return true;
+    this.ray.set(from, d.divideScalar(len));
+    this.ray.far = len + WALL_ROOM;
+    return this.ray.intersectObject(this.room, true).length === 0;
+  }
+
+  /** Where the screen looks this frame: the framed camera, carried along the drift. */
+  private aimEye(dt: number): void {
+    const cam = this.camera;
+    const eye = this.eye;
+    eye.position.copy(cam.position);
+    eye.quaternion.copy(cam.quaternion);
+    eye.fov = cam.fov;
+    eye.aspect = cam.aspect;
+    // where the drift has got to: quickest at the cut, easing to a stop
+    const plan = this.drift.plan;
+    const u = Math.min(1, Math.max(0, (this.time - this.drift.start) / this.drift.secs));
+    const s = Math.sin((u * Math.PI) / 2);
+    const shown = this.shown;
+    const k = shown.snap ? 1 : 1 - Math.exp(-dt * 6);
+    shown.snap = false;
+    if (plan) shown.pivot.lerp(plan.pivot, k);
+    shown.angle += ((plan ? plan.angle * s : 0) - shown.angle) * k;
+    shown.push += ((plan ? plan.push * s : 0) - shown.push) * k;
+    if (shown.angle !== 0 || shown.push !== 0) eye.fov = driftPose(shown, 1, cam, eye.position, eye.quaternion);
+    const v = cam.view;
+    if (v?.enabled) eye.setViewOffset(v.fullWidth, v.fullHeight, v.offsetX, v.offsetY, v.width, v.height);
+    else if (eye.view?.enabled) eye.clearViewOffset();
+    eye.updateProjectionMatrix();
   }
 
   /** The panels open and close as the trial goes (the moves, a drawer):
@@ -536,8 +647,9 @@ export class CourtView {
       this.stir();
       this.watchGap();
       this.ease(dt);
+      this.aimEye(dt);
       for (const p of this.people.values()) if (p.body.parent) p.update(dt);
-      this.renderer.render(this.scene, this.camera);
+      this.renderer.render(this.scene, this.eye);
     });
   }
 

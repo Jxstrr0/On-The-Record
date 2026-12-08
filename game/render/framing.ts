@@ -227,15 +227,15 @@ function score(subjects: number, others: number, win: FrameWindow): { cost: numb
   return { cost: cost + blocked, blocked };
 }
 
-/** Find the framing for a shot (see the top of the file). */
-export function frameShot(input: FrameInput): Framing {
+/** Lay the input's heads out flat in `pts` (see pts), measured sideways
+ *  along the room's floor from the designed camera's right. Returns how
+ *  many points there are. */
+function lay(input: FrameInput): number {
   const base = input.camera;
   base.updateMatrixWorld(true);
-  const win = input.window ?? { top: 1, bottom: -1 };
   const right = new THREE.Vector3(1, 0, 0).applyQuaternion(base.quaternion).setY(0);
   if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
   right.normalize();
-  // the points, laid out flat once
   const n = 4 * input.subjects.length + 8 * input.others.length;
   if (pts.length < 3 * n) {
     pts = new Float64Array(3 * n);
@@ -261,6 +261,17 @@ export function frameShot(input: FrameInput): Framing {
       put(h, HEAD.side * g, HEAD.mid);
     }
   }
+  return n;
+}
+
+/** Find the framing for a shot (see the top of the file). */
+export function frameShot(input: FrameInput): Framing {
+  const base = input.camera;
+  const win = input.window ?? { top: 1, bottom: -1 };
+  const right = new THREE.Vector3(1, 0, 0).applyQuaternion(base.quaternion).setY(0);
+  if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+  right.normalize();
+  const n = lay(input);
   const lens = lensOf(base);
   const tanBase = Math.tan(THREE.MathUtils.degToRad(base.fov) / 2);
   let best: Framing | null = null;
@@ -294,4 +305,102 @@ export function frameShot(input: FrameInput): Framing {
   const coarse = best!;
   for (const dp of FINE) for (const dy of FINE) if (dp || dy) tryOne(coarse.step, coarse.scale, coarse.yaw + dy, coarse.pitch + dp);
   return best!;
+}
+
+// ---------------------------------------------------------------------------
+// The slow drift (Kelbo, 8 Dec 2026: "pan around a bit to give the courtroom
+// more vibe and seem bigger").
+//
+// While a shot holds, the camera arcs slowly round a point: the speaker's
+// head on a close shot (so they stay put on screen while the room behind
+// them slides past, which is what makes a set feel deep), or the middle of
+// the room on a wide one, where it also pushes in a little. It moves one
+// way, quickest at the cut, and eases to a stop; the next cut goes the other
+// way. It only goes where the framing rules still hold at the far end and
+// halfway: the subject whole in the gap, no face newly cut by the edge or
+// covered by someone nearer, and the camera never through anyone's head
+// (court.ts also keeps it off the walls).
+
+/** How a shot drifts: an arc of `angle` radians (about the room's up,
+ *  positive turns the camera to its left) round `pivot`, and a push in that
+ *  narrows the lens by `push` (a share of tan(fov / 2)), both reached at
+ *  the end of the drift. */
+export interface Drift {
+  pivot: THREE.Vector3;
+  angle: number;
+  push: number;
+}
+
+export interface DriftInput extends FrameInput {
+  /** The framed pose the drift starts from (frameShot's answer). */
+  pose: { quaternion: THREE.Quaternion; position: THREE.Vector3; fov: number };
+  pivot: THREE.Vector3;
+  /** How far the camera travels sideways at most (metres along the arc). */
+  travel: number;
+  push: number;
+  /** Which way to try first: 1 arcs to the camera's left, -1 to its right. */
+  prefer: 1 | -1;
+  /** Whether the camera may move in a straight line between two points (no wall in the way). */
+  clear?: (from: THREE.Vector3, to: THREE.Vector3) => boolean;
+}
+
+/** The camera's pose part way (`s`, 0 to 1) through a drift, written into
+ *  `pos` and `quat` (from the start pose); returns the lens. */
+export function driftPose(
+  drift: Drift,
+  s: number,
+  start: { quaternion: THREE.Quaternion; position: THREE.Vector3; fov: number },
+  pos: THREE.Vector3,
+  quat: THREE.Quaternion,
+): number {
+  const a = drift.angle * s;
+  const c = Math.cos(a);
+  const sn = Math.sin(a);
+  const dx = start.position.x - drift.pivot.x;
+  const dz = start.position.z - drift.pivot.z;
+  pos.set(drift.pivot.x + c * dx + sn * dz, start.position.y, drift.pivot.z - sn * dx + c * dz);
+  QY.setFromAxisAngle(AXIS_Y, a);
+  quat.copy(QY).multiply(start.quaternion);
+  const tan = Math.tan(THREE.MathUtils.degToRad(start.fov) / 2) * (1 - drift.push * s);
+  return THREE.MathUtils.radToDeg(2 * Math.atan(tan));
+}
+
+/** A head nearer the camera's path than this (metres, across the floor) is
+ *  one the camera would pass through. */
+const HEAD_ROOM = 0.45;
+
+/** Plan the drift for a framed shot, or null if it can't move anywhere
+ *  without breaking the framing rules. */
+export function planDrift(input: DriftInput): Drift | null {
+  const win = input.window ?? { top: 1, bottom: -1 };
+  const n = lay(input);
+  const lens = lensOf(input.camera);
+  const pos = new THREE.Vector3();
+  const quat = new THREE.Quaternion();
+  const costAt = (drift: Drift, s: number): number => {
+    const fov = driftPose(drift, s, input.pose, pos, quat);
+    Q.copy(quat);
+    project(n, pos.x, pos.y, pos.z, Math.tan(THREE.MathUtils.degToRad(fov) / 2), lens);
+    return score(input.subjects.length, input.others.length, win).cost;
+  };
+  const start: Drift = { pivot: input.pivot, angle: 0, push: 0 };
+  const before = costAt(start, 0);
+  const reach = Math.hypot(input.pose.position.x - input.pivot.x, input.pose.position.z - input.pivot.z);
+  if (reach < 0.5) return null;
+  const heads = [...input.subjects, ...input.others];
+  const roomy = (p: THREE.Vector3) => heads.every((h) => Math.hypot(h.x - p.x, h.z - p.z) >= HEAD_ROOM);
+  const mid = new THREE.Vector3();
+  for (const share of [1, 0.6, 0.35]) {
+    for (const dir of [input.prefer, -input.prefer]) {
+      const drift: Drift = { pivot: input.pivot, angle: (dir * input.travel * share) / reach, push: input.push * share };
+      // the far end and halfway: no worse than where it starts
+      if (costAt(drift, 1) > before + 1 || costAt(drift, 0.5) > before + 1) continue;
+      driftPose(drift, 0.5, input.pose, mid, quat);
+      driftPose(drift, 1, input.pose, pos, quat);
+      if (!roomy(mid) || !roomy(pos)) continue;
+      if (input.clear && (!input.clear(input.pose.position, mid) || !input.clear(mid, pos))) continue;
+      return drift;
+    }
+  }
+  return null;
 }

@@ -19,7 +19,7 @@ section 12.
 | Lombard visual review | Done: reuse its bake pipeline (lighting-only Cycles lightmap, unlit room at runtime) and Rocketbox |
 | Rules engine core (trial, issues board, actions) | Done: `game/rules/`, rules in `docs/TRIAL-RULES.md` |
 | Case file format and validator | Done: `docs/CASE-FORMAT.md`, `game/rules/validate.ts`; investigation and pretrial in `game/rules/caserun.ts` |
-| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). The staff the player has hired sit at their desks in 3D (0.86.0.0). Carpets that read as carpet, and the game's colours matching the art build (0.86.1.0). Each jury case seats its own twelve jurors from 39 lighter copies of the pool bodies, in their own colours, and everyone seated sits in their chair instead of perching on it (0.87.0.0). MakeHuman people and jurors build on GitHub like the rooms (0.88.1.0). People in court turn to each new speaker naturally and glance around (0.89.3.0). 24 more faces in the pool, now 87 bodies, with jeans, skirts, lab coats and overalls (0.89.5.0), and 57 jurors (0.89.6.0). The firm's staff work, read, chat and look up when the player comes over (0.89.7.0). A few members of the public watch from each courtroom's gallery, more in King's Bench (0.89.8.0). Every court shot frames its people around the trial's panels: the speaker whole in the gap, no face half cut off (0.90.1.0). Hands move as people talk: open palms, an offered hand, a flat "no", a hand to the chest, small beats on the words that matter (0.90.4.0). The firm's name on the reception wall shows whole on a phone, on two lines when it's long (0.90.5.0) |
+| Vertical slice in 3D (stage 1 office, Provincial Court, record wall, case 1) | First pass (0.26.0.0): the trial plays in the Provincial Court above the text, and "Go to your desk" opens the stage 1 office with the record wall. Mementos on the shelves (0.31.0.0). The Crown office and a look picker (0.39.0.0). Final-quality light bake of the court and both offices (0.52.1.0). Real desk things with their own close-ups (0.66.1.0). Stage 2 offices, the Court of King's Bench with its jury, robes, and the stage 3 corner office with its view of Carrow (0.77.1.0). Every witness, accused and civil client has a 3D body from a shared pool of 39, each in their own clothes and hair colour (0.80.1.0), seated in both courtrooms (0.81.1.0). New faces from MakeHuman: the build pipeline and a preview person on the 3D test page (0.83.1.0). 24 MakeHuman people join the pool, now 63 bodies, so no body repeats in neighbouring cases (0.83.3.0). Every room rebuilt with its textures fixed, and the Court of Appeal room built and baked (0.83.5.0). Appeals heard in the Court of Appeal, with its four justices in 3D, counsel at the lectern and fresh evidence from the witness box (0.84.0.0). The stage 4 suite, the player's own firm on the top floor: the corner office over Carrow, the boardroom, four staff desks and reception with the firm's name on the wall (0.85.0.0). The staff the player has hired sit at their desks in 3D (0.86.0.0). Carpets that read as carpet, and the game's colours matching the art build (0.86.1.0). Each jury case seats its own twelve jurors from 39 lighter copies of the pool bodies, in their own colours, and everyone seated sits in their chair instead of perching on it (0.87.0.0). MakeHuman people and jurors build on GitHub like the rooms (0.88.1.0). People in court turn to each new speaker naturally and glance around (0.89.3.0). 24 more faces in the pool, now 87 bodies, with jeans, skirts, lab coats and overalls (0.89.5.0), and 57 jurors (0.89.6.0). The firm's staff work, read, chat and look up when the player comes over (0.89.7.0). A few members of the public watch from each courtroom's gallery, more in King's Bench (0.89.8.0). Every court shot frames its people around the trial's panels: the speaker whole in the gap, no face half cut off (0.90.1.0). Hands move as people talk: open palms, an offered hand, a flat "no", a hand to the chest, small beats on the words that matter (0.90.4.0). The firm's name on the reception wall shows whole on a phone, on two lines when it's long (0.90.5.0). Court shots a touch wider, with a slow drift while each shot holds, so the rooms feel bigger (1.0.1.0) |
 | Pipeline proof (headless Blender room corner, talking character) | On the live site at `?proof=1`. One test line recorded (3 December); it plays from assets.longlight.games with the mouth on the real timing |
 | World, cast and writing bibles | First pass: `docs/bible/` |
 | Case 1 script, playable in text | Playable on the live site (0.1.0.0): intake, investigation, pretrial, trial, verdict |
@@ -54,7 +54,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **8 December 2026, 1.0.1.0. Sound keeps up with quick taps.** Kelbo:
+- **8 December 2026, 1.0.2.0. Sound keeps up with quick taps.** Kelbo:
   "make sure all the audio syncs and plays if you jump through menus
   snappily and on time". Leaving a screen now stops its voice line, drops
   the effects it hadn't played yet (the gallery's sob after a verdict, the
@@ -71,6 +71,24 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   between two lines. The page policy lets the game fetch from the voice
   folder for this. How it works: `docs/SOUND.md`, "Keeping up with quick
   taps".
+
+- **8 December 2026, 1.0.1.0. A bigger-feeling courtroom.** Kelbo: "zoom
+  the court cam out a touch or pan around a bit to give the courtroom more
+  vibe and seem bigger". Both. Every court shot is a touch wider than the
+  room file draws it (close-ups by about 16%, wide shots 6%), and while a
+  shot holds, the camera drifts: it arcs slowly round whoever is speaking,
+  so they stay put while the room behind them slides past, and on a wide
+  shot it sweeps round the middle of the room and pushes in a little. It
+  moves quickest at the cut and eases to a stop after 14 to 18 seconds;
+  each cut goes the other way from the last. `planDrift` in
+  `game/render/framing.ts` keeps the framing rules at the halfway point and
+  the far end (the speaker whole in the gap, no face newly cut off by the
+  edge or hidden by someone nearer, never through anyone's head), and
+  `CourtView.clear` raycasts the room so the camera never drifts into a
+  wall. The view from the judge's chair drifts least, like a turn of the
+  head. Players whose phone or computer asks for less motion get still
+  cameras. Tuning is `WIDER` and `DRIFT` at the top of
+  `game/render/court.ts`.
 
 - **6 December 2026, 1.0.0.0. Version 1.0.** Kelbo: "do 1, 2, 4, and roll
   it into 1.0". The last three pieces went in first: each step of
