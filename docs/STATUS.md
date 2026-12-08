@@ -54,6 +54,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.3.2.0. The jury chairs face the room.** The King's
+  Bench juror chairs were built turned the wrong way round, so each
+  backrest stood in front of its juror and the jury shot showed its edge
+  across their chests. `juror_chair` (`art/court/kingsbench.py`) now turns
+  them to face the witness box, the juror marks carry `back` (0.25 m) so
+  jurors sit clear of the backrest like the gallery, and the room is rebaked
+  at full quality (Build 3D, kingsbench).
+
 - **8 December 2026, 1.3.1.0. The public sit clear of the benches.**
   Kelbo saw long hair going through a gallery bench. The public in each
   court's gallery sat with their backs, hair and elbows inside the bench's
