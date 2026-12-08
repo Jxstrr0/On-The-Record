@@ -2196,6 +2196,16 @@ html.has-set #app { position: relative; z-index: 1; }
   .verdict__support { justify-content: flex-end; min-height: 0; }
 }
 
+/* The why-support lines (game/ui/support-lines.ts): a quiet sentence with only its key words
+   underlined, wrapping on a phone. The whole line is one link, 44 px tall at least. */
+.why { text-decoration: none; text-align: center; line-height: 1.35; padding: 0.35rem 0; }
+.why u { text-decoration: underline; text-underline-offset: 2px; }
+.why:focus-visible { outline: 2px solid var(--ll-lilac); outline-offset: 2px; border-radius: 6px; }
+.why--foot { display: flex; align-items: center; flex-basis: 100%; min-height: 44px; color: var(--home-muted); font-size: 0.82rem; text-align: left; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .verdict__support.why { text-align: right; }
+}
+
 /* The Longlight Supporter line (game/ui/supporter-line.ts), a studio piece:
    Longlight colours only, written out so the lilac menus don't change them. */
 .supporter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--home-muted, var(--muted)); }

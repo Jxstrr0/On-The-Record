@@ -54,6 +54,15 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.5.0.0. Why support, in three quiet lines.** Kelbo
+  picked three short lines that say why someone might back Longlight, each a
+  link to the studio's tip page (`game/ui/support-lines.ts`): one at the foot
+  of the start screen, one at the foot of Settings in place of the bare
+  Support Longlight link, and one on the verdict after a won case, at most
+  once a visit. A Longlight Supporter never sees them: the start screen line
+  hides and the other two go back to the plain Support Longlight link.
+  Nothing is stored.
+
 - **8 December 2026, 1.4.1.0. The jury chairs face the room.** The King's
   Bench juror chairs were built turned the wrong way round, so each
   backrest stood in front of its juror and the jury shot showed its edge
