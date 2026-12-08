@@ -16,6 +16,10 @@ type CareerCase = CaseFacts & { cast?: { id: string; name: string }[]; memento?:
 type Tab = 'record' | 'people' | 'look' | 'saves';
 /** The tab showing, kept while the game is open. */
 let shown: Tab = 'record';
+/** Open Your career on the Saves tab next time (the Saves card in Settings, game/ui/home.ts). */
+export function openOnSaves(): void {
+  shown = 'saves';
+}
 /** Said once under "Load this career" after a career loads, then cleared. */
 let justLoaded = '';
 /** The same, under "Restore from cloud". */

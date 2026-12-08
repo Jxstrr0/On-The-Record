@@ -19,7 +19,8 @@ import { courtLoops } from '../sound/mix.ts';
 import { openFeedback } from './feedback.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
-import { loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
+import { cloud, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
+import { openOnSaves } from './career.ts';
 import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
 import { supporterLine } from './supporter-line.ts';
 
@@ -233,6 +234,14 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     main.scrollTop = 0;
     window.scrollTo(0, 0);
     heading.focus();
+    // Settings: one fold open at a time ("toggle" doesn't bubble, so listen on the way down).
+    panel.addEventListener('toggle', foldOne, true);
+  }
+
+  function foldOne(e: Event): void {
+    const d = e.target as HTMLDetailsElement;
+    if (!d.classList?.contains('mfold') || !d.open) return;
+    for (const x of panel.querySelectorAll<HTMLDetailsElement>('details.mfold[open]')) if (x !== d) x.open = false;
   }
 
   function close(): void {
@@ -452,11 +461,34 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         )
       : null;
 
+    // ---- the shared Longlight layout (1.3.0.0, Kelbo 8 December 2026): a Saves card on top,
+    // then folds Sound, Display and Help and about, one open at a time; a closed fold says what is set.
+    const sums = {
+      sound: () => (settings.sound ? `voices on · effects ${Math.round(settings.sfx * 100)}%` : `voices off · effects ${Math.round(settings.sfx * 100)}%`),
+      display: () => `${settings.view3d ? '3D' : 'Text only'} · ${(DETAILS.find((d) => d.value === settings.detail)?.label ?? '').toLowerCase()} · text ${(TEXT_SIZES.find((x) => x.scale === settings.textScale)?.label ?? '').toLowerCase()}`,
+      help: () => 'credits, case packs, feedback',
+    };
+    const fold = (id: keyof typeof sums, name: string, ...body: (HTMLElement | null)[]): HTMLElement => {
+      const sum = el('span', { class: 'mfold__sum' }, sums[id]());
+      const d = el('details', { class: 'mfold', 'data-fold': id }, el('summary', {}, el('b', {}, name), sum), el('div', { class: 'mfold__body' }, ...body.filter((x): x is HTMLElement => !!x)));
+      // Any change inside the fold redraws its summary.
+      d.addEventListener('click', () => setTimeout(() => (sum.textContent = sums[id]()), 0));
+      d.addEventListener('input', () => (sum.textContent = sums[id]()));
+      return d;
+    };
+    const helpLinks = (['credits', 'packs'] as const).map((p) => {
+      const b = el('button', { class: 'btn btn--small', type: 'button' }, PANEL_TITLES[p]);
+      b.addEventListener('click', () => open(p));
+      return b;
+    });
+    const fb = el('button', { class: 'btn btn--small', type: 'button' }, 'Feedback');
+    fb.addEventListener('click', () => openFeedback('Settings'));
+    const savesCardEl = savesCard();
     return [
-      el(
-        'div',
-        { class: 'setting-group' },
-        el('h3', { class: 'setting-group__title' }, 'Sound'),
+      savesCardEl,
+      fold(
+        'sound',
+        'Sound',
         voices,
         el('div', { class: 'setting' }, el('label', { for: 'set-volume', class: 'setting__label' }, 'Voice volume'), volume),
         sample,
@@ -464,19 +496,53 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         el('div', { class: 'setting' }, el('label', { for: 'set-music', class: 'setting__label' }, 'Music'), musicSlider),
         el('p', { class: 'panel__note' }, 'Sound effects covers the rooms too: the hum of the court, the weather on the office glass. Slide either to the left to turn it off.'),
       ),
-      el('div', { class: 'setting-group' }, el('h3', { class: 'setting-group__title', id: 'set-text' }, 'Text size'), sizes),
-      el(
-        'div',
-        { class: 'setting-group' },
-        el('h3', { class: 'setting-group__title' }, 'Display'),
+      fold(
+        'display',
+        'Display',
+        el('div', { class: 'setting' }, el('span', { class: 'setting__label', id: 'set-text' }, 'Text size'), sizes),
         view3d,
         el('div', { class: 'setting' }, el('span', { class: 'setting__label', id: 'set-detail' }, '3D detail'), details),
         el('p', { class: 'panel__note' }, 'Light downloads less than half as much and looks the same on a phone screen. Auto picks Light on phones and when your browser is saving data.'),
         menuColour,
         menuColour ? el('p', { class: 'panel__note' }, 'Lilac menus are a thank-you for supporting Longlight.') : null,
       ),
-      el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
+      fold(
+        'help',
+        'Help and about',
+        el('div', { class: 'row' }, ...helpLinks, fb),
+        el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
+        el('p', { class: 'panel__note' }, `On the Record ${opts.version} · © ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
+      ),
+      el('a', { class: 'msupport', href: 'https://longlight.games/support.html', target: '_blank', rel: 'noopener' }, 'Support Longlight'),
     ];
+  }
+
+  /** The Saves card: where the careers are kept. A row opens Your record's Saves tab (or, with no
+   *  career yet, Load a career, where a cloud copy comes back). */
+  function savesCard(): HTMLElement {
+    const slots = slotSummaries().filter((x) => x.started);
+    const st = cloud.state;
+    const cloudOk = st.on && !cloud.error;
+    const places = 1 + (cloudOk && st.code && st.last ? 1 : 0);
+    const go = (): void => {
+      if (c.started) {
+        openOnSaves();
+        leave(opts.onCareer)();
+      } else open('load');
+    };
+    const row = (name: string, state: string, warn = false): HTMLElement => {
+      const b = el('button', { class: 'mrow', type: 'button' }, el('span', {}, el('b', {}, name), el('small', { class: warn ? 'mrow__warn' : '' }, state)));
+      b.addEventListener('click', go);
+      return b;
+    };
+    return el(
+      'section',
+      { class: 'msaves', 'aria-label': 'Saves' },
+      el('div', { class: 'msaves__head' }, el('h3', { class: 'setting-group__title' }, 'Saves'), el('span', { class: `mbadge${places > 1 ? ' mbadge--ok' : ''}` }, places > 1 ? `Safe in ${places} places` : 'Only on this phone')),
+      row('On this phone', slots.length ? `${slots.length === 2 ? 'Both chairs' : 'Your career'} · saved as you play` : 'No career yet'),
+      row('Backup code', c.started ? 'Copy it, or save it as a file' : 'Paste one in to load a career'),
+      row('Cloud backup', st.on ? cloud.status() : 'Off · keeps a free copy online', !cloudOk),
+    );
   }
 
   function creditsPanel(): HTMLElement[] {
