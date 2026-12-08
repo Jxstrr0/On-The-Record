@@ -2,7 +2,14 @@
 // suggestion 2). Screens say what should be heard (setLoops for the room,
 // setMusic for the bed, sting for a moment that cuts in, sfx for one-shot
 // effects) and this works out the fades. Voices stay in game/voice/player.ts;
-// while a line plays the music dips under it (duckForVoice).
+// while a line plays the music dips under it (watchVoice).
+//
+// Built to keep up with a player who taps through the menus quickly
+// (docs/SOUND.md, "Keeping up with quick taps"): fades are short, a room tone
+// or bed that's asked for again while it's still fading out comes back where
+// it was instead of starting over, effects play when they were meant to or
+// not at all, and leaving a screen (cancelShots) drops the effects it had
+// still to play.
 //
 // Two ways to play, picked once the player first taps (browsers only allow
 // sound after a tap):
@@ -16,11 +23,30 @@
 
 import { settings } from '../settings.ts';
 import { LOOPS, MUSIC, REST_SECS, SHOTS, SOUND_HOST, type LoopId, type MusicId, type ShotId } from './mix.ts';
+import { Fetched } from './fetched.ts';
 
 type Mode = 'web' | 'element';
 type Bus = 'sfx' | 'music';
 
-const FADE = 1.5;
+/** Fades, in seconds: short, so a quick tap to the next screen is heard at once. */
+export const FADES = {
+  /** A room tone comes in, and goes. */
+  loopIn: 1.2,
+  loopOut: 1,
+  /** A music bed comes in, and goes (two beds cross over this long). */
+  musicIn: 1.2,
+  musicOut: 1.2,
+} as const;
+/** The music under a voice line, and how long it waits after a line before coming back up
+ *  (so it doesn't swell in the short gap between one line and the next). */
+export const VOICE_DUCK = 0.45;
+export const DUCK_HOLD = 0.6;
+/** An effect that can't start within this many seconds of when it was meant to is dropped:
+ *  a gavel or a gasp heard half a second late belongs to nothing. */
+export const LATE = 0.5;
+/** Effects most screens use, fetched as soon as sound starts. */
+const COMMON: ShotId[] = ['shot.page', 'shot.file.open', 'shot.door.open', 'shot.stamp', 'shot.papers'];
+
 const url = (id: string): string => `${SOUND_HOST}${id}.mp3`;
 const clamp = (n: number): number => Math.min(1, Math.max(0, n));
 
@@ -46,9 +72,33 @@ function busLevel(b: Bus): number {
 interface Track {
   id: string;
   fadeTo(level: number, secs: number): void;
-  stop(secs: number): void;
+  /** Fade out and stop; `gone` runs once it has actually stopped. */
+  stop(secs: number, gone?: () => void): void;
+  /** Asked for again while fading out: stop stopping (then fadeTo brings it back up). */
+  revive(): void;
   /** Re-apply the slider (element mode multiplies it in by hand). */
   refresh(): void;
+}
+
+/** Room tones and beds still fading out, by id: one asked for again comes back from here. */
+const fading = new Map<string, Track>();
+
+/** Fade a track out, keeping it where a quick return can bring it back until it has stopped. */
+function retire(t: Track, secs: number): void {
+  fading.get(t.id)?.stop(0);
+  fading.set(t.id, t);
+  t.stop(secs, () => {
+    if (fading.get(t.id) === t) fading.delete(t.id);
+  });
+}
+
+/** A track still fading out, taken back (null if there's none). */
+function reclaim(id: string): Track | null {
+  const t = fading.get(id);
+  if (!t) return null;
+  fading.delete(id);
+  t.revive();
+  return t;
 }
 
 /** A track on an <audio> element (music in both modes; everything in element mode). */
@@ -57,6 +107,7 @@ class ElementTrack implements Track {
   private level = 0;
   private gain: GainNode | null = null;
   private timer = 0;
+  private stopTimer = 0;
   private stopped = false;
   readonly id: string;
   private readonly b: Bus;
@@ -81,7 +132,8 @@ class ElementTrack implements Track {
     } else {
       this.el.volume = 0;
     }
-    this.el.src = url(id);
+    // Music fetched ahead (preloadMusic) starts at once from memory.
+    this.el.src = b === 'music' ? ahead.src(url(id)) : url(id);
     this.el.addEventListener('ended', () => !this.stopped && this.onEnd?.());
     this.el.play().catch(() => {
       // Blocked or offline: silence.
@@ -117,15 +169,27 @@ class ElementTrack implements Track {
     }, 50);
   }
 
-  stop(secs: number): void {
+  stop(secs: number, gone?: () => void): void {
     this.stopped = true;
     this.fadeTo(0, secs);
-    window.setTimeout(() => {
+    window.clearTimeout(this.stopTimer);
+    this.stopTimer = window.setTimeout(() => {
       window.clearInterval(this.timer);
       this.el.pause();
       this.el.removeAttribute('src');
       this.el.load();
+      gone?.();
     }, secs * 1000 + 100);
+  }
+
+  revive(): void {
+    window.clearTimeout(this.stopTimer);
+    this.stopped = false;
+  }
+
+  /** Played to the end (a bed that has finished, waiting out its rest). */
+  get ended(): boolean {
+    return this.el.ended;
   }
 
   refresh(): void {
@@ -147,6 +211,7 @@ class BufferLoop implements Track {
   private src: AudioBufferSourceNode | null = null;
   private gain: GainNode;
   private stopped = false;
+  private stopTimer = 0;
   readonly id: string;
   private readonly mix: number;
 
@@ -157,8 +222,14 @@ class BufferLoop implements Track {
     this.gain = c.createGain();
     this.gain.gain.value = 0;
     this.gain.connect(bus.sfx as GainNode);
-    void buffer(id).then((b) => {
-      if (!b || this.stopped) return;
+    this.begin();
+  }
+
+  /** Start the loop once its file is here (unless it was let go first). */
+  private begin(): void {
+    const c = ctx as AudioContext;
+    void buffer(this.id).then((b) => {
+      if (!b || this.stopped || this.src) return;
       const s = c.createBufferSource();
       s.buffer = b;
       s.loop = true;
@@ -177,18 +248,27 @@ class BufferLoop implements Track {
     g.linearRampToValueAtTime(clamp(level) * this.mix, c.currentTime + Math.max(0.01, secs));
   }
 
-  stop(secs: number): void {
+  stop(secs: number, gone?: () => void): void {
     this.stopped = true;
     this.fadeTo(0, secs);
-    const s = this.src;
-    window.setTimeout(() => {
+    window.clearTimeout(this.stopTimer);
+    this.stopTimer = window.setTimeout(() => {
       try {
-        s?.stop();
+        this.src?.stop();
       } catch {
         // Already stopped.
       }
+      this.src = null;
       this.gain.disconnect();
+      gone?.();
     }, secs * 1000 + 100);
+  }
+
+  revive(): void {
+    window.clearTimeout(this.stopTimer);
+    this.stopped = false;
+    // Let go before its file arrived: start it now.
+    if (!this.src) this.begin();
   }
 
   refresh(): void {
@@ -249,6 +329,7 @@ function unlock(): Promise<void> {
       }
       duckNode = ctx.createGain();
       duckNode.connect(bus.music as GainNode);
+      preload(COMMON);
     } else {
       mode = 'element';
       void ctx?.close();
@@ -297,15 +378,16 @@ function applyLoops(): void {
   const want = new Set(busLevel('sfx') > 0 ? wantLoops : []);
   for (const [id, t] of loops) {
     if (!want.has(id as LoopId)) {
-      t.stop(FADE * 1.5);
+      retire(t, FADES.loopOut);
       loops.delete(id);
     }
   }
   for (const id of want) {
     if (loops.has(id)) continue;
+    // Back to a room just left: its tone is still fading out, so it comes back up from there.
     const mix = LOOPS[id];
-    const t: Track = mode === 'web' ? new BufferLoop(id, mix) : new ElementTrack(id, 'sfx', mix, true);
-    t.fadeTo(1, FADE * 2);
+    const t: Track = reclaim(id) ?? (mode === 'web' ? new BufferLoop(id, mix) : new ElementTrack(id, 'sfx', mix, true));
+    t.fadeTo(1, FADES.loopIn);
     loops.set(id, t);
   }
 }
@@ -332,20 +414,41 @@ function applyMusic(): void {
   window.clearTimeout(restTimer);
   const want = busLevel('music') > 0 ? wantMusic : null;
   if (music && music.id === want?.id) return;
-  music?.stop(FADE * 2);
+  if (music) retire(music, FADES.musicOut);
   music = null;
   if (!want) return;
   const id = want.id;
-  const t = new ElementTrack(id, 'music', MUSIC[id], false, () => {
+  // Back to a screen just left: its bed is still fading out, so it picks up where it was.
+  const back = reclaim(id);
+  if (back instanceof ElementTrack && !back.ended) {
+    music = back;
+    back.fadeTo(1, FADES.musicIn);
+    return;
+  }
+  back?.stop(0);
+  const t: ElementTrack = new ElementTrack(id, 'music', MUSIC[id], false, () => {
     // Played through: rest, then play it again if it's still the one wanted.
     if (music !== t) return;
     music = null;
     restTimer = window.setTimeout(() => {
       if (wantMusic?.id === id) applyMusic();
-    }, want.rest * 1000);
+    }, (wantMusic?.id === id ? wantMusic.rest : REST_SECS.scene) * 1000);
   });
-  t.fadeTo(1, FADE * 2);
+  t.fadeTo(1, FADES.musicIn);
   music = t;
+}
+
+/** Music in memory, for preloadMusic: a few beds and stings (a bed is about 2 MB). */
+const ahead = new Fetched(6);
+
+/**
+ * Fetch music that's about to be wanted (the trial's next beds, the verdict's
+ * stings, a promotion's pieces), so it starts on time instead of after a
+ * download. Web mode only (it needs the asset host's CORS); harmless otherwise.
+ */
+export function preloadMusic(ids: MusicId[]): void {
+  if (!mode) void unlocking?.then(() => preloadMusic(ids));
+  else if (mode === 'web' && busLevel('music') > 0) for (const id of ids) ahead.fetch(url(id));
 }
 
 let stingTrack: ElementTrack | null = null;
@@ -362,7 +465,7 @@ export function sting(id: MusicId): void {
     const t = new ElementTrack(id, 'music', MUSIC[id], false, () => {
       if (stingTrack === t) {
         stingTrack = null;
-        setDuck(1, 3);
+        setDuck(voiceLevel(), 3);
       }
     });
     t.fadeTo(1, 0.05);
@@ -373,9 +476,9 @@ export function sting(id: MusicId): void {
 /** Stop a sting early (leaving the screen it belonged to). */
 export function stopSting(): void {
   if (!stingTrack) return;
-  stingTrack.stop(FADE);
+  stingTrack.stop(FADES.musicOut);
   stingTrack = null;
-  setDuck(1, 2);
+  setDuck(voiceLevel(), FADES.musicIn);
 }
 
 /** Dip the music bed (not stings) to `level` over `secs`. */
@@ -392,52 +495,160 @@ function setDuck(level: number, secs: number): void {
   }
 }
 
-/** A recorded voice line started (true) or finished (false): the music dips under it. */
-export function duckForVoice(on: boolean): void {
-  if (stingTrack) return;
-  setDuck(on ? 0.45 : 1, on ? 0.3 : 1.2);
+/** Voice lines playing now (the music stays dipped while any is). */
+const voices = new Set<HTMLAudioElement>();
+let holdTimer = 0;
+
+/** Where the bed sits with the voices as they are now (a sting aside). */
+function voiceLevel(): number {
+  return voices.size ? VOICE_DUCK : 1;
 }
 
-/** Dip the music for as long as this voice line plays. */
+/** A voice line started or stopped: dip at once; come back up only once no line has played for a moment. */
+function voicesChanged(): void {
+  window.clearTimeout(holdTimer);
+  if (stingTrack) return;
+  if (voices.size) {
+    if (duck !== VOICE_DUCK) setDuck(VOICE_DUCK, 0.25);
+    return;
+  }
+  holdTimer = window.setTimeout(() => {
+    if (!voices.size && !stingTrack) setDuck(1, 1);
+  }, DUCK_HOLD * 1000);
+}
+
+/** Where the music bed's dip sits now (1 = none); for the tests. */
+export function duckLevelNow(): number {
+  return duck;
+}
+
+/** Dip the music for as long as this voice line plays (two lines at once count as one dip). */
 export function watchVoice(audio: HTMLAudioElement): void {
-  audio.addEventListener('playing', () => duckForVoice(true));
-  for (const ev of ['pause', 'ended', 'error'] as const) audio.addEventListener(ev, () => duckForVoice(false));
+  audio.addEventListener('playing', () => {
+    voices.add(audio);
+    voicesChanged();
+  });
+  for (const ev of ['pause', 'ended', 'error', 'emptied'] as const)
+    audio.addEventListener(ev, () => {
+      if (voices.delete(audio)) voicesChanged();
+    });
 }
 
 // ---------------------------------------------------------------------------
 // One-shot effects.
 
-/** Play an effect once. `delay` in seconds; `level` scales its mix. */
+/** Bumped by cancelShots: an effect asked for before it is dropped if it hasn't started. */
+let shotGen = 0;
+/** Effects started or waiting to start (web mode), with when they start on the audio clock. */
+const shotsLive = new Set<{ src: AudioBufferSourceNode; gain: GainNode; at: number }>();
+/** Effects waiting on a timer, and playing on elements (element mode). */
+const shotTimers = new Set<number>();
+const shotEls = new Set<HTMLAudioElement>();
+
+/** When an effect meant for `at` should start, given the clock says `now`: at once if it's a
+ *  little late, never if it's later than LATE (seconds, either clock). */
+export function startAt(at: number, now: number): number | null {
+  if (now > at + LATE) return null;
+  return Math.max(at, now);
+}
+
+/**
+ * Play an effect once. `delay` in seconds; `level` scales its mix. It plays
+ * `delay` seconds after this call, even when its file has to arrive first;
+ * if it can't make it within LATE of that, it isn't played at all.
+ */
 export function sfx(id: ShotId, opts: { delay?: number; level?: number } = {}): void {
-  if (!mode || busLevel('sfx') === 0) return;
+  if (busLevel('sfx') === 0) return;
+  const delay = Math.max(0, opts.delay ?? 0);
+  const gen = shotGen;
+  if (!mode) {
+    // The tap that starts sound is this one: play once it has started, on the same schedule.
+    if (!unlocking) return;
+    const asked = performance.now();
+    void unlocking.then(() => {
+      if (gen !== shotGen) return;
+      const left = delay - (performance.now() - asked) / 1000;
+      if (left >= -LATE) sfx(id, { ...opts, delay: Math.max(0, left) });
+    });
+    return;
+  }
   const mix = SHOTS[id] * (opts.level ?? 1);
   if (mode === 'web' && ctx) {
     const c = ctx;
+    const meant = c.currentTime + delay;
     void buffer(id).then((b) => {
-      if (!b) return;
-      const s = c.createBufferSource();
-      const g = c.createGain();
-      g.gain.value = mix;
-      s.buffer = b;
-      s.connect(g).connect(bus.sfx as GainNode);
-      s.start(c.currentTime + (opts.delay ?? 0));
+      if (!b || gen !== shotGen) return;
+      const at = startAt(meant, c.currentTime);
+      if (at === null) return;
+      const src = c.createBufferSource();
+      const gain = c.createGain();
+      gain.gain.value = mix;
+      src.buffer = b;
+      src.connect(gain).connect(bus.sfx as GainNode);
+      const rec = { src, gain, at };
+      shotsLive.add(rec);
+      src.onended = () => {
+        shotsLive.delete(rec);
+        gain.disconnect();
+      };
+      src.start(at);
     });
     return;
   }
   const play = (): void => {
+    if (gen !== shotGen) return;
     const a = new Audio(url(id));
     a.volume = clamp(mix * busLevel('sfx'));
-    a.play().catch(() => {
-      // Blocked or offline: silence.
-    });
+    shotEls.add(a);
+    const done = (): void => void shotEls.delete(a);
+    a.addEventListener('ended', done);
+    a.addEventListener('error', done);
+    a.play().catch(done);
   };
-  if (opts.delay) window.setTimeout(play, opts.delay * 1000);
-  else play();
+  if (!delay) return play();
+  const timer = window.setTimeout(() => {
+    shotTimers.delete(timer);
+    play();
+  }, delay * 1000);
+  shotTimers.add(timer);
+}
+
+/**
+ * Leaving a screen: the effects it asked for that haven't started yet are
+ * dropped (a sob after the verdict, the stamp on the result) and long ones
+ * already playing fade out quickly, so nothing from the last screen plays
+ * over the next one. An effect that has only just started plays out.
+ * `playing: false` drops only the ones still to come (a scene moving to its
+ * next step, where the applause may ring on).
+ */
+export function cancelShots(opts: { playing?: boolean } = {}): void {
+  const fade = opts.playing !== false;
+  shotGen++;
+  for (const t of shotTimers) window.clearTimeout(t);
+  shotTimers.clear();
+  if (ctx) {
+    const now = ctx.currentTime;
+    for (const rec of shotsLive) {
+      try {
+        if (rec.at > now + 0.02) rec.src.stop();
+        else if (fade && now - rec.at > 0.3) {
+          rec.gain.gain.setTargetAtTime(0, now, 0.08);
+          rec.src.stop(now + 0.35);
+        }
+      } catch {
+        // Already stopped.
+      }
+    }
+  }
+  if (!fade) return;
+  for (const a of shotEls) if (a.currentTime > 0.3) a.pause();
+  shotEls.clear();
 }
 
 /** Fetch effects ahead so the first gavel isn't late (web mode; harmless otherwise). */
 export function preload(ids: ShotId[]): void {
-  if (mode === 'web') for (const id of ids) void buffer(id);
+  if (!mode) void unlocking?.then(() => preload(ids));
+  else if (mode === 'web' && busLevel('sfx') > 0) for (const id of ids) void buffer(id);
 }
 
 // ---------------------------------------------------------------------------

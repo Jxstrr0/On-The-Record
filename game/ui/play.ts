@@ -14,7 +14,7 @@ import { pressChance, type Action, type Choice, type Trial, type TrialEvent } fr
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { el } from './dom.ts';
 import { openFeedback } from './feedback.ts';
-import { CourtStage } from './court-stage.ts';
+import { CourtStage, primeCourtOpening } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
@@ -479,6 +479,8 @@ export class PlayScreen {
   private renderPretrial(): void {
     const s = this.run.state;
     const c = this.c;
+    // The court's first lines, fetched now so the trial opens on time.
+    primeCourtOpening(c);
     const appeal = c.court === 'appeal';
     const offer = c.offer;
     const offerOpen = !!offer && s.offer === 'open';

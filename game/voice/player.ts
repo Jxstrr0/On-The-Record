@@ -9,11 +9,30 @@ import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
 import { LIBRARY_TAKES, takeKeys } from './plan.ts';
 import { voiceVolume } from '../settings.ts';
 import { watchVoice } from '../sound/engine.ts';
+import { Fetched } from '../sound/fetched.ts';
 import { fileOf, isRecorded } from './timings.ts';
 
 export { loadRecorded } from './timings.ts';
 
 let current: HTMLAudioElement | null = null;
+
+/** Lines fetched ahead of when they're said (primeVoice): a few dozen short files. */
+const ahead = new Fetched(30);
+const remote = (key: string): string => `${VOICE_HOST}${fileOf(key)}.mp3`;
+
+/** Where to play a voice file from: memory if it was fetched ahead, otherwise the asset host. */
+export function voiceSrc(key: string): string {
+  return ahead.src(remote(key));
+}
+
+/**
+ * Fetch the lines about to be said (every recorded take of each key), so
+ * each starts the moment it's its turn instead of after a download, and the
+ * mouth and the voice start together. Nothing happens with voices off.
+ */
+export function primeVoice(keys: readonly (string | null | undefined)[]): void {
+  for (const key of keys) if (key) for (const take of recordedTakes(key)) ahead.fetch(remote(take));
+}
 
 /** The player's voice: preset 1 until the character screen lets them choose. */
 export function preset(): PlayerPreset {
@@ -31,7 +50,7 @@ export function preset(): PlayerPreset {
  */
 export function playVoice(key: string, onEnd?: (played: boolean) => void, level = 1): HTMLAudioElement {
   current?.pause();
-  const audio = new Audio(`${VOICE_HOST}${fileOf(key)}.mp3`);
+  const audio = new Audio(voiceSrc(key));
   audio.volume = voiceVolume() * level;
   watchVoice(audio);
   current = audio;
@@ -104,6 +123,7 @@ export function takeButton(key: string): HTMLElement | null {
 /** Play recorded keys one after another (unrecorded ones are skipped), with a short gap between. */
 export function playInTurn(keys: string[], gapMs = 450): void {
   const left = keys.filter((k) => recordedTakes(k).length);
+  primeVoice(left);
   const go = (): void => {
     const k = left.shift();
     if (k) playTake(k, (played) => played && left.length && window.setTimeout(go, gapMs));

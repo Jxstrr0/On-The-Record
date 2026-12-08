@@ -49,8 +49,10 @@ tone. Screens say what should be heard and the engine does the fades:
 | `setLoops([...])` | The room tones and weather for this screen; others fade out |
 | `setMusic(id, rest)` | The music bed: plays through, rests `rest` seconds, plays again |
 | `sting(id)` | A short piece over the bed (verdict, promotion); the bed dips under it |
-| `sfx(id, { delay, level })` | One effect, once |
+| `sfx(id, { delay, level })` | One effect, once, `delay` seconds after the call (dropped if it can't start within half a second of that) |
 | `watchVoice(audio)` | The music dips while a recorded line plays |
+| `cancelShots()` | Leaving a screen: drops the effects it hadn't played yet |
+| `preload(ids)`, `preloadMusic(ids)` | Fetch effects or music ahead of their cue |
 
 Where each sound comes in:
 
@@ -94,6 +96,58 @@ Where each sound comes in:
   named partner, founder), then the credits music.
 - **The bench's chambers:** a quiet room and the bench theme.
 
+## Keeping up with quick taps
+
+Kelbo (8 December 2026): the sound should keep up, on time, however quickly
+the player taps through the menus. How it does:
+
+- **Leaving a screen stops what it was saying.** `changeScreen`
+  (`game/sound/screen.ts`) runs as each screen opens from `main.ts` (home,
+  docket, desk, record, case, chambers, sitting) and as a scene starts
+  (`moment.ts`). It stops the voice line, drops the effects still to come
+  (`cancelShots`: the gallery's sob after a verdict, the stamp on the
+  result, a scene step's applause not yet heard) and fades out a sting.
+  Long effects already playing fade out in a third of a second; one that
+  has only just started plays out. Opening the same screen again (the
+  docket redrawing after a pick) changes nothing. Room tones and music beds
+  are left to the next screen's own `setLoops` and `setMusic`.
+- **Short fades.** Room tones fade in over 1.2 s and out over 1 s; a new
+  music bed crosses the old one over 1.2 s (`FADES` in `engine.ts`).
+- **Quick returns pick up where they were.** A room tone or bed asked for
+  again while it's still fading out comes back up from there, instead of a
+  second copy starting (and a bed starting again from the top).
+- **Effects on time.** A delay counts from when the screen asked for the
+  effect, even when its file has to download first; an effect that can't
+  start within half a second of its moment (`LATE`) isn't played at all,
+  rather than a gavel landing on the wrong line. The first tap's own
+  effects wait for sound to start and keep their timing. Each screen
+  fetches the effects it uses ahead: the common ones as sound starts, the
+  court's when the trial opens (the gallery's too), the verdict's when
+  closings start, a scene's when it starts.
+- **Voice lines start on their cue.** In court the next three lines'
+  recordings (every take) and word timings are fetched while the current
+  one plays (`primeVoice` in `game/voice/player.ts`, `primeAhead` in
+  `court-stage.ts`), the clerk's opening lines on the pretrial screen and
+  the rest when the trial opens; a scene
+  fetches its next line; a vote read in turn fetches them all. They play
+  from memory (`game/sound/fetched.ts`, a blob: copy), so the voice and the
+  mouth start together. Only with the 3D court showing (with it off, lines
+  are read, not heard).
+- **Music on its cue.** The trial's middle and high beds are fetched when
+  the trial opens (the low one starts at once), the three verdict stings
+  when closings start, a scene's later pieces when it starts, and the
+  office's bed a few seconds into the home screen.
+- **The music stays down between lines.** It dips under a voice at once
+  and only comes back up once no line has played for 0.6 s
+  (`DUCK_HOLD`), so it doesn't swell in the gap between two lines. Two
+  voices at once count as one dip.
+
+Fetching ahead needs the asset host's CORS, like Web Audio; where it isn't
+there, the game streams each file when it's wanted, as before. The page
+policy allows the game to fetch from `/ontherecord/voice/` for it.
+`tests/sound-timing.test.ts` covers the timing rules with a stand-in for the
+browser's audio.
+
 ## Settings
 
 Settings has **Sound effects** (`otr.sfx`, default 70) and **Music**
@@ -117,6 +171,7 @@ The asset bucket's CORS list includes `https://ontherecord.longlight.games`
 (added 4 December 2026, Kelbo's yes), so the live game plays the first way.
 A copy served from anywhere else (a preview, `npm run dev` on another port)
 falls back to the second. The page policy (`scripts/page-policy.mjs`) lets
-the game fetch from `/ontherecord/sound/` for the first way.
+the game fetch from `/ontherecord/sound/` for the first way, and from
+`/ontherecord/voice/` to fetch lines ahead.
 
 A hidden tab goes quiet and picks up where it was.
