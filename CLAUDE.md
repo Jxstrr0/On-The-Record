@@ -134,10 +134,15 @@ own read of the diff is the real check.
   never comes across. A new field in the career needs a line there.
   `tests/save-safety.test.ts` covers it. The interface never uses
   `innerHTML`; keep it that way.
-- **Look:** realistic 3D, modern glass, fixed cameras. The interface uses the
-  Longlight brand: Space Grotesk (self-hosted in `public/fonts/`), clay
-  `#D97757`, purple `#7B3FC4`, slate `#141413`, ivory `#FAF9F5`, lilac
-  `#B48CE8`. Logo files in `public/brand/` are the official press-kit copies:
+- **Look:** realistic 3D, modern glass, fixed cameras. Since 1.6.0.0 (Kelbo,
+  8 December 2026: "less Claude") the interface has its own courthouse look:
+  ink navy `#0F141B`, parchment `#F2ECDF`, brass `#C9A45C` (Defence, main
+  buttons), steel blue `#8FB3D9` (Crown, links), Source Serif 4 titles and
+  Public Sans text (self-hosted in `public/fonts/`), square corners and
+  hairline rules (`--brass`, `--steel`, `--serif` at the top of
+  `game/style.css`). Clay and purple are Kelbo's studio colours: keep them
+  (and Space Grotesk) for studio pieces only, the logo, the studio line, the
+  Supporter badge and the Supporters' lilac menus. Logo files in `public/brand/` are the official press-kit copies:
   never redraw or recolour them. Footer line: `© <year> Kelbo / Longlight
   Interactive`. The issues board never relies on colour alone.
 - **Start screen** (1.4.0.0, Kelbo 8 December 2026: one start screen layout

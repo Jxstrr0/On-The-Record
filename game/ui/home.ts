@@ -146,7 +146,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       el('span', { class: 'wordmark__top', 'aria-hidden': 'true' }, el('span', { class: 'wordmark__dot' }), 'On the'),
       el('span', { class: 'wordmark__main', 'aria-hidden': 'true' }, 'Record'),
     ),
-    el('p', { class: 'home__line' }, 'Every verdict goes on your record. Your record is your career.'),
+    el('p', { class: 'home__line' }, 'Court sits at ten. Your record walks in with you.'),
   );
 
   // ---- the menu ----
@@ -226,7 +226,6 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     // The official logo file from the press kit (never redrawn or recoloured).
     el('img', { class: 'home__logo', src: `${base}brand/longlight-logo-dark.svg`, alt: 'Longlight Interactive', width: '208', height: '67' }),
     el('span', {}, `A Longlight Interactive game · v${opts.version}`),
-    el('span', {}, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
     // Why support, in one quiet line (game/ui/support-lines.ts); hidden for Supporters.
     whySupport('title', 'why--foot'),
     // A Longlight Supporter's badge (game/ui/supporter-line.ts); hidden for everyone else.
@@ -327,7 +326,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     const note = el(
       'p',
       { class: 'panel__note' },
-      'Each chair keeps its own career on this device. Starting over in one leaves the other as it is. A new career can switch chairs until its first case starts.',
+      'Each chair keeps its own career on this phone, and starting one over leaves the other alone. You can switch chairs until your first case starts.',
     );
     const cards = slots.map((s) => {
       const info = PATHS[s.path];

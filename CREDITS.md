@@ -10,6 +10,8 @@ Nothing non-commercial, no-derivatives or share-alike.
 | Asset | Author | Link | Licence | Changes |
 | --- | --- | --- | --- | --- |
 | Space Grotesk | Florian Karsten | https://github.com/floriankarsten/space-grotesk | SIL Open Font License 1.1 (`public/fonts/OFL.txt`) | Latin and Latin Extended subsets as WOFF2, copied from the Longlight studio site |
+| Source Serif 4 | Frank Grießhammer, Adobe | https://github.com/adobe-fonts/source-serif | SIL Open Font License 1.1 (`public/fonts/OFL-source-serif-4.txt`) | Variable weight, Latin and Latin Extended subsets as WOFF2, from the Fontsource package `@fontsource-variable/source-serif-4` 5.3.2 |
+| Public Sans | USWDS (General Services Administration) | https://github.com/uswds/public-sans | SIL Open Font License 1.1 (`public/fonts/OFL-public-sans.txt`) | Variable weight, Latin and Latin Extended subsets (and Latin italic) as WOFF2, from the Fontsource package `@fontsource-variable/public-sans` 5.3.1 |
 
 ## Studio
 
