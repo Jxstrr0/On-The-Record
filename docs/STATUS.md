@@ -54,6 +54,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **8 December 2026, 1.3.0.0. Settings in the shared Longlight layout.**
+  Kelbo asked for one settings layout in every Longlight game, each keeping
+  its own look. Settings (home screen) now opens on a Saves card (On this
+  phone, Backup code, Cloud backup, each with its state, and a "Safe in N
+  places" or "Only on this phone" badge; a row opens Your record › Saves,
+  or Load a career before one has started), then folds Sound, Display and
+  Help and about, one open at a time, each closed fold saying what is set
+  (`settingsPanel` in `game/ui/home.ts`). Nothing new is stored; keep new
+  settings in one of those folds.
+
 - **8 December 2026, 1.2.0.0. Longlight Supporter perks.** Kelbo picked
   them: the game asks Longlight's account service whether the player is a
   Longlight Supporter (`game/ui/supporter.ts`, `https://account.longlight.games/api/me`,
