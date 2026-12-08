@@ -1,7 +1,7 @@
 {
   "name": "on-the-record",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "On the Record, a courtroom career game by Longlight Interactive. Players see the four-number version in VERSION.",
   "type": "module",
   "scripts": {
