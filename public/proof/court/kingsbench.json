@@ -1038,7 +1038,8 @@
         1.6,
         -1.23
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror2": {
       "feet": [
@@ -1051,7 +1052,8 @@
         1.6,
         -0.971
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror3": {
       "feet": [
@@ -1064,7 +1066,8 @@
         1.6,
         -0.712
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror4": {
       "feet": [
@@ -1077,7 +1080,8 @@
         1.6,
         -0.453
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror5": {
       "feet": [
@@ -1090,7 +1094,8 @@
         1.6,
         -0.194
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror6": {
       "feet": [
@@ -1103,7 +1108,8 @@
         1.6,
         0.065
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror7": {
       "feet": [
@@ -1116,7 +1122,8 @@
         1.6,
         -1.23
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror8": {
       "feet": [
@@ -1129,7 +1136,8 @@
         1.6,
         -0.971
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror9": {
       "feet": [
@@ -1142,7 +1150,8 @@
         1.6,
         -0.712
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror10": {
       "feet": [
@@ -1155,7 +1164,8 @@
         1.6,
         -0.453
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror11": {
       "feet": [
@@ -1168,7 +1178,8 @@
         1.6,
         -0.194
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     },
     "juror12": {
       "feet": [
@@ -1181,7 +1192,8 @@
         1.6,
         0.065
       ],
-      "seated": true
+      "seated": true,
+      "back": 0.25
     }
   },
   "cameras": [

@@ -119,7 +119,9 @@ MARKS.update(kit.gallery_marks(GALLERY_ROWS, [(X0 + 0.6, -0.8), (0.8, X1 - 0.6)]
 # The twelve jurors, front row first, each turned a little toward the witness.
 for _row, (_x, _z) in enumerate((JURY_FRONT, JURY_BACK)):
     for _i, _y in enumerate(JURY_SEATS_Y):
-        MARKS[f"juror{_row * 6 + _i + 1}"] = {"feet": (_x, _y, _z), "face": (4.6, 0.6 + 0.35 * (_y - 0.5), 1.6), "seated": True}
+        # `back`: the chair's backrest starts 0.25 m behind the seat's centre
+        # (juror_chair); the game keeps the juror clear of it (person.ts)
+        MARKS[f"juror{_row * 6 + _i + 1}"] = {"feet": (_x, _y, _z), "face": (4.6, 0.6 + 0.35 * (_y - 0.5), 1.6), "seated": True, "back": 0.25}
 
 
 def _cam(name, position, target, fov, preview=(1280, 720)):
@@ -290,8 +292,11 @@ def build_witness_box(b: kit.Builder) -> None:
 
 
 def juror_chair(b: kit.Builder, x: float, y: float, z: float) -> None:
-    """A fixed upholstered chair facing +x, a little turned to the witness."""
-    m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(-90 + 4), 4, "Z")
+    """A fixed upholstered chair facing +x, a little turned to the witness.
+    Drawn facing its own -y, with the backrest at +y; turned so the back is
+    behind the juror (-x). It was turned the other way until 1.3.2.0, which
+    put the backrest in front of each juror's chest (Kelbo, 8 Dec 2026)."""
+    m = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(90 + 4), 4, "Z")
     seat = [(-0.24, -0.22), (0.24, -0.22), (0.24, 0.24), (-0.24, 0.24)]
     b.prism("juror", seat, 0.08, m @ Matrix.Translation((0, 0, 0.4)))
     back = m @ Matrix.Translation((0, 0.25, 0.48)) @ Matrix.Rotation(math.radians(-10 + 90), 4, "X")
