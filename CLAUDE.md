@@ -91,6 +91,11 @@ own read of the diff is the real check.
   as a Settings choice (`otr.menu`) and a badge on the home screen
   (`game/ui/supporter-line.ts`); Credits thanks every supporter for
   everyone. Looks only: never gate anything that is free.
+- **Why support lines** (1.5.0.0, Kelbo 8 December 2026):
+  `game/ui/support-lines.ts` holds three quiet lines, each a link to
+  `longlight.games/support.html`: the start screen's foot, the foot of
+  Settings, and the verdict after a won case (once a visit, a module flag,
+  nothing stored). Supporters never see them. Keep them short and never pushy.
 - **Longlight Passport:** the stamp lives under `otr.passport`
   (`game/ui/passport.ts`), rebuilt from the career on every save; it is not
   a save and not in backups. `game/ui/passportStamp.ts` and

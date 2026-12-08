@@ -25,9 +25,7 @@ import { setScene } from './scene.ts';
 import { subtitles, type TalkLine } from './talk.ts';
 import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
-
-/** The studio's tip page, linked from the verdict's last page. */
-const SUPPORT_URL = 'https://longlight.games/support.html';
+import { SUPPORT_URL, takeWinLine, whySupport } from './support-lines.ts';
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
@@ -1770,6 +1768,8 @@ export class PlayScreen {
     // Part of the way through after a loss; a button after a win or partial.
     const missed = r.via === 'trial' && s.trial ? debrief(this.c, s) : null;
     const loss = !!missed && r.outcome === 'loss';
+    // After a won case, once a visit, the Support link says why (game/ui/support-lines.ts).
+    const winLine = r.outcome === 'win' && takeWinLine();
     const fourth = missed ? this.debriefPage(missed) : null;
 
     // ---- the panel, its pages and buttons ----
@@ -1822,7 +1822,9 @@ export class PlayScreen {
         ),
         // A quiet link to the studio's tip page, where the way home is (Kelbo asked for
         // one on every game's end screen, 8 December 2026). It opens in a new tab.
-        el('a', { class: homeHere ? 'verdict__support' : 'verdict__support only-wide', href: SUPPORT_URL, target: '_blank', rel: 'noopener' }, 'Support Longlight'),
+        winLine
+          ? whySupport('win', homeHere ? 'verdict__support' : 'verdict__support only-wide', 'Support Longlight')
+          : el('a', { class: homeHere ? 'verdict__support' : 'verdict__support only-wide', href: SUPPORT_URL, target: '_blank', rel: 'noopener' }, 'Support Longlight'),
       );
     };
     // Larger text can push a page (the appeal card, the debrief) past the

@@ -29,6 +29,7 @@ import { cloud, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSum
 import { openOnSaves } from './career.ts';
 import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
 import { supporterLine } from './supporter-line.ts';
+import { whySupport } from './support-lines.ts';
 
 type Backdrop = import('../render/backdrop.ts').Backdrop;
 
@@ -226,6 +227,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     el('img', { class: 'home__logo', src: `${base}brand/longlight-logo-dark.svg`, alt: 'Longlight Interactive', width: '208', height: '67' }),
     el('span', {}, `A Longlight Interactive game · v${opts.version}`),
     el('span', {}, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
+    // Why support, in one quiet line (game/ui/support-lines.ts); hidden for Supporters.
+    whySupport('title', 'why--foot'),
     // A Longlight Supporter's badge (game/ui/supporter-line.ts); hidden for everyone else.
     supporterLine('foot'),
   );
@@ -560,7 +563,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
         el('p', { class: 'panel__note' }, `On the Record ${opts.version} · © ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
       ),
-      el('a', { class: 'msupport', href: 'https://longlight.games/support.html', target: '_blank', rel: 'noopener' }, 'Support Longlight'),
+      // Why support (game/ui/support-lines.ts); a Supporter sees the plain Support Longlight link.
+      whySupport('menu', 'msupport', 'Support Longlight'),
     ];
   }
 
