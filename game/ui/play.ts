@@ -28,6 +28,9 @@ import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
 import { SUPPORT_URL, takeWinLine, whySupport } from './support-lines.ts';
 
+/** The verdict's record line in a quick case (one case from the start screen, outside any career). */
+const QUICK_NOTE = 'Quick case: nothing goes on a record. Start your career to keep your verdicts.';
+
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
   records: 'Records',
@@ -62,6 +65,10 @@ export class PlayScreen {
   /** The career's chair and stage: which office the case's set uses. */
   /** The career around this case. `makeOrBreak`: the stage's last case, which decides the promotion (or the career's last scene). */
   private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean };
+  /** A quick case from the start screen: one case outside any career. Nothing
+   *  is saved, nothing goes on a record, and a real career's case in progress
+   *  is never touched. */
+  private quick: boolean;
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -76,12 +83,14 @@ export class PlayScreen {
   /** The intake scene's line showing, so a redraw keeps the place. */
   private intakeAt = 0;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean }) {
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; quick?: boolean }) {
     this.root = root;
     this.onQuit = onQuit;
     this.memory = memory;
-    this.seat = seat ?? { path: c.path === 'crown' ? 'crown' : 'defence', stage: c.stage };
-    const saved = fresh ? null : loadRun(c.id);
+    const { quick, ...place } = seat ?? { path: c.path === 'crown' ? 'crown' : 'defence', stage: c.stage };
+    this.seat = place;
+    this.quick = quick === true;
+    const saved = fresh || this.quick ? null : loadRun(c.id);
     const seed = saved?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state, memory);
     this.counted = saved?.counted ?? false;
@@ -99,6 +108,7 @@ export class PlayScreen {
   }
 
   private save(): void {
+    if (this.quick) return;
     // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
     if (this.run.state.stage === 'done' && !this.run.canAppeal()) clearRun();
     else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
@@ -169,7 +179,7 @@ export class PlayScreen {
 
   /** The top bar on the set: back to the docket, the case, the step, and a pill. */
   private hud(step: string, pill: Node | string | null): HTMLElement {
-    const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back to your docket' }, '‹');
+    const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': this.quick ? 'Back to the start' : 'Back to your docket' }, '‹');
     back.addEventListener('click', () => {
       this.stage?.close();
       this.stage = null;
@@ -732,6 +742,7 @@ export class PlayScreen {
 
   /** True when this playthrough would go on the record (the case isn't on it yet). */
   private firstPlay(): boolean {
+    if (this.quick) return false;
     return !onRecord(loadCareer(), this.c.id);
   }
 
@@ -1658,7 +1669,7 @@ export class PlayScreen {
     if (!r) return;
     // The first finish of a case goes on the career record; replays are practice.
     const career = loadCareer();
-    if (!onRecord(career, this.c.id)) {
+    if (!this.quick && !onRecord(career, this.c.id)) {
       addToRecord(career, this.recordEntry());
       saveCareer(career);
       this.counted = true;
@@ -1694,7 +1705,7 @@ export class PlayScreen {
     // ---- page 1: the verdict ----
     const kicker =
       r.via === 'deal' ? 'The deal' : r.via === 'withdrawn' ? 'Withdrawn' : r.via === 'appeal' ? 'Court of Appeal · appeal allowed' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
-    const recordNote = this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
+    const recordNote = this.quick ? QUICK_NOTE : this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
     const first = el(
       'div',
       { class: 'verdict__page verdict__page--0' },
@@ -1743,8 +1754,9 @@ export class PlayScreen {
       meters,
       this.juryVotes(),
       this.benchVotes(),
-      el('p', { class: 'kicker' }, 'For the office'),
-      el('div', { class: 'memento' }, el('b', {}, this.c.memento.name), el('span', {}, this.c.memento.description)),
+      // A quick case has no office to keep a memento in.
+      this.quick ? null : el('p', { class: 'kicker' }, 'For the office'),
+      this.quick ? null : el('div', { class: 'memento' }, el('b', {}, this.c.memento.name), el('span', {}, this.c.memento.description)),
     );
 
     // ---- page 3: what they said ----
@@ -1790,8 +1802,8 @@ export class PlayScreen {
     const again = () => {
       this.stage?.close();
       this.stage = null;
-      clearRun();
-      const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, this.seat);
+      if (!this.quick) clearRun();
+      const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, { ...this.seat, quick: this.quick });
       void fresh;
     };
     const draw = () => {
@@ -1805,7 +1817,7 @@ export class PlayScreen {
       const toMissed = loss && page === 2;
       const wideToggle = this.button(toMissed ? 'What you missed ›' : page >= 2 ? '‹ The verdict' : 'What they said ›', () => go(toMissed ? 3 : page >= 2 ? 0 : 2), 'btn btn--set only-wide');
       const optional = missed && !loss && page === 2 ? this.button('What you missed', () => go(3), 'btn btn--set') : null;
-      const home = this.button('Back to your docket', quit, 'btn btn--primary');
+      const home = this.button(this.quick ? 'Back to the start' : 'Back to your docket', quit, 'btn btn--primary');
       const replay = this.button('Play again', again, 'btn btn--set');
       const feedback = this.button('Feedback on this case', () => openFeedback(`${this.c.title} (${this.c.id}) · ${step}`), 'btn btn--quiet btn--small verdict__feedback');
       const homeHere = page === 3 || (page === 2 && !loss);

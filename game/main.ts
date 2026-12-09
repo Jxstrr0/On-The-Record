@@ -157,7 +157,27 @@ function home(): void {
     },
     onLoaded: home,
     packs: CATALOG.packs,
+    quick: CATALOG.get(QUICK.caseId, 'defence') ? { title: CATALOG.get(QUICK.caseId, 'defence')!.title, minutes: QUICK.minutes, onPlay: quickCase } : null,
   });
+}
+
+/**
+ * The quick case (Kelbo, 9 December 2026, for itch.io visitors): the first
+ * Defence case, played from the start screen with no career. It starts fresh
+ * every time, saves nothing and goes on no record (PlayScreen's `quick`), so
+ * a career in either chair is never touched.
+ */
+const QUICK = { caseId: 'd1-01-porch-light', minutes: 15 } as const;
+
+function quickCase(): void {
+  if (!app || !CATALOG.get(QUICK.caseId, 'defence')) return;
+  changeScreen('case');
+  const root = app;
+  opening(
+    () => loadCase(QUICK.caseId, 'defence'),
+    (c) => new PlayScreen(root, c, home, true, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true }),
+    () => {},
+  );
 }
 
 /**

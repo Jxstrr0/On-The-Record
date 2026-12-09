@@ -211,6 +211,35 @@ function plays(e: TrialEvent): boolean {
   return e.kind === 'line' || e.kind === 'verdict' || e.kind === 'phase' || e.kind === 'note' || (e.kind === 'jury' && !!e.cue);
 }
 
+/**
+ * The big moments of a trial land with a beat (Kelbo's pick, 9 December
+ * 2026): the camera pushes in, a word is stamped over the room, and a thump
+ * goes under the recorded line. Objections, the rulings on them, and an
+ * impeachment. The words are in the subtitles too, so the stamp is only
+ * there for the eye.
+ */
+interface Beat {
+  word: string;
+  kind: 'objection' | 'sustained' | 'overruled' | 'impeached';
+  /** How far the lens narrows (1 = as framed). */
+  punch: number;
+  /** A thump under it, when the ruling's own sound doesn't already land it. */
+  thump?: boolean;
+  /** Cut to this camera first (a note has no speaker to cut to). */
+  cut?: string;
+}
+
+function beatFor(e: TrialEvent): Beat | null {
+  if (e.kind === 'line') {
+    if (e.text.startsWith('Objection, Your Honour')) return { word: 'Objection!', kind: 'objection', punch: 0.78, thump: true };
+    if (e.text === STOCK.sustained) return { word: 'Sustained', kind: 'sustained', punch: 0.84 };
+    if (e.text === STOCK.overruled) return { word: 'Overruled', kind: 'overruled', punch: 0.92 };
+    return null;
+  }
+  if (e.kind === 'note' && e.text.includes('credibility drops')) return { word: 'Impeached', kind: 'impeached', punch: 0.8, thump: true, cut: 'witness' };
+  return null;
+}
+
 /** Time to read a line of text that isn't spoken (with the 3D room on). */
 function readingMs(text: string): number {
   return Math.min(6000, 1200 + text.length * 35);
@@ -251,7 +280,7 @@ export class CourtStage {
     // Everything the trial plays on cue, fetched now so each lands on its moment:
     // the effects, the gallery's, the two higher music beds (the low one starts
     // straight away, streamed) and the clerk's lines.
-    preload(['shot.allrise', 'shot.gavel', 'shot.gavel2', 'shot.sustained', 'shot.overruled', 'shot.exhibit', 'shot.steps.wood', 'shot.chair', 'shot.papers', 'shot.gasp']);
+    preload(['shot.allrise', 'shot.gavel', 'shot.gavel2', 'shot.sustained', 'shot.overruled', 'shot.stamp', 'shot.exhibit', 'shot.steps.wood', 'shot.chair', 'shot.papers', 'shot.gasp']);
     if (this.gallery) preload(['shot.gallery.hush', 'shot.gallery.stir', 'shot.gallery.whisper', 'shot.gallery.gasp.small']);
     preloadMusic(['music.trial.mid', 'music.trial.high']);
     primeVoice(['open', 'seated', 'recess'].map((l) => this.clerk(l)));
@@ -611,6 +640,8 @@ export class CourtStage {
     // With 3D off, the player taps to move on (skip()), like turning a page.
     if (!view) return;
     const after = (ms: number) => window.setTimeout(() => step === this.step && this.next(), ms);
+    const beat = beatFor(e);
+    if (beat) this.stamp(beat);
     if (e.kind === 'phase') {
       view.cut('wide');
       // A new part of the trial says how many actions each side gets: time to read it.
@@ -626,13 +657,17 @@ export class CourtStage {
       return;
     }
     if (e.kind === 'ruling' || e.kind === 'note' || !e.speaker) {
+      if (beat?.cut) {
+        view.cut(beat.cut);
+        view.punchIn(beat.punch);
+      }
       after(readingMs(e.text));
       return;
     }
     const speaker = this.events.bench && e.speaker === 'bench' ? this.c.judge.id : e.speaker;
     const cross = this.trial?.state.exam === 'cross';
     const voice = this.voiceFor(e, speaker);
-    const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross });
+    const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross, ...(beat ? { punch: beat.punch } : {}) });
     // What the room says back: the clerk calls the recess the judge just
     // granted; on the bench, counsel told to move on acknowledge it.
     const reply = (): Promise<void> | null => {
@@ -654,6 +689,15 @@ export class CourtStage {
       if (more) void cap(more).then(() => after(350));
       else after(350);
     });
+  }
+
+  /** A big moment's word, stamped over the room for a moment (see Beat). */
+  private stamp(beat: Beat): void {
+    this.el.querySelector('.beat')?.remove();
+    const word = el('p', { class: `beat beat--${beat.kind}` }, beat.word);
+    this.el.append(word);
+    if (beat.thump) sfx('shot.stamp', { level: 0.8 });
+    window.setTimeout(() => word.remove(), 2200);
   }
 
   close(): void {

@@ -2358,3 +2358,43 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
 .home__foot { font-family: var(--studio-font); gap: 0.15rem 0.6rem; }
 .home__logo { width: 5.5rem; }
 .home__foot .why--foot { min-height: 36px; }
+
+/* The quick case (one case, no career): the full row under the big button, with its two lines shown on every screen. */
+.home__menu > .menu__quick { grid-column: 1 / -1; text-align: left; }
+.home__menu > .menu__item.menu__quick .menu__sub { display: block; }
+
+/* ---- a big moment's word, stamped over the courtroom (court-stage.ts, Beat) ----
+   The word is in the subtitles too: the stamp is for the eye, never the only signal. */
+.beat {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 22%;
+  margin: 0;
+  padding: 0.15rem 0.9rem 0.25rem;
+  border: 4px solid currentColor;
+  border-radius: 8px;
+  background: rgb(15 20 27 / 0.55);
+  color: var(--brass);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-4deg);
+  animation: beat-in 0.32s cubic-bezier(0.2, 1.5, 0.4, 1) both, beat-out 0.45s ease-in 1.6s forwards;
+}
+.beat--sustained { color: var(--steel); }
+.beat--overruled { color: #c9ccd1; font-size: clamp(1.6rem, 5.5vw, 2.8rem); }
+@keyframes beat-in {
+  from { opacity: 0; transform: translateX(-50%) rotate(-4deg) scale(1.7); }
+  to { opacity: 1; transform: translateX(-50%) rotate(-4deg) scale(1); }
+}
+@keyframes beat-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .beat { animation: beat-out 0.45s ease-in 1.6s forwards; }
+}

@@ -10,7 +10,7 @@ itch plays an uploaded web game from `https://html-classic.itch.zone`, inside a 
 - opens a short note in place of the feedback form, because the form's "I'm human" check only runs on ontherecord.longlight.games: feedback goes in the itch page's comments;
 - says in Your career › Saves that its careers are kept apart from ontherecord.longlight.games, and that a backup code or cloud backup moves one across.
 
-Cloud backup works there, because the saves Worker accepts itch's address (Kelbo.Website #517). Voices, music and sound come from `assets.longlight.games`, whose allowed list (R2 CORS) needs `https://html-classic.itch.zone` on it too.
+Cloud backup works there, because the saves Worker accepts itch's address (Kelbo.Website #517). Voices, music and sound come from `assets.longlight.games`, whose allowed list (R2 CORS) has had `https://html-classic.itch.zone` on it since 9 December 2026 (Kelbo's yes), so the itch copy has sound.
 
 On itch every game shares that one address, so another itch game can read this one's storage. Saves hold nothing personal, and every restore runs the save checks.
 

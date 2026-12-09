@@ -67,6 +67,8 @@ export interface HomeOptions {
   onLoaded: () => void;
   /** Every case pack the game ships with. */
   packs: PackManifest[];
+  /** One case to try with no career (the quick case); null when it isn't in this build. */
+  quick?: { title: string; minutes: number; onPlay: () => void } | null;
 }
 
 const PATHS: Record<CareerPath, { name: string; role: string; line: string }> = {
@@ -164,6 +166,10 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   hero.addEventListener('click', c.started ? leave(opts.onContinue) : () => open('path'));
 
   const items: HTMLElement[] = [];
+  // The quick case: one case, no career, nothing saved (this game's own door, under the big button).
+  // First thing under it on a first visit; after a career's own doors once one has begun.
+  const quick = opts.quick ? menuButton('Quick case', [`${opts.quick.title}: one case, about ${opts.quick.minutes} minutes.`, 'No career, nothing goes on your record.'], 'menu__quick') : null;
+  if (quick && opts.quick) quick.addEventListener('click', leave(opts.quick.onPlay));
   if (c.started) {
     const desk = menuButton('Your desk', ['The office, your record wall and mementos']);
     desk.addEventListener('click', leave(opts.onDesk));
@@ -183,6 +189,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       items.unshift(bench);
     }
   }
+
+  if (quick) items.push(quick);
 
   const small = (label: string, panel: Panel) => {
     const b = el('button', { class: 'menu__small', type: 'button' }, label);

@@ -54,6 +54,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **9 December 2026, 1.7.0.0. Quick case and the objection beat.** Kelbo
+  picked both from the itch.io review. **Quick case** on the start screen
+  plays R. v. Dupuis (`d1-01-porch-light`, about 15 minutes) with no career:
+  `PlayScreen`'s `quick` seat saves nothing, adds nothing to the record and
+  hands no memento to the office; the verdict says so and leads back to the
+  start (`QUICK` and `quickCase` in `game/main.ts`). **Objection!** now lands:
+  an objection, a ruling and an impeachment each stamp a word over the court
+  (`beatFor` and `stamp` in `game/ui/court-stage.ts`, `.beat` in
+  `game/style.css`), the camera pushes in on the speaker (`punchIn` in
+  `game/render/court.ts`, off with reduced motion), and an objection or an
+  impeachment adds the stamp sound. No new voice lines. The asset host now
+  allows itch's address, so the itch copy has sound.
+
 - **9 December 2026, 1.6.1.0. Ready for itch.io.** itch plays an uploaded
   game from `html-classic.itch.zone` inside a frame, so `ON_ITCH`
   (`game/ui/on-itch.ts`) steps aside the Supporter check, the sign-in link,
