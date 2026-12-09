@@ -594,7 +594,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
       el('div', { class: 'msaves__head' }, el('h3', { class: 'setting-group__title' }, 'Saves'), el('span', { class: `mbadge${places > 1 ? ' mbadge--ok' : ''}` }, places > 1 ? `Safe in ${places} places` : 'Only on this phone')),
       row('On this phone', slots.length ? `${slots.length === 2 ? 'Both chairs' : 'Your career'} · saved as you play` : 'No career yet'),
       row('Backup code', c.started ? 'Copy it, or save it as a file' : 'Paste one in to load a career'),
-      row('Cloud backup', st.on ? cloud.status() : 'Off · keeps a free copy online', !cloudOk),
+      row('Cloud backup', cloud.restoreOnly ? 'Restore only on itch.io' : st.on ? cloud.status() : 'Off · keeps a free copy online', !cloudOk && !cloud.restoreOnly),
     );
   }
 

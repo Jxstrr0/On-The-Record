@@ -9,6 +9,7 @@
 
 import { joinCloudCopy, newCareer, tally, tidyCareer, type Career, type CareerPath, type SavedRun } from '../rules/career.ts';
 import { Cloud } from './cloud.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { syncPassport } from './passport.ts';
 
 export type { SavedRun } from '../rules/career.ts';
@@ -119,6 +120,8 @@ export const cloud = new Cloud({
   url: 'https://saves.longlight.games/v1/ontherecord/',
   key: 'otr.cloud',
   backup: cloudCopy,
+  // The itch.io copy keeps no cloud code: every itch game shares one storage area (game/ui/cloud.ts).
+  restoreOnly: ON_ITCH,
 });
 
 /** Further along: the higher stage, then more points on the record. */

@@ -80,7 +80,10 @@ own read of the diff is the real check.
   tests in `Jxstrr0/Kelbo.Website` `.github/worker/saves.js`), and Restore
   from cloud reads each part through `decodeSave`. The cloud code lives
   under `otr.cloud` on this phone only: never in a save, a backup code, or a
-  request body.
+  request body. The itch.io copy keeps no cloud code (1.7.0.1, `restoreOnly`,
+  `docs/ITCH.md`): every itch game shares one storage area, so there the key
+  is never read or written, nothing is sent, and Restore from cloud uses the
+  typed code once. A stored Supporter answer is ignored there too.
 - **Longlight Supporter perks** (1.2.0.0, Kelbo 8 December 2026):
   `game/ui/supporter.ts` asks `https://account.longlight.games/api/me`
   (a yes or a no, never an email) and keeps a yes under `otr.supporter`

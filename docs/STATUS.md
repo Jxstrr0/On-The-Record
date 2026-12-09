@@ -54,6 +54,18 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **9 December 2026, 1.7.0.1. The itch.io copy keeps no cloud code.** From
+  the red-team round of 9 December. itch.io is not on the browsers' list of
+  sites whose sub-addresses have different owners, and every itch game runs
+  from one address, so all itch games share one storage area: another itch
+  game could read `otr.cloud` and fetch or overwrite the cloud copy, or plant
+  a code of its own so this game sent the careers to a copy it could read. In
+  the itch copy `Cloud` now runs with `restoreOnly` (`game/ui/cloud.ts`, set
+  from `ON_ITCH` in `game/ui/save.ts`): the key is never read or written,
+  nothing is sent, Your career › Saves shows no switch and no code, and
+  Restore from cloud uses the typed code once and forgets it. A Supporter
+  answer found in storage is ignored there too. ontherecord.longlight.games
+  is unchanged. Three new tests in `tests/cloud.test.ts`.
 - **9 December 2026, 1.7.0.0. Quick case and the objection beat.** Kelbo
   picked both from the itch.io review. **Quick case** on the start screen
   plays R. v. Dupuis (`d1-01-porch-light`, about 15 minutes) with no career:
