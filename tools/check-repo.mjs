@@ -11,7 +11,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist']);
 const SKIP_FILES = new Set(['package-lock.json']);
 // Git-ignored local folders (download caches, screenshots): never committed.
-const SKIP_PATHS = new Set(['art/out/tmp', 'shots']);
+const SKIP_PATHS = new Set(['art/out/tmp', 'shots', 'itch']);
 const TEXT = /\.(md|txt|json|ts|js|mjs|html|css|yml|yaml|py|svg|csv|toml)$/i;
 const MAX_BYTES = 5 * 1024 * 1024; // big files belong on Cloudflare storage
 

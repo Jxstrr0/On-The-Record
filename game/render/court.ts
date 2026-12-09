@@ -128,6 +128,10 @@ export class CourtView {
    *  changes mid-shot (the panels moved) rather than jumping; set at once on
    *  a cut. */
   private shown: Drift & { snap: boolean } = { pivot: new THREE.Vector3(), angle: 0, push: 0, snap: true };
+  /** A quick push-in on a big moment (an objection, a ruling, an impeachment):
+   *  the lens narrows to `to` (1 = as framed) and eases there; every cut
+   *  starts back at 1. */
+  private punch = { now: 1, to: 1 };
   /** The room itself (no people), to keep a drifting camera off its walls. */
   private room: THREE.Object3D | null = null;
   private ray = new THREE.Raycaster();
@@ -275,7 +279,7 @@ export class CourtView {
   /** Someone says a line: cut to them, move their mouth, play the voice.
    *  Resolves when they've finished (sound and mouth). */
   /** `voice` is the recording's file key (see voiceKey in voice/lines.ts). */
-  speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean } = {}): Promise<void> {
+  speak(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean; punch?: number } = {}): Promise<void> {
     // A line whose word timings haven't been fetched yet (each case's are
     // their own small file, game/voice/timings.ts): fetch them, then speak.
     const keys = opts.voice ? [opts.voice, `${opts.voice}.t2`, `${opts.voice}.t3`] : [];
@@ -284,7 +288,7 @@ export class CourtView {
   }
 
   /** speak, once the line's word timings are here (or couldn't be fetched: then the mouth guesses). */
-  private speakNow(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean }, keys: string[]): Promise<void> {
+  private speakNow(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean; punch?: number }, keys: string[]): Promise<void> {
     for (const p of this.people.values()) p.stop();
     this.speaker = castId;
     if (castId === this.opts.counsel.crown || castId === this.opts.counsel.defence) this.lastCounsel = castId;
@@ -292,6 +296,7 @@ export class CourtView {
     const shot = this.shotFor(castId, opts.cross ?? false);
     // a speaker with no camera of their own is the wide shot's subject
     this.cut(shot, shot === 'bench_wide' ? [castId] : undefined);
+    if (opts.punch) this.punchIn(opts.punch);
     const person = this.people.get(castId);
     // Library lines (objections, rulings) have up to three takes: pick one.
     const takes = keys.filter((k) => isRecorded(k) && wordsOf(k));
@@ -388,10 +393,19 @@ export class CourtView {
     const me = this.opts.bench ? this.people.get(this.opts.judge) : undefined;
     if (me) me.body.visible = !isChair(c.name);
     this.subjects = subjects ?? this.subjectsFor(c.name);
+    this.punch.now = 1;
+    this.punch.to = 1;
     // a new shot drifts afresh, the other way from the last
     this.drift.start = this.time;
     this.drift.dir = this.drift.dir === 1 ? -1 : 1;
     this.fit(true);
+  }
+
+  /** Push in on this shot for a big moment (`scale` under 1 narrows the lens:
+   *  0.8 is a fifth closer). Still cameras (reduced motion) stay as framed. */
+  punchIn(scale: number): void {
+    if (this.still) return;
+    this.punch.to = scale;
   }
 
   /** Who a camera is of, when the cut doesn't say: the judge for "judge",
@@ -547,6 +561,10 @@ export class CourtView {
     shown.angle += ((plan ? plan.angle * s : 0) - shown.angle) * k;
     shown.push += ((plan ? plan.push * s : 0) - shown.push) * k;
     if (shown.angle !== 0 || shown.push !== 0) eye.fov = driftPose(shown, 1, cam, eye.position, eye.quaternion);
+    // the push-in on a big moment: quick to arrive, then held until the next cut
+    const pn = this.punch;
+    pn.now += (pn.to - pn.now) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(pn.now - 1) > 1e-4) eye.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(eye.fov) / 2) * pn.now));
     const v = cam.view;
     if (v?.enabled) eye.setViewOffset(v.fullWidth, v.fullHeight, v.offsetX, v.offsetY, v.width, v.height);
     else if (eye.view?.enabled) eye.clearViewOffset();
