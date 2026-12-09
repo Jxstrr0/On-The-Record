@@ -180,6 +180,11 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   const drawCloud = () => {
     const c = cloud.state;
     cloudHead.replaceChildren('Cloud backup', el('span', { class: 'saves__status' }, cloud.status()));
+    if (cloud.restoreOnly) {
+      // The itch.io copy: no switch, no code, no Back up now. Restore from cloud is below.
+      cloudBox.replaceChildren(el('p', { class: 'saves__text' }, cloud.info()));
+      return;
+    }
     const sw = el('button', { class: 'switch', type: 'button', role: 'switch', 'aria-checked': String(c.on), 'aria-labelledby': 'cloud-sw' }, el('span', { class: 'switch__knob' }));
     sw.addEventListener('click', () => cloud.setOn(!cloud.state.on));
     const parts: HTMLElement[] = [el('div', { class: 'setting setting--switch' }, el('div', {}, el('span', { class: 'setting__label', id: 'cloud-sw' }, 'Back up to the cloud'), el('span', { class: 'setting__help' }, cloud.info())), sw)];
@@ -219,7 +224,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     el('h2', { class: 'saves__h' }, 'On this phone'),
     el('p', { class: 'saves__text' }, 'Each chair keeps its own career, saved here as you play.'),
     ...(ON_ITCH
-      ? [el('p', { class: 'saves__text' }, 'This is the itch.io copy, so its careers are kept apart from the ones at ontherecord.longlight.games. To move one across, copy its backup code on one and paste it on the other, or use cloud backup.')]
+      ? [el('p', { class: 'saves__text' }, 'This is the itch.io copy, so its careers are kept apart from the ones at ontherecord.longlight.games. To move one across, copy its backup code on one and paste it on the other.')]
       : []),
     phone,
     el('h2', { class: 'saves__h' }, 'Backup code'),
@@ -234,7 +239,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     importNote,
     cloudHead,
     cloudBox,
-    el('p', { class: 'saves__text saves__text--gap' }, 'On a new phone, type the cloud code from your other one.'),
+    el('p', { class: 'saves__text saves__text--gap' }, cloud.restoreOnly ? 'To bring your careers here from ontherecord.longlight.games, type their cloud code. It is used once and not kept.' : 'On a new phone, type the cloud code from your other one.'),
     cloudFind!,
     cloudRestore!,
     cloudNote!,

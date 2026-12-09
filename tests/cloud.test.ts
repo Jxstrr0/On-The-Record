@@ -1,9 +1,9 @@
 // Cloud backup (game/ui/cloud.ts): the cloud copy carries both chairs' save
 // codes and comes back only through decodeSave; the cloud code stays on this
 // phone, out of every save code and every copy sent.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { decodeSave, encodeSave, joinCloudCopy, newCareer, readCloudCopy, type Career } from '../game/rules/career.ts';
-import { cleanCloudCode, fingerprint, newCloudCode, readCloudState, showCloudCode } from '../game/ui/cloud.ts';
+import { Cloud, cleanCloudCode, fingerprint, newCloudCode, readCloudState, showCloudCode } from '../game/ui/cloud.ts';
 
 const crown = (): Career => ({ ...newCareer('crown'), stage: 2, record: [{ caseId: 'c1-01', title: 'R. v. Dupuis', outcome: 'win', label: 'Guilty', via: 'trial', points: 12, memento: 'pin' }] });
 const defence = (): Career => ({ ...newCareer('defence'), record: [{ caseId: 'c1-02', title: 'R. v. Two', outcome: 'loss', label: 'Not guilty', via: 'trial', points: 0, memento: '' }] });
@@ -69,5 +69,61 @@ describe('the cloud code', () => {
     expect(fingerprint(a)).toBe(fingerprint(a));
     expect(fingerprint(a)).not.toBe(fingerprint(joinCloudCopy([defence()])));
     expect(fingerprint(a)).toMatch(/^[0-9a-f]{32}$/);
+  });
+});
+
+// The itch.io copy (1.7.0.1): every itch game shares one storage area, so another itch game
+// could read a cloud code kept there, or plant its own so the careers went to a copy it could read.
+describe('cloud backup in the itch.io copy (restore only)', () => {
+  const PLANTED = '{"code":"K7QF2MXP9WCDHT4R","on":true,"last":5,"fp":"ab"}';
+  function world(): { store: Map<string, string>; sent: string[] } {
+    const store = new Map<string, string>([['otr.cloud', PLANTED]]);
+    const sent: string[] = [];
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) });
+    vi.stubGlobal('fetch', (url: string, init?: { method?: string }) => {
+      sent.push(`${init?.method ?? 'GET'} ${url}`);
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ savedAt: 9, code: 'OTR1:abc' }) });
+    });
+    return { store, sent };
+  }
+  const make = (restoreOnly: boolean): Cloud => new Cloud({ url: 'https://saves.longlight.games/v1/ontherecord/', key: 'otr.cloud', backup: () => 'OTR1:abc', wait: 1, restoreOnly });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('never reads, writes or sends with a planted cloud key', async () => {
+    const { store, sent } = world();
+    const cloud = make(true);
+    expect(cloud.state).toEqual({ code: null, on: false, last: 0, fp: '' });
+    cloud.setOn(true);
+    cloud.soon();
+    cloud.now();
+    await cloud.send(false);
+    await cloud.send(true);
+    expect(cloud.fresh(14)).toBe(false);
+    expect(sent).toEqual([]);
+    expect(store.get('otr.cloud')).toBe(PLANTED);
+    expect(cloud.status()).toBe('Restore only');
+    expect(cloud.info()).toContain('keeps no cloud code');
+  });
+
+  it('still fetches a copy for the restore, and keeps no code afterwards', async () => {
+    const { store, sent } = world();
+    const cloud = make(true);
+    const found = await cloud.find('k7qf-2mxp-9wcd-ht4r');
+    expect(found).toEqual({ ok: true, backup: 'OTR1:abc', savedAt: 9 });
+    cloud.adopt('K7QF2MXP9WCDHT4R', 9);
+    expect(cloud.state.code).toBeNull();
+    expect(cloud.state.on).toBe(false);
+    expect(sent).toEqual(['GET https://saves.longlight.games/v1/ontherecord/K7QF2MXP9WCDHT4R']);
+    expect(store.get('otr.cloud')).toBe(PLANTED);
+  });
+
+  it('leaves the game on its own address as it was: the same key reads, sends and is kept', async () => {
+    const { store, sent } = world();
+    const cloud = make(false);
+    expect(cloud.state.code).toBe('K7QF2MXP9WCDHT4R');
+    cloud.now();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sent).toEqual(['PUT https://saves.longlight.games/v1/ontherecord/K7QF2MXP9WCDHT4R']);
+    expect(JSON.parse(store.get('otr.cloud') ?? '{}').last).toBeGreaterThan(5);
   });
 });

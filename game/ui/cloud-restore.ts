@@ -48,7 +48,8 @@ export function cloudRestoreBlock(done: (words: string) => void, note = ''): HTM
     const now = activePath();
     for (const c of [...read.careers.filter((x) => x.path !== now), ...read.careers.filter((x) => x.path === now)]) saveCareer(c);
     cloud.adopt(input.value, found.savedAt);
-    done(`${read.careers.map(loadedWords).join(' ')} This phone now backs up to the same cloud code.`);
+    // The itch copy keeps no cloud code (adopt does nothing there), so it makes no promise to back up.
+    done(cloud.restoreOnly ? read.careers.map(loadedWords).join(' ') : `${read.careers.map(loadedWords).join(' ')} This phone now backs up to the same cloud code.`);
   });
   return [input, button, status];
 }
