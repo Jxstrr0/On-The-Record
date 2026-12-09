@@ -4,6 +4,7 @@
 // office (game/ui/scene.ts), where every verdict hangs in a frame.
 
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { showCloudCode } from './cloud.ts';
 import { cloudRestoreBlock } from './cloud-restore.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
@@ -217,6 +218,9 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     { class: 'note-list saves' },
     el('h2', { class: 'saves__h' }, 'On this phone'),
     el('p', { class: 'saves__text' }, 'Each chair keeps its own career, saved here as you play.'),
+    ...(ON_ITCH
+      ? [el('p', { class: 'saves__text' }, 'This is the itch.io copy, so its careers are kept apart from the ones at ontherecord.longlight.games. To move one across, copy its backup code on one and paste it on the other, or use cloud backup.')]
+      : []),
     phone,
     el('h2', { class: 'saves__h' }, 'Backup code'),
     el('p', { class: 'saves__text' }, `This code holds your ${chairName} career. Paste it into the game on another device, or keep the file somewhere safe.`),

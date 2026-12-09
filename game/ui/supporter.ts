@@ -16,6 +16,8 @@
 // Perks are looks only, never a mode or content that is free today, so a
 // player who edits the saved answer only gives themselves a cosmetic.
 
+import { ON_ITCH } from './on-itch.ts';
+
 const ME_URL = 'https://account.longlight.games/api/me';
 export const SIGN_IN_URL = 'https://longlight.games/account.html';
 const KEY = 'otr.supporter';
@@ -59,7 +61,8 @@ function set(now: boolean): void {
 
 /** Ask the account service again. Offline or down: keep what this phone already knows. */
 export async function checkSupporter(): Promise<void> {
-  if (typeof fetch !== 'function') return;
+  // On itch the sign-in cookie never reaches the check.
+  if (typeof fetch !== 'function' || ON_ITCH) return;
   last = Date.now();
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), WAIT_MS) : undefined;

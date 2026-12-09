@@ -17,6 +17,7 @@
 //   quietly drops those.
 
 import { loadCareer } from './save.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { tally } from '../rules/career.ts';
 import { settings, TEXT_SIZES } from '../settings.ts';
 import { el } from './dom.ts';
@@ -103,8 +104,30 @@ let open: HTMLDialogElement | null = null;
  * Open the Feedback form over whatever is on screen. `where` says where the
  * player is ("Home", "Your docket", "R. v. Dupuis · Verdict").
  */
+/** The itch copy: the form's check only runs on the game's own address, so point to the itch page's comments. */
+function itchFeedback(): void {
+  const ok = el('button', { class: 'btn btn--primary', type: 'button' }, 'Close');
+  const dialog = el(
+    'dialog',
+    { class: 'feedback', 'aria-labelledby': 'fb-title' },
+    el('h2', { id: 'fb-title' }, 'Feedback'),
+    el('p', {}, 'In this copy, leave your note in the comments under the game on its itch.io page. Every comment gets read.'),
+    el('p', {}, 'The form with screenshots and details is in the copy at ontherecord.longlight.games.'),
+    el('div', { class: 'feedback__actions' }, ok),
+  ) as HTMLDialogElement;
+  document.body.append(dialog);
+  open = dialog;
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    open = null;
+  });
+  ok.addEventListener('click', () => dialog.close());
+  dialog.showModal();
+}
+
 export function openFeedback(where: string): void {
   if (open) return;
+  if (ON_ITCH) return itchFeedback();
   const version = __GAME_VERSION__;
   const details = feedbackDetails(where);
 
