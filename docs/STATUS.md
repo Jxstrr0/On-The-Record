@@ -54,6 +54,18 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **9 December 2026, 1.6.1.0. Ready for itch.io.** itch plays an uploaded
+  game from `html-classic.itch.zone` inside a frame, so `ON_ITCH`
+  (`game/ui/on-itch.ts`) steps aside the Supporter check, the sign-in link,
+  the why-support lines and Support links (itch has its own Support button),
+  and the feedback form, whose "I'm human" check only runs on the game's own
+  address (the itch copy points to the itch page's comments instead). Your
+  career › Saves says the itch copy's careers are kept apart; a backup code
+  or cloud backup moves one (the saves Worker accepts itch's address,
+  Kelbo.Website #517). Voices and sound still come from the asset host,
+  which needs itch's address on its allowed list. `node scripts/itch-zip.mjs`
+  zips `dist/` for upload; `docs/ITCH.md` has the settings.
+
 - **8 December 2026, 1.6.0.0. The courthouse look.** Kelbo felt the game
   read as "made by Claude" next to the top itch.io games, and picked its own
   look and words (the close-the-gap review). The interface leaves the

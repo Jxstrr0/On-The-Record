@@ -4,6 +4,7 @@
 // plain backdrop. The rules underneath (game/rules/caserun.ts) are the same.
 
 import { debrief, isEmpty, type Debrief } from '../rules/debrief.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
@@ -1824,7 +1825,9 @@ export class PlayScreen {
         // one on every game's end screen, 8 December 2026). It opens in a new tab.
         winLine
           ? whySupport('win', homeHere ? 'verdict__support' : 'verdict__support only-wide', 'Support Longlight')
-          : el('a', { class: homeHere ? 'verdict__support' : 'verdict__support only-wide', href: SUPPORT_URL, target: '_blank', rel: 'noopener' }, 'Support Longlight'),
+          : ON_ITCH
+            ? ''
+            : el('a', { class: homeHere ? 'verdict__support' : 'verdict__support only-wide', href: SUPPORT_URL, target: '_blank', rel: 'noopener' }, 'Support Longlight'),
       );
     };
     // Larger text can push a page (the appeal card, the debrief) past the

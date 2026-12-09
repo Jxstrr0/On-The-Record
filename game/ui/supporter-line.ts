@@ -9,6 +9,7 @@
 // (game/ui/supporter.ts). Built with el(), never innerHTML.
 
 import { el } from './dom.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { isSupporter, onSupporter, SIGN_IN_URL } from './supporter.ts';
 
 /** What the line says, by where it sits: the home foot shows the badge or the sign-in link, no thanks line. */
@@ -20,7 +21,7 @@ function fill(box: HTMLElement): void {
   if (isSupporter()) {
     parts.push(el('span', { class: 'supporter__badge' }, el('span', { class: 'supporter__sun', 'aria-hidden': 'true' }), 'Longlight Supporter'));
     if (where === 'credits') parts.push(el('span', { class: 'supporter__note' }, 'Thank you for supporting Longlight.'));
-  } else if (where === 'credits') {
+  } else if (where === 'credits' && !ON_ITCH) {
     // The quiet sign-in link, in Credits (1.6.0.0: no longer at the home foot, to keep the start screen slim).
     parts.push(el('a', { class: 'supporter__signin', href: SIGN_IN_URL, target: '_blank', rel: 'noopener' }, 'Longlight Supporter? Sign in'));
   }

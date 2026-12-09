@@ -13,6 +13,7 @@
 // changes. Built with el(), never innerHTML. Nothing is stored.
 
 import { el } from './dom.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { isSupporter, onSupporter } from './supporter.ts';
 
 export const SUPPORT_URL = 'https://longlight.games/support.html';
@@ -29,7 +30,11 @@ const LINES: Record<WhyWhere, [string, string, string]> = {
 function fill(a: HTMLElement): void {
   const where = a.dataset.why as WhyWhere;
   const plain = a.dataset.plain ?? '';
-  if (!isSupporter()) {
+  if (ON_ITCH) {
+    // The itch copy: itch's own Support button is beside the game.
+    a.replaceChildren();
+    a.hidden = true;
+  } else if (!isSupporter()) {
     const [before, mid, after] = LINES[where];
     a.classList.add('why');
     // One span, so a flex link keeps the sentence in one piece.
