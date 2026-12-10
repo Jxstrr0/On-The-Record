@@ -19,7 +19,7 @@ import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { clearSlot, loadCareer, loadRun, loadSlot, saveCareer, started, useSlot } from './ui/save.ts';
+import { clearRun, clearSlot, loadCareer, loadRun, loadSlot, saveCareer, started, useSlot } from './ui/save.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
@@ -315,7 +315,15 @@ function play(caseId: string, fresh: boolean): void {
       const plans = CATALOG.plans(career);
       // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
       const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
-      new PlayScreen(root, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+      try {
+        new PlayScreen(root, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+      } catch (e) {
+        // A saved case that can't be drawn (a bent save code or cloud copy) is dropped, so the
+        // docket opens instead of Continue stopping on an error (red-team round, 9 Dec 2026).
+        console.error('[play] case could not open', e);
+        if (!fresh) clearRun();
+        docket();
+      }
     },
     () => {},
   );
@@ -669,7 +677,14 @@ function sit(id: string, fresh: boolean): void {
 /** The sitting itself, once the case's file is here. */
 function sitCase(root: HTMLElement, career: ReturnType<typeof loadCareer>, b: NonNullable<ReturnType<typeof loadCareer>['bench']>, c: CaseFile, fresh: boolean): void {
   const id = c.id;
-  const sitting = (!fresh && resumeSitting(b, c)) || startSitting(b, c);
+  let resumed: ReturnType<typeof resumeSitting> = null;
+  try {
+    resumed = fresh ? null : resumeSitting(b, c);
+  } catch (e) {
+    console.error('[bench] sitting could not resume', e);
+    b.sitting = null;
+  }
+  const sitting = resumed || startSitting(b, c);
   saveCareer(career);
   new BenchScreen(root, {
     sitting,

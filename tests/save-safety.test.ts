@@ -116,6 +116,40 @@ describe('save safety', () => {
     keep();
   });
 
+  it('drops a trial in progress that the trial screen could not draw (red-team round, 9 Dec 2026)', () => {
+    const run = new CaseRun(MINI, 's');
+    run.begin();
+    run.follow('pal');
+    run.follow('canvass');
+    run.chooseTheory('wrong-man');
+    run.startTrial();
+    const good = JSON.parse(JSON.stringify(run.state)) as Record<string, unknown>;
+    const trial = good.trial as Record<string, unknown>;
+    const bends: Record<string, unknown>[] = [
+      { trial: null },
+      { trial: {} },
+      { trial: { ...trial, patience: { claim: 'x', defence: 3 } } },
+      { trial: { ...trial, ap: null } },
+      { trial: { ...trial, caseId: 'other' } },
+      { trial: { ...trial, phase: 'lunch' } },
+      { trial: { ...trial, record: 'all' } },
+      { trial: { ...trial, witnesses: { w: null } } },
+      { trial: { ...trial, exam: 'sideways' } },
+      { trial: { ...trial, pending: 'yes' } },
+    ];
+    for (const bad of bends) {
+      const c = real() as unknown as Record<string, unknown>;
+      c.run = { caseId: MINI.id, seed: 's', state: { ...good, ...bad } };
+      const t = tidyCareer(c)!;
+      expect(t.run).toBeNull();
+      expect(t.record).toHaveLength(2);
+    }
+    // The control: the same trial unbent is kept.
+    const c = real() as unknown as Record<string, unknown>;
+    c.run = { caseId: MINI.id, seed: 's', state: good };
+    expect(tidyCareer(c)!.run?.state.stage).toBe('trial');
+  });
+
   it('refuses a code far too big to be a save', () => {
     const r = decodeSave(`OTR1:${'A'.repeat(MAX_CODE)}.00000000`);
     expect(r.ok).toBe(false);

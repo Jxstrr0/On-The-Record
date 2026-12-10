@@ -265,6 +265,27 @@ const strList = (x: unknown): boolean => Array.isArray(x) && x.length <= MAX_LIS
 const objList = (x: unknown): boolean => Array.isArray(x) && x.length <= MAX_LIST && x.every(isObj);
 const strOrNull = (x: unknown): boolean => x === null || typeof x === 'string';
 
+const PHASES = new Set(['opening', 'claim-case', 'defence-case', 'closing', 'verdict']);
+const numRec = (x: unknown): boolean => isObj(x) && Object.values(x).every(isNum);
+const boolRec = (x: unknown): boolean => isObj(x) && Object.values(x).every((v) => typeof v === 'boolean');
+/** Both sides' numbers are there and real (the trial screen prints them: "Patience NaN" otherwise). */
+const sides = (x: unknown): boolean => isObj(x) && isNum(x.claim) && isNum(x.defence);
+
+/** A trial in progress has the parts the trial screen reads at once (game/rules/trial.ts `TrialState`).
+ *  Red-team round, 9 Dec 2026: `trial: null` or `{}` on a case at the trial stage killed Continue. */
+function trialShapeOk(t: unknown, caseId: unknown): boolean {
+  if (!isObj(t) || t.caseId !== caseId || typeof t.seed !== 'string') return false;
+  const r = t.rng;
+  if (!isObj(r) || !isNum(r.a) || !isNum(r.b) || !isNum(r.c) || !isNum(r.d)) return false;
+  if (!PHASES.has(t.phase as string) || !numRec(t.proof) || !sides(t.ap) || !sides(t.patience)) return false;
+  if (!isObj(t.themes) || !Object.values(t.themes).every(strList)) return false;
+  if (!isObj(t.witnesses) || !Object.values(t.witnesses).every((w) => isObj(w) && isNum(w.composure) && isNum(w.credibility) && strList(w.heard) && strList(w.used) && strList(w.closedGroups))) return false;
+  if (!strList(t.entered) || !strList(t.record) || !boolRec(t.recessUsed) || !boolRec(t.rested) || !boolRec(t.closed)) return false;
+  if (!strOrNull(t.stand) || !(t.exam === null || t.exam === 'direct' || t.exam === 'cross')) return false;
+  if (!(t.pending === null || isObj(t.pending)) || !objList(t.errors) || !Array.isArray(t.log) || !(t.verdict === null || isObj(t.verdict))) return false;
+  return true;
+}
+
 /** The parts of a case in progress the screens read straight away have the
  *  right kind of value. A broken one (from a hand-made code) is dropped, so
  *  Continue can't stop on an error; the finished cases are kept. */
@@ -276,7 +297,8 @@ function runShapeOk(s: Record<string, unknown>): boolean {
   if (!objList(s.notes) || !(s.notes as Record<string, unknown>[]).every((n) => typeof n.text === 'string')) return false;
   if (!strOrNull(s.theory) || !strOrNull(s.motion) || typeof s.motionRuled !== 'boolean') return false;
   if (!OFFERS.has(s.offer as string) || !objList(s.errors)) return false;
-  if (!(s.trial === null || isObj(s.trial)) || !(s.result === null || isObj(s.result))) return false;
+  if (!(s.trial === null || trialShapeOk(s.trial, s.caseId)) || !(s.result === null || isObj(s.result))) return false;
+  if (s.stage === 'trial' && s.trial === null) return false;
   return true;
 }
 

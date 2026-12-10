@@ -54,6 +54,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **10 December 2026, 1.7.0.2. A bent save can no longer stop Continue.**
+  From the red-team round of 9 December. A case in progress at the trial
+  stage with no trial, or a trial missing the parts the trial screen reads
+  (patience, actions, witnesses, the record), passed `tidyCareer` and left
+  Continue stuck on an error. `trialShapeOk` (`game/rules/career.ts`) now
+  checks those parts and drops a bent case (the record stays), and `play()`
+  and the bench's resume (`game/main.ts`) catch a case that still won't draw
+  and open the docket instead. A cloud key whose code isn't text (a bent
+  `toString`) no longer stops the game at launch: `cleanCloudCode` takes text
+  only, and the key's reader falls back to off. Tests in
+  `tests/save-safety.test.ts` and `tests/cloud.test.ts`.
 - **9 December 2026, 1.7.0.1. The itch.io copy keeps no cloud code.** From
   the red-team round of 9 December. itch.io is not on the browsers' list of
   sites whose sub-addresses have different owners, and every itch game runs
