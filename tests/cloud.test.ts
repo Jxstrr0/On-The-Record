@@ -54,6 +54,9 @@ describe('the cloud code', () => {
     expect(cleanCloudCode('K7QF2MXP9WCDHT4')).toBeNull();
     expect(cleanCloudCode('K7QF2MXP9WCDHT4O')).toBeNull(); // O is not in the alphabet
     expect(cleanCloudCode(undefined)).toBeNull();
+    // An object whose toString isn't a function used to throw and stop the game at launch (red-team round, 9 Dec 2026).
+    expect(cleanCloudCode({ toString: 1 })).toBeNull();
+    expect(readCloudState(JSON.stringify({ on: true, code: { toString: 1 } }))).toEqual({ code: null, on: true, last: 0, fp: '' });
   });
 
   it('settings from storage are tidied: anything odd reads as off', () => {
