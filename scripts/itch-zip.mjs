@@ -3,7 +3,8 @@
 // Itch takes an HTML game as one .zip with index.html at the top (at most 1,000 files, 500 MB
 // unpacked, 200 MB a file, no paths that start with "/"). This zips dist/ into
 // itch/on-the-record-<version>.zip, leaving out sw.js (never registered on itch, see
-// game/ui/on-itch.ts) and the Passport bridge page (the itch copy's storage is its own).
+// game/ui/on-itch.ts) and the Passport bridge page (the itch copy has no Passport button; its storage is shared
+// with every itch game, see docs/ITCH.md).
 //   npm run build && node scripts/itch-zip.mjs
 // Then upload it on the game's itch.io edit page (docs/ITCH.md). Plain Node, no packages.
 import fs from 'node:fs';

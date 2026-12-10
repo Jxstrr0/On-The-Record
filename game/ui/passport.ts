@@ -13,6 +13,7 @@
 // studio kit, copied in unchanged.
 
 import { tally, type Career } from '../rules/career.ts';
+import { ON_ITCH } from './on-itch.ts';
 import { makeStamp, openPassport, passportSupported, saveStamp, type PassportStamp } from './passportStamp.ts';
 
 const KEY = 'otr.passport';
@@ -51,7 +52,8 @@ export function syncPassport(career: Career): void {
 }
 
 /** Can this browser open the Passport? */
-export const canOpenPassport = (): boolean => passportSupported();
+// Not on itch: the zip has no bridge page, so no stamp could arrive (red-team round, 9 Dec 2026).
+export const canOpenPassport = (): boolean => !ON_ITCH && passportSupported();
 
 /** The Credits button: save the stamp, then open the Passport straight from
  *  the tap. False when there's nothing to send yet (no verdict). */
