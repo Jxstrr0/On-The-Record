@@ -54,6 +54,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **10 December 2026, 1.7.0.3. No Passport button on the itch copy.** The itch
+  zip has no bridge page, so Add to Longlight Passport opened the studio's
+  Passport but no stamp could arrive. `canOpenPassport` (`game/ui/passport.ts`)
+  is false when `ON_ITCH`. From the red-team round of 9 December.
 - **10 December 2026, 1.7.0.2. A bent save can no longer stop Continue.**
   From the red-team round of 9 December. A case in progress at the trial
   stage with no trial, or a trial missing the parts the trial screen reads
