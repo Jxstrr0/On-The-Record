@@ -54,6 +54,11 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **11 December 2026, 1.8.0.1. Visits counted under the game's own site.**
+  The Cloudflare Web Analytics visit counter at the end of `index.html` used
+  Scrapline's site token, so On the Record's visits showed up under Scrapline.
+  It now uses On the Record's own Web Analytics site (Kelbo's yes, 11
+  December 2026). Nothing changes in play.
 - **11 December 2026, 1.8.0.0. Anonymous play counts.** Kelbo asked for
   PostHog play counts in every Longlight game, the way Prairie Engine Works
   does them. `game/ui/analytics.ts` sends short notes to PostHog in its
