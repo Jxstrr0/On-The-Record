@@ -16,9 +16,9 @@ describe('page policy', () => {
     const script = p.split('; ').find((d) => d.startsWith('script-src'))!;
     expect(script).not.toMatch(/unsafe-inline/);
     expect(script.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://static.cloudflareinsights.com', 'https://challenges.cloudflare.com']);
-    // A note from the Feedback form goes only to the contact-form Worker.
+    // A note from the Feedback form goes only to the contact-form Worker; play counts only to PostHog.
     const connect = p.split('; ').find((d) => d.startsWith('connect-src'))!;
-    expect(connect.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://assets.longlight.games/ontherecord/sound/', 'https://assets.longlight.games/ontherecord/voice/', 'https://cloudflareinsights.com', 'https://contact.longlight.games', 'https://saves.longlight.games/v1/ontherecord/', 'https://account.longlight.games/api/me']);
+    expect(connect.split(' ').filter((s) => s.startsWith('https:'))).toEqual(['https://assets.longlight.games/ontherecord/sound/', 'https://assets.longlight.games/ontherecord/voice/', 'https://cloudflareinsights.com', 'https://contact.longlight.games', 'https://saves.longlight.games/v1/ontherecord/', 'https://account.longlight.games/api/me', 'https://us.i.posthog.com']);
   });
 
   it('allows an inline script only by its fingerprint', () => {

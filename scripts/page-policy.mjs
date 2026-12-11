@@ -33,6 +33,9 @@ const FEEDBACK = 'https://contact.longlight.games';
 const CLOUD = 'https://saves.longlight.games/v1/ontherecord/';
 // The Longlight Supporter check (game/ui/supporter.ts): a yes or a no, never an email.
 const SUPPORTER = 'https://account.longlight.games/api/me';
+/** Anonymous play counts (game/ui/analytics.ts): PostHog's cookieless notes, posted only from
+ *  ontherecord.longlight.games and only while Settings › Play counts is On. */
+const PLAY_COUNTS = 'https://us.i.posthog.com';
 
 /** The sha256 fingerprint of each inline script in the page, in the form the policy wants. */
 export function inlineScriptHashes(html) {
@@ -68,8 +71,8 @@ export function pagePolicy(html) {
     // Audio decodes effects from there; music and the next voice lines are fetched ahead so they
     // start on cue); blob: and data: are the 3D kit reading its own textures.
     // The Feedback form posts to the contact-form Worker, cloud backup to the saves Worker, and
-    // the Supporter check asks the account Worker for a yes or a no.
-    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK} ${CLOUD} ${SUPPORTER}`,
+    // the Supporter check asks the account Worker for a yes or a no, and the play counts go to PostHog.
+    `connect-src 'self' blob: data: ${SOUND} ${VOICE} ${COUNTER_REPORT} ${FEEDBACK} ${CLOUD} ${SUPPORTER} ${PLAY_COUNTS}`,
     // The texture transcoder runs in workers the 3D kit builds in the browser (blob:).
     "worker-src 'self' blob:",
     "manifest-src 'self'",

@@ -811,6 +811,8 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .panel__title { margin: 0; font-size: 1.35rem; }
 .panel__title:focus { outline: none; }
 .panel__note { color: var(--home-muted); font-size: 0.92rem; }
+/* Play counts' Privacy link (game/ui/analytics.ts): steel like every link, with room to tap. */
+.panel__note--link a { color: var(--steel); display: inline-block; padding: 0.6rem 0.3rem; margin: -0.6rem -0.1rem; }
 .credits__passport { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; margin-top: 0.75rem; }
 .panel__status { color: var(--steel); font-size: 0.9rem; }
 .panel__warn { display: grid; gap: 0.5rem; padding: 0.7rem 0.8rem; border-left: 3px solid var(--brass); background: rgb(var(--brass-rgb) / 0.1); border-radius: 6px; }

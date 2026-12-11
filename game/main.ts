@@ -19,7 +19,8 @@ import { PlayScreen } from './ui/play.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { clearRun, clearSlot, loadCareer, loadRun, loadSlot, saveCareer, started, useSlot } from './ui/save.ts';
+import { clearRun, clearSlot, loadCareer, loadRun, loadSlot, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
+import { loadSeconds, startAnalytics, track } from './ui/analytics.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
@@ -142,11 +143,20 @@ function home(): void {
       next: prog.next ? { number: prog.next.number, title: prog.next.title, ...(prog.next.second ? { second: true } : {}) } : null,
       bench: benchOpen(prog) ? benchLine(career) : null,
     },
-    onBench: bench,
-    onContinue: () => (saved ? play(saved.caseId, false) : docket()),
+    onBench: () => {
+      track('game_started', { how: 'bench', first: false });
+      bench();
+    },
+    onContinue: () => {
+      track('game_started', { how: 'continue', first: false });
+      if (saved) play(saved.caseId, false);
+      else docket();
+    },
     onDesk: desk,
     onCareer: () => showCareer(home, all(career.path)),
     onNewCareer: (path) => {
+      // Anonymous play counts (game/ui/analytics.ts): first is true when neither chair had a career.
+      track('game_started', { how: `new_${path}`, first: !slotSummaries().some((s) => s.started) });
       saveCareer(newCareer(path));
       docket();
     },
@@ -171,6 +181,7 @@ const QUICK = { caseId: 'd1-01-porch-light', minutes: 15 } as const;
 
 function quickCase(): void {
   if (!app || !CATALOG.get(QUICK.caseId, 'defence')) return;
+  track('game_started', { how: 'quick', first: !slotSummaries().some((s) => s.started) });
   changeScreen('case');
   const root = app;
   opening(
@@ -708,5 +719,8 @@ if (app && new URLSearchParams(location.search).has('proof')) {
   // the look picker's 3D view alone, for its pictures (tools/look-shots.cjs)
   void import('./render/look-preview.ts').then((m) => m.startLookShot(app));
 } else {
+  // Anonymous play counts (game/ui/analytics.ts): the visit, then the start screen is up.
+  startAnalytics();
   home();
+  track('game_ready', { load_s: loadSeconds() });
 }

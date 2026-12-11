@@ -30,6 +30,8 @@ import { openOnSaves } from './career.ts';
 import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
 import { supporterLine } from './supporter-line.ts';
 import { whySupport } from './support-lines.ts';
+import { analyticsPref, PRIVACY_URL, setAnalytics } from './analytics.ts';
+import { ON_ITCH } from './on-itch.ts';
 
 type Backdrop = import('../render/backdrop.ts').Backdrop;
 
@@ -540,6 +542,16 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     });
     const fb = el('button', { class: 'btn btn--small', type: 'button' }, 'Feedback');
     fb.addEventListener('click', () => openFeedback('Settings'));
+    // Anonymous play counts (game/ui/analytics.ts): On by default; hidden on itch, where nothing is sent.
+    const playCounts = ON_ITCH ? null : toggle('Play counts', 'Anonymous, no cookies.', () => analyticsPref() !== 'off', setAnalytics);
+    const playCountsNote = ON_ITCH
+      ? null
+      : el(
+          'p',
+          { class: 'panel__note panel__note--link' },
+          'Counts which parts of the game get played, so the next update fixes the right thing. No cookies, nothing that says who you are, and never your save, your codes or anything you type. ',
+          el('a', { href: PRIVACY_URL, target: '_blank', rel: 'noopener' }, 'Privacy'),
+        );
     const savesCardEl = savesCard();
     return [
       savesCardEl,
@@ -567,6 +579,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
         'help',
         'Help and about',
         el('div', { class: 'row' }, ...helpLinks, fb),
+        playCounts,
+        playCountsNote,
         el('p', { class: 'panel__note' }, 'How you look in court is under Your record. Settings stay on this device.'),
         el('p', { class: 'panel__note' }, `On the Record ${opts.version} · © ${new Date().getFullYear()} Kelbo / Longlight Interactive`),
       ),

@@ -54,6 +54,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **11 December 2026, 1.8.0.0. Anonymous play counts.** Kelbo asked for
+  PostHog play counts in every Longlight game, the way Prairie Engine Works
+  does them. `game/ui/analytics.ts` sends short notes to PostHog in its
+  cookieless mode, with no PostHog script: the visit, the start screen up
+  (and how long it took), leaving the start screen for play (Continue, a new
+  career in either chair, the quick case, the bench, and whether it was the
+  first career on this phone), a case played to its verdict (won, the
+  outcome, how it ended, quick or not), a tap on a Support link, and leaving.
+  Only plain numbers, true or false and short words go; never a save, a code,
+  a firm name or anything typed, and no id. Only from
+  ontherecord.longlight.games, never from the itch copy, and Settings › Help
+  and about › Play counts switches it off (`otr.analytics`, not a save key).
+  The page policy lets the page post to `https://us.i.posthog.com`. For
+  players: anonymous play counts, no cookies; switch them off in Settings.
+  Tests in `tests/analytics.test.ts`.
 - **11 December 2026, 1.7.0.4. A message when the courtroom can't start, and
   an in-game check on Done investigating.** From Kelbo's play-check of 11
   December. In a browser that can't start WebGL, the trial went on as text
