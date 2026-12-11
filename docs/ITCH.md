@@ -9,6 +9,7 @@ itch plays an uploaded web game from `https://html-classic.itch.zone`, inside a 
 - skips the Longlight Supporter check, the sign-in link and the why-support and Support Longlight links (no sign-in cookie reaches a frame on another site, and itch has its own Support button), and ignores a Supporter answer already in storage (1.7.0.1: the check never runs there, so only something else could have put it there);
 - opens a short note in place of the feedback form, because the form's "I'm human" check only runs on ontherecord.longlight.games: feedback goes in the itch page's comments;
 - says in Your career › Saves that its careers are kept apart from ontherecord.longlight.games, and that a backup code moves one across;
+- sends no anonymous play counts and hides Settings › Play counts (1.8.0.0, `game/ui/analytics.ts`);
 - keeps no cloud code (1.7.0.1, below).
 
 Voices, music and sound come from `assets.longlight.games`, whose allowed list (R2 CORS) has had `https://html-classic.itch.zone` on it since 9 December 2026 (Kelbo's yes), so the itch copy has sound.

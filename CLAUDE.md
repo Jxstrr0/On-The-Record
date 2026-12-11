@@ -99,6 +99,23 @@ own read of the diff is the real check.
   `longlight.games/support.html`: the start screen's foot, the foot of
   Settings, and the verdict after a won case (once a visit, a module flag,
   nothing stored). Supporters never see them. Keep them short and never pushy.
+- **Anonymous play counts** (1.8.0.0, Kelbo 11 December 2026: PostHog play
+  counts in every game, the way Prairie Engine Works does it):
+  `game/ui/analytics.ts` sends short notes to PostHog in its cookieless mode
+  (nothing stored on the phone, no id, IP thrown away; no SDK, the file
+  builds each POST to `https://us.i.posthog.com/i/v0/e/` itself):
+  `$pageview`, `game_ready {load_s}`, `game_started {how, first}` (Continue,
+  a new career, the quick case, the bench), `case_finished {won, outcome,
+  via, quick}` (the verdict's first page), `support_tapped {from}` and
+  `$pageleave`, each with the version and seconds played. `clean` lets
+  through numbers, true or false and short plain words only: never send a
+  save, a save or cloud code, a firm name or anything typed, and never add an
+  id. Sent only from ontherecord.longlight.games; off on itch (`ON_ITCH`)
+  and when Settings › Help and about › Play counts is Off (`otr.analytics`,
+  "off" only, not a save key: never in a save code, a backup or the cloud
+  copy). No screen recordings. A new note or a new fact on one needs the
+  studio's privacy page (`privacy.html` in `Jxstrr0/Kelbo.Website`) kept
+  true. The numbers live in PostHog, never in this repo.
 - **Longlight Passport:** the stamp lives under `otr.passport`
   (`game/ui/passport.ts`), rebuilt from the career on every save; it is not
   a save and not in backups. `game/ui/passportStamp.ts` and
@@ -113,7 +130,8 @@ own read of the diff is the real check.
   outside scripts are Cloudflare Web Analytics, the cookieless visit counter at the end
   of `index.html`, like every Longlight game (4 December 2026), and
   Cloudflare Turnstile, the "I'm human" check, loaded only when the
-  Feedback form opens.
+  Feedback form opens. The play counts post to PostHog (`us.i.posthog.com`)
+  with no script of PostHog's.
 - **Feedback form** (`game/ui/feedback.ts`, Kelbo's pick, 5 December
   2026): opened from the home menu, the docket and the verdict. It posts
   to `https://contact.longlight.games/`, Longlight's `contact-form`

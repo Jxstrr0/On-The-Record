@@ -27,6 +27,7 @@ import { subtitles, type TalkLine } from './talk.ts';
 import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
 import { SUPPORT_URL, takeWinLine, whySupport } from './support-lines.ts';
+import { track } from './analytics.ts';
 
 /** The verdict's record line in a quick case (one case from the start screen, outside any career). */
 const QUICK_NOTE = 'Quick case: nothing goes on a record. Start your career to keep your verdicts.';
@@ -1710,6 +1711,8 @@ export class PlayScreen {
     if (!this.stung) {
       this.stung = true;
       sting(`music.verdict.${r.outcome}`);
+      // Anonymous play counts (game/ui/analytics.ts): a case played to its result, once per screen.
+      track('case_finished', { won: r.outcome === 'win', outcome: r.outcome, via: r.via, quick: this.quick === true });
     }
     const kept = onRecord(career, this.c.id);
     const appeal = this.c.court === 'appeal';
