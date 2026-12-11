@@ -65,7 +65,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   investigating (and Done reading on appeal) with days and leads left no
   longer opens the browser's own pop-up: the sheet under the board asks
   instead (`confirmEnd` in `game/ui/play.ts`), with Go to pretrial (or Write
-  the factum) and Keep investigating.
+  the factum) and Keep investigating (Keep reading on appeal).
 - **10 December 2026, 1.7.0.3. No Passport button on the itch copy.** The itch
   zip has no bridge page, so Add to Longlight Passport opened the studio's
   Passport but no stamp could arrive. `canOpenPassport` (`game/ui/passport.ts`)

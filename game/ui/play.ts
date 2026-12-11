@@ -436,7 +436,7 @@ export class PlayScreen {
                 this.run.endInvestigation();
                 this.render();
               }, 'btn btn--primary'),
-              this.button('Keep investigating', () => {
+              this.button(appeal ? 'Keep reading' : 'Keep investigating', () => {
                 this.confirmEnd = false;
                 this.render();
               }, 'btn btn--quiet'),
