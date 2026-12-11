@@ -72,6 +72,8 @@ export class PlayScreen {
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
+  /** "Done investigating" was pressed with days and leads left: ask in the sheet first. */
+  private confirmEnd = false;
   /** Leads the last one followed opened up: tagged "New" until opened (playtest round 1). */
   private freshLeads = new Set<string>();
   /** A scene playing over the board (a lead just followed, or a note read again). */
@@ -302,6 +304,7 @@ export class PlayScreen {
       b.addEventListener('click', () => {
         this.boardTab = id;
         this.pickedLead = null;
+        this.confirmEnd = false;
         this.render();
       });
       return b;
@@ -323,6 +326,7 @@ export class PlayScreen {
           );
           b.addEventListener('click', () => {
             this.pickedLead = on ? null : l.id;
+            this.confirmEnd = false;
             this.freshLeads.delete(l.id);
             this.render();
           });
@@ -415,17 +419,42 @@ export class PlayScreen {
             }, 'btn btn--quiet'),
           ),
         )
-      : el(
-          'div',
-          { class: 'sheet sheet--bare' },
-          this.button(appeal ? 'Done reading: write the factum ›' : 'Done investigating: go to pretrial ›', () => {
-            // Days left and leads to chase: check before they're given up (playtest round 1).
-            const left = s.daysLeft;
-            if (left > 0 && leads.length && !window.confirm(`You still have ${left} prep ${left === 1 ? 'day' : 'days'} and ${plural(leads.length, 'lead', 'leads')} you could follow. ${appeal ? 'Write the factum' : 'Go to pretrial'} anyway? Unused days are lost.`)) return;
-            this.run.endInvestigation();
-            this.render();
-          }, 'btn btn--set'),
-        );
+      : this.confirmEnd && s.daysLeft > 0 && leads.length
+        ? // Days left and leads to chase: check before they're given up (playtest
+          // round 1), in the game's own sheet rather than the browser's pop-up.
+          el(
+            'section',
+            { class: 'glass sheet', role: 'alertdialog', 'aria-live': 'polite', 'aria-labelledby': 'end-investigation-title' },
+            el('p', { class: 'kicker' }, `${s.daysLeft} prep ${s.daysLeft === 1 ? 'day' : 'days'} left`),
+            el('h2', { class: 'sheet__title', id: 'end-investigation-title' }, appeal ? 'Write the factum now?' : 'Go to pretrial now?'),
+            el('p', { class: 'sheet__text' }, `You still have ${plural(leads.length, 'lead', 'leads')} you could follow. Unused days are lost.`),
+            el(
+              'div',
+              { class: 'sheet__row' },
+              this.button(appeal ? 'Write the factum' : 'Go to pretrial', () => {
+                this.confirmEnd = false;
+                this.run.endInvestigation();
+                this.render();
+              }, 'btn btn--primary'),
+              this.button(appeal ? 'Keep reading' : 'Keep investigating', () => {
+                this.confirmEnd = false;
+                this.render();
+              }, 'btn btn--quiet'),
+            ),
+          )
+        : el(
+            'div',
+            { class: 'sheet sheet--bare' },
+            this.button(appeal ? 'Done reading: write the factum ›' : 'Done investigating: go to pretrial ›', () => {
+              if (s.daysLeft > 0 && leads.length) {
+                this.confirmEnd = true;
+                this.render();
+                return;
+              }
+              this.run.endInvestigation();
+              this.render();
+            }, 'btn btn--set'),
+          );
 
     const page = el(
       'div',

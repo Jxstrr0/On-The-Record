@@ -54,6 +54,18 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **11 December 2026, 1.7.0.4. A message when the courtroom can't start, and
+  an in-game check on Done investigating.** From Kelbo's play-check of 11
+  December. In a browser that can't start WebGL, the trial went on as text
+  but the courtroom's window stayed an empty dark band. `CourtStage`
+  (`game/ui/court-stage.ts`) now shows a note there (`.stage__failed`,
+  centred in the gap between the panels) saying the 3D courtroom couldn't
+  start, that the trial goes on as text, and to try Chrome or Safari with
+  hardware acceleration on or turn off 3D scenes in Settings. Done
+  investigating (and Done reading on appeal) with days and leads left no
+  longer opens the browser's own pop-up: the sheet under the board asks
+  instead (`confirmEnd` in `game/ui/play.ts`), with Go to pretrial (or Write
+  the factum) and Keep investigating (Keep reading on appeal).
 - **10 December 2026, 1.7.0.3. No Passport button on the itch copy.** The itch
   zip has no bridge page, so Add to Longlight Passport opened the studio's
   Passport but no stamp could arrive. `canOpenPassport` (`game/ui/passport.ts`)

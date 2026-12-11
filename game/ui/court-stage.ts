@@ -522,12 +522,43 @@ export class CourtStage {
       } else if (this.events.bench) view.toChair();
       requestAnimationFrame(() => this.el.classList.add('stage--ready'));
     } catch {
-      // No WebGL or no files: the trial goes on as text over the plain backdrop.
+      // No WebGL or no files: the trial goes on as text over the plain backdrop,
+      // with a line in the courtroom's place saying so (not a blank window).
+      if (this.closed) return;
       this.el.classList.add('stage--failed');
+      this.showFailed();
     } finally {
       this.opening = false;
       this.el.classList.remove('stage--loading');
     }
+  }
+
+  /** The note shown in the courtroom's place when the 3D room couldn't start. */
+  private failedNote: HTMLElement | null = null;
+
+  /** Say in the courtroom's window that the 3D room couldn't start, and how to
+   *  carry on, like the other Longlight games do. */
+  private showFailed(): void {
+    if (!this.failedNote) {
+      this.failedNote = el(
+        'p',
+        { class: 'stage__failed' },
+        el('b', {}, 'The 3D courtroom couldn’t start in this browser.'),
+        ' The trial goes on as text. For the room, try Chrome or Safari with hardware acceleration on, or turn off 3D scenes in Settings.',
+      );
+      this.el.append(this.failedNote);
+    }
+    this.placeFailed();
+  }
+
+  /** Centre the note in the gap between the trial's panels (or the screen). */
+  private placeFailed(): void {
+    const note = this.failedNote;
+    if (!note) return;
+    const gap = this.events.gap?.();
+    if (gap && gap.bottom - gap.top > 60) {
+      note.style.top = `${(gap.top + gap.bottom) / 2}px`;
+    } else note.style.removeProperty('top');
   }
 
   /** Hold one camera behind a page that isn't the trial (the verdict): nothing more plays. */
@@ -546,8 +577,10 @@ export class CourtStage {
   /** Turn the room on or off from the trial (the same switch as Settings). */
   setLive(on: boolean): void {
     store(VIEW_KEY, on ? 'on' : 'off');
+    this.el.classList.remove('stage--failed');
+    this.failedNote?.remove();
+    this.failedNote = null;
     if (on) {
-      this.el.classList.remove('stage--failed');
       void this.open();
       return;
     }
@@ -561,6 +594,7 @@ export class CourtStage {
   /** The screen was resized (a phone turned): re-aim the lift. */
   refit(): void {
     this.view?.setLift(this.events.lift());
+    this.placeFailed();
   }
 
   /** Called after every move: queue the new events and play them in order. */
