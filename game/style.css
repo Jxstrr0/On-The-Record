@@ -351,6 +351,24 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .stage { position: relative; height: 38svh; min-height: 12rem; background: #d9dde3; overflow: hidden; }
 .stage--off, .stage--failed { height: auto; min-height: 0; background: none; }
 .stage--failed .stage__toggle, .stage--failed .stage__caption { display: none; }
+/* The 3D room couldn't start: say so where the courtroom would be. */
+.stage__failed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: min(26rem, calc(100% - 2rem));
+  margin: 0;
+  padding: 0.8rem 1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(var(--brass-rgb) / 0.55);
+  background: rgb(15 20 27 / 0.82);
+  color: #f2ecdf;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.stage__failed b { display: block; margin-bottom: 0.25rem; font-family: var(--serif); font-size: 1.02rem; color: #c9a45c; }
 .court, .court__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage__caption {
   position: absolute;
