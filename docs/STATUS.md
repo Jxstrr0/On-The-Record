@@ -54,6 +54,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **12 December 2026, 1.9.0.1. The page description says what the game is.**
+  The description search engines show for the game (`index.html`) still read
+  "A courtroom career game from Longlight Interactive. In development.",
+  though 1.0 came out on 6 December 2026. It now reads "A free courtroom
+  career game. Work 118 hand-written cases from intake to verdict, for the
+  defence or the Crown, and build your record all the way to the bench."
+  (Kelbo asked for the fix, 12 December 2026). Nothing changes in play.
 - **11 December 2026, 1.9.0.0. Case of the day.** Kelbo picked it from the
   itch.io review ("for OTR, i like the guilty of not / daily"). A **Case of
   the day** door on the start screen, under Quick case, plays one case a
