@@ -8,7 +8,8 @@ import { ON_ITCH } from './on-itch.ts';
 import { CaseRun } from '../rules/caserun.ts';
 import { GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
-import { outcomeScene, recordPoints, threshold } from '../rules/verdict.ts';
+import { outcomeScene, recordPoints, threshold, type Outcome } from '../rules/verdict.ts';
+import type { DailyNote } from './daily.ts';
 import { isCrown } from '../rules/appeal.ts';
 import { attentionWord, leanWord } from '../rules/jury.ts';
 import { pressChance, type Action, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
@@ -31,6 +32,37 @@ import { track } from './analytics.ts';
 
 /** The verdict's record line in a quick case (one case from the start screen, outside any career). */
 const QUICK_NOTE = 'Quick case: nothing goes on a record. Start your career to keep your verdicts.';
+/** The same line in the case of the day (the start screen's daily case, outside any career). */
+const DAILY_NOTE = 'Case of the day: it stays off your career record. The day’s first verdict counts for your streak and your daily rank.';
+
+/** The case of the day, as the play screen needs it: the day's seed, and where a finished day's result goes. */
+export interface DailyPlay {
+  seed: string;
+  finish(outcome: Outcome, points: number): DailyNote;
+}
+
+/**
+ * Hands words to the phone's share sheet, or copies them where there isn't
+ * one (a PC, or the game's frame on itch.io). Never throws.
+ */
+export async function shareWords(text: string): Promise<'shared' | 'copied' | 'failed'> {
+  const nav = navigator as Navigator & { share?: (data: { text: string }) => Promise<void> };
+  if (typeof nav.share === 'function') {
+    try {
+      await nav.share({ text });
+      return 'shared';
+    } catch (e) {
+      // Closing the share sheet is a choice, not a failure.
+      if ((e as { name?: string } | null)?.name === 'AbortError') return 'shared';
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    return 'copied';
+  } catch {
+    return 'failed';
+  }
+}
 
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
@@ -70,6 +102,11 @@ export class PlayScreen {
    *  is saved, nothing goes on a record, and a real career's case in progress
    *  is never touched. */
   private quick: boolean;
+  /** The case of the day (game/ui/daily.ts): a quick case with the day's own
+   *  seed, whose first finish goes in the day's log. Null in any other case. */
+  private daily: DailyPlay | null;
+  /** What the day's log said once this case was finished, for the verdict page. */
+  private dailyNote: DailyNote | null = null;
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -86,15 +123,18 @@ export class PlayScreen {
   /** The intake scene's line showing, so a redraw keeps the place. */
   private intakeAt = 0;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; quick?: boolean }) {
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; quick?: boolean; daily?: DailyPlay }) {
     this.root = root;
     this.onQuit = onQuit;
     this.memory = memory;
-    const { quick, ...place } = seat ?? { path: c.path === 'crown' ? 'crown' : 'defence', stage: c.stage };
+    const { quick, daily, ...place } = seat ?? { path: c.path === 'crown' ? 'crown' : 'defence', stage: c.stage };
     this.seat = place;
-    this.quick = quick === true;
+    this.daily = daily ?? null;
+    // The case of the day plays the way a quick case does: nothing saved, nothing on a record.
+    this.quick = quick === true || !!daily;
     const saved = fresh || this.quick ? null : loadRun(c.id);
-    const seed = saved?.seed ?? `${c.id}-${Date.now().toString(36)}`;
+    // The day's seed is the same for everyone, so the same moves get the same rolls.
+    const seed = saved?.seed ?? daily?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state, memory);
     this.counted = saved?.counted ?? false;
     this.render();
@@ -1714,6 +1754,8 @@ export class PlayScreen {
       // Anonymous play counts (game/ui/analytics.ts): a case played to its result, once per screen.
       track('case_finished', { won: r.outcome === 'win', outcome: r.outcome, via: r.via, quick: this.quick === true });
     }
+    // The case of the day is finished once no appeal is left to decide: its first finish goes in the day's log.
+    if (this.daily && !this.dailyNote && !this.run.canAppeal()) this.dailyNote = this.daily.finish(r.outcome, r.points);
     const kept = onRecord(career, this.c.id);
     const appeal = this.c.court === 'appeal';
     const verdict = s.trial?.verdict;
@@ -1737,7 +1779,7 @@ export class PlayScreen {
     // ---- page 1: the verdict ----
     const kicker =
       r.via === 'deal' ? 'The deal' : r.via === 'withdrawn' ? 'Withdrawn' : r.via === 'appeal' ? 'Court of Appeal · appeal allowed' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
-    const recordNote = this.quick ? QUICK_NOTE : this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
+    const recordNote = this.daily ? DAILY_NOTE : this.quick ? QUICK_NOTE : this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
     const first = el(
       'div',
       { class: 'verdict__page verdict__page--0' },
@@ -1751,6 +1793,7 @@ export class PlayScreen {
           ? el('p', { class: 'verdict__note' }, 'What you found could have proved it, so withdrawing counts for a quarter of a partial result. Withdrawing pays in full when the evidence can’t carry the charge.')
           : null,
       el('p', { class: 'verdict__note' }, recordNote),
+      ...this.dailyLines(),
       this.appealCard(),
     );
 
@@ -1826,16 +1869,22 @@ export class PlayScreen {
       draw();
       (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus();
     };
+    // Leaving with an appeal still open closes the day on the verdict as it stands.
+    const closeDay = () => {
+      if (this.daily && !this.dailyNote) this.dailyNote = this.daily.finish(r.outcome, r.points);
+    };
     const quit = () => {
+      closeDay();
       this.stage?.close();
       this.stage = null;
       this.onQuit();
     };
     const again = () => {
+      closeDay();
       this.stage?.close();
       this.stage = null;
       if (!this.quick) clearRun();
-      const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, { ...this.seat, quick: this.quick });
+      const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, { ...this.seat, quick: this.quick, ...(this.daily ? { daily: this.daily } : {}) });
       void fresh;
     };
     const draw = () => {
@@ -1974,6 +2023,20 @@ export class PlayScreen {
   }
 
   /** On the result screen: the way into an appeal, or how the appeal went. */
+  /** The case of the day's lines on the verdict page: the streak, the rank and a Share button. */
+  private dailyLines(): (HTMLElement | null)[] {
+    if (!this.daily) return [];
+    const note = this.dailyNote;
+    if (!note) return [el('p', { class: 'verdict__note' }, 'Today’s case is finished once the appeal is decided, or you accept the verdict.')];
+    const status = el('span', { class: 'verdict__shared', role: 'status' });
+    const share = this.button('Share today’s result', () => {
+      void shareWords(note.share).then((how) => {
+        status.textContent = how === 'copied' ? 'Copied. Paste it wherever you like.' : how === 'failed' ? 'This browser won’t let the game copy or share.' : '';
+      });
+    }, 'btn btn--set btn--small');
+    return [...note.lines.map((l) => el('p', { class: 'verdict__note' }, l)), el('p', { class: 'verdict__share' }, share, status)];
+  }
+
   private appealCard(): HTMLElement | null {
     const heard = this.run.state.appeal;
     if (heard && heard.grounds.length === 0) return null; // the verdict was accepted
