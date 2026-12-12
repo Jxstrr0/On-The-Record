@@ -73,6 +73,17 @@ own read of the diff is the real check.
   play), IndexedDB `otr`, caches `otr-`, save code `OTR1:`, backup file
   `on-the-record-backup-YYYY-MM-DD.txt`.
   Never clear anything outside the `otr` prefix.
+- **Case of the day** (1.9.0.0, Kelbo 11 December 2026): one stage 1 or 2
+  case a day from the start screen, the same for everyone and with the same
+  rolls, played outside any career like the quick case (`PlayScreen`'s
+  `daily` seat). Rules in `game/rules/daily.ts` stay pure: the interface
+  hands in the phone's calendar day as a `YYYY-MM-DD` key
+  (`game/ui/daily.ts`). The day's first verdict keeps a day streak and daily
+  points (a daily rank) under `otr.daily`, on this phone only: not a save
+  key, never in a save code, a backup or the cloud copy, and always read
+  through `tidyDaily`. Changing the pool, the shuffle or the seed changes
+  the day's case for everyone, so do it only on purpose. Its play counts
+  reuse the quick case's notes (`game_started` how "daily").
 - **Cloud backup** (`game/ui/cloud.ts`, 1.1.0.0, Kelbo 8 December 2026):
   off until the player switches it on in Your career › Saves. Then both
   chairs' `OTR1:` codes, joined by `$`, go to Longlight's shared cloud saves
@@ -105,7 +116,7 @@ own read of the diff is the real check.
   (nothing stored on the phone, no id, IP thrown away; no SDK, the file
   builds each POST to `https://us.i.posthog.com/i/v0/e/` itself):
   `$pageview`, `game_ready {load_s}`, `game_started {how, first}` (Continue,
-  a new career, the quick case, the bench), `case_finished {won, outcome,
+  a new career, the quick case, the case of the day, the bench), `case_finished {won, outcome,
   via, quick}` (the verdict's first page), `support_tapped {from}` and
   `$pageleave`, each with the version and seconds played. `clean` lets
   through numbers, true or false and short plain words only: never send a

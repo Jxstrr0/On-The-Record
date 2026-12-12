@@ -16,6 +16,8 @@ import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
 import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
+import { dailyToday, finishDaily } from './ui/daily.ts';
+import { outcomeWord } from './rules/daily.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
@@ -131,6 +133,8 @@ function home(): void {
   // And the office's music Continue lands on, once the theme has had a few
   // seconds' head start, so the docket's music starts on time too.
   if (career.record.length || saved) window.setTimeout(() => screenNow() === 'home' && preloadMusic([stageMusic(prog.stage)]), 4000);
+  // Today's case of the day, and where the day streak stands.
+  const today = dailyToday();
   renderHome(app, {
     version: __GAME_VERSION__,
     career: {
@@ -168,6 +172,16 @@ function home(): void {
     onLoaded: home,
     packs: CATALOG.packs,
     quick: CATALOG.get(QUICK.caseId, 'defence') ? { title: CATALOG.get(QUICK.caseId, 'defence')!.title, minutes: QUICK.minutes, onPlay: quickCase } : null,
+    daily: today
+      ? {
+          title: today.card.title,
+          chair: today.card.kind === 'civil' ? (today.card.playerParty === 'defence' ? 'for the defendant' : 'for the plaintiff') : today.pick.path === 'crown' ? 'for the Crown' : 'for the defence',
+          done: today.done ? outcomeWord(today.done.outcome) : null,
+          streak: today.streak,
+          rank: today.rank,
+          onPlay: dailyCase,
+        }
+      : null,
   });
 }
 
@@ -187,6 +201,26 @@ function quickCase(): void {
   opening(
     () => loadCase(QUICK.caseId, 'defence'),
     (c) => new PlayScreen(root, c, home, true, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true }),
+    () => {},
+  );
+}
+
+/**
+ * The case of the day (game/rules/daily.ts, game/ui/daily.ts): one stage 1 or
+ * 2 case a day, the same for everyone and with the same rolls, played from
+ * the start screen the way the quick case is. Its first finish each day goes
+ * in the day's own log (a streak and a rank); no career is touched.
+ */
+function dailyCase(): void {
+  const today = dailyToday();
+  if (!app || !today) return;
+  track('game_started', { how: 'daily', first: !slotSummaries().some((s) => s.started) });
+  changeScreen('case');
+  const root = app;
+  const { pick } = today;
+  opening(
+    () => loadCase(pick.id, pick.path),
+    (c) => new PlayScreen(root, c, home, true, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } }),
     () => {},
   );
 }

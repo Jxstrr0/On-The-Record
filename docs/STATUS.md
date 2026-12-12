@@ -54,6 +54,34 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **11 December 2026, 1.9.0.0. Case of the day.** Kelbo picked it from the
+  itch.io review ("for OTR, i like the guilty of not / daily"). A **Case of
+  the day** door on the start screen, under Quick case, plays one case a
+  day: the same case for everyone, with the same rolls (the day seeds the
+  trial), drawn from the 56 stage 1 and 2 files of both chairs so every case
+  comes up once before any repeats. It plays the way the quick case does
+  (`PlayScreen`'s `daily` seat: nothing saved, nothing on a career record),
+  and the day changes at midnight on the phone's own clock. The day's first
+  verdict counts: it keeps a **day streak** (days finished in a row, win or
+  lose) and **daily points** (that verdict's record points) that earn a
+  **daily rank**, from Gallery regular through Duty counsel, Docket regular,
+  Courthouse fixture and Bencher to King's Counsel. Playing the day's case
+  again is practice. The verdict page says where the streak and rank stand
+  and has a **Share today's result** button (the phone's share sheet, or a
+  copy): the day, the case's title, the result, the last seven days as
+  squares, the streak and the rank, and nothing about the player. An appeal
+  is decided before the day counts; leaving with one open closes the day on
+  the verdict as it stands. Rules in `game/rules/daily.ts` (pure: the date
+  comes in as a key), storage and wording in `game/ui/daily.ts`, the door in
+  `game/ui/home.ts`, `dailyCase` in `game/main.ts`. The log lives under
+  `otr.daily` on this phone only: not a save key, never in a save code, a
+  backup or the cloud copy, and rebuilt field by field when read
+  (`tidyDaily`). Play counts gain no new note or fact: starting it sends
+  `game_started` with how "daily", and its verdict sends `case_finished` as a
+  quick case does. 29 tests in `tests/daily.test.ts`. Not done here: a case
+  left part-way starts over (as the quick case does), the streak does not
+  follow a save code to another phone, and there is no leaderboard (that
+  needs a server).
 - **11 December 2026, 1.8.0.1. Visits counted under the game's own site.**
   The Cloudflare Web Analytics visit counter at the end of `index.html` used
   Scrapline's site token, so On the Record's visits showed up under Scrapline.

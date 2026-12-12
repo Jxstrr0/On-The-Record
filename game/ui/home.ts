@@ -71,6 +71,8 @@ export interface HomeOptions {
   packs: PackManifest[];
   /** One case to try with no career (the quick case); null when it isn't in this build. */
   quick?: { title: string; minutes: number; onPlay: () => void } | null;
+  /** The case of the day (game/ui/daily.ts); null when the day has none. `done` is today's result in a word, once it's in. */
+  daily?: { title: string; chair: string; done: string | null; streak: number; rank: string; onPlay: () => void } | null;
 }
 
 const PATHS: Record<CareerPath, { name: string; role: string; line: string }> = {
@@ -172,6 +174,19 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   // First thing under it on a first visit; after a career's own doors once one has begun.
   const quick = opts.quick ? menuButton('Quick case', [`${opts.quick.title}: one case, about ${opts.quick.minutes} minutes.`, 'No career, nothing goes on your record.'], 'menu__quick') : null;
   if (quick && opts.quick) quick.addEventListener('click', leave(opts.quick.onPlay));
+  // The case of the day: one case a day, the same for everyone, with a day streak and a rank (this game's own door too).
+  const d = opts.daily;
+  const daily = d
+    ? menuButton(
+        'Case of the day',
+        [
+          d.done ? `Today: ${d.done}. Play it again for practice; a new case comes tomorrow.` : `${d.title}, ${d.chair}: one case, the same for everyone today.`,
+          d.streak > 0 ? `Day streak ${d.streak} · ${d.rank}` : 'Finish it to start a day streak and earn a daily rank.',
+        ],
+        'menu__quick menu__daily',
+      )
+    : null;
+  if (daily && d) daily.addEventListener('click', leave(d.onPlay));
   if (c.started) {
     const desk = menuButton('Your desk', ['The office, your record wall and mementos']);
     desk.addEventListener('click', leave(opts.onDesk));
@@ -193,6 +208,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
   }
 
   if (quick) items.push(quick);
+  if (daily) items.push(daily);
 
   const small = (label: string, panel: Panel) => {
     const b = el('button', { class: 'menu__small', type: 'button' }, label);

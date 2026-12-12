@@ -2258,6 +2258,10 @@ html.has-set #app { position: relative; z-index: 1; }
 .feedback__status:empty { display: none; }
 .feedback__actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .verdict__feedback { width: 100%; }
+/* The case of the day's Share button on the verdict page, with its "Copied" note beside it. */
+.verdict__share { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.verdict__share .btn { width: auto; }
+.verdict__shared { font-size: 0.86rem; color: var(--set-muted); }
 /* The Support Longlight link under the verdict's buttons: quiet, underlined, a full 44 px tall on a phone. */
 .verdict__support { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 0.85rem; color: var(--steel); text-decoration: underline; }
 .verdict__support:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; border-radius: 6px; }
