@@ -251,7 +251,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     { class: 'home__foot' },
     // The official logo file from the press kit (never redrawn or recoloured).
     el('img', { class: 'home__logo', src: `${base}brand/longlight-logo-dark.svg`, alt: 'Longlight Interactive', width: '208', height: '67' }),
-    el('span', {}, `A Longlight Interactive game · v${opts.version}`),
+    // Made in Canada (Kelbo, 17 Dec 2026): the same maple leaf as longlight.games, in the line's own colour.
+    el('span', {}, 'A Longlight Interactive game, made in Canada', mapleLeaf(), ` ·\u00a0v${opts.version}`),
     // Why support, in one quiet line (game/ui/support-lines.ts); hidden for Supporters.
     whySupport('title', 'why--foot'),
     // A Longlight Supporter's badge (game/ui/supporter-line.ts); hidden for everyone else.
@@ -711,6 +712,22 @@ function savePlaces(): number {
 const SAVES_ICON = '<path d="M4 8h16v11H4z"/><path d="M5 8l2-3h10l2 3"/><path d="M10 12h4"/>';
 const SETTINGS_ICON = '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>';
 const HELP_ICON = '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>';
+
+/** The studio's single-colour maple leaf, the same path as longlight.games, built as SVG nodes (no innerHTML). */
+const MAPLE_LEAF =
+  'm11.46 24 0.27-5.14a0.57 0.57 0 0 0-0.66-0.58l-5.12 0.9 0.69-1.91a0.39 0.39 0 0 0-0.12-0.43l-5.6-4.54 1.26-0.59a0.39 0.39 0 0 0 0.2-0.47l-1.11-3.41 3.23 0.68a0.39 0.39 0 0 0 0.43-0.23l0.63-1.47 2.52 2.7a0.39 0.39 0 0 0 0.66-0.34l-1.21-6.27 1.95 1.13a0.39 0.39 0 0 0 0.54-0.16l1.98-3.88 1.98 3.88a0.39 0.39 0 0 0 0.54 0.16l1.95-1.13-1.21 6.27a0.39 0.39 0 0 0 0.66 0.34l2.52-2.7 0.63 1.47a0.39 0.39 0 0 0 0.43 0.23l3.23-0.68-1.11 3.41a0.39 0.39 0 0 0 0.2 0.47l1.26 0.59-5.6 4.54a0.39 0.39 0 0 0-0.12 0.43l0.69 1.91-5.12-0.9a0.57 0.57 0 0 0-0.66 0.58l0.27 5.14z';
+function mapleLeaf(): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.setAttribute('class', 'home__leaf');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', MAPLE_LEAF);
+  svg.append(path);
+  return svg;
+}
 
 /** One button of the shared row: an icon over its label. */
 function sharedButton(label: string, icon: string, extra: HTMLElement | null = null): HTMLButtonElement {

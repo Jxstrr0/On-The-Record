@@ -2382,6 +2382,7 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
 .home__foot { font-family: var(--studio-font); gap: 0.15rem 0.6rem; }
 .home__logo { width: 5.5rem; }
 .home__foot .why--foot { min-height: 36px; }
+.home__leaf { width: 1.05em; height: 1.05em; fill: currentColor; vertical-align: -0.16em; margin-left: 0.3em; }
 
 /* The quick case (one case, no career): the full row under the big button, with its two lines shown on every screen. */
 .home__menu > .menu__quick { grid-column: 1 / -1; text-align: left; }
