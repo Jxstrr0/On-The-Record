@@ -186,3 +186,12 @@ own read of the diff is the real check.
   out of the shared row.
 - Studio-wide facts (names already taken, reusable systems in other games):
   `Jxstrr0/Kelbo.Website` `.github/LONGLIGHT-STUDIO.md`.
+
+## Reuse first, keep it lean
+
+A preference, not a hard rule (Kelbo, 20 December 2026: fewer tokens spent and less code to look after).
+
+- Before writing something new, look for what the repo already has: an existing helper, table or module, the language's standard library, or a built-in browser or platform feature.
+- Add no new dependency, package, CDN script or outside service without a reason written in the PR.
+- Make the smallest change that does the job. Don't refactor or tidy beyond the task.
+- For bigger changes (a new feature, or edits across several files, not a one-liner), run `/simplify` on the diff before opening the PR.
