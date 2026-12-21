@@ -293,6 +293,7 @@
   "motions": [
     {
       "id": "exclude-search",
+      "shift": { "possession": -5 },
       "label": "Exclude the tools: the search breached the Charter",
       "argument": "Constable Sinclair stopped Kiera for a tail light and searched the trunk on her \"I guess\". Consent to a search only counts if the person knows what they're agreeing to and that they can refuse. He told her neither. Ask the judge to find the search unreasonable under section 8 and exclude the tools under section 24(2). Needs the body camera video.",
       "requires": [
@@ -524,6 +525,7 @@
         },
         {
           "id": "sin-refuse",
+          "excludedBy": "exclude-search",
           "kind": "press",
           "topic": "The right to refuse",
           "lines": [

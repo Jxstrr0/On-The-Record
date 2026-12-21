@@ -231,6 +231,23 @@ describe('defence case and closing', () => {
   });
 });
 
+describe('a granted motion', () => {
+  const c = { ...MINI, motions: MINI.motions.map((m) => ({ ...m, shift: { identity: -8 } })) };
+  const won = new Trial(c, { ...FULL_PREP, granted: ['exclude-photo'] }, 's');
+  const lost = new Trial(c, FULL_PREP, 's');
+
+  it('moves where the proof starts', () => {
+    expect(won.state.proof.identity).toBe((lost.state.proof.identity ?? 0) - 8);
+  });
+
+  it('leaves nothing to say about evidence the judge threw out', () => {
+    const out = c.evidence.find((e) => e.excludedBy === 'exclude-photo');
+    expect(out).toBeDefined();
+    expect(lost.earnable(out!.side, [`exhibit:${out!.id}`])).toBe(true);
+    expect(won.earnable(out!.side, [`exhibit:${out!.id}`])).toBe(false);
+  });
+});
+
 describe('verdicts and points', () => {
   it('convicts only when every issue is proved beyond reasonable doubt', () => {
     expect(decideVerdict(MINI, { identity: 80, intent: 76 }).result).toBe('claim');

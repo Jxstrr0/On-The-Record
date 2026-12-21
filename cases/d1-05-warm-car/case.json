@@ -284,6 +284,7 @@
   "motions": [
     {
       "id": "exclude-breath",
+      "shift": { "procedure": -6 },
       "label": "Exclude the breath results",
       "argument": "A breath technician must watch the subject for fifteen minutes so that alcohol in the mouth (from a burp or a hiccup) can't push the reading up. The room's own video shows six minutes and a hiccup. Needs the video.",
       "requires": [
@@ -639,6 +640,7 @@
         },
         {
           "id": "nat-handover",
+          "excludedBy": "exclude-breath",
           "kind": "press",
           "topic": "When she handed Simone to the technician",
           "effects": {
@@ -723,6 +725,7 @@
         },
         {
           "id": "amu-six",
+          "excludedBy": "exclude-breath",
           "kind": "impeach",
           "topic": "The video shows six minutes and a hiccup",
           "effects": {

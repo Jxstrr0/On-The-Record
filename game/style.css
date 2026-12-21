@@ -125,7 +125,7 @@
 }
 @media (prefers-color-scheme: light) {
   :root[data-menu="lilac"] { --accent: #6a33ad; /* purple, dark enough for text on parchment */ }
-  :root[data-menu="lilac"] .btn--primary:not(.home .btn--primary) { color: var(--parchment); }
+  :root[data-menu="lilac"] .btn--primary:not(.home .btn--primary, .screen--set .btn--primary) { color: var(--parchment); }
 }
 
 * { box-sizing: border-box; }
@@ -623,6 +623,9 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
   background: var(--ink);
   color-scheme: dark;
   isolation: isolate;
+  --accent: var(--brass); /* the page is dark in light mode too: keep the bright accents */
+  --accent-2: var(--steel);
+  --focus: var(--steel);
 }
 .home__backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #1a212b; }
 .home__still img, .backdrop, .backdrop__canvas {
@@ -1021,6 +1024,9 @@ html.has-set #app { position: relative; z-index: 1; }
   --glass-edge: rgb(242 236 223 / 0.14);
   --set-text: var(--parchment);
   --set-muted: #c4bcac;
+  --accent: var(--brass); /* dark glass in light mode too: keep the bright accents */
+  --accent-2: var(--steel);
+  --focus: var(--steel);
   height: 100svh;
   min-height: 0;
   overflow: hidden;
@@ -1169,6 +1175,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .folder__link {
   justify-self: start;
   border: 0;
+  min-height: 2.75rem; /* a thumb's worth */
   padding: 0.2rem 0;
   background: none;
   color: var(--steel-deep);
@@ -1291,6 +1298,7 @@ html.has-set #app { position: relative; z-index: 1; }
 
 /* ---- Case screens on the set (game/ui/play.ts, game/ui/talk.ts) ---- */
 .set__panel { flex: 0 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.set__panel[hidden] { display: none; }
 .btn--set {
   background: var(--glass);
   border-color: var(--glass-edge);
@@ -1473,6 +1481,8 @@ html.has-set #app { position: relative; z-index: 1; }
 .offer-card__note { margin: 0; font-size: 0.82rem; color: var(--set-muted); }
 .offer-card__note--stakes { color: var(--set-text); border-left: 3px solid var(--brass); padding-left: 0.5rem; }
 .screen--set .folder__link { color: var(--steel-deep); }
+/* on dark glass, not the folder's parchment */
+.offer-card .folder__link, .sheet .folder__link { color: var(--steel); }
 .ruling { justify-self: start; margin: 0.1rem 0; padding: 0.05rem 0.6rem; border: 2.5px solid currentColor; border-radius: 6px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-3deg); }
 .ruling--granted { color: var(--steel); }
 .ruling--denied { color: #a9acb1; }
@@ -1637,7 +1647,7 @@ html.has-set #app { position: relative; z-index: 1; }
   .strip__delta:empty { display: none; }
   .strip__q { grid-row: 3; margin: 0; }
 }
-.issue--proved .strip__val { color: var(--steel); font-weight: 700; }
+.strip__val--good { color: var(--steel); font-weight: 700; }
 .meter--strip { height: 5px; border-radius: 3px; overflow: visible; }
 .meter--strip .meter__fill { border-radius: 3px; }
 .trial__tools { display: flex; gap: 0.35rem; flex: none; }
@@ -1733,7 +1743,10 @@ html.has-set #app { position: relative; z-index: 1; }
   font: inherit;
   font-size: 0.78rem;
   cursor: pointer;
+  position: relative;
 }
+/* the pill stays slim; the space around it takes the tap too */
+.actions::after { content: ''; position: absolute; inset: -0.6rem -0.3rem; }
 .actions:focus-visible { outline: 3px solid var(--steel); outline-offset: 2px; }
 .actions__label { font-weight: 600; color: var(--set-text); }
 .actions__dots { display: inline-flex; flex-wrap: wrap; gap: 0.18rem; max-width: 7.5rem; }
@@ -1909,7 +1922,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .verdict__dots i.on { width: 1.1rem; background: var(--parchment); }
 .verdict__buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .verdict__buttons > .btn { flex: 1 1 8rem; margin: 0; }
-.verdict__home { display: flex; gap: 0.45rem; flex: 1 1 100%; }
+.verdict__home { display: flex; flex-wrap: wrap; gap: 0.45rem; flex: 1 1 100%; }
 .verdict__home .btn { flex: 1; margin: 0; }
 .only-wide { display: none !important; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {

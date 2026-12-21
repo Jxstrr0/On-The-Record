@@ -287,15 +287,20 @@ export class CourtView {
     return this.speakNow(castId, text, opts, keys);
   }
 
-  /** speak, once the line's word timings are here (or couldn't be fetched: then the mouth guesses). */
-  private speakNow(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean; punch?: number }, keys: string[]): Promise<void> {
-    for (const p of this.people.values()) p.stop();
+  /** Cut to whoever has the floor, without a word from them (the player skipped ahead). */
+  lookAt(castId: string, cross = false): void {
     this.speaker = castId;
     if (castId === this.opts.counsel.crown || castId === this.opts.counsel.defence) this.lastCounsel = castId;
     this.toLectern(castId);
-    const shot = this.shotFor(castId, opts.cross ?? false);
+    const shot = this.shotFor(castId, cross);
     // a speaker with no camera of their own is the wide shot's subject
     this.cut(shot, shot === 'bench_wide' ? [castId] : undefined);
+  }
+
+  /** speak, once the line's word timings are here (or couldn't be fetched: then the mouth guesses). */
+  private speakNow(castId: string, text: string, opts: { voice?: string; emotion?: Emotion; cross?: boolean; punch?: number }, keys: string[]): Promise<void> {
+    for (const p of this.people.values()) p.stop();
+    this.lookAt(castId, opts.cross);
     if (opts.punch) this.punchIn(opts.punch);
     const person = this.people.get(castId);
     // Library lines (objections, rulings) have up to three takes: pick one.

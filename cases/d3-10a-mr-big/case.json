@@ -302,6 +302,7 @@
   "motions": [
     {
       "id": "exclude-confession",
+      "shift": { "killed": -14 },
       "label": "Keep out the confession to \"Lou\"",
       "argument": "A confession to an undercover crime boss is presumed inadmissible. This one was bought: five months, $9,800, a lonely man with a dying mother, told his only friends would leave him if he lied and that Lou would fix everything if he confessed. It has no marker of reliability. Every detail was in the newspaper or in the police's own script, and the one place he named, the kitchen, has no blood in it. Its prejudice far outweighs its worth, and the way it was obtained preyed on his loneliness.",
       "requires": [
@@ -558,6 +559,7 @@
         },
         {
           "id": "lou-x-23",
+          "excludedBy": "exclude-confession",
           "kind": "impeach",
           "topic": "Scenario 23",
           "lines": [
@@ -647,6 +649,7 @@
       "cross": [
         {
           "id": "has-x-23",
+          "excludedBy": "exclude-confession",
           "kind": "impeach",
           "topic": "Plant method",
           "lines": [
@@ -851,6 +854,7 @@
         },
         {
           "id": "far-why",
+          "excludedBy": "exclude-confession",
           "topic": "Why he said it",
           "lines": [
             "d3-10a.direct.player.04",
@@ -960,6 +964,7 @@
     },
     {
       "id": "s23-ex",
+      "excludedBy": "exclude-confession",
       "name": "scenario 23",
       "description": "Undercover script, two weeks before the hotel suite: Benny tells the target how the boss fixed things for \"a guy who took a bat to someone who owed money\". Script note: \"Plant method. Gauge reaction.\"",
       "side": "defence",

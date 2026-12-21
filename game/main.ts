@@ -121,6 +121,16 @@ function showCareer(back: () => void, cases: CaseMeta[]): void {
 
 /** The home screen: title, live courtroom, and the menu. */
 function home(): void {
+  startScreen();
+}
+
+/** A quick case or the case of the day is over and the player wants more: their career, or the choice of chair for a first one. */
+function intoCareer(): { label: string; first: boolean; go: () => void } {
+  const has = slotSummaries().some((s) => s.started);
+  return has ? { label: 'Go to your career', first: false, go: () => docket() } : { label: 'Start your career', first: true, go: () => startScreen('path') };
+}
+
+function startScreen(first?: 'path'): void {
   if (!app) return;
   changeScreen('home');
   setScene(null);
@@ -182,7 +192,7 @@ function home(): void {
           onPlay: dailyCase,
         }
       : null,
-  });
+  }, first);
 }
 
 /**
@@ -200,7 +210,7 @@ function quickCase(): void {
   const root = app;
   opening(
     () => loadCase(QUICK.caseId, 'defence'),
-    (c) => new PlayScreen(root, c, home, true, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true }),
+    (c) => new PlayScreen(root, c, home, true, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true, career: intoCareer() }),
     () => {},
   );
 }
@@ -220,7 +230,7 @@ function dailyCase(): void {
   const { pick } = today;
   opening(
     () => loadCase(pick.id, pick.path),
-    (c) => new PlayScreen(root, c, home, true, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } }),
+    (c) => new PlayScreen(root, c, home, true, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], career: intoCareer(), daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } }),
     () => {},
   );
 }

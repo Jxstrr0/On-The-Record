@@ -30,7 +30,7 @@
         "name": "Jun Takeda",
         "role": "first-year associate, Ostrander Bell LLP; a moot court finalist",
         "perk": "second-chair",
-        "pitch": "Quick at the counsel table: one more action point in every witness phase.",
+        "pitch": "Quick at the counsel table: one more action in every witness phase.",
         "lines": ["firm.junior.takeda.01"]
       },
       {
@@ -56,7 +56,7 @@
         "name": "Rhys Brady",
         "role": "junior Crown; argued every moot his law school entered",
         "perk": "second-chair",
-        "pitch": "The next exhibit is in your hand before you reach for it: one more action point in every witness phase.",
+        "pitch": "The next exhibit is in your hand before you reach for it: one more action in every witness phase.",
         "lines": ["firm.junior.brady.01"]
       },
       {
@@ -93,7 +93,7 @@
         "areas": ["criminal"],
         "skill": 0.85,
         "perk": "second-chair",
-        "pitch": "Fast on her feet in a criminal court: one more action point in every witness phase, and she takes the criminal files you pass.",
+        "pitch": "Fast on her feet in a criminal court: one more action in every witness phase, and she takes the criminal files you pass.",
         "lines": ["firm.staff.ishikawa.01"]
       },
       {

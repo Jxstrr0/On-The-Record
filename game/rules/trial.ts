@@ -312,7 +312,8 @@ export class Trial {
     const theory = c.theories.find((t) => t.id === prep.theory);
     if (!theory) throw new Error(`Unknown theory "${prep.theory}"`);
     const proof: Record<string, number> = {};
-    for (const issue of c.issues) proof[issue.id] = clamp(issue.start + (theory.shift?.[issue.id] ?? 0), 0, 100);
+    const won = c.motions.filter((m) => prep.granted.includes(m.id));
+    for (const issue of c.issues) proof[issue.id] = clamp(issue.start + (theory.shift?.[issue.id] ?? 0) + won.reduce((sum, m) => sum + (m.shift?.[issue.id] ?? 0), 0), 0, 100);
     // The judge remembers the player from earlier cases: patience starts higher or lower.
     const patience = { claim: c.judge.patience, defence: c.judge.patience };
     patience[this.player] = clamp(c.judge.patience + (prep.memory?.patience ?? 0), 0, TUNING.patience.max);
@@ -418,11 +419,14 @@ export class Trial {
     return (needs ?? []).every((n) => {
       if (this.state.record.includes(n)) return true;
       const [kind, ref] = n.split(':') as [string, string];
-      if (kind === 'exhibit') return this.meets(this.c.evidence.find((e) => e.id === ref)?.requires, party);
+      if (kind === 'exhibit') {
+        const e = this.c.evidence.find((x) => x.id === ref);
+        return !this.excluded(e?.excludedBy) && this.meets(e?.requires, party);
+      }
       if (kind === 'broken') return true;
       for (const w of this.c.witnesses) {
         const item = kind === 'said' ? (w.direct.find((d) => d.id === ref) ?? w.cross.find((x) => x.id === ref)) : w.cross.find((x) => x.id === ref);
-        if (item) return (item.requires ?? []).every((r) => known.has(r)) && (w.calledBy !== party || (w.requires ?? []).every((r) => known.has(r)));
+        if (item) return !this.excluded(item.excludedBy) && (item.requires ?? []).every((r) => known.has(r)) && (w.calledBy !== party || (w.requires ?? []).every((r) => known.has(r)));
       }
       return true;
     });

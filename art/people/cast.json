@@ -31,8 +31,6 @@
       "line": "Drivers don't leave their phones. It's how they get paid." },
     { "id": "dupuis", "name": "Tyler Dupuis", "role": "Client, 19 (case 1)", "avatar": "Adults/Male_Adult_08", "sex": "m",
       "line": "No. I was on Ferry Street the whole time." },
-    { "id": "becker", "name": "Lorraine Becker", "role": "Neighbour, 71 (case 1 witness)", "avatar": "Adults/Female_Adult_02", "sex": "f",
-      "line": "Across the street. Forty metres, I suppose. I've never measured." },
     { "id": "clerk", "name": "Court clerk", "role": "Provincial Court (background)", "avatar": "Adults/Male_Adult_14", "sex": "m",
       "line": "All rise. Provincial Court is now in session." },
     { "id": "sheriff", "name": "Sheriff's officer", "role": "Provincial Court (background)", "avatar": "Professions/Security_Male_01", "sex": "m",

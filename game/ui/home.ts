@@ -117,7 +117,7 @@ function stopBackdrop(): void {
   backdrop = null;
 }
 
-export function renderHome(root: HTMLElement, opts: HomeOptions): void {
+export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path'): void {
   const base = import.meta.env.BASE_URL;
   const c = opts.career;
   // The empty Provincial Court behind the title, and the main theme.
@@ -301,6 +301,9 @@ export function renderHome(root: HTMLElement, opts: HomeOptions): void {
     if (e.key === 'Escape' && !panel.hidden) close();
   }
   document.addEventListener('keydown', onKey);
+
+  // Straight to a panel (the choice of chair, after a quick case).
+  if (first) open(first);
 
   function panelBody(name: Panel): HTMLElement[] {
     switch (name) {

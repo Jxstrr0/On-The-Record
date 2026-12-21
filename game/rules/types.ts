@@ -460,6 +460,13 @@ export interface Motion {
   requires: Requires;
   /** Which side may bring it (default: the player's). */
   party?: Party;
+  /**
+   * Proof shifts applied when the trial opens with this motion granted: what
+   * the evidence it keeps out was holding up. Use it when lines that attack
+   * that evidence go out with it (`excludedBy`), so winning the motion is
+   * never worse than losing it.
+   */
+  shift?: Effects;
   /** Lines when granted and when denied. */
   grantedLines?: string[];
   deniedLines?: string[];

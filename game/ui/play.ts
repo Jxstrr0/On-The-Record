@@ -30,6 +30,13 @@ import type { CareerPath } from '../rules/career.ts';
 import { SUPPORT_URL, takeWinLine, whySupport } from './support-lines.ts';
 import { track } from './analytics.ts';
 
+/** The way into a career from a case played outside one (`first`: the player has none yet). */
+interface CareerDoor {
+  label: string;
+  first: boolean;
+  go: () => void;
+}
+
 /** The verdict's record line in a quick case (one case from the start screen, outside any career). */
 const QUICK_NOTE = 'Quick case: nothing goes on a record. Start your career to keep your verdicts.';
 /** The same line in the case of the day (the start screen's daily case, outside any career). */
@@ -97,7 +104,7 @@ export class PlayScreen {
 
   /** The career's chair and stage: which office the case's set uses. */
   /** The career around this case. `makeOrBreak`: the stage's last case, which decides the promotion (or the career's last scene). */
-  private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean };
+  private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; career?: CareerDoor };
   /** A quick case from the start screen: one case outside any career. Nothing
    *  is saved, nothing goes on a record, and a real career's case in progress
    *  is never touched. */
@@ -123,7 +130,7 @@ export class PlayScreen {
   /** The intake scene's line showing, so a redraw keeps the place. */
   private intakeAt = 0;
 
-  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; quick?: boolean; daily?: DailyPlay }) {
+  constructor(root: HTMLElement, c: CaseFile, onQuit: () => void, fresh = false, memory?: Memory, seat?: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; career?: CareerDoor; quick?: boolean; daily?: DailyPlay }) {
     this.root = root;
     this.onQuit = onQuit;
     this.memory = memory;
@@ -963,6 +970,7 @@ export class PlayScreen {
       ...this.c.issues.map((i) => {
         const p = proof[i.id] ?? 0;
         const proved = p >= bar;
+        const good = helps(t, proved ? 1 : -1);
         const shown = Math.floor(p);
         const long = appeal ? (proved ? 'made out' : 'not made out') : proved ? 'proved' : 'reasonable doubt';
         const d = moved.proof[i.id];
@@ -981,7 +989,8 @@ export class PlayScreen {
             el('span', { class: 'meter__fill', style: `width:${p}%` }),
             el('span', { class: 'meter__bar', style: `left:${bar}%` }),
           ),
-          el('span', { class: 'strip__val' }, proved ? `${shown} ✓` : String(shown)),
+          // The tick means "going your way": proved for the side that must prove it, short of the line for the side that answers.
+          el('span', { class: `strip__val${good ? ' strip__val--good' : ''}` }, good ? `${shown} ✓` : String(shown)),
           el('span', { class: 'strip__delta' }, delta),
           // While the trial opens, each issue's plain question sits under it
           // (player experience suggestion 4); later it lives in the Board drawer.
@@ -1522,7 +1531,10 @@ export class PlayScreen {
           b.querySelector('.move__label')?.append(this.closingStatus(t, this.c.closing.find((pt) => pt.id === id)?.needs, true));
           parts.push(b);
         }
-        foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => this.act({ type: 'close', ids: [...this.picks] }), 'btn btn--primary');
+        foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => {
+          if (!this.picks.size && !window.confirm(t.panel ? 'Sit down without making a submission?' : 'Close without making an argument? This is your last word before the verdict.')) return;
+          this.act({ type: 'close', ids: [...this.picks] });
+        }, 'btn btn--primary');
         break;
       }
       case 'done':
@@ -1873,12 +1885,13 @@ export class PlayScreen {
     const closeDay = () => {
       if (this.daily && !this.dailyNote) this.dailyNote = this.daily.finish(r.outcome, r.points);
     };
-    const quit = () => {
+    const leave = (go: () => void) => {
       closeDay();
       this.stage?.close();
       this.stage = null;
-      this.onQuit();
+      go();
     };
+    const quit = () => leave(this.onQuit);
     const again = () => {
       closeDay();
       this.stage?.close();
@@ -1898,7 +1911,10 @@ export class PlayScreen {
       const toMissed = loss && page === 2;
       const wideToggle = this.button(toMissed ? 'What you missed ›' : page >= 2 ? '‹ The verdict' : 'What they said ›', () => go(toMissed ? 3 : page >= 2 ? 0 : 2), 'btn btn--set only-wide');
       const optional = missed && !loss && page === 2 ? this.button('What you missed', () => go(3), 'btn btn--set') : null;
-      const home = this.button(this.quick ? 'Back to the start' : 'Back to your docket', quit, 'btn btn--primary');
+      // A case outside any career ends with a way into one; a first-timer's main button is that.
+      const door = this.quick ? this.seat.career : undefined;
+      const career = door ? this.button(door.label, () => leave(door.go), door.first ? 'btn btn--primary' : 'btn btn--set') : null;
+      const home = this.button(this.quick ? 'Back to the start' : 'Back to your docket', quit, door?.first ? 'btn btn--set' : 'btn btn--primary');
       const replay = this.button('Play again', again, 'btn btn--set');
       const feedback = this.button('Feedback on this case', () => openFeedback(`${this.c.title} (${this.c.id}) · ${step}`), 'btn btn--quiet btn--small verdict__feedback');
       const homeHere = page === 3 || (page === 2 && !loss);
@@ -1912,7 +1928,7 @@ export class PlayScreen {
           page < last ? next : null,
           wideToggle,
           optional,
-          el('span', { class: homeHere ? 'verdict__home' : 'verdict__home only-wide' }, home, replay, feedback),
+          el('span', { class: homeHere ? 'verdict__home' : 'verdict__home only-wide' }, door?.first ? career : home, door?.first ? home : career, replay, feedback),
         ),
         // A quiet link to the studio's tip page, where the way home is (Kelbo asked for
         // one on every game's end screen, 8 December 2026). It opens in a new tab.

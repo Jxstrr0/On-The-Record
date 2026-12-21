@@ -253,7 +253,8 @@ function cost(b: PoolBody, ch: Character, jobs: string[]): number {
       if (other && other !== ch.id) c += 100;
     }
   }
-  c += 12 * Math.abs(AGES.indexOf(b.age) - AGES.indexOf(bracket(ch.age)));
+  // looking your age matters more than spreading the bodies evenly
+  c += 45 * Math.abs(AGES.indexOf(b.age) - AGES.indexOf(bracket(ch.age)));
   const uniformJob = jobs.find((t) => UNIFORMS.has(t));
   if (uniformJob && !b.tags.includes(uniformJob)) c += 30;
   if (b.tags.includes('suit') !== jobs.includes('suit')) c += b.tags.includes('suit') ? 25 : 4;

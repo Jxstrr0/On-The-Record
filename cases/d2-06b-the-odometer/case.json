@@ -503,6 +503,7 @@
         },
         {
           "id": "vas-history",
+          "excludedBy": "exclude-history",
           "kind": "question",
           "topic": "Where the number came from",
           "lines": [

@@ -285,6 +285,7 @@
   "motions": [
     {
       "id": "exclude-breath",
+      "shift": { "alcohol": -9 },
       "label": "Keep out the breath readings",
       "argument": "The constable smelled alcohol at 12:44, had backup by 12:52, and didn't make the breath demand until 1:31. Forty-seven minutes isn't \"as soon as practicable\", and waiting for a tow truck isn't a reason. The samples were unlawfully taken and should be excluded.",
       "requires": [
@@ -522,6 +523,7 @@
       "cross": [
         {
           "id": "hol-x-tow",
+          "excludedBy": "exclude-breath",
           "kind": "impeach",
           "topic": "The tow truck",
           "lines": [
