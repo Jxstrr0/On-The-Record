@@ -15,6 +15,7 @@
 - `pack.mjs`: compresses the Blender exports in `art/out/tmp/raw/` into `public/proof/`, with the phone copies (see `art/README.md`). Shares `pack-lib.mjs` with `repack.mjs`.
 - `repack.mjs`: squeezes the files already in `public/proof/` again (people with meshopt's filters, and the phone copies) without Blender's raw exports.
 - `look-shots.cjs`: the pictures on the career screen's Look tab, one per player look (`public/looks/<id>.webp`), rendered in the game through `?lookshot=<id>`. Start `npm run dev -- --port 8124` first (needs Playwright).
+- `board-portraits.cjs`: the portraits pinned on the case board (`public/board/<name>.webp`), made the same way as the look pictures.
 - `proof-shots.cjs`: screenshots of the 3D test (`?proof=1`) at phone and desktop sizes.
 - `icons.cjs`: the app icons. `python3 art/icon/make.py && node tools/icons.cjs`
   draws the arms of Northmark and writes `public/favicon.svg` and

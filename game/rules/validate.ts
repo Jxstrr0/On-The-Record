@@ -4,6 +4,7 @@
 // found, every lead can be reached within the prep days, and ids are unique.
 // Run by tests/cases.test.ts on every case in cases/.
 
+import { validateBoard } from './board.ts';
 import { GROUNDS } from './stock.ts';
 import { TUNING } from './tuning.ts';
 import type { CaseFile, Requires } from './types.ts';
@@ -259,6 +260,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
       if (!l.disclose.ids.some((id) => required.has(id))) warn(`${at} discloses ids nothing uses`);
     }
   }
+  errors.push(...validateBoard(c));
   // The Crown must disclose: a Crown case should make investigating cost something.
   if (strict && c.path === 'crown' && !c.investigation.leads.some((l) => l.disclose)) warn('A Crown case should have at least one lead that discloses something to the defence');
   if (strict && c.path === 'crown' && c.outcomes && !c.outcomes.withdrawn) warn('A Crown case should have a withdrawn scene (outcomes.withdrawn), or withdrawing plays no scene');

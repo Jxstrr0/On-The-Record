@@ -67,6 +67,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   Closing with no arguments asks first. A quick case and the case of the day
   end with a way into a career. Bigger tap targets.
 
+- **21 December 2026, 1.10.0.0. A real case board, one case first.** In
+  R. v. Dupuis (d1-01) the office's board is now a cork board (Kelbo: "Do
+  1-5, yes start", part 4 of the office ideas). Each lead followed pins up as
+  a photo, a handwritten note or a typed page, and red string ties the ones
+  that connect, saying why in words ("Tied to Mrs. Becker: ..."). The Notes
+  tab is a slim row under the board: tap a note there or on the board to read
+  it up close. `investigation.board` in the case file says what goes up
+  (`docs/CASE-FORMAT.md`, "The case board"); cases without one look as they
+  did. Looks only: no rule, roll or save changed. About 95 KB more to
+  download for that case (five stills and a handwriting font), and no new
+  3D people.
 - **21 December 2026, 1.9.0.3. A share card for links.** A link to the
   game showed as bare text in Discord and messages: the page had no Open
   Graph tags. `index.html` now has them, with the studio site's cover copied

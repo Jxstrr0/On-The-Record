@@ -7,6 +7,7 @@
 // Loaded on demand, so the text game never downloads three.js.
 
 import * as THREE from 'three';
+import { CaseBoardView, type BoardShow, type Pinboard } from './case-board.ts';
 import { Person } from './person.ts';
 import { StaffLife } from './staff-life.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
@@ -26,6 +27,8 @@ interface OfficeManifest extends RoomManifest {
   objects: OfficeObject[];
   /** The record wall (the lawyer's offices; chambers have the judgments instead). */
   record?: { origin: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
+  /** Where a case's notes and photos pin up (the stage 1 offices so far). */
+  pinboard?: Pinboard;
   /** Chambers (art/office/chambers.py): a place on the shelves for each bound judgment, filled in order, the way their spines face, and the volume's size. */
   judgments?: { slots: THREE.Vector3Tuple[]; normal: THREE.Vector3Tuple; size: THREE.Vector3Tuple };
   /** Places on the shelves for mementos, filled in order (art/office/mementos.py). */
@@ -53,10 +56,14 @@ export interface Frame {
   memento: string;
 }
 
-type Cam = RoomCamera & { aspect?: number };
+/** `exact`: the lens was worked out for this screen, so fovFor doesn't widen it. */
+type Cam = RoomCamera & { aspect?: number; exact?: true };
 
 /** The stage 4 shots that look at the staff's desks. */
 const STAFF_SHOTS = new Set(['staff', 'reception', 'door']);
+
+/** The shot goBoard works out for the screen, never one from the manifest. */
+const BOARD_SHOT = 'caseboard';
 
 /** The shot that looks at the firm's name on the reception wall, and how
  *  far it may back away (metres) so the whole sign fits a narrow phone
@@ -110,6 +117,8 @@ export class OfficeView {
   /** A Longlight Supporter's certificate and nameplate (supporter-props.ts), while shown. */
   private supporterProps: ReturnType<typeof buildSupporterProps> | null = null;
   private stopSupporter: (() => void) | null = null;
+  /** The case's notes, photos and string, while a case with a board is open (case-board.ts). */
+  private board: CaseBoardView | null = null;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, manifest: OfficeManifest) {
     this.el = el;
@@ -196,10 +205,14 @@ export class OfficeView {
     window.setTimeout(() => this.onPick?.(o), wait);
   }
 
-  private tap(e: MouseEvent): void {
+  private aimRay(clientX: number, clientY: number): void {
     const r = this.renderer.domElement.getBoundingClientRect();
-    this.pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    this.pointer.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     this.ray.setFromCamera(this.pointer, this.camera);
+  }
+
+  private tap(e: MouseEvent): void {
+    this.aimRay(e.clientX, e.clientY);
     // nearest object whose sphere the tap passes through
     let best: OfficeObject | null = null;
     let bestDist = Infinity;
@@ -230,6 +243,55 @@ export class OfficeView {
       this.supporterProps = null;
     }
     this.dirty = true;
+  }
+
+  /** Is a case's board up? */
+  get hasBoard(): boolean {
+    return !!this.board;
+  }
+
+  /** Pin up a case's notes and photos, or (null) take the board away. Does
+   *  nothing in a room with nowhere to pin them. */
+  setCaseBoard(show: BoardShow | null): void {
+    const spec = this.manifest.pinboard;
+    if (!spec || this.disposed) return;
+    if (show) {
+      if (!this.board) {
+        this.board = new CaseBoardView(spec, this.base, () => (this.dirty = true));
+        this.scene.add(this.board.group);
+      }
+      this.board.show(show);
+    } else if (this.board) {
+      this.scene.remove(this.board.group);
+      this.board.dispose();
+      this.board = null;
+    }
+    this.dirty = true;
+  }
+
+  /**
+   * Glide to the case board, or one paper on it, so that it fills a gap in
+   * the menus `gapW` by `gapH` pixels. Set the lift first: it says where on
+   * the screen the gap's middle is.
+   */
+  goBoard(id: string | null, gapW: number, gapH: number, cut = false): void {
+    if (!this.board) return;
+    const s = this.board.subject(id);
+    // pixels per metre at the board, and how much of the room the screen then shows, top to bottom
+    const scale = Math.min(gapW / s.width, gapH / s.height) * 0.96;
+    const tall = (this.el.clientHeight || 1) / scale;
+    // stand back for a 40 degree lens, but never as far as the desks: widen the lens instead
+    const away = Math.min(2.5, tall / 2 / Math.tan(THREE.MathUtils.degToRad(20)));
+    const at = s.at.clone().addScaledVector(s.normal, away);
+    this.cams.set(BOARD_SHOT, { name: BOARD_SHOT, position: at.toArray(), target: s.at.toArray(), fov: THREE.MathUtils.radToDeg(2 * Math.atan(tall / 2 / away)), exact: true });
+    this.go(BOARD_SHOT, cut);
+  }
+
+  /** The paper on the case board at a point on the screen, if any. */
+  boardAt(clientX: number, clientY: number): string | null {
+    if (!this.board) return null;
+    this.aimRay(clientX, clientY);
+    return this.board.hit(this.ray);
   }
 
   /** Hang a frame on the record wall for every case on the record. */
@@ -458,7 +520,7 @@ export class OfficeView {
     const designed = c.aspect ?? 16 / 9;
     const v = THREE.MathUtils.degToRad(c.fov);
     const hDesigned = 2 * Math.atan(Math.tan(v / 2) * designed);
-    const need = 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
+    const need = c.exact ? v : 2 * Math.atan(Math.tan((hDesigned * 0.8) / 2) / aspect);
     const fov = Math.min(Math.max(v, need), THREE.MathUtils.degToRad(80));
     // With a lift the field of view spans the taller virtual screen: widen it
     // so the visible part keeps the same scale.
@@ -529,6 +591,7 @@ export class OfficeView {
         this.apply(this.glide);
         this.dirty = true;
       }
+      if (this.board?.update(dt)) this.dirty = true;
       // The staff breathe and blink, except behind the menus, where the
       // room only draws when something changes.
       if (!this.idle && this.staff.size) {
@@ -551,6 +614,8 @@ export class OfficeView {
     for (const p of this.staff.values()) p.dispose();
     this.staff.clear();
     this.lives.clear();
+    this.board?.dispose();
+    this.board = null;
     this.resize.disconnect();
     this.scene.traverse((o) => {
       const mesh = o as THREE.Mesh;

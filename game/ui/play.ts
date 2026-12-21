@@ -23,7 +23,8 @@ import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
 import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, type Moved } from './scores.ts';
-import { setScene } from './scene.ts';
+import { boardAt, boardShown, setScene, type Gap, type SceneRequest } from './scene.ts';
+import { boardPlaces, pinsUp, stringsUp } from '../rules/board.ts';
 import { subtitles, type TalkLine } from './talk.ts';
 import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
@@ -78,6 +79,12 @@ const KIND_LABEL: Record<Lead['kind'], string> = {
   expert: 'Expert',
 };
 
+/** The pin a lead's scene puts up: waiting for the note to show, landing up close, or up. */
+interface ScenePin {
+  id: string;
+  at: 'due' | 'close' | 'up';
+}
+
 export class PlayScreen {
   private run: CaseRun;
   private root: HTMLElement;
@@ -121,8 +128,10 @@ export class PlayScreen {
   private confirmEnd = false;
   /** Leads the last one followed opened up: tagged "New" until opened (playtest round 1). */
   private freshLeads = new Set<string>();
+  /** The 3D case board (cases with `investigation.board`): the pin picked to read. */
+  private pickedPin: string | null = null;
   /** A scene playing over the board (a lead just followed, or a note read again). */
-  private scene: { lines: string[]; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
+  private scene: { lines: string[]; pin?: ScenePin; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
   /** Pretrial: the tab showing, the motion picked to read, and whether the offer's scene has played. */
   private pretrialTab: 'offer' | 'theory' | 'motion' = 'theory';
   private pickedMotion: string | null = null;
@@ -199,8 +208,7 @@ export class PlayScreen {
     // result reached without a trial (a deal, a withdrawn charge).
     const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene || (stage === 'done' && !courtBehind);
     const shot = stage === 'intake' || stage === 'done' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
-    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
-    else setScene(null);
+    if (!onSet) setScene(null);
     // A new file opens on the desk.
     if (stage === 'intake' && !this.fileOpened) {
       this.fileOpened = true;
@@ -212,7 +220,138 @@ export class PlayScreen {
     else if (stage === 'pretrial') this.renderPretrial();
     else if (stage === 'trial') this.renderTrial();
     else this.renderResult();
+    // After the page is laid out: a pinned board is framed in the gap it leaves.
+    if (onSet) this.showOffice(shot);
     this.save();
+  }
+
+  // ---- The 3D case board: what's pinned up (game/render/case-board.ts) -------------
+
+  /** What's on the board now, for the set. Nothing for a case without one. */
+  private pinned(): Pick<SceneRequest, 'board'> {
+    const board = this.c.investigation.board;
+    if (!board) return {};
+    const s = this.run.state;
+    const landing = this.scene?.pin;
+    const pins = pinsUp(board, s.followed.filter((id) => !(landing?.at === 'due' && landing.id === id)));
+    // The prep days the case began with, a career's extra ones included.
+    const days = this.c.investigation.leads.reduce((n, l) => n + (s.followed.includes(l.id) ? l.days : 0), s.daysLeft);
+    return {
+      board: {
+        caseId: this.c.id,
+        pins,
+        strings: stringsUp(board, pins),
+        places: boardPlaces(this.c, days),
+        focus: !this.scene ? this.pickedPin : landing?.at === 'close' ? landing.id : null,
+        gap: () => this.boardGap(),
+        // The room can finish loading after the page is up: the Notes tab changes to match.
+        onShown: () => {
+          if (this.boardTab === 'notes' && !this.scene && s.stage === 'investigation') this.render();
+        },
+      },
+    };
+  }
+
+  /** The part of the screen the board can fill: the page's gap, above the
+   *  subtitles (on wide screens they sit across the bottom of it). */
+  private boardGap(): Gap | null {
+    const gap = this.root.querySelector('.set__window')?.getBoundingClientRect();
+    if (!gap) return null;
+    const say = this.root.querySelector('.say')?.getBoundingClientRect();
+    return { left: gap.left, right: gap.right, top: gap.top, bottom: Math.min(gap.bottom, say ? say.top - 12 : Infinity) };
+  }
+
+  /** The office behind the page, on a shot, with the board as it stands. */
+  private showOffice(shot: string): void {
+    setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32, ...this.pinned() });
+  }
+
+  /** The scene's note is showing: pin up what the lead found, up close, then
+   *  stand back while the string runs to what it connects with. Once a scene. */
+  private pinUp(): void {
+    const pin = this.scene?.pin;
+    if (!pin || pin.at !== 'due') return;
+    pin.at = 'close';
+    if (!this.c.investigation.board) return;
+    this.showOffice('board');
+    if (boardShown()) sfx('shot.papers');
+    window.setTimeout(() => {
+      if (this.scene?.pin !== pin) return;
+      pin.at = 'up';
+      this.showOffice('board');
+    }, 1600);
+  }
+
+  /** What a pin's strings say, one line each: "Tied to 911 call: ...". */
+  private ties(id: string): HTMLElement | null {
+    const board = this.c.investigation.board;
+    if (!board) return null;
+    const up = pinsUp(board, this.run.state.followed);
+    const strings = stringsUp(board, up, id);
+    if (!strings.length) return null;
+    return el(
+      'ul',
+      { class: 'ties' },
+      ...strings.map((s) => el('li', {}, el('b', {}, `Tied to ${up.find((p) => p.id === (s.from === id ? s.to : s.from))?.title}: `), s.why)),
+    );
+  }
+
+  /** The gap the board shows through: tapping a note on it opens the note. */
+  private boardWindow(): HTMLElement {
+    const gap = el('div', { class: 'set__window', 'aria-hidden': 'true' });
+    if (this.c.investigation.board) {
+      gap.addEventListener('click', (e) => {
+        const id = boardAt(e.clientX, e.clientY);
+        // off the notes, or the same one again: back to the whole board
+        this.pickPin(id === this.pickedPin ? null : id);
+      });
+    }
+    return gap;
+  }
+
+  private pickPin(id: string | null): void {
+    if (!id && !this.pickedPin) return;
+    this.pickedPin = id;
+    this.pickedLead = null;
+    this.confirmEnd = false;
+    if (id) this.boardTab = 'notes';
+    this.render();
+  }
+
+  /** The Notes tab under a pinned board: a button per note, and the one picked in full. */
+  private pinnedNotes(): HTMLElement {
+    const board = this.c.investigation.board!;
+    const s = this.run.state;
+    const up = pinsUp(board, s.followed);
+    const pin = up.find((p) => p.id === this.pickedPin);
+    const lead = pin && this.c.investigation.leads.find((l) => l.id === pin.id);
+    const lines = lead?.lines ?? [];
+    return el(
+      'div',
+      { class: 'pins' },
+      el(
+        'div',
+        { class: 'pins__row', role: 'group', 'aria-label': 'Pinned to the board' },
+        ...up.map((p) => {
+          const on = p === pin;
+          return this.button(p.title, () => this.pickPin(on ? null : p.id), `pins__pin${on ? ' pins__pin--on' : ''}`, { 'aria-pressed': on ? 'true' : 'false' });
+        }),
+      ),
+      pin
+        ? el(
+            'div',
+            { class: 'pins__note', 'aria-live': 'polite' },
+            el('p', {}, lead?.summary ?? pin.note ?? ''),
+            this.ties(pin.id),
+            lines.length
+              ? this.button('Hear it again ›', () => {
+                  this.scene = { lines, then: 'board', at: 0 };
+                  this.render();
+                }, 'pins__more')
+              : null,
+          )
+        : el('p', { class: 'board__intro' }, 'Tap a note to read it. Red string ties the ones that connect.'),
+    );
   }
 
   // ---- On the set: shared pieces -------------------------------------------------
@@ -352,12 +491,15 @@ export class PlayScreen {
       b.addEventListener('click', () => {
         this.boardTab = id;
         this.pickedLead = null;
+        this.pickedPin = null;
         this.confirmEnd = false;
         this.render();
       });
       return b;
     };
 
+    // Is this case's board up in 3D? Then the Notes tab is a slim row under it.
+    const pinnedUp = boardShown() && !!this.c.investigation.board;
     let content: HTMLElement;
     if (this.boardTab === 'leads') {
       const cards = [
@@ -391,15 +533,17 @@ export class PlayScreen {
         ),
       ];
       content = cards.length ? el('div', { class: 'lead-grid' }, ...cards) : el('p', { class: 'board__empty' }, 'Nothing left you can chase in time.');
+    } else if (this.boardTab === 'notes' && pinnedUp) {
+      content = this.pinnedNotes();
     } else if (this.boardTab === 'notes') {
       content = s.notes.length
         ? el(
             'div',
             { class: 'note-list' },
             ...s.notes
-              .slice()
+              .map((n, i) => ({ n, lead: s.followed[i]! }))
               .reverse()
-              .map((n) => {
+              .map(({ n, lead }) => {
                 const b = el(
                   'button',
                   { class: 'note-card', type: 'button', disabled: !n.lines?.length },
@@ -411,7 +555,8 @@ export class PlayScreen {
                   this.scene = { lines: n.lines ?? [], then: 'board', at: 0 };
                   this.render();
                 });
-                return b;
+                const ties = this.ties(lead);
+                return ties ? el('div', { class: 'note-tied' }, b, ties) : b;
               }),
           )
         : el('p', { class: 'board__empty' }, 'No notes yet. Follow a lead and what you learn is pinned here.');
@@ -428,8 +573,8 @@ export class PlayScreen {
     const board = el(
       'section',
       { class: 'glass set__panel board-panel', 'aria-label': appeal ? 'The record' : 'Case board' },
-      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', 'Leads', leads.length, leads.filter((l) => this.freshLeads.has(l.id)).length), tab('notes', 'Notes', s.notes.length), tab('file', 'File')),
-      el('p', { class: 'board__intro' }, intro),
+      el('div', { class: 'tabs', role: 'tablist' }, tab('leads', 'Leads', leads.length, leads.filter((l) => this.freshLeads.has(l.id)).length), tab('notes', 'Notes', pinnedUp ? pinsUp(this.c.investigation.board!, s.followed).length : s.notes.length), tab('file', 'File')),
+      pinnedUp && this.boardTab === 'notes' ? null : el('p', { class: 'board__intro' }, intro),
       el('div', { class: 'board__content' }, content),
     );
 
@@ -450,11 +595,12 @@ export class PlayScreen {
               const lead = this.run.follow(picked.id);
               // What this lead opened up gets a "New" tag on the board.
               this.freshLeads = new Set([...this.run.availableLeads(), ...this.run.unaffordableLeads()].map((l) => l.id).filter((id) => !before.has(id)));
-              this.pickedLead = null;
+              this.pickedLead = this.pickedPin = null;
               this.boardTab = 'leads';
               const note = s.notes[s.notes.length - 1];
               this.scene = {
                 lines: lead.lines ?? [],
+                pin: { id: picked.id, at: 'due' },
                 note: note ? { text: note.text, ...(note.disclosed ? { disclosed: note.disclosed } : {}) } : { text: lead.summary },
                 then: this.run.state.stage === 'investigation' ? 'board' : 'pretrial',
                 at: 0,
@@ -509,7 +655,7 @@ export class PlayScreen {
       { class: 'screen screen--set play play--board' },
       this.hud(appeal ? 'The record' : 'Investigation', this.daysPill()),
       this.steps(1),
-      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
+      this.boardWindow(),
       board,
       sheet,
     );
@@ -534,6 +680,7 @@ export class PlayScreen {
           el('p', { class: 'kicker' }, 'Pinned to your notes'),
           el('p', { class: 'learned__text' }, sc.note.text),
           sc.note.disclosed ? el('p', { class: 'learned__disclosed' }, el('b', {}, 'Disclosed to the defence: '), sc.note.disclosed) : null,
+          sc.pin ? this.ties(sc.pin.id) : null,
           sc.then === 'pretrial' ? el('p', { class: 'learned__end' }, this.run.state.daysLeft <= 0 ? 'That was your last prep day.' : 'Nothing else you can chase in time.') : null,
         )
       : null;
@@ -547,7 +694,9 @@ export class PlayScreen {
           start: sc.at,
           onLine: (i) => {
             sc.at = i;
-            if (learned && i >= lines.length - 1) learned.hidden = false;
+            if (!learned || i < lines.length - 1) return;
+            learned.hidden = false;
+            this.pinUp();
           },
         })
       : el('div', { class: 'say glass' }, finish);
@@ -561,6 +710,8 @@ export class PlayScreen {
       talk,
     );
     this.root.replaceChildren(page);
+    // No lines left to wait for: the note is showing, so its pin goes up.
+    if (learned && !learned.hidden) this.pinUp();
   }
 
   // ---- Pretrial: the offer, your theory, one motion ----------------------------------

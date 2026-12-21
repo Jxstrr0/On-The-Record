@@ -123,6 +123,11 @@ MEMENTO_SLOTS = (
 RECORD = {"origin": (X0 + 0.02, -1.7, 1.0), "width": 2.4, "height": 1.2}
 
 
+# Where the game pins a case's notes, photos and string (three.js
+# coordinates): the cork sheet it lays over the glass board and its cards.
+PINBOARD = {"centre": [-2.278, 1.325, 0.6], "normal": [1, 0, 0], "width": 1.38, "height": 0.91}
+
+
 def _cam(name, position, target, fov, preview=(720, 1280)):
     return {"name": name, "position": position, "target": target, "fov": fov, "preview": preview}
 
@@ -485,6 +490,8 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
         # The record wall: frames go on a plane facing +x (three.js), from
         # `origin` (centre of the bottom edge), `width` wide, `height` high.
         "record": {"origin": kit.to_three((ox + 0.01, oy, oz)), "normal": [1, 0, 0], "width": RECORD["width"], "height": RECORD["height"]},
+        # The cork sheet a case's notes and photos are pinned to.
+        "pinboard": PINBOARD,
         # Memento places: three.js position and a turn about the vertical
         # (180: the models face -y in Blender, the room is to +y here).
         "mementos": {"file": "mementos_props.glb", "slots": [{"at": kit.to_three(p), "turn": 180} for p in MEMENTO_SLOTS]},

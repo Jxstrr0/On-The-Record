@@ -88,6 +88,27 @@ where the player is the Crown or plaintiff may disclose; the validator warns
 when a Crown case has no disclosing lead, because investigating should cost
 the Crown something.
 
+## The case board
+
+Optional `investigation.board`: what pins up on the 3D case board as leads are
+followed (`game/rules/board.ts`, drawn by `game/render/case-board.ts`). Only
+the stage 1 offices have a place for it so far (`pinboard` in the room's
+manifest). With 3D off the notes stay a list, and still say what they're tied
+to. It never changes what the player knows.
+
+- `pins`: one for every lead (`id` is the lead's), plus any with `start: true`
+  that the file comes with (an `id` of its own, and a `note` with the full
+  text). `kind` is `photo` (a print; `photo` names `public/board/<photo>.webp`,
+  the first of `lines` is its caption), `note` (handwritten) or `page` (typed,
+  headed by `title`). `title` is also its button, so keep it short; `lines` are
+  a few words each, up to about seven on a page and four on a note.
+- `strings`: `from`, `to` and `why`. A string shows only once both pins are up.
+  `why` says what connects them in one sentence, using only what those two
+  pins tell the player.
+
+New portraits: add the person to `tools/board-portraits.cjs`. New places: add a
+scene to `art/office/board_photos.py`.
+
 ## Witnesses
 
 | Field | Meaning |

@@ -28,6 +28,7 @@ project files (`ontherecord/menus/`).
 | --- | --- | --- | --- |
 | Docket | Office, `desk` | Case folder: a tab per stage (plus Firm, Extras), the front page shows what needs you now or the file you tapped, file tabs below. Dock: Your desk, Your record | Done (0.78.0.0) |
 | Intake and investigation | Office, `desk` then `board` | Client across the desk in subtitles; the case board with Leads, Notes and File tabs and a follow sheet; each lead plays as a scene, then pins its note | Done (0.78.0.0) |
+| The pinned board (cases with `investigation.board`) | Office, fitted to the gap | Notes, photos and string on a cork board. When a lead's note shows, its pin lands up close, then the camera stands back while the string runs. The Notes tab is a slim row of the pins; tapping one, or the note on the board, goes in close with its full text and what it's tied to | First case (1.10.0.0) |
 | Pretrial | Office, `laptop` | The offer plays as a scene first; Offer, Theory and Motion tabs with ✓ marks; a ruling plays as a scene; the bottom sheet lists what's missing before court | Done (0.78.0.0) |
 | Trial | Courtroom (each case's own court), full screen | Subtitles play each line as the room does; your move shows as a short list of buttons once the lines have played (Next, or Skip to my move); a slim issues strip; Record, Board and Log drawers. With 3D off, the lines step through on a tap | Done (0.81.0.0) |
 | Verdict | Courtroom, `judge` (after a deal or a withdrawn charge, the office `desk`) | Three pages: the stamp (and the appeal card), how the issues landed and the memento, what people said. Paged with dots on a phone; on a PC the first two sit side by side under the judge, with "What they said" a tap away | Done (0.82.0.0) |
@@ -45,6 +46,10 @@ project files (`ontherecord/menus/`).
   room's cameras don't change). `record` and `mementos` dress the record wall
   and shelf (the career screen passes them). The set renders only while the camera
   moves (`idle`), and ignores taps (`interactive: false`).
+- `board` on a `setScene` request pins up the case's notes
+  (`OfficeView.setCaseBoard`). On the `board` shot the camera then fits the
+  board, or the pin `focus`, into the gap the menus leave (`goBoard`). A
+  request without it takes the board down.
 - Shared pieces in `game/style.css` under "The set": `.screen--set`, `.glass`,
   `.hud`, `.dock`, `.set__window` (the gap the room shows through).
 - `game/ui/court-stage.ts`: `CourtStage` plays the trial log in the room and
