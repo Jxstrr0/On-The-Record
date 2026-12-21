@@ -54,6 +54,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **21 December 2026, 1.9.0.3. A share card for links.** A link to the
+  game showed as bare text in Discord and messages: the page had no Open
+  Graph tags. `index.html` now has them, with the studio site's cover copied
+  in as `public/og.jpg` (1280x960). No gameplay change.
 - **12 December 2026, 1.9.0.1. The page description says what the game is.**
   The description search engines show for the game (`index.html`) still read
   "A courtroom career game from Longlight Interactive. In development.",
