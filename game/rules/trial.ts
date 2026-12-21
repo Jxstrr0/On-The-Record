@@ -1352,7 +1352,7 @@ export class Trial {
     if (x.kind === 'press') {
       // A broken witness never draws from the stream (pressChance is 1 then).
       if (ws.broken || this.rng.chance(pressChance(ws))) {
-        this.pressLands(asker, stand, x, x.composure ?? 25, w.sympathetic);
+        this.pressLands(asker, stand, x, w.sympathetic);
       } else {
         if (x.holdLines?.length) for (const id of x.holdLines) this.line(id);
         else this.say(stand, STOCK.hold, stockId(stand, 'hold'));
@@ -1388,12 +1388,12 @@ export class Trial {
   }
 
   /** The witness gives in to a press: their answer, what it moves, and what it costs them (and, if `frowned`, the one who pressed). */
-  private pressLands(asker: Party, stand: string, x: CrossLine, composure: number, frowned: boolean): void {
+  private pressLands(asker: Party, stand: string, x: CrossLine, frowned: boolean): void {
     const ws = this.ws(stand);
     for (const id of x.lines.slice(1)) this.line(id);
     this.addRecord(`said:${x.id}`);
     this.applyEffects(x.effects, asker, 1);
-    ws.composure = Math.max(0, ws.composure - composure);
+    ws.composure = Math.max(0, ws.composure - (x.composure ?? 25));
     if (frowned) {
       this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying), 'pressing a sympathetic witness');
       if (asker === this.player && this.state.conduct) this.state.conduct.bullied++;
@@ -1416,7 +1416,7 @@ export class Trial {
     if (x.put) this.line(x.put.line);
     ws.credibility = Math.max(0, ws.credibility - TUNING.put.credibility);
     this.emit({ kind: 'note', text: `${this.name(stand)} denied it, and you can prove it: credibility drops to ${Math.round(ws.credibility)}.` });
-    this.pressLands(asker, stand, x, x.composure ?? 25, false);
+    this.pressLands(asker, stand, x, false);
   }
 
   /**

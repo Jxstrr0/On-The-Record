@@ -78,6 +78,9 @@ const KIND_LABEL: Record<Lead['kind'], string> = {
   expert: 'Expert',
 };
 
+/** One entry in a plain-words list: a name and what it means. */
+const howItem = (name: string, text: string) => el('div', { class: 'how__item' }, el('dt', {}, name), el('dd', {}, text));
+
 export class PlayScreen {
   private run: CaseRun;
   private root: HTMLElement;
@@ -1243,7 +1246,6 @@ export class PlayScreen {
     const want = t.player === 'claim' ? `you want them at ${bar} or more` : `you want them kept under ${bar}`;
     const step = TUNING.ap.patienceStep;
     const d = this.c.difficulty;
-    const item = (name: string, text: string) => el('div', { class: 'how__item' }, el('dt', {}, name), el('dd', {}, text));
     return el(
       'section',
       { class: 'how', 'aria-label': 'How the numbers work' },
@@ -1251,37 +1253,37 @@ export class PlayScreen {
       el(
         'dl',
         { class: 'how__list' },
-        item(
+        howItem(
           'Actions',
           `Every move costs actions; the cost is on its button. Each part of the trial (each side's case, then closing) starts with a fresh set for each side: a base amount, more for every witness in that part, and 1 more or less for each ${step} points ${judge}'s patience is above or below 50. Left-over actions don't carry into the next part; resting early turns them into patience.`,
         ),
-        item(
+        howItem(
           appeal ? 'Grounds' : 'Issues',
           `Each meter shows how far ${claim} has made out that ${appeal ? 'ground' : 'issue'}, from 0 to 100, and the mark is the ${bar} it must reach: ${want}. Answers, exhibits, objections and closing arguments move them, and each change shows under the line that caused it.`,
         ),
-        item(
+        howItem(
           'Patience',
           `How ${judge} feels about you, from 0 to 100. Sustained objections and resting early raise it; overruled objections, questions that go nowhere, bullying a witness and points that aren't on the record lower it. It changes how many actions you get at the start of each part.`,
         ),
-        item(
+        howItem(
           'Composure and credibility',
           `Every witness has both, from 0 to 100, shown above your moves while they're on the stand. Composure is how steady they are: pressing and impeaching wear it down, a recess restores it, and a witness at 0 breaks and gives up what they were holding back. Credibility is how far the court believes them: it scales how much each answer moves the meters, and an impeachment cuts it (taking back part of what they already said).`,
         ),
-        item(
+        howItem(
           'Moves',
           `Question: ask for an answer (1 action). Press: push a weak point hard (2): it lands more often on a shaken witness, but a calm one can hold firm and it swings back; pressing a sympathetic witness costs patience. Put it to them: when a witness denies something you found proof of, confront them with it (1); it always lands, and they're believed less after. Impeach: confront the witness with something you found that contradicts them (2); if they haven't said the thing yet, you pin them to it first. Exhibit: put evidence on the record through the witness on the stand (1). Object: opposing counsel will try questions the rules don't allow. Before the answer, name the ground (1): get it right and the answer never comes; a wrong one costs patience. Recess: once a trial, steady your own witness (3).`,
         ),
-        item(
+        howItem(
           appeal ? 'Your argument' : 'Theory and themes',
           appeal
             ? `The lead argument you picked in the factum shifts where the grounds start. Your two opening themes make your helpful moves on their grounds count 20% more.`
             : `The theory you picked in pretrial is your story of the case: it shifts where the meters start and decides which themes you can open on. Your two opening themes make your helpful moves on their issues count 20% more for the whole trial, closing included.`,
         ),
-        item(
+        howItem(
           'On the record',
           `Everything said in court, every exhibit entered and every impeachment. The "On the record" button lists it. ${appeal ? 'Only submissions the record supports land.' : 'A closing argument lands only if what it needs is on that list; the rest backfire.'}`,
         ),
-        item(
+        howItem(
           'Record points',
           `Only the result earns them: ${recordPoints(d, 'win')} for a win on this case, ${recordPoints(d, 'partial')} for a partial result (a deal counts as one), 0 for a loss. They add up across each stage of your career, and half a stage's possible points, plus a win in its make-or-break case, earns the promotion.`,
         ),
@@ -1456,7 +1458,7 @@ export class PlayScreen {
             'details',
             { class: 'grounds' },
             el('summary', {}, 'What do these mean?'),
-            el('dl', { class: 'how__list' }, ...grounds.map((c) => el('div', { class: 'how__item' }, el('dt', {}, GROUND_LABEL[c.tag as Ground]), el('dd', {}, GROUND_HELP[c.tag as Ground])))),
+            el('dl', { class: 'how__list' }, ...grounds.map((c) => howItem(GROUND_LABEL[c.tag as Ground], GROUND_HELP[c.tag as Ground]))),
           ) as HTMLDetailsElement;
           help.open = this.groundsOpen;
           help.addEventListener('toggle', () => (this.groundsOpen = help.open));
