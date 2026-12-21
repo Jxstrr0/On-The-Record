@@ -13,6 +13,7 @@
     "summary": "Just before midnight on a January night in the Flats, someone broke the windshield of Ray Szabo's truck on Gault Street. A neighbour says she saw Tyler Dupuis, 19, do it. Police picked him up three blocks away in a red jacket.",
     "client": "dupuis",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-01.intake.amadi.01",
       "d1-01.intake.amadi.02",
@@ -163,7 +164,7 @@
     "leads": [
       {
         "id": "meet-tyler",
-        "label": "Meet Tyler at legal aid",
+        "label": "Sit down with Tyler",
         "kind": "interview",
         "days": 1,
         "teaser": "Your client is nineteen and scared. He'll talk if you listen.",
@@ -173,6 +174,7 @@
           "fact:feud",
           "fact:uniform"
         ],
+        "inOffice": true,
         "lines": [
           "d1-01.lead.dupuis.01",
           "d1-01.lead.player.01",
@@ -251,6 +253,7 @@
         "reveals": [
           "fact:show-up"
         ],
+        "inOffice": true,
         "lines": [
           "d1-01.lead.reyes.01",
           "d1-01.lead.reyes.02"
@@ -280,6 +283,7 @@
         "reveals": [
           "fact:minus-38"
         ],
+        "inOffice": true,
         "lines": [
           "d1-01.lead.szabo.01",
           "d1-01.lead.szabo.02"
@@ -1368,7 +1372,8 @@
     {
       "id": "d1-01.lead.dupuis.01",
       "speaker": "dupuis",
-      "text": "I didn't touch his truck. I was on a delivery, pho for some guy on Ferry Street."
+      "text": "I didn't touch his truck. I was on a delivery, pho for some guy on Ferry Street.",
+      "tell": true
     },
     {
       "id": "d1-01.lead.player.01",
@@ -1425,7 +1430,8 @@
     {
       "id": "d1-01.lead.reyes.02",
       "speaker": "reyes",
-      "text": "He was standing by my cruiser. Cuffed, sure, for safety. I drove her past slow and she said that's him."
+      "text": "He was standing by my cruiser. Cuffed, sure, for safety. I drove her past slow and she said that's him.",
+      "tell": true
     },
     {
       "id": "d1-01.lead.player.03",
@@ -1440,7 +1446,8 @@
     {
       "id": "d1-01.lead.szabo.01",
       "speaker": "szabo",
-      "text": "I heard it go. Loud crack, I thought a tree split. Minus thirty-eight that night, the truck wasn't plugged in."
+      "text": "I heard it go. Loud crack, I thought a tree split. Minus thirty-eight that night, the truck wasn't plugged in.",
+      "tell": true
     },
     {
       "id": "d1-01.lead.szabo.02",

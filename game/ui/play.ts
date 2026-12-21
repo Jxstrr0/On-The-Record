@@ -23,8 +23,11 @@ import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
 import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, type Moved } from './scores.ts';
-import { setScene } from './scene.ts';
-import { subtitles, type TalkLine } from './talk.ts';
+import { isSeated, officeTalk, setScene, type SceneRequest } from './scene.ts';
+import { hushOffice, primeOffice, sayInOffice } from './guest.ts';
+import { visitorIn } from '../casting.ts';
+import { settings } from '../settings.ts';
+import { subtitles, type TalkLine, type TalkOptions } from './talk.ts';
 import { roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
 import { SUPPORT_URL, takeWinLine, whySupport } from './support-lines.ts';
@@ -125,7 +128,7 @@ export class PlayScreen {
   /** Leads the last one followed opened up: tagged "New" until opened (playtest round 1). */
   private freshLeads = new Set<string>();
   /** A scene playing over the board (a lead just followed, or a note read again). */
-  private scene: { lines: string[]; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
+  private scene: { lines: string[]; inOffice?: boolean; note?: { text: string; disclosed?: string }; then: 'board' | 'pretrial' | 'stay'; at: number; label?: string } | null = null;
   /** Pretrial: the tab showing, the motion picked to read, and whether the offer's scene has played. */
   private pretrialTab: 'offer' | 'theory' | 'motion' = 'theory';
   private pickedMotion: string | null = null;
@@ -202,7 +205,7 @@ export class PlayScreen {
     // result reached without a trial (a deal, a withdrawn charge).
     const onSet = stage === 'intake' || stage === 'investigation' || stage === 'pretrial' || !!this.scene || (stage === 'done' && !courtBehind);
     const shot = stage === 'intake' || stage === 'done' ? 'desk' : stage === 'pretrial' ? (this.scene?.then === 'pretrial' ? 'board' : 'laptop') : 'board';
-    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32 });
+    if (onSet) setScene({ room: 'office', shot, ...this.seat, tallFocus: 0.17, wideFocus: 0.32, visitor: this.visitorNow() });
     else setScene(null);
     // A new file opens on the desk.
     if (stage === 'intake' && !this.fileOpened) {
@@ -216,6 +219,71 @@ export class PlayScreen {
     else if (stage === 'trial') this.renderTrial();
     else this.renderResult();
     this.save();
+  }
+
+  // ---- Someone in the office -----------------------------------------------------
+
+  /** The office scene on screen: its lines, the one showing, and who's in the chair. Null when nobody has come in. */
+  private officeScene(): { ids: string[]; at: number; who: string } | null {
+    const intake = !this.scene && this.run.state.stage === 'intake' && this.c.intake.inOffice;
+    const ids = intake ? this.intakeIds() : this.scene?.inOffice ? this.scene.lines : null;
+    const who = ids && visitorIn(this.c, ids);
+    return ids && who ? { ids, at: intake ? this.intakeAt : this.scene!.at, who } : null;
+  }
+
+  /** Who the set should have in the visitor's chair, or on their way because their lead is picked. */
+  private visitorNow(): SceneRequest['visitor'] {
+    const now = this.officeScene();
+    if (now) {
+      primeOffice(this.c, now.ids);
+      return { castId: now.who, show: true, onSeated: () => this.sayNow(true) };
+    }
+    const picked = !this.scene && this.run.state.stage === 'investigation' ? this.c.investigation.leads.find((l) => l.id === this.pickedLead) : undefined;
+    const next = picked?.inOffice ? visitorIn(this.c, picked.lines ?? []) : null;
+    if (!next) return null;
+    primeOffice(this.c, picked!.lines ?? []);
+    return { castId: next, show: false };
+  }
+
+  /** The line last said in the room, so drawing the screen again doesn't repeat it. */
+  private said = '';
+
+  /** The line showing, said in the room (once, unless `again`). False when nobody is there to say it (3D off, or still on their way). */
+  private sayNow(again = false): boolean {
+    const now = this.officeScene();
+    if (!now || !isSeated(now.who)) return false;
+    const key = `${now.ids[now.at]} ${settings.allLines}`;
+    if (key === this.said && !again) return true;
+    this.said = key;
+    // read as a list, they just sit and wait
+    if (settings.allLines) officeTalk(null);
+    else void sayInOffice(this.c, now.ids, now.at, now.who, officeTalk);
+    return true;
+  }
+
+  /** Nobody in the office says anything more. */
+  private hush(): void {
+    this.said = '';
+    hushOffice();
+  }
+
+  /** What the subtitles need so the room follows them. */
+  private spoken(onLine: (i: number) => void): Pick<TalkOptions, 'onLine' | 'onList' | 'replay'> {
+    return {
+      onLine: (i) => {
+        onLine(i);
+        this.sayNow();
+      },
+      onList: () => {
+        this.hush();
+        this.sayNow();
+      },
+      replay: () => this.sayNow(true),
+    };
+  }
+
+  private intakeIds(): string[] {
+    return [...this.run.intakeLines(), ...this.run.recallLines('intake')];
   }
 
   // ---- On the set: shared pieces -------------------------------------------------
@@ -236,6 +304,7 @@ export class PlayScreen {
     back.addEventListener('click', () => {
       this.stage?.close();
       this.stage = null;
+      this.hush();
       this.onQuit();
     });
     return el(
@@ -311,9 +380,10 @@ export class PlayScreen {
   // ---- Intake ----------------------------------------------------------------
 
   private renderIntake(): void {
-    const lines = this.talkLines([...this.run.intakeLines(), ...this.run.recallLines('intake')]);
+    const lines = this.talkLines(this.intakeIds());
     const go = this.button('Open the case board ›', () => {
       this.intakeAt = 0;
+      this.hush();
       this.run.begin();
       this.render();
     }, 'btn btn--primary say__done');
@@ -326,7 +396,7 @@ export class PlayScreen {
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       file,
       lines.length
-        ? subtitles(lines, { playerId: this.c.counsel.player, done: go, start: this.intakeAt, onLine: (i) => (this.intakeAt = i) })
+        ? subtitles(lines, { playerId: this.c.counsel.player, done: go, start: this.intakeAt, ...this.spoken((i) => (this.intakeAt = i)) })
         : el('div', { class: 'say glass' }, go),
     );
     this.root.replaceChildren(page);
@@ -411,7 +481,7 @@ export class PlayScreen {
                   n.lines?.length ? el('span', { class: 'note-card__more' }, 'Hear it again ›') : null,
                 );
                 b.addEventListener('click', () => {
-                  this.scene = { lines: n.lines ?? [], then: 'board', at: 0 };
+                  this.scene = { lines: n.lines ?? [], inOffice: this.isOfficeTalk(n.lines), then: 'board', at: 0 };
                   this.render();
                 });
                 return b;
@@ -458,6 +528,7 @@ export class PlayScreen {
               const note = s.notes[s.notes.length - 1];
               this.scene = {
                 lines: lead.lines ?? [],
+                inOffice: !!lead.inOffice,
                 note: note ? { text: note.text, ...(note.disclosed ? { disclosed: note.disclosed } : {}) } : { text: lead.summary },
                 then: this.run.state.stage === 'investigation' ? 'board' : 'pretrial',
                 at: 0,
@@ -519,18 +590,33 @@ export class PlayScreen {
     this.root.replaceChildren(page);
   }
 
+  /** These are the lines of a lead that brought someone into the office. */
+  private isOfficeTalk(lines: string[] | undefined): boolean {
+    return !!lines?.length && this.c.investigation.leads.some((l) => l.inOffice && l.lines?.[0] === lines[0]);
+  }
+
   /** A lead's scene (or a note heard again), then what was learned, over the board. */
   private renderScene(): void {
     const sc = this.scene!;
     const appeal = this.c.court === 'appeal';
     const done = () => {
+      if (sc.inOffice) this.hush();
       this.scene = null;
       this.render();
     };
+    // Someone who came in has their say in the chair; then the camera goes to
+    // the board for what you learned. (Other scenes play over the board.)
+    const pinNext = !!sc.inOffice && !!sc.note;
     const label = sc.label ?? (sc.then === 'pretrial' ? (appeal ? 'Write the factum ›' : 'Go to pretrial ›') : 'Back to the board');
     const inPretrial = this.run.state.stage === 'pretrial' && sc.then === 'stay';
-    const finish = this.button(label, done, 'btn btn--primary say__done');
-    const learned = sc.note
+    const finish = pinNext
+      ? this.button('Pin it to the board ›', () => {
+          this.hush();
+          this.scene = { ...sc, lines: [], inOffice: false, at: 0 };
+          this.render();
+        }, 'btn btn--primary say__done')
+      : this.button(label, done, 'btn btn--primary say__done');
+    const learned = sc.note && !pinNext
       ? el(
           'section',
           { class: 'glass set__panel learned', 'aria-live': 'polite' },
@@ -548,10 +634,10 @@ export class PlayScreen {
           playerId: this.c.counsel.player,
           done: finish,
           start: sc.at,
-          onLine: (i) => {
+          ...this.spoken((i) => {
             sc.at = i;
             if (learned && i >= lines.length - 1) learned.hidden = false;
-          },
+          }),
         })
       : el('div', { class: 'say glass' }, finish);
     const page = el(

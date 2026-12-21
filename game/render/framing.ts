@@ -38,6 +38,19 @@ export interface ScreenGap {
   bottom: number;
 }
 
+/**
+ * Draw a bigger virtual screen and show only its lower part (`lift`, a share
+ * of the height) or right part (`shift`, a share of the width), so what the
+ * camera looks at rides up or to the left, clear of the panels.
+ */
+export function virtualScreen(cam: THREE.PerspectiveCamera, w: number, h: number, lift: number, shift: number): void {
+  const fw = w * (1 + shift);
+  const fh = h * (1 + lift);
+  cam.aspect = fw / fh;
+  if (lift > 0 || shift > 0) cam.setViewOffset(fw, fh, w * shift, h * lift, w, h);
+  else cam.clearViewOffset();
+}
+
 /** The gap as a FrameWindow on a canvas at `rect`. A gap too thin to frame
  *  anyone in (a phone on its side with the panels open) counts as the
  *  whole screen: the people show through the panels' glass. */

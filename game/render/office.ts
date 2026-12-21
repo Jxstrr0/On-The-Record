@@ -7,8 +7,10 @@
 // Loaded on demand, so the text game never downloads three.js.
 
 import * as THREE from 'three';
-import { Person } from './person.ts';
+import { Person, type Look } from './person.ts';
 import { StaffLife } from './staff-life.ts';
+import { Visitor, visitorChair, type VisitorLine, type VisitorSpot } from './visitor.ts';
+import { virtualScreen, type ScreenGap } from './framing.ts';
 import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { buildSupporterProps } from './supporter-props.ts';
 import { isSupporter, onSupporter } from '../ui/supporter.ts';
@@ -34,6 +36,16 @@ interface OfficeManifest extends RoomManifest {
   sign?: { centre: THREE.Vector3Tuple; normal: THREE.Vector3Tuple; width: number; height: number };
   /** The staff's seats at their desks, by staff id (the stage 4 suite only). */
   marks?: Record<string, Mark>;
+  /** The chair by the desk for whoever comes in to talk (visitor.ts), seen by
+   *  the cameras "visitor_close", "visitor_close2" and "visitor_wide". */
+  visitor?: VisitorSpot;
+}
+
+/** Who comes in to talk: their cast id, the 3D person who plays them and how they're dressed. */
+export interface Guest {
+  castId: string;
+  person: string;
+  look?: Look;
 }
 
 /** One bound judgment on the chambers shelves: the court it was given in (1 to 3). */
@@ -110,6 +122,13 @@ export class OfficeView {
   /** A Longlight Supporter's certificate and nameplate (supporter-props.ts), while shown. */
   private supporterProps: ReturnType<typeof buildSupporterProps> | null = null;
   private stopSupporter: (() => void) | null = null;
+  /** Who's in the visitor's chair, or on their way (one at a time). */
+  private visitor: Visitor | null = null;
+  private guest: { castId: string; ready: Promise<boolean> } | null = null;
+  /** The camera is on the visitor (false: they're loaded, but still outside). */
+  private meeting = false;
+  /** Where the panels leave the room showing, for framing the visitor. */
+  gap: () => ScreenGap | null = () => null;
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, manifest: OfficeManifest) {
     this.el = el;
@@ -149,6 +168,7 @@ export class OfficeView {
     view.base = base;
     const group = await loadRoom(view.renderer, loaders, dir, manifest);
     view.scene.add(group);
+    if (manifest.visitor?.chair) view.scene.add(visitorChair(manifest.visitor));
     addLiveLight(view.scene, new THREE.Vector3(0, 1, 0), view.renderer);
     // A Longlight Supporter's thank-you, kept in step with the answer.
     view.setSupporter(isSupporter());
@@ -162,6 +182,13 @@ export class OfficeView {
   go(name: string, cut = false): void {
     const c = this.cams.get(name) ?? this.cams.get('wide');
     if (!c) return;
+    // away from the visitor it's a cut, not a glide past the chair they left
+    if (this.meeting) {
+      cut = true;
+      this.meeting = false;
+      this.visitor?.leave();
+      this.fit();
+    }
     this.shot = c;
     this.from.pos.copy(this.camera.position);
     this.from.target.copy(this.target);
@@ -415,6 +442,61 @@ export class OfficeView {
     );
   }
 
+  /**
+   * Fetch whoever is about to sit by the desk. They wait outside until meet().
+   * Only one is ever kept, so a phone holds one person here: the last one
+   * goes when someone else is asked in. Resolves true once they can come in;
+   * false when they can't (no chair in this room, no 3D body, or someone else
+   * was asked in meanwhile).
+   */
+  invite(guest: Guest): Promise<boolean> {
+    if (this.guest?.castId === guest.castId) return this.guest.ready;
+    this.visitor?.dispose();
+    this.visitor = null;
+    this.meeting = false;
+    this.guest = null;
+    this.dirty = true;
+    const spot = this.manifest.visitor;
+    const loader = this.loaders?.loader;
+    if (!spot || !loader) return Promise.resolve(false);
+    const ready = Person.load(loader, `${this.base}proof/`, guest.person, guest.look).then(
+      async (p) => {
+        // get the graphics ready now, so the cut to them doesn't stutter
+        await this.renderer.compileAsync(p.body, this.camera, this.scene).catch(() => undefined);
+        if (this.disposed || this.guest?.ready !== ready) {
+          p.dispose();
+          return false;
+        }
+        this.visitor = new Visitor(p, spot, {
+          camera: this.camera,
+          el: this.el,
+          cam: (name) => this.cams.get(name),
+          gap: () => this.gap(),
+          shift: () => this.shift,
+          still: this.reduced,
+        });
+        return true;
+      },
+      () => false,
+    );
+    this.guest = { castId: guest.castId, ready };
+    return ready;
+  }
+
+  /** The visitor is in the chair, and the camera on them, from now until go(). */
+  meet(): void {
+    if (!this.visitor || this.meeting) return;
+    this.meeting = true;
+    this.glide = 1;
+    this.scene.add(this.visitor.person.body);
+    this.visitor.hear(null);
+  }
+
+  /** The talk's next line (visitor.ts): the visitor says it or listens to it. */
+  talk(line: VisitorLine | null): void {
+    if (this.meeting) this.visitor?.hear(line);
+  }
+
   private frameMaterials(f: Frame): THREE.Material[] {
     const w = 512;
     const h = 390;
@@ -493,12 +575,9 @@ export class OfficeView {
     const w = this.el.clientWidth || 1;
     const h = this.el.clientHeight || 1;
     this.renderer.setSize(w, h, false);
-    this.camera.aspect = (w * (1 + this.shift)) / (h * (1 + this.lift));
-    // A bigger virtual screen with the top (lift) or left (shift) part cut
-    // off: the subject (the centre of the virtual screen) rides up by half
-    // the extra height, or left by half the extra width.
-    if (this.lift > 0 || this.shift > 0) this.camera.setViewOffset(w * (1 + this.shift), h * (1 + this.lift), w * this.shift, h * this.lift, w, h);
-    else this.camera.clearViewOffset();
+    // the subject (the centre of the virtual screen) rides up by half the
+    // extra height, or left by half the extra width
+    virtualScreen(this.camera, w, h, this.lift, this.shift);
     this.dirty = true;
     if (this.shot) {
       this.to.fov = this.fovFor(this.shot);
@@ -537,6 +616,10 @@ export class OfficeView {
         for (const p of this.staff.values()) p.update(dt);
         this.dirty = true;
       }
+      if (this.meeting && this.visitor) {
+        this.visitor.update(dt);
+        this.dirty = true;
+      }
       if (this.idle && !this.dirty) return;
       this.dirty = false;
       this.renderer.render(this.scene, this.camera);
@@ -548,6 +631,8 @@ export class OfficeView {
     this.stopSupporter = null;
     this.disposed = true;
     this.renderer.setAnimationLoop(null);
+    this.visitor?.dispose();
+    this.visitor = null;
     for (const p of this.staff.values()) p.dispose();
     this.staff.clear();
     this.lives.clear();

@@ -73,9 +73,20 @@ An exhibit's witness lines play only from the witness on the stand. If any witne
 
 `id`, `label`, `kind` (`interview`, `records`, `scene`, `expert`), `days`,
 `teaser` (shown before), `summary` (the file note after), `requires`,
-`reveals`, `lines`, and `deadEnd: true` for a lead that goes nowhere on
+`reveals`, `lines`, `inOffice` (below), and `deadEnd: true` for a lead that goes nowhere on
 purpose. Leads must cost more days in total than the case allows: the player
 can't follow everything.
+
+**Someone in the office.** `"inOffice": true` on a lead (or on `intake`) says
+the scene happens at your desk: whoever speaks first, other than the player,
+sits in the visitor's chair in 3D and says their own lines. Leave it off when
+you call them or go to them ("Come in, come in, you'll freeze"). A line's
+`emotion` sets how they sit and where they look, and they wear it from the
+question that leads to it. `"tell": true` on a line makes them look away and
+shift as they finish: they're leaving something out. Players with 3D off never
+see it, so a tell must never be the only clue. Run `node tools/casting.ts`
+after marking a scene, in case the visitor has no body yet. So far only d1-01
+uses this, in the stage 1 offices (`visitor` in the room's manifest).
 
 **Disclosure (Crown path).** The Crown must disclose what it finds. A lead
 can carry `disclose: { "ids": [...], "note": "..." }`: following it also hands

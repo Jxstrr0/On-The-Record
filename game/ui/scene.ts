@@ -17,6 +17,9 @@
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
 import { officeRoom, officeSound } from './office-screen.ts';
+import { guestFor } from './guest.ts';
+import { sfx } from '../sound/engine.ts';
+import { holdChatter } from '../sound/chatter.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -51,6 +54,14 @@ export interface SceneRequest {
   staff?: string[];
   /** Chambers: a bound volume on the shelves for each judgment. */
   judgments?: Volume[];
+  /**
+   * Someone in the visitor's chair (visitor.ts). `show` false only fetches
+   * them, for a scene about to start. While they're on their way the camera
+   * stays on `shot`; `onSeated` runs once they're in the chair and the camera
+   * is on them (at once if they already are). A room with no chair for them,
+   * or 3D off, stays on `shot` and never calls it.
+   */
+  visitor?: { castId: string; show: boolean; onSeated?: () => void } | null;
   /** False: leave the sound alone (a promotion or the ending plays its own music). */
   sound?: false;
 }
@@ -113,11 +124,59 @@ function dress(req: SceneRequest): void {
   if (req.judgments) view.setJudgments(req.judgments);
 }
 
-function aim(req: SceneRequest): void {
+/** Who's in the visitor's chair with the camera on them, by cast id. */
+let seated: string | null = null;
+
+/** Note who's in the chair. The office's background chatter waits while someone is. */
+function seat(who: string | null): void {
+  if (!!who !== !!seated) holdChatter(!!who);
+  seated = who;
+}
+
+/** Where the panels leave the room showing: under the top panels, above the
+ *  subtitles or whatever panel starts highest below the gap (on a wide
+ *  screen the side panels are beside the gap, not under it). */
+function panelGap(): { top: number; bottom: number } | null {
+  const page = document.querySelector('.screen--set');
+  const r = page?.querySelector(':scope > .set__window')?.getBoundingClientRect();
+  if (!page || !r) return null;
+  const say = page.querySelector(':scope > .say')?.getBoundingClientRect();
+  const bottom = Math.min(r.bottom, say?.height ? say.top : Infinity);
+  return bottom > r.top ? { top: r.top, bottom } : null;
+}
+
+function aim(req: SceneRequest, cut = false): void {
   if (!view) return;
   dress(req);
   view.setLift(...lift(req));
-  view.go(req.shot);
+  const v = req.visitor;
+  if (v?.show && v.castId === seated) return;
+  seat(null);
+  view.go(req.shot, cut);
+  const room = view;
+  room.gap = panelGap;
+  if (!v) return;
+  void guestFor(v.castId)
+    .then((guest) => (guest && view === room && wanted?.visitor?.castId === v.castId ? room.invite(guest) : false))
+    .then((ready) => {
+      // the player may have moved on while they were on their way
+      const now = wanted?.visitor;
+      if (!ready || view !== room || !now?.show || now.castId !== v.castId || seated === v.castId) return;
+      seat(v.castId);
+      room.meet();
+      sfx('shot.chair');
+      now.onSeated?.();
+    });
+}
+
+/** The talk's next line for whoever is in the visitor's chair (null: they just sit). */
+export function officeTalk(line: Parameters<OfficeView['talk']>[0]): void {
+  view?.talk(line);
+}
+
+/** Whether this person is in the visitor's chair with the camera on them. */
+export function isSeated(castId: string | null): boolean {
+  return !!castId && seated === castId && !!view;
 }
 
 /**
@@ -131,6 +190,7 @@ export function setScene(req: SceneRequest | null): void {
     view?.dispose();
     view = null;
     viewRoom = '';
+    seat(null);
     dressed = '';
     host?.remove();
     host = null;
@@ -151,6 +211,7 @@ export function setScene(req: SceneRequest | null): void {
   if (loading) return; // the load in flight picks up the newest request
   view?.dispose();
   view = null;
+  seat(null);
   dressed = '';
   el.classList.add('set--loading');
   loading = (async () => {
@@ -166,9 +227,9 @@ export function setScene(req: SceneRequest | null): void {
       viewRoom = room;
       dressed = '';
       host.prepend(v.el);
-      dress(wanted);
-      v.setLift(...lift(wanted));
-      v.go(wanted.shot, true);
+      // ?debug3d lets the screenshot tests look inside, as in court.
+      if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrOffice: v });
+      aim(wanted, true);
       requestAnimationFrame(() => host?.classList.add('set--ready'));
     } catch {
       host?.classList.add('set--plain');

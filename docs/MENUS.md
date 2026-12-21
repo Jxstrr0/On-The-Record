@@ -52,6 +52,15 @@ project files (`ontherecord/menus/`).
   (`onIdle`); `skip()` and `skipAll()` move on. `CourtView.setLift` lifts the
   speaker above the panels on phones, `hush()` stops a line mid-way. `hold(shot, trial)`
   stops the lines and keeps one camera still (the judge, behind the verdict).
+- `game/render/visitor.ts` (and `game/ui/guest.ts`): someone in the visitor's
+  chair for a scene marked `inOffice`. `setScene`'s `visitor` fetches them
+  (from when their lead is picked) and seats them when the scene plays; the
+  camera stays on the board or desk until they're there. Close shots while
+  they speak, the wide one while you ask and once the scene is over, framed
+  and drifting by the court's rules (`framing.ts`). Their voice plays by itself, as in court; ▶ says the line
+  again. The scene ends on "Pin it to the board", which cuts to the board and
+  the note. One visitor is kept at a time, until someone else is asked in. With 3D
+  off the scene plays as text as before.
 - `game/ui/talk.ts`: `subtitles(lines, { playerId, done })`, a scene one line
   at a time with a nameplate, its voice, Next, and "All lines" to read it as a
   list.
