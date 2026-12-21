@@ -98,8 +98,8 @@ export function playTake(key: string, onEnd?: (played: boolean) => void): boolea
   return true;
 }
 
-/** A small play button for a line, or null when it isn't recorded. */
-export function voiceButton(lineId: string | undefined, speaker: string, playerId: string): HTMLElement | null {
+/** A small play button for a line, or null when it isn't recorded. `instead` may say the line itself (true: it did). */
+export function voiceButton(lineId: string | undefined, speaker: string, playerId: string, instead?: () => boolean): HTMLElement | null {
   // Voices off in Settings: no play buttons.
   if (!lineId || voiceVolume() === 0) return null;
   const key = voiceKey(lineId, speaker, playerId, preset());
@@ -108,7 +108,9 @@ export function voiceButton(lineId: string | undefined, speaker: string, playerI
   const takes = takeKeys(key, LIBRARY_TAKES).filter((k) => isRecorded(k));
   if (takes.length === 0) return null;
   const b = el('button', { class: 'voice-btn', type: 'button', 'aria-label': 'Play this line' }, '▶');
-  b.addEventListener('click', () => playVoice(takes[Math.floor(Math.random() * takes.length)]!));
+  b.addEventListener('click', () => {
+    if (!instead?.()) playVoice(takes[Math.floor(Math.random() * takes.length)]!);
+  });
   return b;
 }
 

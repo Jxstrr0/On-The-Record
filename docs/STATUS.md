@@ -54,7 +54,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **21 December 2026, 1.11.0.0. A real case board, one case first.** In
+- **21 December 2026, 1.12.0.0. A real case board, one case first.** In
   R. v. Dupuis (d1-01) the office's board is now a cork board (Kelbo: "Do
   1-5, yes start", part 4 of the office ideas). Each lead followed pins up as
   a photo, a handwritten note or a typed page, and red string ties the ones
@@ -65,6 +65,18 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   did. Looks only: no rule, roll or save changed. About 95 KB more to
   download for that case (five stills and a handwriting font), and no new
   3D people.
+- **21 December 2026, 1.11.0.0. People in the office, first case.** In
+  R. v. Dupuis (d1-01) the people who come to you now sit by your desk and
+  say their lines: Celeste Amadi at the intake, Tyler, Constable Reyes and Ray
+  Szabo in their leads. The bodies, voices, lip movement and hands are the
+  court's. The camera cuts close while they speak and wider while you ask,
+  with a slow drift. How they sit and where they look follows the line's
+  feeling, starting from your question, and three lines carry a tell. Phones
+  load one person at a time, with the light files. No new recordings. Kelbo
+  judges this case before it goes to the others; later offices still need
+  their visitor cameras. "Meet Tyler at legal aid" is now "Sit down with
+  Tyler". Ray Szabo, never in court, was cast (`tools/casting.ts`).
+
 - **21 December 2026, 1.10.0.0.** Objections and confronting (Kelbo's pick
   from the December audit). Opposing counsel now tries an improper question
   about once a trial (it was about one trial in seven), using the ones written

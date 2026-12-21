@@ -8,6 +8,7 @@
 // cast.json) through art/people/casting.json, with their own clothes and
 // hair colours so a body reads as a different person in each case.
 import type { CaseFile } from './rules/types.ts';
+import type { Look } from './render/person.ts';
 
 /** One character's casting: their body from the pool and how it's dressed.
  *  Colours are #rrggbb; a missing colour keeps the body's own. */
@@ -60,20 +61,41 @@ export function partyInCourt(c: CaseFile, taken: (id: string) => boolean = () =>
   return accused ? { id: accused.id, civil: false } : null;
 }
 
-/** Everyone in a case who appears in court and isn't counsel or the bench:
- *  each witness, plus the accused or client. */
+/** The visitor in a scene: the first person who speaks and isn't the player. */
+export function visitorIn(c: CaseFile, ids: readonly string[]): string | null {
+  for (const id of ids) {
+    const who = c.lines.find((l) => l.id === id)?.speaker;
+    if (who && who !== c.counsel.player) return who;
+  }
+  return null;
+}
+
+/** Everyone in a case who's seen in 3D and isn't counsel or the bench: each
+ *  witness, the accused or client, and whoever comes into the office to talk. */
 export function courtParties(c: CaseFile): string[] {
   const bench = new Set([c.judge.id, c.counsel.player, c.counsel.opponent, 'player']);
   const ids = c.witnesses.map((w) => w.id).filter((id) => !bench.has(id));
   const party = partyInCourt(c, (id) => bench.has(id));
   if (party && !ids.includes(party.id)) ids.push(party.id);
+  for (const s of [c.intake, ...c.investigation.leads]) {
+    const who = s.inOffice ? visitorIn(c, s.lines ?? []) : null;
+    if (who && !bench.has(who) && !ids.includes(who)) ids.push(who);
+  }
   return ids;
+}
+
+/** The 3D person who plays a character, and how they're dressed: their own
+ *  person as they are, or a pool body in the character's colours and with
+ *  their own mix of its identity shapes (`face`). */
+export function dressed(id: string, people: Set<string>, casting: Casting): { person: string; look?: Look } {
+  const pool = casting[id];
+  if (people.has(id) || !pool) return { person: id };
+  return { person: pool.body, look: { top: pool.top, bottom: pool.bottom, hair: pool.hair, face: id } };
 }
 
 /** The body a character is played by: their own person if they have one,
  *  else their pool body, else nobody (null). */
 export function bodyFor(id: string, people: Set<string>, casting: Casting): string | null {
-  if (people.has(id)) return id;
-  const body = casting[id]?.body;
-  return body && people.has(body) ? body : null;
+  const { person } = dressed(id, people, casting);
+  return people.has(person) ? person : null;
 }

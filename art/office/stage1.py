@@ -143,7 +143,15 @@ CAMERAS = [
     _cam("shelf", (2.6, -1.7, 1.55), (2.6, -3.5, 1.45), 52, (900, 1000)),
     _cam("window", (-0.2, -0.6, 1.5), (0.3, 12.0, 3.0), 54, (900, 1000)),
     _cam("door", (1.2, -1.0, 1.6), (X0, 1.5, 1.2), 50, (900, 1000)),
+    # Whoever comes in to talk (VISITOR), from your chair: two close shots and a wider one.
+    _cam("visitor_close", (-0.36, -0.3, 1.24), (0.98, 0.22, 1.06), 30, (900, 1000)),
+    _cam("visitor_close2", (-0.1, -0.5, 1.2), (0.98, 0.22, 1.06), 32, (900, 1000)),
+    _cam("visitor_wide", (-0.72, -0.3, 1.42), (0.85, 0.24, 0.86), 46, (900, 1000)),
 ]
+
+# The visitor's chair, pulled up to the end of the desk (game/render/visitor.ts).
+# `chair`: this room has none baked in, so the game puts one there.
+VISITOR = {"feet": (0.98, 0.22, 0.0), "face": (-0.35, -0.3, 0.0), "seated": True, "back": 0.21, "chair": True}
 
 # Tappable objects: where they are (for hit-testing) and the camera each
 # glides to. `action` tells the game what the object does.
@@ -495,6 +503,7 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
         # Memento places: three.js position and a turn about the vertical
         # (180: the models face -y in Blender, the room is to +y here).
         "mementos": {"file": "mementos_props.glb", "slots": [{"at": kit.to_three(p), "turn": 180} for p in MEMENTO_SLOTS]},
+        "visitor": {**VISITOR, "feet": kit.to_three(VISITOR["feet"]), "face": kit.to_three(VISITOR["face"])},
     }
     (OUT_GAME / f"{NAME}.json").write_text(json.dumps(manifest, indent=2) + "\n")
 

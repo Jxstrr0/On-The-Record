@@ -28,7 +28,7 @@ project files (`ontherecord/menus/`).
 | --- | --- | --- | --- |
 | Docket | Office, `desk` | Case folder: a tab per stage (plus Firm, Extras), the front page shows what needs you now or the file you tapped, file tabs below. Dock: Your desk, Your record | Done (0.78.0.0) |
 | Intake and investigation | Office, `desk` then `board` | Client across the desk in subtitles; the case board with Leads, Notes and File tabs and a follow sheet; each lead plays as a scene, then pins its note | Done (0.78.0.0) |
-| The pinned board (cases with `investigation.board`) | Office, fitted to the gap | Notes, photos and string on a cork board. When a lead's note shows, its pin lands up close, then the camera stands back while the string runs. The Notes tab is a slim row of the pins; tapping one, or the note on the board, goes in close with its full text and what it's tied to | First case (1.11.0.0) |
+| The pinned board (cases with `investigation.board`) | Office, fitted to the gap | Notes, photos and string on a cork board. When a lead's note shows, its pin lands up close, then the camera stands back while the string runs. The Notes tab is a slim row of the pins; tapping one, or the note on the board, goes in close with its full text and what it's tied to | First case (1.12.0.0) |
 | Pretrial | Office, `laptop` | The offer plays as a scene first; Offer, Theory and Motion tabs with ✓ marks; a ruling plays as a scene; the bottom sheet lists what's missing before court | Done (0.78.0.0) |
 | Trial | Courtroom (each case's own court), full screen | Subtitles play each line as the room does; your move shows as a short list of buttons once the lines have played (Next, or Skip to my move); a slim issues strip; Record, Board and Log drawers. With 3D off, the lines step through on a tap | Done (0.81.0.0) |
 | Verdict | Courtroom, `judge` (after a deal or a withdrawn charge, the office `desk`) | Three pages: the stamp (and the appeal card), how the issues landed and the memento, what people said. Paged with dots on a phone; on a PC the first two sit side by side under the judge, with "What they said" a tap away | Done (0.82.0.0) |
@@ -57,6 +57,15 @@ project files (`ontherecord/menus/`).
   (`onIdle`); `skip()` and `skipAll()` move on. `CourtView.setLift` lifts the
   speaker above the panels on phones, `hush()` stops a line mid-way. `hold(shot, trial)`
   stops the lines and keeps one camera still (the judge, behind the verdict).
+- `game/render/visitor.ts` (and `game/ui/guest.ts`): someone in the visitor's
+  chair for a scene marked `inOffice`. `setScene`'s `visitor` fetches them
+  (from when their lead is picked) and seats them when the scene plays; the
+  camera stays on the board or desk until they're there. Close shots while
+  they speak, the wide one while you ask and once the scene is over, framed
+  and drifting by the court's rules (`framing.ts`). Their voice plays by itself, as in court; ▶ says the line
+  again. The scene ends on "Pin it to the board", which cuts to the board and
+  the note. One visitor is kept at a time, until someone else is asked in. With 3D
+  off the scene plays as text as before.
 - `game/ui/talk.ts`: `subtitles(lines, { playerId, done })`, a scene one line
   at a time with a nameplate, its voice, Next, and "All lines" to read it as a
   list.

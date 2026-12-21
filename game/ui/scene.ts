@@ -17,6 +17,9 @@
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
 import { officeRoom, officeSound } from './office-screen.ts';
+import { guestFor } from './guest.ts';
+import { sfx } from '../sound/engine.ts';
+import { holdChatter } from '../sound/chatter.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -68,6 +71,14 @@ export interface SceneRequest {
    * `onShown` is called if the room finishes loading after the request.
    */
   board?: BoardShow & { focus?: string | null; gap: () => Gap | null; onShown?: () => void };
+  /**
+   * Someone in the visitor's chair (visitor.ts). `show` false only fetches
+   * them, for a scene about to start. While they're on their way the camera
+   * stays on `shot`; `onSeated` runs once they're in the chair and the camera
+   * is on them (at once if they already are). A room with no chair for them,
+   * or 3D off, stays on `shot` and never calls it.
+   */
+  visitor?: { castId: string; show: boolean; onSeated?: () => void } | null;
   /** False: leave the sound alone (a promotion or the ending plays its own music). */
   sound?: false;
 }
@@ -130,10 +141,32 @@ function dress(req: SceneRequest): void {
   if (req.judgments) view.setJudgments(req.judgments);
 }
 
-/** The gap the menus leave, when a pinned board is what the shot looks at and the gap is big enough to show it. */
+/** The gap the menus leave, when a pinned board is what the shot looks at (not
+ *  someone in the visitor's chair) and the gap is big enough to show it. */
 function boardGap(req: SceneRequest): Gap | null {
-  const r = view?.hasBoard && req.shot === 'board' ? req.board?.gap() : null;
+  const r = view?.hasBoard && req.shot === 'board' && !req.visitor?.show ? req.board?.gap() : null;
   return r && r.bottom - r.top >= 80 ? r : null;
+}
+
+/** Who's in the visitor's chair with the camera on them, by cast id. */
+let seated: string | null = null;
+
+/** Note who's in the chair. The office's background chatter waits while someone is. */
+function seat(who: string | null): void {
+  if (!!who !== !!seated) holdChatter(!!who);
+  seated = who;
+}
+
+/** Where the panels leave the room showing: under the top panels, above the
+ *  subtitles or whatever panel starts highest below the gap (on a wide
+ *  screen the side panels are beside the gap, not under it). */
+function panelGap(): { top: number; bottom: number } | null {
+  const page = document.querySelector('.screen--set');
+  const r = page?.querySelector(':scope > .set__window')?.getBoundingClientRect();
+  if (!page || !r) return null;
+  const say = page.querySelector(':scope > .say')?.getBoundingClientRect();
+  const bottom = Math.min(r.bottom, say?.height ? say.top : Infinity);
+  return bottom > r.top ? { top: r.top, bottom } : null;
 }
 
 function aim(req: SceneRequest, cut = false): void {
@@ -141,14 +174,28 @@ function aim(req: SceneRequest, cut = false): void {
   dress(req);
   view.setCaseBoard(req.board ?? null);
   const gap = boardGap(req);
-  if (gap) {
-    // the gap's middle, as setLift's shares of the screen
-    view.setLift(1 - (gap.top + gap.bottom) / window.innerHeight, 1 - (gap.left + gap.right) / window.innerWidth);
-    view.goBoard(req.board?.focus ?? null, gap.right - gap.left, gap.bottom - gap.top, cut);
-  } else {
-    view.setLift(...lift(req));
-    view.go(req.shot, cut);
-  }
+  // the gap's middle, as setLift's shares of the screen
+  if (gap) view.setLift(1 - (gap.top + gap.bottom) / window.innerHeight, 1 - (gap.left + gap.right) / window.innerWidth);
+  else view.setLift(...lift(req));
+  const v = req.visitor;
+  if (v?.show && v.castId === seated) return;
+  seat(null);
+  if (gap) view.goBoard(req.board?.focus ?? null, gap.right - gap.left, gap.bottom - gap.top, cut);
+  else view.go(req.shot, cut);
+  const room = view;
+  room.gap = panelGap;
+  if (!v) return;
+  void guestFor(v.castId)
+    .then((guest) => (guest && view === room && wanted?.visitor?.castId === v.castId ? room.invite(guest) : false))
+    .then((ready) => {
+      // the player may have moved on while they were on their way
+      const now = wanted?.visitor;
+      if (!ready || view !== room || !now?.show || now.castId !== v.castId || seated === v.castId) return;
+      seat(v.castId);
+      room.meet();
+      sfx('shot.chair');
+      now.onSeated?.();
+    });
 }
 
 /** Is the open case's board up in the 3D room? (Not with 3D off, or while the room loads.) */
@@ -159,6 +206,16 @@ export function boardShown(): boolean {
 /** The paper on the case board at a point on the screen, if any. */
 export function boardAt(clientX: number, clientY: number): string | null {
   return view?.boardAt(clientX, clientY) ?? null;
+}
+
+/** The talk's next line for whoever is in the visitor's chair (null: they just sit). */
+export function officeTalk(line: Parameters<OfficeView['talk']>[0]): void {
+  view?.talk(line);
+}
+
+/** Whether this person is in the visitor's chair with the camera on them. */
+export function isSeated(castId: string | null): boolean {
+  return !!castId && seated === castId && !!view;
 }
 
 /**
@@ -172,6 +229,7 @@ export function setScene(req: SceneRequest | null): void {
     view?.dispose();
     view = null;
     viewRoom = '';
+    seat(null);
     dressed = '';
     host?.remove();
     host = null;
@@ -192,6 +250,7 @@ export function setScene(req: SceneRequest | null): void {
   if (loading) return; // the load in flight picks up the newest request
   view?.dispose();
   view = null;
+  seat(null);
   dressed = '';
   el.classList.add('set--loading');
   loading = (async () => {
@@ -207,6 +266,8 @@ export function setScene(req: SceneRequest | null): void {
       viewRoom = room;
       dressed = '';
       host.prepend(v.el);
+      // ?debug3d lets the screenshot tests look inside, as in court.
+      if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrOffice: v });
       aim(wanted, true);
       if (v.hasBoard) wanted.board?.onShown?.();
       requestAnimationFrame(() => host?.classList.add('set--ready'));

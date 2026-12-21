@@ -34,6 +34,12 @@ export interface ScriptLine {
   speaker: string; // a character id from `cast`
   text: string;
   emotion?: Emotion;
+  /**
+   * In an office scene (`inOffice`): the speaker is leaving something out, so
+   * they look away and shift as they finish. Looks only: never the player's
+   * one clue to anything.
+   */
+  tell?: boolean;
 }
 
 export interface CastMember {
@@ -351,6 +357,8 @@ export interface CaseFile {
     prepDays: number;
     /** The intake scene: the file handed over, the first meeting. */
     lines?: string[];
+    /** The scene happens at your desk: whoever speaks sits in the visitor's chair in 3D. */
+    inOffice?: boolean;
     /**
      * Other versions of the intake scene for careers that remember something
      * different: the first whose `requires` all hold and whose `unless` none
@@ -449,6 +457,9 @@ export interface Lead {
   reveals: string[];
   /** Scripted lines played when the lead is followed (a call, a visit). */
   lines?: string[];
+  /** The scene happens at your desk: whoever speaks sits in the visitor's
+   *  chair in 3D. Leave it off for a call or a visit to them. */
+  inOffice?: boolean;
   /** True if it leads nowhere. Writers mark these so the validator knows they're on purpose. */
   deadEnd?: boolean;
   /**
