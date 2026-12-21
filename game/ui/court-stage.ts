@@ -651,8 +651,18 @@ export class CourtStage {
     const said = waiting.find(({ e }) => e.kind === 'verdict') ?? waiting.find(({ e }) => e.kind === 'line');
     const upTo = this.trial?.state.log.length ?? 0;
     this.queue = [];
-    if (said) this.events.onShow(said.e, upTo, true);
+    if (said) {
+      this.events.onShow(said.e, upTo, true);
+      // The camera goes with it, so the picture is of whoever the words belong to.
+      if (said.e.kind === 'line' && said.e.speaker) this.view?.lookAt(this.speakerOf(said.e.speaker), this.trial?.state.exam === 'cross');
+      else this.view?.cut('wide');
+    }
     this.next();
+  }
+
+  /** Whose face a line belongs to: on the bench, the player's own lines are the judge's. */
+  private speakerOf(id: string): string {
+    return this.events.bench && id === 'bench' ? this.c.judge.id : id;
   }
 
   private next(): void {
@@ -698,7 +708,7 @@ export class CourtStage {
       after(readingMs(e.text));
       return;
     }
-    const speaker = this.events.bench && e.speaker === 'bench' ? this.c.judge.id : e.speaker;
+    const speaker = this.speakerOf(e.speaker);
     const cross = this.trial?.state.exam === 'cross';
     const voice = this.voiceFor(e, speaker);
     const done = view.speak(speaker, e.text, { ...(voice ? { voice } : {}), ...(e.emotion ? { emotion: e.emotion } : {}), cross, ...(beat ? { punch: beat.punch } : {}) });

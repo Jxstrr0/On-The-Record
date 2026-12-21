@@ -703,6 +703,7 @@
         },
         {
           "id": "pur-order",
+          "excludedBy": "exclude-statement",
           "kind": "press",
           "topic": "The order of her questions",
           "lines": [

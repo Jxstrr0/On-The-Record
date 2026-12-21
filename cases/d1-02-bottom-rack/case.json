@@ -591,6 +591,7 @@
         },
         {
           "id": "voss-sign",
+          "excludedBy": "exclude-statement",
           "kind": "question",
           "topic": "What he told her in the back office",
           "effects": {

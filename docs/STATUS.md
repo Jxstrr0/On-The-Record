@@ -54,6 +54,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **21 December 2026, 1.9.1.0.** Bug sweep from the December audit (Kelbo's
+  pick: "Bugs, objections and confronting"). Winning a motion now sticks:
+  lines and closing arguments about evidence the judge threw out are gone
+  (ten cases), and four motions that gut the other side's case move where the
+  proof starts (`shift` on a motion, `docs/CASE-FORMAT.md`). In a phone's
+  light mode the dark screens keep their bright brass and steel. "Pinned to
+  your notes" waits for the scene to end. Skipping ahead cuts the camera to
+  whoever is speaking. Lorraine Becker looks 71, and four witnesses cast on
+  bodies too old for them were cast again (`tools/casting.ts` now weighs age
+  more). The tick on the issue strip means "going your way" on both sides.
+  Closing with no arguments asks first. A quick case and the case of the day
+  end with a way into a career. Bigger tap targets.
+
 - **21 December 2026, 1.9.0.3. A share card for links.** A link to the
   game showed as bare text in Discord and messages: the page had no Open
   Graph tags. `index.html` now has them, with the studio site's cover copied

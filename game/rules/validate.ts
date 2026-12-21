@@ -289,6 +289,7 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
     reqs(m.requires, fromInvestigation, `Motion "${m.id}"`);
     needLines(m.grantedLines, `Motion "${m.id}"`);
     needLines(m.deniedLines, `Motion "${m.id}"`);
+    for (const i of Object.keys(m.shift ?? {})) if (!issues.has(i)) err(`Motion "${m.id}" shifts "${i}", which isn't an issue`);
   }
   for (const p of c.closing) {
     const at = `Closing point "${p.id}"`;

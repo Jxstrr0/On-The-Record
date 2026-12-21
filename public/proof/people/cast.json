@@ -91,12 +91,6 @@
       "line": "No. I was on Ferry Street the whole time."
     },
     {
-      "id": "becker",
-      "name": "Lorraine Becker",
-      "role": "Neighbour, 71 (case 1 witness)",
-      "line": "Across the street. Forty metres, I suppose. I've never measured."
-    },
-    {
       "id": "clerk",
       "name": "Court clerk",
       "role": "Provincial Court (background)",

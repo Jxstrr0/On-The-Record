@@ -53,6 +53,15 @@ describe('casting', () => {
     }
   });
 
+  it('never puts anyone under 50 on an old body, or anyone 70 or older on a younger one', () => {
+    for (const [id, e] of Object.entries(casting)) {
+      if (!e.body || e.age === undefined) continue;
+      const old = pool.get(e.body)!.pool!.age === 'old';
+      if (e.age < 50) expect(old, `${id} (${e.age}) on ${e.body}`).toBe(false);
+      if (e.age >= 70) expect(old, `${id} (${e.age}) on ${e.body}`).toBe(true);
+    }
+  });
+
   it('uses a child body for a child and only for a child', () => {
     for (const [id, e] of Object.entries(casting)) {
       if (!e.body) continue;
