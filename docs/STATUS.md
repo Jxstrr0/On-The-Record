@@ -57,7 +57,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 - **21 December 2026, 1.9.1.0.** Bug sweep from the December audit (Kelbo's
   pick: "Bugs, objections and confronting"). Winning a motion now sticks:
   lines and closing arguments about evidence the judge threw out are gone
-  (ten cases), and four motions that gut the other side's case move where the
+  (nine cases), and four motions that gut the other side's case move where the
   proof starts (`shift` on a motion, `docs/CASE-FORMAT.md`). In a phone's
   light mode the dark screens keep their bright brass and steel. "Pinned to
   your notes" waits for the scene to end. Skipping ahead cuts the camera to
