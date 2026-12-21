@@ -30,6 +30,8 @@ export interface WitnessState {
   called: boolean;
   /** AP each side has spent on this witness (opposing counsel paces itself with it). */
   spent: Partial<Record<Party, number>>;
+  /** Presses they denied that the player can prove: waiting to be put to them. */
+  denied?: string[];
 }
 
 /** A question waiting for the other side to object or let it go. */
@@ -243,6 +245,8 @@ export type Action =
   | { type: 'cross'; id: string }
   /** Cross: ask the other side's witness a direct question they were never asked, so an impeachment can follow. */
   | { type: 'pin'; id: string }
+  /** Cross: confront a witness who denied a press with what the player found. */
+  | { type: 'put'; id: string }
   | { type: 'exhibit'; id: string }
   | { type: 'object'; ground: Ground }
   | { type: 'allow' }
@@ -487,12 +491,17 @@ export class Trial {
     return this.c.witnesses.filter((w) => w.calledBy === party && !this.ws(w.id).called && this.meets(w.requires, party));
   }
 
+  /** Who tries the improper questions (`bench` in a case file): counsel in front of the player's bench, or opposing counsel in a career trial. Never the player. */
+  private mayBeImproper(party: Party): boolean {
+    return this.bench || party === this.opponent;
+  }
+
   availableTestimony(witnessId: string, party: Party): Testimony[] {
     const w = this.witness(witnessId);
     const s = this.ws(witnessId);
     return w.direct.filter(
       (t) =>
-        (!t.bench || this.bench) && // bench-only questions: only in front of the player's bench
+        (!t.bench || this.mayBeImproper(party)) &&
         !s.used.includes(t.id) &&
         !(t.group && s.closedGroups.includes(t.group)) &&
         !this.excluded(t.excludedBy) &&
@@ -505,7 +514,7 @@ export class Trial {
     const s = this.ws(witnessId);
     return w.cross.filter(
       (x) =>
-        (!x.bench || this.bench) &&
+        (!x.bench || this.mayBeImproper(party)) &&
         !s.used.includes(x.id) &&
         !(x.group && s.closedGroups.includes(x.group)) &&
         !this.excluded(x.excludedBy) &&
@@ -537,6 +546,21 @@ export class Trial {
       if (t && !t.bench && !s.used.includes(t.id) && !this.excluded(t.excludedBy) && !out.includes(t)) out.push(t);
     }
     return out;
+  }
+
+  /**
+   * "Put it to them": presses this witness has just denied that the player
+   * can prove. Only the player confronts a witness this way.
+   */
+  puttable(witnessId: string, party: Party): CrossLine[] {
+    const denied = this.ws(witnessId).denied ?? [];
+    if (!this.isYou(party) || this.state.exam !== 'cross' || !denied.length) return [];
+    return this.witness(witnessId).cross.filter((x) => denied.includes(x.id) && this.canPut(x, party));
+  }
+
+  /** Does this side hold the fact that answers a denial of this press? */
+  canPut(x: CrossLine, party: Party): boolean {
+    return !!x.put && this.isYou(party) && this.meets(x.put.needs, party);
   }
 
   availableExhibits(party: Party): Evidence[] {
@@ -625,6 +649,7 @@ export class Trial {
             if (TUNING.cost.question <= s.ap[p]) out.push({ action: { type: 'ask', id: t.id }, label: t.topic, cost: TUNING.cost.question, tag: 'question' });
           }
         } else {
+          if (TUNING.cost.put <= s.ap[p]) for (const x of this.puttable(stand, p)) out.push({ action: { type: 'put', id: x.id }, label: x.topic, cost: TUNING.cost.put, tag: 'put' });
           for (const x of this.availableCross(stand, p)) out.push({ action: { type: 'cross', id: x.id }, label: x.topic, cost: TUNING.cost[x.kind], tag: x.kind });
           if (TUNING.cost.question <= s.ap[p]) for (const t of this.pinnable(stand, p)) out.push({ action: { type: 'pin', id: t.id }, label: t.topic, cost: TUNING.cost.question, tag: 'pin' });
         }
@@ -774,6 +799,13 @@ export class Trial {
         const t = this.pinnable(s.stand as string, p).find((x) => x.id === action.id);
         if (!t || s.ap[p] < TUNING.cost.question) throw new Error('Nothing to pin the witness to');
         this.pinDown(p, s.stand as string, t);
+        break;
+      }
+      case 'put': {
+        if (prompt !== 'cross') throw new Error('Not in cross-examination');
+        const x = this.puttable(s.stand as string, p).find((y) => y.id === action.id);
+        if (!x || s.ap[p] < TUNING.cost.put) throw new Error('Nothing to put to the witness');
+        this.putTo(p, s.stand as string, x);
         break;
       }
       case 'exhibit': {
@@ -1320,21 +1352,12 @@ export class Trial {
     if (x.kind === 'press') {
       // A broken witness never draws from the stream (pressChance is 1 then).
       if (ws.broken || this.rng.chance(pressChance(ws))) {
-        for (const id of x.lines.slice(1)) this.line(id);
-        this.addRecord(`said:${x.id}`);
-        this.applyEffects(x.effects, asker, 1);
-        ws.composure = Math.max(0, ws.composure - (x.composure ?? 25));
-        if (w.sympathetic) {
-          this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying), 'pressing a sympathetic witness');
-          if (asker === this.player && this.state.conduct) this.state.conduct.bullied++;
-          this.emit({ kind: 'note', text: `The judge frowns: ${this.name(stand)} is a sympathetic witness.` });
-        }
-        this.juryEvent({ kind: 'press', by: asker, landed: true, bullying: w.sympathetic });
-        if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
+        this.pressLands(asker, stand, x, w.sympathetic);
       } else {
         if (x.holdLines?.length) for (const id of x.holdLines) this.line(id);
         else this.say(stand, STOCK.hold, stockId(stand, 'hold'));
         this.emit({ kind: 'note', text: `${this.name(stand)} holds firm.` });
+        if (this.canPut(x, asker)) (ws.denied ??= []).push(x.id);
         const back: Effects = {};
         for (const [k, v] of Object.entries(x.effects)) back[k] = -v * TUNING.press.backlash;
         this.applyEffects(back, null, 1);
@@ -1362,6 +1385,38 @@ export class Trial {
     this.emit({ kind: 'note', text: `${this.name(stand)}'s credibility drops to ${Math.round(ws.credibility)}.` });
     this.juryEvent({ kind: 'impeach', by: asker });
     if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
+  }
+
+  /** The witness gives in to a press: their answer, what it moves, and what it costs them (and, if `frowned`, the one who pressed). */
+  private pressLands(asker: Party, stand: string, x: CrossLine, frowned: boolean): void {
+    const ws = this.ws(stand);
+    for (const id of x.lines.slice(1)) this.line(id);
+    this.addRecord(`said:${x.id}`);
+    this.applyEffects(x.effects, asker, 1);
+    ws.composure = Math.max(0, ws.composure - (x.composure ?? 25));
+    if (frowned) {
+      this.bumpPatience(asker, -this.penalty(TUNING.patience.bullying), 'pressing a sympathetic witness');
+      if (asker === this.player && this.state.conduct) this.state.conduct.bullied++;
+      this.emit({ kind: 'note', text: `The judge frowns: ${this.name(stand)} is a sympathetic witness.` });
+    }
+    this.juryEvent({ kind: 'press', by: asker, landed: true, bullying: frowned });
+    if (ws.composure <= 0 && !ws.broken) this.breakWitness(asker, stand);
+  }
+
+  /**
+   * "Put it to them" (see `puttable`): the player's fact, then the answer the
+   * press was after. No roll: they were caught denying what the player can
+   * prove. Their word counts for less after that, and proof isn't bullying.
+   */
+  private putTo(asker: Party, stand: string, x: CrossLine): void {
+    const ws = this.ws(stand);
+    this.state.ap[asker] -= TUNING.cost.put;
+    ws.spent[asker] = (ws.spent[asker] ?? 0) + TUNING.cost.put;
+    ws.denied = ws.denied?.filter((id) => id !== x.id);
+    if (x.put) this.line(x.put.line);
+    ws.credibility = Math.max(0, ws.credibility - TUNING.put.credibility);
+    this.emit({ kind: 'note', text: `${this.name(stand)} denied it, and you can prove it: credibility drops to ${Math.round(ws.credibility)}.` });
+    this.pressLands(asker, stand, x, false);
   }
 
   /**

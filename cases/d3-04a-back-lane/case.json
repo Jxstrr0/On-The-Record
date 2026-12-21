@@ -500,7 +500,13 @@
           "composure": 35,
           "holdLines": [
             "d3-04a.cross.lindahl.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:paramedic"
+            ],
+            "line": "lin-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1819,6 +1825,11 @@
       "id": "d3-04a.bench.vigneault.02",
       "speaker": "vigneault",
       "text": "That the big one had something shiny in his hand."
+    },
+    {
+      "id": "lin-x-press-put",
+      "speaker": "player",
+      "text": "The paramedic took a knife out of your right hand before they moved you, and the blade was open. It came out of your jacket, didn't it?"
     }
   ]
 }

@@ -909,6 +909,12 @@
           ],
           "effects": {
             "log": 3
+          },
+          "put": {
+            "needs": [
+              "fact:knock"
+            ],
+            "line": "ha-x-press-put"
           }
         }
       ],
@@ -2386,6 +2392,11 @@
       "id": "s4-05b.bench.quaile.01",
       "speaker": "quaile",
       "text": "Maybe. I'm not a mechanic. Boyd said it was."
+    },
+    {
+      "id": "ha-x-press-put",
+      "speaker": "player",
+      "text": "Tierney Quaile told you at four that arm six was knocking, and she radioed you again at quarter past nine. Run it till close, you said. Nobody climbed up to look."
     }
   ]
 }

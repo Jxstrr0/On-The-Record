@@ -150,19 +150,19 @@
       "id": "collision",
       "name": "The collision",
       "question": "Did Lorraine Fediuk's car hit Dustin Moar's truck?",
-      "start": 92
+      "start": 88
     },
     {
       "id": "knowledge",
       "name": "Knowledge",
       "question": "Did she know, or not care, that she had damaged it?",
-      "start": 86
+      "start": 82
     },
     {
       "id": "escape",
       "name": "Escaping liability",
       "question": "Did she leave to avoid paying for it?",
-      "start": 94
+      "start": 90
     }
   ],
   "investigation": {
@@ -490,7 +490,7 @@
             "d1-03b.bench.brickman.01"
           ],
           "effects": {
-            "escape": 5
+            "escape": 3
           },
           "objection": "hearsay",
           "bench": true
@@ -552,7 +552,13 @@
           "composure": 35,
           "holdLines": [
             "d1-03b.cross.brickman.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:lot-video"
+            ],
+            "line": "bri-city-put"
+          }
         }
       ],
       "broken": {
@@ -613,8 +619,8 @@
             "d1-03b.bench.moar.01"
           ],
           "effects": {
-            "escape": 4,
-            "knowledge": 3
+            "escape": 2,
+            "knowledge": 2
           },
           "objection": "hearsay",
           "bench": true
@@ -662,7 +668,13 @@
           "composure": 35,
           "holdLines": [
             "d1-03b.cross.moar.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:note"
+            ],
+            "line": "moar-angry-put"
+          }
         }
       ],
       "broken": {
@@ -2049,6 +2061,16 @@
       "id": "d1-03b.recall.crake.02",
       "speaker": "crake",
       "text": "Counsel. Last time you learned something. Let's see if it took."
+    },
+    {
+      "id": "bri-city-put",
+      "speaker": "player",
+      "text": "The lot camera has her beside those trucks for forty seconds with a flashlight, bending over a windshield. Did you see that part, Mr. Brickman?"
+    },
+    {
+      "id": "moar-angry-put",
+      "speaker": "player",
+      "text": "There was a note, Mr. Moar. Cecile Martel found it under the wiper of her own black truck. My client's name, her number, and I'm so sorry. You were too angry to ask."
     }
   ],
   "recall": [

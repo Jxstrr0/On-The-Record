@@ -186,19 +186,19 @@
       "id": "dogs",
       "name": "His dogs",
       "question": "Were the dogs that attacked Mila Garrick Moreland's dogs?",
-      "start": 48
+      "start": 50
     },
     {
       "id": "departure",
       "name": "A marked departure",
       "question": "Was the way he kept them a marked and substantial departure from what a reasonable owner would do?",
-      "start": 46
+      "start": 48
     },
     {
       "id": "disregard",
       "name": "Reckless disregard",
       "question": "Did it show a wanton or reckless disregard for other people's safety?",
-      "start": 44
+      "start": 46
     }
   ],
   "investigation": {
@@ -927,7 +927,13 @@
           "composure": 30,
           "holdLines": [
             "c3-08a.cross.moreland.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:bylaw"
+            ],
+            "line": "mor-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1813,6 +1819,11 @@
       "id": "c3-08a.bench.coutu.01",
       "speaker": "coutu",
       "text": "Maybe not. Lots of dogs charge and then stop."
+    },
+    {
+      "id": "mor-x-press-put",
+      "speaker": "player",
+      "text": "The city told you in writing on the fourth of June. A self-closing, self-latching gate, required. You had the whole summer, and you build them for a living."
     }
   ]
 }

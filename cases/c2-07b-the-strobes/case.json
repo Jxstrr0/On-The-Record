@@ -1027,7 +1027,13 @@
           ],
           "holdLines": [
             "c2-07b.cross.charpentier.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:tattoo"
+            ],
+            "line": "cha-tattoo-put"
+          }
         },
         {
           "id": "cha-test",
@@ -2246,6 +2252,11 @@
       "id": "c2-07b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone both women yourself, tonight. They'll want to know whether to check their mirrors."
+    },
+    {
+      "id": "cha-tattoo-put",
+      "speaker": "player",
+      "text": "Jocelyn Zurowski remembers the hand of the man who stopped her. There was a compass on the back of it. What's on the back of yours, Mr. Charpentier?"
     }
   ],
   "recall": [

@@ -159,19 +159,19 @@
       "id": "hazard",
       "name": "A hidden danger",
       "question": "Did Ironbridge know, or ought it to have known, that its coated skylights were a hidden danger?",
-      "start": 36
+      "start": 37
     },
     {
       "id": "warning",
       "name": "No warning",
       "question": "Did Ironbridge fail to warn Wes or mark the skylights?",
-      "start": 40
+      "start": 41
     },
     {
       "id": "fault",
       "name": "Not his own fault",
       "question": "Was the fall not Wes's own fault, for walking the roof untied?",
-      "start": 59
+      "start": 60
     }
   ],
   "investigation": {
@@ -765,7 +765,13 @@
           "composure": 35,
           "holdLines": [
             "d3-02b.cross.huxley.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:drawings"
+            ],
+            "line": "hux-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1669,6 +1675,11 @@
       "id": "d3-02b.bench.mehta.01",
       "speaker": "mehta",
       "text": "Stay on the walkway pads or you're an idiot. Everybody said it."
+    },
+    {
+      "id": "hux-x-press-put",
+      "speaker": "player",
+      "text": "These are the drawings of that roof. Twelve skylights, two rows, down the middle. Those are your initials on the plan, Mr. Huxley, from 2019. Did you tell him?"
     }
   ]
 }

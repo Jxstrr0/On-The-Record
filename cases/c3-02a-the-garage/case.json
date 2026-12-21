@@ -1083,7 +1083,13 @@
           "composure": 30,
           "holdLines": [
             "c3-02a.cross.garnet.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:bodycam"
+            ],
+            "line": "gar-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2094,6 +2100,11 @@
       "id": "c3-02a.bench.engstrom.01",
       "speaker": "engstrom",
       "text": "Yes, probably, inside the hour. I'll never know."
+    },
+    {
+      "id": "gar-x-press-put",
+      "speaker": "player",
+      "text": "It's on the constable's camera. She calls out police, open the door, and your grinder stops. Eleven seconds. Then it starts again. You heard her, Mr. Garnet."
     }
   ]
 }

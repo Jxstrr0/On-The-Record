@@ -947,7 +947,13 @@
           "composure": 30,
           "holdLines": [
             "c3-04a.cross.dobrev.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:camera"
+            ],
+            "line": "dob-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1950,6 +1956,11 @@
       "id": "c3-04a.bench.kinney.02",
       "speaker": "kinney",
       "text": "That he'd complained about every one of them, one time or another."
+    },
+    {
+      "id": "dob-x-press-put",
+      "speaker": "player",
+      "text": "At nine minutes past six, the market's camera has a man coming out of the side door fast, with something long in his hand. He gets into your car, Mr. Dobrev. That isn't a man going to work."
     }
   ]
 }

@@ -998,7 +998,13 @@
           ],
           "holdLines": [
             "c2-05b.cross.semenko.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:find-out"
+            ],
+            "line": "sem-find-out-put"
+          }
         },
         {
           "id": "sem-line",
@@ -2169,6 +2175,11 @@
       "id": "c2-05b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Riley's mother yourself and tell her why. She'll be angry. She has a right to be."
+    },
+    {
+      "id": "sem-find-out-put",
+      "speaker": "player",
+      "text": "Trina Vandale was in that lobby. She heard you say you were going to find out where that kid works. The next afternoon, there you were."
     }
   ],
   "recall": [

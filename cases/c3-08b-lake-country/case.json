@@ -181,19 +181,19 @@
       "id": "order",
       "name": "Broke the order",
       "question": "Did he know of the custody order, and keep Poppy in breach of it?",
-      "start": 69
+      "start": 72
     },
     {
       "id": "intent",
       "name": "Meant to keep her",
       "question": "Did he mean to keep Poppy from her mother?",
-      "start": 46
+      "start": 49
     },
     {
       "id": "harm",
       "name": "No imminent harm",
       "question": "Has the Crown proved he didn't take Poppy to protect her from imminent harm?",
-      "start": 32
+      "start": 35
     }
   ],
   "investigation": {
@@ -551,7 +551,7 @@
             "c3-08b.bench.moffat.01"
           ],
           "effects": {
-            "harm": -5
+            "harm": -3
           },
           "objection": "speculation",
           "bench": true
@@ -667,7 +667,7 @@
             "c3-08b.bench.tessaro.01"
           ],
           "effects": {
-            "harm": -6
+            "harm": -4
           },
           "objection": "hearsay",
           "bench": true
@@ -903,7 +903,13 @@
           "composure": 30,
           "holdLines": [
             "c3-08b.cross.everett.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "eve-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1829,6 +1835,11 @@
       "id": "c3-08b.bench.moffat.01",
       "speaker": "moffat",
       "text": "That nobody would listen about the boyfriend. He as good as said so."
+    },
+    {
+      "id": "eve-x-press-put",
+      "speaker": "player",
+      "text": "Protecting her from whom? Mr. Ainsworth moved out on the second of June. You asked for one weekend, back Sunday night, and you kept her. This was about Sundays."
     }
   ]
 }

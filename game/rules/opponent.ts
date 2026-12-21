@@ -110,12 +110,17 @@ export function chooseOpponentAction(t: Trial, rng: Rng, me: Party = t.opponent)
   const options: { move: OpponentMove; value: number }[] = [];
   // A side the judge has warned (Bench mode) asks no more improper questions.
   const warned = !!t.state.bench?.warned?.includes(me);
-  const objectionRisk = (g: Ground | undefined): number => (g ? (warned ? 0 : 0.5 + 0.5 * st.riskTaste) : 1);
+  const objectionRisk = (q: { objection?: Ground; bench?: boolean }): number => {
+    if (!q.objection) return 1;
+    // The questions written to be objected to: in a career trial they're there to test the player.
+    if (q.bench && !t.state.bench) return TUNING.tryOn[t.c.opponent.style];
+    return warned ? 0 : 0.5 + 0.5 * st.riskTaste;
+  };
 
   if (s.exam === 'direct') {
     for (const q of t.availableTestimony(stand, me)) {
       if (TUNING.cost.question > budget) continue;
-      const v = weightedValue(t, me, q.effects, ws.credibility / 100) * objectionRisk(q.objection);
+      const v = weightedValue(t, me, q.effects, ws.credibility / 100) * objectionRisk(q);
       options.push({ move: { type: 'ask', id: q.id }, value: v / TUNING.cost.question });
     }
   } else {
@@ -137,7 +142,7 @@ export function chooseOpponentAction(t: Trial, rng: Rng, me: Party = t.opponent)
           if (d) v += weightedValue(t, me, d.effects) * -lost;
         }
       }
-      options.push({ move: { type: 'cross', id: x.id }, value: (v * objectionRisk(x.objection)) / cost });
+      options.push({ move: { type: 'cross', id: x.id }, value: (v * objectionRisk(x)) / cost });
     }
   }
   for (const e of t.availableExhibits(me)) {

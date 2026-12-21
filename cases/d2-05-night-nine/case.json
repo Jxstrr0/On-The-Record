@@ -145,19 +145,19 @@
       "id": "act",
       "name": "The shove",
       "question": "Did Pahl push the driver?",
-      "start": 96
+      "start": 93
     },
     {
       "id": "voluntary",
       "name": "His own act",
       "question": "Was it a voluntary act, by a mind in control?",
-      "start": 93
+      "start": 90
     },
     {
       "id": "intent",
       "name": "Meant it",
       "question": "Did he mean to apply force to her?",
-      "start": 90
+      "start": 87
     }
   ],
   "investigation": {

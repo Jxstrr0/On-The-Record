@@ -169,7 +169,13 @@
           ],
           "holdLines": [
             "sc2-01.cross.toews.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:phone-call"
+            ],
+            "line": "tw-x-press-put"
+          }
         }
       ]
     },
@@ -503,7 +509,13 @@
           ],
           "holdLines": [
             "sc2-01.cross.kris.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:agreement"
+            ],
+            "line": "kr-x-price-put"
+          }
         }
       ],
       "broken": {
@@ -1223,8 +1235,9 @@
         ]
       },
       "issueStart": {
-        "owned": 76,
-        "right": 74
+        "owned": 78,
+        "right": 76,
+        "took": 92
       },
       "investigation": {
         "start": [
@@ -2170,6 +2183,16 @@
       "id": "sc2-01.bench.kris.01",
       "speaker": "kris",
       "text": "I did."
+    },
+    {
+      "id": "tw-x-press-put",
+      "speaker": "defence",
+      "text": "She phoned you on the fourteenth of July, and you said: no rush, Gretchen, whenever you're ready. Clause nine didn't come up. The next she heard of it was a padlock."
+    },
+    {
+      "id": "kr-x-price-put",
+      "speaker": "claim",
+      "text": "Clause nine, Mr. Aasen. Anything left on that yard after the fifteenth of July is his. You left it there, he locked it up, and you cut the lock."
     }
   ]
 }

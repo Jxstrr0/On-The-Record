@@ -150,19 +150,19 @@
       "id": "set",
       "name": "Set on purpose",
       "question": "Was the fire deliberately set?",
-      "start": 69
+      "start": 73
     },
     {
       "id": "identity",
       "name": "He set it",
       "question": "Did Gordon Holloway set it?",
-      "start": 66
+      "start": 70
     },
     {
       "id": "defraud",
       "name": "For the insurance",
       "question": "Did he set it to defraud Northmark Mutual?",
-      "start": 70
+      "start": 74
     }
   ],
   "investigation": {
@@ -770,7 +770,7 @@
             "c2-05.bench.kaminski.02"
           ],
           "effects": {
-            "identity": -5
+            "identity": -3
           },
           "objection": "speculation",
           "bench": true
@@ -844,7 +844,7 @@
             "c2-05.bench.ruthven.01"
           ],
           "effects": {
-            "defraud": -5
+            "defraud": -3
           },
           "objection": "hearsay",
           "bench": true
@@ -910,7 +910,7 @@
             "c2-05.bench.holloway.01"
           ],
           "effects": {
-            "identity": -5,
+            "identity": -3,
             "set": -2
           },
           "objection": "leading",
@@ -998,7 +998,13 @@
           "composure": 40,
           "holdLines": [
             "c2-05.cross.holloway.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:dashcam"
+            ],
+            "line": "hol-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1089,7 +1095,13 @@
           "composure": 40,
           "holdLines": [
             "c2-05.cross.pruneau.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:origin"
+            ],
+            "line": "pru-x-press-put"
+          }
         },
         {
           "id": "pru-bench-crew",
@@ -2210,6 +2222,16 @@
       "id": "c2-05.bench.pruneau.01",
       "speaker": "pruneau",
       "text": "That it went up at the back, by the workbench. I took their word for that part."
+    },
+    {
+      "id": "hol-x-press-put",
+      "speaker": "player",
+      "text": "There's a dashcam in a car on your lane. Nine minutes past two, somebody in a dark parka goes in your garage's side door. Three minutes later they walk back toward your house. Who else was up, Mr. Holloway?"
+    },
+    {
+      "id": "pru-x-press-put",
+      "speaker": "player",
+      "text": "The fire started in the back corner, under the workbench. Your cord is at the far end of the building. How many times have you seen that, Mr. Pruneau?"
     }
   ],
   "recall": [

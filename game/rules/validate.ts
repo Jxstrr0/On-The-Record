@@ -125,8 +125,8 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
 
   // ---- witnesses ----
   const witnessIds = new Set(c.witnesses.map((w) => w.id));
-  // Bench-only questions (docs/BENCH.md) are improper by design, and the
-  // career never hears them, so nothing in the career may depend on one.
+  // Improper questions (`bench`, docs/BENCH.md) may be objected to or never
+  // asked, and the player can't ask them, so nothing may depend on one.
   const careerNeeds = [
     ...c.closing.flatMap((p) => p.needs),
     ...c.witnesses.flatMap((w) => [...(w.requires ?? []), ...w.direct.flatMap((t) => t.requires ?? []), ...w.cross.flatMap((x) => [...(x.requires ?? []), ...(x.after ? [x.after] : [])])]),
@@ -172,6 +172,13 @@ export function validateCase(c: CaseFile, opts: { strict?: boolean } = {}): Repo
         bench(x.id, x.objection, at);
         if (x.kind !== 'question') err(`${at} is bench-only, so it must be a plain question (not a ${x.kind})`);
         if (x.objection === 'leading') err(`${at} is bench-only and objects to leading, but counsel may lead on cross`);
+      }
+      if (x.put) {
+        if (x.kind !== 'press') err(`${at} has a "put", so it must be a press`);
+        if (crosser !== c.playerParty) err(`${at} has a "put", but the player never crosses this witness`);
+        if (!x.put.needs.length) err(`${at} puts something to the witness, so "put" must need something found in investigation`);
+        reqs(x.put.needs, partyKnows(crosser), `${at} "put"`);
+        needLines([x.put.line], `${at} "put"`);
       }
       if (x.kind === 'impeach') {
         if (!x.after) warn(`${at} is an impeachment with no "after": it can be used before the witness says anything`);

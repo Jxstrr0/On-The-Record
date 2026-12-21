@@ -982,7 +982,13 @@
           "composure": 30,
           "holdLines": [
             "c3-10b.cross.merriman.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:lumley"
+            ],
+            "line": "mer-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1979,6 +1985,11 @@
       "id": "c3-10b.bench.haverty.01",
       "speaker": "haverty",
       "text": "That everyone tidies them. Words get changed all the time."
+    },
+    {
+      "id": "mer-x-press-put",
+      "speaker": "player",
+      "text": "Hester Lumley told you no lights, no siren, and the boy was in the crosswalk. Then she signed where you pointed, without her glasses. She was sure, Sergeant. You typed something else."
     }
   ]
 }

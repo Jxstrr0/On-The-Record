@@ -793,6 +793,12 @@
           ],
           "effects": {
             "showup": 4
+          },
+          "put": {
+            "needs": [
+              "fact:binder"
+            ],
+            "line": "rx-press-put"
           }
         }
       ],
@@ -912,6 +918,12 @@
           ],
           "effects": {
             "tip": 4
+          },
+          "put": {
+            "needs": [
+              "fact:profile"
+            ],
+            "line": "hx-press-put"
           }
         }
       ],
@@ -2441,6 +2453,16 @@
       "id": "s4-08a.outcome.crake.02",
       "speaker": "crake",
       "text": "Counsel. The Crown will send the cap to the police anyway, with Dwight Maddock's name on it. A dismissed appeal doesn't make that page go away."
+    },
+    {
+      "id": "rx-press-put",
+      "speaker": "player",
+      "text": "This is page fourteen of the binder with your name on the cover. Close it on the street. That page is folded down at the corner. You told her you'd got him, didn't you?"
+    },
+    {
+      "id": "hx-press-put",
+      "speaker": "player",
+      "text": "The lab has a name for that cap now, Sergeant. It isn't Darnell Penhallow. It's the name you were given on the phone. Did you listen to that?"
     }
   ]
 }

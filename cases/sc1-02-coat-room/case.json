@@ -184,7 +184,13 @@
           "composure": 40,
           "holdLines": [
             "sc1-02.cross.mawhinney.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:oakes-saw"
+            ],
+            "line": "maw-x-press-put"
+          }
         }
       ]
     },
@@ -430,7 +436,13 @@
           "composure": 40,
           "holdLines": [
             "sc1-02.cross.kuzyk.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:text"
+            ],
+            "line": "kuz-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1499,6 +1511,16 @@
       "id": "sc1-02.bench.kuzyk.01",
       "speaker": "kuzyk",
       "text": "Put me through the wall, if I'd let him."
+    },
+    {
+      "id": "maw-x-press-put",
+      "speaker": "defence",
+      "text": "Trish Oakes is on your own rink, and she was at the door. She saw you take the broom off its hook and hold it like a spear. What was that for, if you were getting your coat?"
+    },
+    {
+      "id": "kuz-x-press-put",
+      "speaker": "claim",
+      "text": "At nine fifty-one you texted your second. I lost it. Shouldn't have. Those are your words, Mr. Kuzyk, before anybody asked you anything."
     }
   ],
   "chairs": {

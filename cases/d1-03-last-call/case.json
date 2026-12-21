@@ -581,7 +581,13 @@
           ],
           "holdLines": [
             "d1-03.cross.pruitt.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:ems"
+            ],
+            "line": "pru-knuckles-put"
+          }
         },
         {
           "id": "pru-banned",
@@ -698,7 +704,13 @@
           ],
           "holdLines": [
             "d1-03.cross.marangoni.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:no-call"
+            ],
+            "line": "teo-police-put"
+          }
         },
         {
           "id": "teo-help",
@@ -834,7 +846,13 @@
           ],
           "holdLines": [
             "d1-03.cross.reyes.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:ems"
+            ],
+            "line": "reyes-hands-put"
+          }
         }
       ],
       "broken": {
@@ -2073,6 +2091,21 @@
       "id": "d1-03.recall.crake.02",
       "speaker": "crake",
       "text": "Second time across the aisle from me, Counsel. I hope you've learned to read a disclosure package."
+    },
+    {
+      "id": "pru-knuckles-put",
+      "speaker": "player",
+      "text": "The paramedics looked at your right hand that night. Fresh scrapes, all across the knuckles. Do you land on your knuckles when you fall, Mr. Pruitt?"
+    },
+    {
+      "id": "teo-police-put",
+      "speaker": "player",
+      "text": "You heard a threat, and you told me why nobody called it in. Tell the court."
+    },
+    {
+      "id": "reyes-hands-put",
+      "speaker": "player",
+      "text": "The paramedics found fresh scrapes across the knuckles of his right hand. Did you look at his hands, Constable?"
     }
   ],
   "recall": [

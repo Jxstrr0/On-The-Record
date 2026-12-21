@@ -1058,7 +1058,13 @@
           "composure": 30,
           "holdLines": [
             "c3-09b.cross.ellery.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:receiver"
+            ],
+            "line": "ell-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2089,6 +2095,11 @@
       "id": "c3-09b.bench.hartle.01",
       "speaker": "hartle",
       "text": "That Bertram was the one who really ran it. Clive was the numbers boy."
+    },
+    {
+      "id": "ell-x-press-put",
+      "speaker": "player",
+      "text": "Mr. Raskin went through every deposit. Apart from sixty-one thousand dollars in interest, the club never earned a dollar. Pay it back with what, Mr. Ellery?"
     }
   ]
 }

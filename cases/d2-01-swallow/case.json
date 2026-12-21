@@ -574,7 +574,13 @@
           ],
           "holdLines": [
             "d2-01.cross.ostby.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:matching-swallow"
+            ],
+            "line": "bev-x-nephew-put"
+          }
         }
       ],
       "broken": {
@@ -686,7 +692,13 @@
           ],
           "holdLines": [
             "d2-01.cross.purcell.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:bev-named"
+            ],
+            "line": "pur-x-one-name-put"
+          }
         },
         {
           "id": "pur-x-crew",
@@ -830,7 +842,13 @@
           ],
           "holdLines": [
             "d2-01.cross.kyle.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:owed"
+            ],
+            "line": "kyl-x-owed-put"
+          }
         },
         {
           "id": "kyl-x-relevance",
@@ -2124,6 +2142,21 @@
       "id": "d2-01.recall.purcell.01",
       "speaker": "purcell",
       "text": "Ten photos this time, Counsel, one at a time. I read the transcript of your last cross. Twice."
+    },
+    {
+      "id": "bev-x-nephew-put",
+      "speaker": "player",
+      "text": "I've seen Kyle's hand, Mrs. Ostby. The same bird, in the same place. You've seen it too. Why didn't you tell the police?"
+    },
+    {
+      "id": "pur-x-one-name-put",
+      "speaker": "player",
+      "text": "It's in your own file, Detective. One name from Bev. Then a note: nephew spoken to by phone, denies. One phone call. Is that looking?"
+    },
+    {
+      "id": "kyl-x-owed-put",
+      "speaker": "player",
+      "text": "Corey was owed three weeks when he was fired. You were his foreman, and you knew Bev wasn't going to pay it."
     }
   ],
   "recall": [

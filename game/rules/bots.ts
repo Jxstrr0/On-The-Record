@@ -85,7 +85,7 @@ export function botAction(t: Trial, policy: Policy, rng: Rng, themes?: string[])
       if (policy === 'passive') return { type: 'finish' };
       if (policy === 'random') return pick(choices.filter((c) => c.action.type !== 'rest'), rng).action;
       const scored = choices
-        .filter((c) => ['ask', 'cross', 'exhibit'].includes(c.action.type))
+        .filter((c) => ['ask', 'cross', 'exhibit', 'put'].includes(c.action.type))
         .map((c) => ({ c, v: scoreChoice(t, c, policy) + (policy === 'average' ? (rng.next() - 0.5) * 3 : 0) }))
         .sort((a, b) => b.v - a.v);
       const best = scored[0];
@@ -129,6 +129,10 @@ function scoreChoice(t: Trial, c: Choice, policy: Policy): number {
     }
     if (x.objection) v *= policy === 'expert' ? 0.4 : 0.7;
     return v / TUNING.cost[x.kind];
+  }
+  if (a.type === 'put') {
+    const x = w.cross.find((y) => y.id === a.id);
+    return x ? weightedValue(t, p, x.effects) / TUNING.cost.put : 0;
   }
   if (a.type === 'exhibit') {
     const e = t.c.evidence.find((x) => x.id === a.id);

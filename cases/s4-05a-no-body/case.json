@@ -607,6 +607,12 @@
           "effects": {
             "killed": -3,
             "dead": -2
+          },
+          "put": {
+            "needs": [
+              "ev:bus"
+            ],
+            "line": "wz-x-press-put"
           }
         }
       ]
@@ -873,6 +879,12 @@
           "effects": {
             "killed": -3,
             "planned": -2
+          },
+          "put": {
+            "needs": [
+              "fact:threat"
+            ],
+            "line": "ka-x-press-put"
           }
         }
       ],
@@ -2628,6 +2640,16 @@
       "id": "s4-05a.bench.engquist.01",
       "speaker": "engquist",
       "text": "It's possible. The coach passed through the same wedge."
+    },
+    {
+      "id": "wz-x-press-put",
+      "speaker": "player",
+      "text": "The downtown depot, four minutes past eleven. A woman in a grey parka, hood up, with a small wheeled suitcase. One ticket sold for cash. You wrote not identifiable and put it away. Why?"
+    },
+    {
+      "id": "ka-x-press-put",
+      "speaker": "player",
+      "text": "I'll only ask this once, and it's in your own statement. Your parents fought, and he yelled. Did he ever hit her?"
     }
   ]
 }

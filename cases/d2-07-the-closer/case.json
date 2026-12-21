@@ -139,19 +139,19 @@
       "id": "taking",
       "name": "The robbery",
       "question": "Was the pharmacy robbed?",
-      "start": 97
+      "start": 96
     },
     {
       "id": "threat",
       "name": "The threat",
       "question": "Did the robber threaten violence?",
-      "start": 92
+      "start": 91
     },
     {
       "id": "identity",
       "name": "Danny did it",
       "question": "Was the robber Danny Seaborn?",
-      "start": 95
+      "start": 94
     }
   ],
   "investigation": {
@@ -515,7 +515,13 @@
           "composure": 35,
           "holdLines": [
             "d2-07.cross.sarna.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:taller"
+            ],
+            "line": "sar-x-press-put"
+          }
         },
         {
           "id": "sar-bench-photos",
@@ -691,7 +697,13 @@
           "composure": 20,
           "holdLines": [
             "d2-07.cross.hask.07"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:interview-video"
+            ],
+            "line": "has-x-press-put"
+          }
         }
       ]
     },
@@ -1783,6 +1795,16 @@
       "id": "d2-07.bench.seaborn.01",
       "speaker": "seaborn",
       "text": "Yes. On the bus."
+    },
+    {
+      "id": "sar-x-press-put",
+      "speaker": "player",
+      "text": "You told us he was six foot or more, with a low voice, and nobody ever showed you a lineup. Look at Danny Seaborn, please. Have you ever seen him before today?"
+    },
+    {
+      "id": "has-x-press-put",
+      "speaker": "player",
+      "text": "Hour six, Sergeant. And the money went in the black gym bag, right? That's your voice. Then Danny says, a black bag. Who was listening to whom?"
     }
   ],
   "recall": [

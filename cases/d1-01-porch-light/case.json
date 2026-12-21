@@ -587,7 +587,13 @@
           ],
           "holdLines": [
             "d1-01.cross.becker.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:tv-glasses"
+            ],
+            "line": "becker-glasses-put"
+          }
         },
         {
           "id": "becker-911",
@@ -792,7 +798,13 @@
           ],
           "holdLines": [
             "d1-01.cross.reyes.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:show-up"
+            ],
+            "line": "reyes-cuffs-put"
+          }
         },
         {
           "id": "reyes-chip",
@@ -2109,6 +2121,16 @@
       "id": "d1-01.bench.reyes.01",
       "speaker": "reyes",
       "text": "One of them said kids had been smashing car windows up and down the street all month."
+    },
+    {
+      "id": "becker-glasses-put",
+      "speaker": "player",
+      "text": "When I came to see you, Mrs. Becker, you told me your glasses were off for the television. Was that true?"
+    },
+    {
+      "id": "reyes-cuffs-put",
+      "speaker": "player",
+      "text": "You told me how it was done, Constable. Mr. Dupuis in handcuffs beside the cruiser, and Mrs. Becker driven past him. One man, and nobody else to choose from. Which book is that in?"
     }
   ],
   "memento": {
