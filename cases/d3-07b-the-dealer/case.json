@@ -569,7 +569,13 @@
           ],
           "holdLines": [
             "d3-07b.cross.mahoney.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:new-stuff"
+            ],
+            "line": "mah-x-press-put"
+          }
         },
         {
           "id": "mah-bench-housemates",
@@ -1719,6 +1725,11 @@
       "id": "d3-07b.bench.mahoney.01",
       "speaker": "mahoney",
       "text": "That it came from a website and he'd been waiting on it all week."
+    },
+    {
+      "id": "mah-x-press-put",
+      "speaker": "player",
+      "text": "It's in Ms. Banerjee's statement. He was trying the new stuff tonight, the online stuff. That was evidence too. Where did you follow it?"
     }
   ]
 }

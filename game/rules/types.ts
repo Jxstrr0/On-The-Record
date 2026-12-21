@@ -110,9 +110,10 @@ export interface Testimony {
   /** If this motion is granted, the question can't be asked (its answer is excluded). */
   excludedBy?: string;
   /**
-   * Bench mode only (docs/BENCH.md): an improper question written for the
-   * judge to rule on. AI counsel may ask it from the bench; career trials
-   * never offer it. It must have an `objection`.
+   * An improper question for opposing counsel to try (docs/BENCH.md): on the
+   * bench either table's counsel may ask it, and in a career trial only the
+   * other side's, for the player to object to. The player is never offered
+   * it. It must have an `objection`.
    */
   bench?: boolean;
 }
@@ -137,7 +138,13 @@ export interface CrossLine {
   excludedBy?: string;
   /** Lines when a press fails and the witness holds firm. */
   holdLines?: string[];
-  /** Bench mode only: see `Testimony.bench`. Only a plain question can be one. */
+  /**
+   * Press only: "Put it to them". When the witness denies it and the player
+   * holds what `needs` lists, one more action confronts them with it: this
+   * line, then the press's own answer. It always lands (docs/TRIAL-RULES.md).
+   */
+  put?: { needs: Requires; line: string };
+  /** Never offered to the player: see `Testimony.bench`. Only a plain question can be one. */
   bench?: boolean;
 }
 

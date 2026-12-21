@@ -753,7 +753,13 @@
           "composure": 30,
           "holdLines": [
             "d3-07a.cross.pask.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:movement"
+            ],
+            "line": "pas-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2023,6 +2029,11 @@
       "id": "d3-07a.bench.benedek.01",
       "speaker": "benedek",
       "text": "Face down, they said, as if he'd been running away."
+    },
+    {
+      "id": "pas-x-press-put",
+      "speaker": "player",
+      "text": "They moved you into Danh's cell the day after Detective Sergeant Hask visited the remand centre. The reason on the sheet is: at police request. So who told you, Mr. Pask?"
     }
   ]
 }

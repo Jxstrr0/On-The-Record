@@ -509,7 +509,13 @@
           "composure": 35,
           "holdLines": [
             "d3-03a.cross.gaudet.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:tire-receipt"
+            ],
+            "line": "gau-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1688,6 +1694,11 @@
       "id": "d3-03a.bench.tobin.01",
       "speaker": "tobin",
       "text": "Maybe not. I don't know what was in his head."
+    },
+    {
+      "id": "gau-x-press-put",
+      "speaker": "player",
+      "text": "You told them you gave Marc a set of tires. This is the receipt. Six hundred and forty dollars, paid cash, M. Duchene. So that part was a story."
     }
   ]
 }

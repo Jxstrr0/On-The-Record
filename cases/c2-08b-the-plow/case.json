@@ -1012,7 +1012,13 @@
           ],
           "holdLines": [
             "c2-08b.cross.teichroeb.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:ticked-none"
+            ],
+            "line": "tei-none-put"
+          }
         },
         {
           "id": "tei-shout",
@@ -2181,6 +2187,11 @@
       "id": "c2-08b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Mrs. Villeneuve yourself and tell her why. Speak up. She'll tell you if you don't."
+    },
+    {
+      "id": "tei-none-put",
+      "speaker": "player",
+      "text": "This is your end-of-shift sheet. At twenty to ten you ticked none. The police had been at that bus shelter for three hours."
     }
   ],
   "recall": [

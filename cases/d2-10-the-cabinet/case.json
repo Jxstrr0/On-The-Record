@@ -632,7 +632,13 @@
           "composure": 45,
           "holdLines": [
             "d2-10.cross.kask.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:culture"
+            ],
+            "line": "kas-x-press-put"
+          }
         }
       ]
     },
@@ -715,7 +721,13 @@
           "composure": 40,
           "holdLines": [
             "d2-10.cross.pryce.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:cosign-list"
+            ],
+            "line": "pry-x-press-put"
+          }
         },
         {
           "id": "pry-bench-hands",
@@ -1841,6 +1853,16 @@
       "id": "d2-10.bench.calloway.01",
       "speaker": "calloway",
       "text": "Never."
+    },
+    {
+      "id": "kas-x-press-put",
+      "speaker": "player",
+      "text": "Owen Fairbairn says the badges live in the readers on a bad night, and waste is co-signed in name only. The pharmacy didn't flag that, Ms. Kask. Did you?"
+    },
+    {
+      "id": "pry-x-press-put",
+      "speaker": "player",
+      "text": "Eleven of those vials were written off as wasted or returned. Ten of the eleven have your co-signature, nearly all in the last five minutes of your shift. You knew whose session was open."
     }
   ],
   "recall": [

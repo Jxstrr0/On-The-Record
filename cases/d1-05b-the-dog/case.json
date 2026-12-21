@@ -597,7 +597,13 @@
           "composure": 40,
           "holdLines": [
             "d1-05b.cross.fitzpatrick.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:weekends"
+            ],
+            "line": "kin-push-put"
+          }
         }
       ],
       "broken": {
@@ -2255,6 +2261,11 @@
       "id": "d1-05b.recall.achterberg.02",
       "speaker": "achterberg",
       "text": "Counsel. Shall we keep it brief? We both know how this goes."
+    },
+    {
+      "id": "kin-push-put",
+      "speaker": "player",
+      "text": "You wrote to him that Juno was his too, and he could have her on weekends. Then you stopped answering. What changed?"
     }
   ],
   "recall": [

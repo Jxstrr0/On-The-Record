@@ -993,7 +993,13 @@
           ],
           "holdLines": [
             "c2-04b.cross.goertzen.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:no-storage"
+            ],
+            "line": "goe-storage-put"
+          }
         },
         {
           "id": "goe-phone",
@@ -2139,6 +2145,11 @@
       "id": "c2-04b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Ms. Okimaw yourself. And Mrs. Weber. She'll want to tell her bridge club something."
+    },
+    {
+      "id": "goe-storage-put",
+      "speaker": "player",
+      "text": "Bridgeview Storage has checked. There has never been an account in your name there, or in the Okimaw name. Twenty-four hundred dollars. Where did it go?"
     }
   ],
   "recall": [

@@ -885,7 +885,13 @@
           ],
           "holdLines": [
             "d2-02b.cross.hrabok.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:trade-sheet"
+            ],
+            "line": "hra-sheet-put"
+          }
         },
         {
           "id": "hra-paint",
@@ -2181,6 +2187,11 @@
       "id": "d2-02b.outcome.amadi.03",
       "speaker": "amadi",
       "text": "When the other side has a video, you need a witness who can explain it away. Find the history before you file."
+    },
+    {
+      "id": "hra-sheet-put",
+      "speaker": "player",
+      "text": "Then I will. Frame damage, tunnel welded, customer disclosed, less four hundred. Your sheet, your hand. Three weeks later you wrote no accidents."
     }
   ],
   "recall": [

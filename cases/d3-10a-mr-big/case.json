@@ -181,19 +181,19 @@
       "id": "killed",
       "name": "Who killed Corey",
       "question": "Did Garrett cause Corey's death?",
-      "start": 79
+      "start": 78
     },
     {
       "id": "unlawful",
       "name": "Not an accident",
       "question": "Was Corey's death an unlawful killing, and not a fall or an accident?",
-      "start": 90
+      "start": 89
     },
     {
       "id": "intent",
       "name": "Meant to kill",
       "question": "Did Garrett mean to kill Corey, or to cause him an injury he knew was likely to kill?",
-      "start": 86
+      "start": 85
     }
   ],
   "investigation": {
@@ -302,7 +302,9 @@
   "motions": [
     {
       "id": "exclude-confession",
-      "shift": { "killed": -14 },
+      "shift": {
+        "killed": -14
+      },
       "label": "Keep out the confession to \"Lou\"",
       "argument": "A confession to an undercover crime boss is presumed inadmissible. This one was bought: five months, $9,800, a lonely man with a dying mother, told his only friends would leave him if he lied and that Lou would fix everything if he confessed. It has no marker of reliability. Every detail was in the newspaper or in the police's own script, and the one place he named, the kitchen, has no blood in it. Its prejudice far outweighs its worth, and the way it was obtained preyed on his loneliness.",
       "requires": [
@@ -590,7 +592,13 @@
           "composure": 30,
           "holdLines": [
             "d3-10a.cross.lou.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:payments"
+            ],
+            "line": "lou-x-press-put"
+          }
         },
         {
           "id": "lou-bench-bat",
@@ -695,7 +703,13 @@
           "composure": 20,
           "holdLines": [
             "d3-10a.cross.hask.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:scenarios"
+            ],
+            "line": "has-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -824,7 +838,7 @@
             "d3-10a.bench.gagnon.01"
           ],
           "effects": {
-            "killed": 4
+            "killed": 2
           },
           "objection": "speculation",
           "bench": true
@@ -907,7 +921,7 @@
             "d3-10a.bench.faraday.01"
           ],
           "effects": {
-            "killed": 5
+            "killed": 3
           },
           "objection": "hearsay",
           "bench": true
@@ -1918,6 +1932,16 @@
       "id": "d3-10a.bench.lou.01",
       "speaker": "lou",
       "text": "One of them said putting a bat in it was a mistake. That was afterwards."
+    },
+    {
+      "id": "lou-x-press-put",
+      "speaker": "player",
+      "text": "Ninety-eight hundred dollars for driving empty boxes around. Fifteen hundred for his mother, a week before the hotel. You weren't listening. You were paying."
+    },
+    {
+      "id": "has-x-press-put",
+      "speaker": "player",
+      "text": "This is your unit's script. Scenario twenty-three, two weeks before he confessed. A guy who took a bat to someone. Plant method, gauge reaction. He heard it from you first."
     }
   ]
 }

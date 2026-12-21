@@ -866,7 +866,13 @@
           "composure": 40,
           "holdLines": [
             "c2-06.cross.brennan.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:sold-diesel"
+            ],
+            "line": "bre-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1965,6 +1971,11 @@
       "id": "c2-06.bench.peake.02",
       "speaker": "peake",
       "text": "That's right."
+    },
+    {
+      "id": "bre-x-press-put",
+      "speaker": "player",
+      "text": "Arvid Ostergaard kept a note of every delivery from your silver pickup. Sixty cents a litre, cash, all winter. You knew where that diesel came from."
     }
   ],
   "recall": [

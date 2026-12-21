@@ -1013,7 +1013,13 @@
           ],
           "holdLines": [
             "c1-05b.cross.hiebert.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:code-changed"
+            ],
+            "line": "hie-code-put"
+          }
         }
       ],
       "broken": {
@@ -1108,7 +1114,13 @@
           "composure": 40,
           "holdLines": [
             "c1-05b.cross.lloyd.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:trail-cam"
+            ],
+            "line": "llo-tarp-put"
+          }
         }
       ],
       "broken": {
@@ -2161,6 +2173,16 @@
       "id": "c1-05b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Dr. Nordstrom yourself and tell her why. Mention her son's texts gently. She'll take that harder than the motor."
+    },
+    {
+      "id": "hie-code-put",
+      "speaker": "player",
+      "text": "You had that lockbox code for four summers. Paula Nordstrom changed it after Thanksgiving, and the old one stopped working. That leaves the window."
+    },
+    {
+      "id": "llo-tarp-put",
+      "speaker": "player",
+      "text": "A trail camera has a white pickup with an orange ladder rack heading for the point at eight minutes to two, and coming back with a load under a blue tarp. Is it that blue tarp?"
     }
   ],
   "recall": [

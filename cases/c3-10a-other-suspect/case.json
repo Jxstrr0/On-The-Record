@@ -1063,7 +1063,13 @@
           "composure": 30,
           "holdLines": [
             "c3-10a.cross.quist.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:left"
+            ],
+            "line": "qui-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2119,6 +2125,11 @@
       "id": "c3-10a.bench.corliss.01",
       "speaker": "corliss",
       "text": "That Mr. Quist told them he'd stepped in the blood when he found the body."
+    },
+    {
+      "id": "qui-x-press-put",
+      "speaker": "player",
+      "text": "Fenella Marlowe says you left her place at about eleven, to get your deposit back one way or another. Around midnight you came in with wet boots and went straight to the shower. What happened in between?"
     }
   ]
 }

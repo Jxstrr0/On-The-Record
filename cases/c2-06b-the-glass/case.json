@@ -1038,7 +1038,13 @@
           ],
           "holdLines": [
             "c2-06b.cross.kuzma.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:dumpster"
+            ],
+            "line": "kuz-drawer-put"
+          }
         },
         {
           "id": "kuz-left",
@@ -2247,6 +2253,11 @@
       "id": "c2-06b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Ms. Patel yourself and tell her why. She'll ask about the video. Have an answer."
+    },
+    {
+      "id": "kuz-drawer-put",
+      "speaker": "player",
+      "text": "Ervin Stobbe found that drawer in the dumpster behind his fourplex, two doors from you, with a bloody paper towel in it. I'll ask once more. Whose blood is it?"
     }
   ],
   "recall": [

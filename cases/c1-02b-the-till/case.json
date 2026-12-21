@@ -899,7 +899,13 @@
           ],
           "holdLines": [
             "c1-02b.cross.varden.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:pooled"
+            ],
+            "line": "oak-pool-put"
+          }
         },
         {
           "id": "oak-alone",
@@ -1999,6 +2005,11 @@
       "id": "c1-02b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Mr. Bachand yourself and tell him why. He'll shout. Let him."
+    },
+    {
+      "id": "oak-pool-put",
+      "speaker": "player",
+      "text": "Since October every cash tip at the Gantry goes in the pool. Mr. Bachand set that rule, and you work under it. So where did the cash go?"
     }
   ],
   "memento": {

@@ -158,7 +158,13 @@
           "composure": 40,
           "holdLines": [
             "sc1-01.cross.dufresne.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:stall-map"
+            ],
+            "line": "dfr-x-press-put"
+          }
         }
       ]
     },
@@ -269,7 +275,7 @@
             "sc1-01.bench.vass.01"
           ],
           "effects": {
-            "identity": -6
+            "identity": -4
           },
           "objection": "hearsay",
           "bench": true
@@ -379,7 +385,13 @@
           "composure": 40,
           "holdLines": [
             "sc1-01.cross.ruud.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:notes"
+            ],
+            "line": "ruu-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -446,7 +458,7 @@
             "sc1-01.bench.ashworth.02"
           ],
           "effects": {
-            "identity": -6
+            "identity": -4
           },
           "objection": "leading",
           "bench": true
@@ -502,7 +514,7 @@
             "sc1-01.bench.ashworth.01"
           ],
           "effects": {
-            "identity": 5,
+            "identity": 3,
             "wilful": 2
           },
           "objection": "hearsay",
@@ -1428,6 +1440,16 @@
       "id": "sc1-01.bench.vass.01",
       "speaker": "vass",
       "text": "That he saw Denise at her own car, on her knees, looking for her glasses."
+    },
+    {
+      "id": "dfr-x-press-put",
+      "speaker": "defence",
+      "text": "Her car is in stall forty-one. On the door camera, the woman in the long coat turns left, away from your truck. What made it Ms. Ruud, besides a note?"
+    },
+    {
+      "id": "ruu-x-press-put",
+      "speaker": "claim",
+      "text": "This is your handwriting, Ms. Ruud. Touch my car again and see. See what?"
     }
   ],
   "chairs": {
@@ -1849,8 +1871,9 @@
         ]
       },
       "issueStart": {
-        "identity": 74,
-        "wilful": 64
+        "identity": 78,
+        "wilful": 68,
+        "damage": 92
       },
       "investigation": {
         "start": [

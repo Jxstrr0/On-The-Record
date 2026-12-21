@@ -847,6 +847,12 @@
           ],
           "effects": {
             "expectation": 3
+          },
+          "put": {
+            "needs": [
+              "ev:freeze"
+            ],
+            "line": "ga-x-press-put"
           }
         }
       ],
@@ -2240,6 +2246,11 @@
       "id": "s4-04b.bench.lakhani.01",
       "speaker": "lakhani",
       "text": "One thought I'd been generous. I'd make them again."
+    },
+    {
+      "id": "ga-x-press-put",
+      "speaker": "player",
+      "text": "Mr. Fong kept a memo from 2016. Your father's words: the boys share it, I don't want one of them working for the other. You ended up in charge, and Rémi ended up out."
     }
   ]
 }

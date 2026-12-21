@@ -731,7 +731,13 @@
           ],
           "holdLines": [
             "d2-09b.cross.esau.03"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:fired"
+            ],
+            "line": "esa-fired-put"
+          }
         }
       ],
       "broken": {
@@ -1965,6 +1971,11 @@
       "id": "d2-09b.outcome.amadi.03",
       "speaker": "amadi",
       "text": "When the Crown's expert works by elimination, find what she didn't eliminate. It's usually in a photograph."
+    },
+    {
+      "id": "esa-fired-put",
+      "speaker": "player",
+      "text": "It goes to how much you'd like to see him lose, Mr. Esau. He let you go in January. What for?"
     }
   ],
   "recall": [

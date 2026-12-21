@@ -11,6 +11,14 @@ export const GROUND_LABEL: Record<Ground, string> = {
   speculation: 'Speculation',
 };
 
+/** What each ground means, in plain words: for the judge's ruling and the lawyer's objection. */
+export const GROUND_HELP: Record<Ground, string> = {
+  hearsay: 'It asks the witness to repeat what someone said outside this court.',
+  relevance: 'It has nothing to do with the issues the court must decide.',
+  leading: 'It puts the answer in the witness’s mouth. Allowed on cross-examination, not on direct.',
+  speculation: 'It asks the witness to guess at something they can’t know.',
+};
+
 export const GROUNDS: Ground[] = ['hearsay', 'relevance', 'leading', 'speculation'];
 
 export const STOCK = {

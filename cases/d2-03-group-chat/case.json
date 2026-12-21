@@ -514,7 +514,13 @@
           "composure": 40,
           "holdLines": [
             "d2-03.cross.ostlund.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:full-video"
+            ],
+            "line": "ost-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -605,7 +611,13 @@
           "composure": 35,
           "holdLines": [
             "d2-03.cross.teske.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:edited"
+            ],
+            "line": "tes-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -695,7 +707,13 @@
           "composure": 35,
           "holdLines": [
             "d2-03.cross.natarajan.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:notes-from-chat"
+            ],
+            "line": "nat-x-press-put"
+          }
         },
         {
           "id": "nat-bench-chat",
@@ -1809,6 +1827,21 @@
       "id": "d2-03.bench.pelly.01",
       "speaker": "pelly",
       "text": "I suppose a boy in a hurry might forget. I'd still say it wasn't him."
+    },
+    {
+      "id": "ost-x-press-put",
+      "speaker": "player",
+      "text": "Your own camera ran for forty seconds, Mr. Ostlund, and in all forty he never shows his face. What did you see that it didn't?"
+    },
+    {
+      "id": "tes-x-press-put",
+      "speaker": "player",
+      "text": "These are both versions, Ms. Teske. The first says probably fine, just FYI. Two days later it says casing houses. What had he done in those two days?"
+    },
+    {
+      "id": "nat-x-press-put",
+      "speaker": "player",
+      "text": "Casing houses in the area. It's in your notes, Constable, and it's in the group chat, word for word. Did anyone see him do it, or was it settled by then?"
     }
   ],
   "recall": [

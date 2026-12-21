@@ -896,7 +896,13 @@
           "composure": 30,
           "holdLines": [
             "c3-07b.cross.tiago.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:video"
+            ],
+            "line": "tia-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1818,6 +1824,11 @@
       "id": "c3-07b.bench.dorrie.01",
       "speaker": "dorrie",
       "text": "That he'd lost his temper first and grabbed the kid's collar. He was embarrassed."
+    },
+    {
+      "id": "tia-x-press-put",
+      "speaker": "player",
+      "text": "It's on Ms. Romanow's phone, with the sound. He's half turned away from you. Yeah, that's what I thought, he says. Then you hit him. That isn't fear."
     }
   ]
 }

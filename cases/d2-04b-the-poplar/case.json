@@ -834,7 +834,13 @@
           ],
           "holdLines": [
             "d2-04b.cross.gerwing.03"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:quoted"
+            ],
+            "line": "ger-quote-put"
+          }
         },
         {
           "id": "ger-son",
@@ -2026,6 +2032,11 @@
       "id": "d2-04b.outcome.amadi.03",
       "speaker": "amadi",
       "text": "The question was whether she knew. Find the paper that proves it before you file."
+    },
+    {
+      "id": "ger-quote-put",
+      "speaker": "player",
+      "text": "Mr. Ilnicki remembers the visit, Mrs. Gerwing. Heart rot at the base, take it down this season, nineteen hundred dollars. You told him you'd think about it."
     }
   ],
   "recall": [

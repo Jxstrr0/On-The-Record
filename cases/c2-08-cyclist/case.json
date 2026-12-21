@@ -1022,7 +1022,13 @@
           "composure": 40,
           "holdLines": [
             "c2-08.cross.delorme.07"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:app-log"
+            ],
+            "line": "del-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2199,6 +2205,11 @@
       "id": "c2-08.bench.tkachuk.01",
       "speaker": "tkachuk",
       "text": "Could've been the map, I suppose. All I saw was the light on his face."
+    },
+    {
+      "id": "del-x-press-put",
+      "speaker": "player",
+      "text": "The app recorded your thumb. Nine-fourteen and five seconds, you accept another order. Four seconds later, she was on the road. The app didn't ask you to look down in an intersection."
     }
   ],
   "recall": [

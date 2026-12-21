@@ -157,19 +157,19 @@
       "id": "taken",
       "name": "The theft",
       "question": "Was the converter cut from Ms. Morimoto's car without her consent?",
-      "start": 88
+      "start": 91
     },
     {
       "id": "same",
       "name": "Her converter",
       "question": "Was the converter Brayden Enns sold the one from her car?",
-      "start": 54
+      "start": 57
     },
     {
       "id": "identity",
       "name": "His hands",
       "question": "Was it Brayden Enns who took it?",
-      "start": 70
+      "start": 73
     }
   ],
   "investigation": {
@@ -1138,7 +1138,13 @@
           ],
           "holdLines": [
             "c2-02b.cross.wiens.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:ground"
+            ],
+            "line": "wie-grind-put"
+          }
         },
         {
           "id": "wie-truck",
@@ -2447,6 +2453,11 @@
       "id": "c2-02b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Ms. Morimoto yourself and tell her why. She'll offer you tea. Have the tea."
+    },
+    {
+      "id": "wie-grind-put",
+      "speaker": "player",
+      "text": "Kessock Metals photographed what you sold them that morning. One patch on the shell, ground bright, the size of a playing card. What was under it?"
     }
   ],
   "recall": [

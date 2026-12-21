@@ -990,7 +990,13 @@
           "composure": 30,
           "holdLines": [
             "c3-01a.cross.prokop.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:sale"
+            ],
+            "line": "pro-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1916,6 +1922,11 @@
       "id": "c3-01a.bench.breck.01",
       "speaker": "breck",
       "text": "That he'd bought them off a fella at a party, cheap."
+    },
+    {
+      "id": "pro-x-press-put",
+      "speaker": "player",
+      "text": "Mr. Breck photographs everyone who sells to him. You came back with four more the next Thursday. He asked you to come again the next day, and you never did. Why not?"
     }
   ]
 }

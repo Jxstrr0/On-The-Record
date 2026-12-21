@@ -148,19 +148,19 @@
       "id": "words",
       "name": "Burn, not bury",
       "question": "Did Haugen say he'd burn the garage?",
-      "start": 79
+      "start": 81
     },
     {
       "id": "serious",
       "name": "Meant seriously",
       "question": "Were the words meant to be taken seriously?",
-      "start": 70
+      "start": 72
     },
     {
       "id": "aimed",
       "name": "Aimed at Bellamy",
       "question": "Were the words aimed at Curtis Bellamy?",
-      "start": 74
+      "start": 76
     }
   ],
   "investigation": {
@@ -930,7 +930,13 @@
           ],
           "holdLines": [
             "c1-04.cross.haugen.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:enhanced"
+            ],
+            "line": "hau-n-put"
+          }
         },
         {
           "id": "hau-bench-board",
@@ -1984,6 +1990,11 @@
       "id": "c1-04.bench.haugen.01",
       "speaker": "haugen",
       "text": "Over the bar budget. What has that got to do with snow?"
+    },
+    {
+      "id": "hau-n-put",
+      "speaker": "player",
+      "text": "Dr. Varnum took the wind off that clip. The word has an r in it, and it ends on an n. Say bury again, slowly."
     }
   ],
   "recall": [

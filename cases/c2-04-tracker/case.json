@@ -879,7 +879,13 @@
           "composure": 40,
           "holdLines": [
             "c2-04.cross.fisk.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:jonah-saw"
+            ],
+            "line": "fis-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1971,6 +1977,11 @@
       "id": "c2-04.bench.fisk.01",
       "speaker": "fisk",
       "text": "Never."
+    },
+    {
+      "id": "fis-x-press-put",
+      "speaker": "player",
+      "text": "Jonah Whitfield saw your truck in that lot three times in May, engine running. He walked her to her car because she wouldn't go alone. Which service call was that?"
     }
   ],
   "recall": [

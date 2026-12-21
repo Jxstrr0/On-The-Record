@@ -877,7 +877,13 @@
           "composure": 40,
           "holdLines": [
             "d2-04.cross.voss.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:voss-grudge"
+            ],
+            "line": "vos-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -993,7 +999,13 @@
           "composure": 40,
           "holdLines": [
             "d2-04.cross.ostapchuk.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:stub"
+            ],
+            "line": "ost-x-press-put"
+          }
         },
         {
           "id": "ost-bench-timing",
@@ -1992,6 +2004,16 @@
       "id": "d2-04.bench.rourke.01",
       "speaker": "rourke",
       "text": "That he was always in early. One or two thought he was padding his hours."
+    },
+    {
+      "id": "vos-x-press-put",
+      "speaker": "player",
+      "text": "You lost your bonus that quarter. And you told Tamsin Rourke: that kid cost me, I'll find something. Is that protecting the store?"
+    },
+    {
+      "id": "ost-x-press-put",
+      "speaker": "player",
+      "text": "This is his last stub. The early minutes come to twenty-four dollars and twenty-five cents. You took six hundred and forty. Show me where he agreed to that."
     }
   ],
   "recall": [

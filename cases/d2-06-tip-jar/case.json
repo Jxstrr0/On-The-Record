@@ -149,19 +149,19 @@
       "id": "taking",
       "name": "Tips taken",
       "question": "Were the drivers' tips taken?",
-      "start": 96
+      "start": 92
     },
     {
       "id": "identity",
       "name": "She took them",
       "question": "Did Amira Haddad take them?",
-      "start": 95
+      "start": 91
     },
     {
       "id": "intent",
       "name": "Dishonestly",
       "question": "Did she take them dishonestly, knowing they were the drivers' money?",
-      "start": 93
+      "start": 89
     }
   ],
   "investigation": {
@@ -482,7 +482,7 @@
             "d2-06.bench.maki.01"
           ],
           "effects": {
-            "intent": 4,
+            "intent": 2,
             "identity": 2
           },
           "objection": "speculation",
@@ -557,7 +557,13 @@
           ],
           "holdLines": [
             "d2-06.cross.maki.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:fobs"
+            ],
+            "line": "mak-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -850,7 +856,7 @@
             "d2-06.bench.dupuis.01"
           ],
           "effects": {
-            "identity": 5
+            "identity": 3
           },
           "objection": "hearsay",
           "bench": true
@@ -1940,6 +1946,11 @@
       "id": "d2-06.bench.haddad.01",
       "speaker": "haddad",
       "text": "No idea."
+    },
+    {
+      "id": "mak-x-press-put",
+      "speaker": "player",
+      "text": "These are the door records, Mr. Maki. Thirty-one logins at night, and thirty-one times your fob opened the back door within the hour before."
     }
   ],
   "recall": [

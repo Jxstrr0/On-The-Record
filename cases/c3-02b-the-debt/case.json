@@ -179,19 +179,19 @@
       "id": "words",
       "name": "The words",
       "question": "Would a reasonable person take Moberly's messages as threats of harm, not of a lien or a lawsuit?",
-      "start": 58
+      "start": 59
     },
     {
       "id": "purpose",
       "name": "To get paid",
       "question": "Did Moberly make the threats to make the Vandersteens pay?",
-      "start": 62
+      "start": 63
     },
     {
       "id": "excuse",
       "name": "No justification",
       "question": "Was there no reasonable justification for how he went after the money?",
-      "start": 65
+      "start": 66
     }
   ],
   "investigation": {
@@ -1006,7 +1006,13 @@
           "composure": 30,
           "holdLines": [
             "c3-02b.cross.moberly.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:crew"
+            ],
+            "line": "mob-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1953,6 +1959,11 @@
       "id": "c3-02b.bench.moberly.01",
       "speaker": "moberly",
       "text": "Never."
+    },
+    {
+      "id": "mob-x-press-put",
+      "speaker": "player",
+      "text": "Teagan Hrycak worked for you. She heard you on the phone that September: they'll pay when it costs them more not to. What was it going to cost them?"
     }
   ]
 }

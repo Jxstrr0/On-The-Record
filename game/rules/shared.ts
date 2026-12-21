@@ -7,7 +7,7 @@
 // Counsel's lines are written with the party as the speaker, `claim` or
 // `defence`, and handed to the player or the other side's counsel here.
 // Pure: no DOM, no clock, no randomness.
-import type { CaseFile, Chair, SharedCaseFile } from './types.ts';
+import type { CaseFile, Chair, CrossLine, SharedCaseFile } from './types.ts';
 
 /** True for a shared (either-chair) file. */
 export function isShared(file: CaseFile | SharedCaseFile): file is SharedCaseFile {
@@ -33,7 +33,9 @@ export function forChair(file: SharedCaseFile, chair: Chair): CaseFile {
     const { excludedBy: _gone, ...rest } = x;
     return rest as T;
   };
-  base.witnesses = file.witnesses.map((w) => ({ ...w, direct: w.direct.map(keep), cross: w.cross.map(keep) }));
+  // "Put it to them" is only the player's, and nobody confronts their own witness with it.
+  const noPut = ({ put: _gone, ...x }: CrossLine): CrossLine => x;
+  base.witnesses = file.witnesses.map((w) => ({ ...w, direct: w.direct.map(keep), cross: w.cross.map(keep).map(w.calledBy === mine ? noPut : (x) => x) }));
   base.evidence = file.evidence.map(keep);
   // Keep only the lines this chair's file uses.
   const used = new Set<string>();
