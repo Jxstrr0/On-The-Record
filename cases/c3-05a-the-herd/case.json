@@ -897,7 +897,13 @@
           "composure": 30,
           "holdLines": [
             "c3-05a.cross.ingram.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:letter"
+            ],
+            "line": "ing-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1862,6 +1868,11 @@
       "id": "c3-05a.bench.ostapovich.01",
       "speaker": "ostapovich",
       "text": "More than you'd think. It's the only way to sell them."
+    },
+    {
+      "id": "ing-x-press-put",
+      "speaker": "player",
+      "text": "In July you sent her a bill. Thirty-eight thousand dollars for hay, or I will see a lawyer. There isn't a word in it about calves. If you had a deal, where is it?"
     }
   ]
 }

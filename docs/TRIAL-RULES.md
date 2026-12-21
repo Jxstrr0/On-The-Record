@@ -57,6 +57,7 @@ change is logged with why (`kind: 'tally'`), so the trial screen can show
 | Question | 1 | Direct: elicit testimony. Cross: a line of questioning. Moves an issue a little, scaled by the witness's credibility. A question that moves nothing wastes the court's time (−2 patience). |
 | Press | 2 | Push a weak point. Lands 60% of the time on a calm witness, up to 95% on a rattled one. Lands: a big swing and composure damage; a sympathetic witness costs −6 patience (bullying). Fails: the witness holds firm, a quarter of the effect swings back, −2 patience. |
 | Enter exhibit | 1 | Put evidence on the record. The right witness must be on the stand. |
+| Put it to them | 1 | Cross only, player only. When a witness denies a press and the player found the fact that proves it (`put` on the press), confront them with it. It always lands: the press's own answer and full effect, no bullying penalty, and 10 off their credibility (`TUNING.put`). Shown first, with a "Proof" tag. |
 | Impeach | 2 | Confront the witness with a prior statement or an exhibit found in investigation. Only after they've said the thing it contradicts, in their own testimony. Big swing, credibility drops, and part of everything they said earlier is taken back. |
 | Pin | 1 | Cross only, player only. When you hold an impeachment but the other side never asked the question it needs, ask it yourself: the witness gives the answer they'd have given on direct, it goes on the record, and the impeachment opens (playtest round 1, finding 3). Shown with a "Pin" tag. |
 | Object | 1 | Before the answer: pick the ground (hearsay, relevance, leading, speculation). Right ground: sustained, the answer is struck (+1 patience). Wrong ground or a proper question: overruled, −5 patience (−3 in stage 1, where players learn the grounds). The judge gives a one-line reason after every ruling (`REASON` in `game/rules/stock.ts`). |
@@ -465,8 +466,10 @@ to 6 of the plan are in the engine, with no screens yet:
   improper questions more readily (`TUNING.bench`), so there's something to
   sustain and something to overrule.
 - **Bench-only questions.** Some cases carry improper questions marked
-  `"bench": true` (`docs/CASE-FORMAT.md`). AI counsel may ask them only in
-  front of the player's bench; a career trial never offers them.
+  `"bench": true` (`docs/CASE-FORMAT.md`). AI counsel may ask them in front
+  of the player's bench. In a career trial only opposing counsel tries them,
+  about one a trial, for the player to object to (`TUNING.tryOn`, by style);
+  the player is never offered one.
   The judge is silent, like the player as counsel: rulings are text only
   (speaker `bench`).
 - **Running the courtroom.** The trial also stops at moments the judge

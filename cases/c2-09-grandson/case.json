@@ -854,7 +854,13 @@
           ],
           "holdLines": [
             "c2-09.cross.arsenault.07"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "ars-x-nervous-put"
+          }
         }
       ],
       "broken": {
@@ -1854,6 +1860,11 @@
       "id": "c2-09.bench.evan.02",
       "speaker": "evan",
       "text": "As little as they could, I suppose. That's how I'd do it, if I were them."
+    },
+    {
+      "id": "ars-x-nervous-put",
+      "speaker": "player",
+      "text": "This is the phone from your glove box. Your reply, that afternoon: this one's on the window, she looks nervous. You saw it, and you wrote it down."
     }
   ],
   "recall": [

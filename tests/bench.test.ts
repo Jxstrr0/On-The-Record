@@ -7,10 +7,11 @@ import { describe, expect, it } from 'vitest';
 import { AGREED, BURDEN, BenchSitting, asksReason, backed, benchable, benchPrep, chargeErrors, fairnessCount, hearAppeal, pendingRuling, precharge, sitCase, soundSubmission, stepInErrors, type Finding } from '../game/rules/bench.ts';
 import { accusedTestified, chargeJury, instructions, modelCharge, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
 import { juryVerdict } from '../game/rules/jury.ts';
-import { playTrial } from '../game/rules/bots.ts';
+import { botAction, playTrial } from '../game/rules/bots.ts';
+import { Rng } from '../game/rules/rng.ts';
 import { expand } from '../game/rules/shared.ts';
 import { validateCase } from '../game/rules/validate.ts';
-import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type StepChoice, type Trial } from '../game/rules/trial.ts';
+import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type StepChoice, Trial } from '../game/rules/trial.ts';
 import { MISREAD, REASON } from '../game/rules/stock.ts';
 import { TUNING } from '../game/rules/tuning.ts';
 import { threshold } from '../game/rules/verdict.ts';
@@ -550,7 +551,7 @@ describe('bench mode', () => {
     });
   });
 
-  describe('bench-only questions', () => {
+  describe('improper questions', () => {
     const benchIds = (c: CaseFile): Set<string> =>
       new Set(c.witnesses.flatMap((w) => [...w.direct, ...w.cross]).filter((q) => q.bench).map((q) => q.id));
     const withBench = cases.filter((c) => benchIds(c).size > 0);
@@ -559,17 +560,27 @@ describe('bench mode', () => {
       expect(withBench.length).toBeGreaterThanOrEqual(85);
     });
 
-    it('are never asked in a career trial', () => {
+    it("are only opposing counsel's to try in a career trial, for the player to object to", () => {
+      let tried = 0;
+      let trials = 0;
       for (const c of withBench) {
         const ids = benchIds(c);
-        for (const policy of ['expert', 'average', 'random'] as const) {
-          for (const seed of ['p', 'q', 'r']) {
-            const t = playTrial(c, benchPrep(c, seed), seed, policy);
-            for (const r of t.state.record) expect(ids.has(r.replace(/^said:/, '')), `${c.id} ${r}`).toBe(false);
-            expect(t.state.log.some((e) => e.lineId?.includes('.bench.')), c.id).toBe(false);
+        for (const seed of ['p', 'q', 'r']) {
+          const t = new Trial(c, benchPrep(c, seed), seed);
+          const rng = new Rng(seed);
+          trials++;
+          for (let i = 0; i < 2000 && t.prompt !== 'done'; i++) {
+            for (const ch of t.choices()) if ('id' in ch.action) expect(ids.has(ch.action.id), `${c.id} offers ${ch.action.id}`).toBe(false);
+            if (t.state.pending && ids.has(t.state.pending.id)) {
+              tried++;
+              expect(t.state.pending.asker, c.id).toBe(t.opponent);
+            }
+            t.act(botAction(t, 'average', rng));
           }
         }
       }
+      // About one a trial, so objecting is worth listening for.
+      expect(tried / trials).toBeGreaterThan(0.7);
     });
 
     it('are asked from the bench, and nearly always objected to', () => {

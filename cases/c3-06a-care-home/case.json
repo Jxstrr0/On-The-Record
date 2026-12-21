@@ -186,19 +186,19 @@
       "id": "departure",
       "name": "Marked departure",
       "question": "Was cutting the night staff and turning the alarm down a marked and substantial departure from what a reasonable operator would do?",
-      "start": 46
+      "start": 49
     },
     {
       "id": "knew",
       "name": "Reckless disregard",
       "question": "Was the risk of a resident walking out unheard obvious, and did Ashcroft disregard it?",
-      "start": 44
+      "start": 47
     },
     {
       "id": "cause",
       "name": "Caused the death",
       "question": "Did what he did contribute, more than trivially, to Ernest Fallis's death?",
-      "start": 64
+      "start": 67
     }
   ],
   "investigation": {
@@ -755,7 +755,7 @@
             "c3-06a.bench.sato.01"
           ],
           "effects": {
-            "departure": -5
+            "departure": -3
           },
           "objection": "hearsay",
           "bench": true
@@ -817,7 +817,7 @@
             "c3-06a.bench.benedek.01"
           ],
           "effects": {
-            "cause": -5
+            "cause": -3
           },
           "objection": "speculation",
           "bench": true
@@ -934,7 +934,7 @@
             "c3-06a.bench.ashcroft.01"
           ],
           "effects": {
-            "knew": -6
+            "knew": -4
           },
           "objection": "leading",
           "bench": true
@@ -1008,7 +1008,13 @@
           "composure": 30,
           "holdLines": [
             "c3-06a.cross.ashcroft.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:incidents"
+            ],
+            "line": "ash-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2061,6 +2067,11 @@
       "id": "c3-06a.bench.ashcroft.01",
       "speaker": "ashcroft",
       "text": "Never."
+    },
+    {
+      "id": "ash-x-press-put",
+      "speaker": "player",
+      "text": "This is Willowbend's own report from the nineteenth of December. He was found in the parking lot. The doors chimed, and he was in the parking lot. That's what you called alarmed."
     }
   ]
 }

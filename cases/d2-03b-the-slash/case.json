@@ -150,19 +150,19 @@
       "id": "harm",
       "name": "The broken wrist",
       "question": "Did Reuben Dueck suffer bodily harm?",
-      "start": 93
+      "start": 90
     },
     {
       "id": "force",
       "name": "Clint's stick",
       "question": "Did Clint's slash break the wrist?",
-      "start": 82
+      "start": 79
     },
     {
       "id": "consent",
       "name": "Outside the game",
       "question": "Was the slash beyond what hockey players agree to?",
-      "start": 88
+      "start": 85
     }
   ],
   "investigation": {
@@ -549,7 +549,13 @@
           ],
           "holdLines": [
             "d2-03b.cross.dueck.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:fell"
+            ],
+            "line": "due-fell-put"
+          }
         },
         {
           "id": "due-history",
@@ -2159,6 +2165,11 @@
       "id": "d2-03b.outcome.amadi.03",
       "speaker": "amadi",
       "text": "When a client talks to police in a doorway, read every word of the notes. That's where these are won."
+    },
+    {
+      "id": "due-fell-put",
+      "speaker": "player",
+      "text": "The rink streams its games, Mr. Dueck. The stick touches the glove, and then you go forward onto your hands. It's on the video."
     }
   ],
   "recall": [

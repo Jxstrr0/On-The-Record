@@ -160,19 +160,19 @@
       "id": "capacity",
       "name": "Capacity",
       "question": "Did Elsa lack the capacity to make a new will: to know her property, her family, and what she was doing?",
-      "start": 38
+      "start": 42
     },
     {
       "id": "influence",
       "name": "Undue influence",
       "question": "Did Dolores Fontaine overbear Elsa's will to get the new one?",
-      "start": 46
+      "start": 50
     },
     {
       "id": "knowledge",
       "name": "Knowledge and approval",
       "question": "Did Elsa not truly know and approve what the new will said?",
-      "start": 48
+      "start": 52
     }
   ],
   "investigation": {
@@ -508,7 +508,7 @@
             "d3-01b.bench.annelise.01"
           ],
           "effects": {
-            "influence": -5
+            "influence": -3
           },
           "objection": "speculation",
           "bench": true
@@ -701,7 +701,13 @@
           "composure": 35,
           "holdLines": [
             "d3-01b.cross.fontaine.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:lawyer-file"
+            ],
+            "line": "fon-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1798,6 +1804,11 @@
       "id": "d3-01b.bench.annelise.01",
       "speaker": "annelise",
       "text": "That she was kind to her. She'd say that. She was always fair."
+    },
+    {
+      "id": "fon-x-press-put",
+      "speaker": "player",
+      "text": "Mr. Ogilvie kept a file. You made the appointment, you were in the room, and his bill came out of her account. Which part of that did she ask for?"
     }
   ]
 }

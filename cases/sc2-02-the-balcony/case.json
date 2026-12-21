@@ -168,7 +168,13 @@
           ],
           "holdLines": [
             "sc2-02.cross.haverly.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:service-log"
+            ],
+            "line": "hv-x-press-put"
+          }
         },
         {
           "id": "hv-x-walked",
@@ -468,7 +474,13 @@
           ],
           "holdLines": [
             "sc2-02.cross.dmitri.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "dm-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2097,6 +2109,16 @@
       "id": "sc2-02.bench.dmitri.01",
       "speaker": "dmitri",
       "text": "Yes. I did."
+    },
+    {
+      "id": "hv-x-press-put",
+      "speaker": "defence",
+      "text": "The building's answering service logged a call at eight minutes to midnight. Dog on the balcony, please let her in, extreme cold. Did he tell you he'd made it?"
+    },
+    {
+      "id": "dm-x-press-put",
+      "speaker": "claim",
+      "text": "There's a rule on your own fridge. Below minus twenty-five, she sleeps inside. And at eleven forty-eight you wrote: she'll be fine till tomorrow. You decided that."
     }
   ]
 }

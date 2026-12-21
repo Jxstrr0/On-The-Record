@@ -522,7 +522,13 @@
           ],
           "holdLines": [
             "d2-08b.cross.belcourt.02"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:linked"
+            ],
+            "line": "bel-linked-put"
+          }
         },
         {
           "id": "bel-four",
@@ -1930,6 +1936,11 @@
       "id": "d2-08b.outcome.amadi.03",
       "speaker": "amadi",
       "text": "When the other side has a bad fact on you, you need two good ones on them. Go looking for them."
+    },
+    {
+      "id": "bel-linked-put",
+      "speaker": "player",
+      "text": "Casimir Ruzicka saw the two of you do it on the camera. He called over the radio to stop you, and you went anyway, laughing."
     }
   ],
   "recall": [

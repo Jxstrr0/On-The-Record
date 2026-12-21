@@ -159,19 +159,19 @@
       "id": "crossing",
       "name": "A dangerous crossing",
       "question": "Was the crossing so dangerous that Northline should have put up lights or cleared the sightline?",
-      "start": 39
+      "start": 42
     },
     {
       "id": "horn",
       "name": "The horn",
       "question": "Did the train fail to sound its horn when its own rules required?",
-      "start": 34
+      "start": 37
     },
     {
       "id": "driver",
       "name": "Not his fault",
       "question": "Was the crash not Chidi's own fault?",
-      "start": 52
+      "start": 55
     }
   ],
   "investigation": {
@@ -743,7 +743,13 @@
           "composure": 35,
           "holdLines": [
             "d3-03b.cross.sigurdson.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:recorder"
+            ],
+            "line": "sig-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1640,6 +1646,11 @@
       "id": "d3-03b.bench.wollaston.01",
       "speaker": "wollaston",
       "text": "That half of them go straight through without looking."
+    },
+    {
+      "id": "sig-x-press-put",
+      "speaker": "player",
+      "text": "The recorder has your horn nine seconds before the crossing. Your company's rule is fifteen at the least, starting at that post. You went by it, Mr. Sigurdson. What were you looking at?"
     }
   ]
 }

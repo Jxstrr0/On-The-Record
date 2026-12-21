@@ -284,7 +284,9 @@
   "motions": [
     {
       "id": "exclude-breath",
-      "shift": { "procedure": -6 },
+      "shift": {
+        "procedure": -6
+      },
       "label": "Exclude the breath results",
       "argument": "A breath technician must watch the subject for fifteen minutes so that alcohol in the mouth (from a burp or a hiccup) can't push the reading up. The room's own video shows six minutes and a hiccup. Needs the video.",
       "requires": [
@@ -656,7 +658,13 @@
           ],
           "holdLines": [
             "d1-05.cross.natarajan.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:breath-video"
+            ],
+            "line": "nat-handover-put"
+          }
         }
       ],
       "broken": {
@@ -1894,6 +1902,11 @@
       "id": "d1-05.bench.moss.01",
       "speaker": "moss",
       "text": "Drive, maybe? I don't know. I'd hope not."
+    },
+    {
+      "id": "nat-handover-put",
+      "speaker": "player",
+      "text": "There's a camera in the breath room, Constable. The clock says one-oh-one when she comes in. Does that help?"
     }
   ],
   "recall": [

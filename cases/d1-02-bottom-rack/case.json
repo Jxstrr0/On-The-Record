@@ -570,7 +570,13 @@
           ],
           "holdLines": [
             "d1-02.cross.voss.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:quota"
+            ],
+            "line": "voss-bonus-put"
+          }
         },
         {
           "id": "voss-alone",
@@ -741,7 +747,13 @@
           ],
           "holdLines": [
             "d1-02.cross.bly.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:void-log"
+            ],
+            "line": "bly-scared-put"
+          }
         },
         {
           "id": "bly-bench-thought",
@@ -906,7 +918,13 @@
           ],
           "holdLines": [
             "d1-02.cross.natarajan.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:cctv"
+            ],
+            "line": "nat-video-put"
+          }
         }
       ],
       "broken": {
@@ -2290,6 +2308,21 @@
       "id": "d1-02.bench.bly.01",
       "speaker": "bly",
       "text": "She thought she was done. She looked relieved, honestly. She said thanks and tapped her card."
+    },
+    {
+      "id": "voss-bonus-put",
+      "speaker": "player",
+      "text": "Tamsin Rourke used to do your job, Mr. Voss. She says every signed admission comes with a bonus. How much is yours?"
+    },
+    {
+      "id": "nat-video-put",
+      "speaker": "player",
+      "text": "There's a camera on lane four, Constable. It has an attendant at Mrs. Pelletier's screen for thirty seconds. Did you ever ask to see it?"
+    },
+    {
+      "id": "bly-scared-put",
+      "speaker": "player",
+      "text": "The log has the heater voided at nine fifty-one and forty seconds, by attendant oh-four-one-seven. That's you. I think you know that, and I think you're frightened."
     }
   ],
   "memento": {

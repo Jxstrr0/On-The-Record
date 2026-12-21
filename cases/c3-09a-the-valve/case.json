@@ -935,7 +935,13 @@
           "composure": 30,
           "holdLines": [
             "c3-09a.cross.corvan.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "cor-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1882,6 +1888,11 @@
       "id": "c3-09a.bench.dhillon.01",
       "speaker": "dhillon",
       "text": "That his truck was parked in the street when they let the dog out, around two."
+    },
+    {
+      "id": "cor-x-press-put",
+      "speaker": "player",
+      "text": "These are your texts to Mr. Brisebois. Let's see how they run it without the guy who knows where everything is. You weren't done with that place. You were waiting for it to go wrong."
     }
   ]
 }

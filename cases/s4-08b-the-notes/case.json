@@ -557,6 +557,12 @@
           ],
           "effects": {
             "wilful": -2
+          },
+          "put": {
+            "needs": [
+              "ev:binder"
+            ],
+            "line": "nk-x-press-put"
           }
         }
       ]
@@ -672,6 +678,12 @@
           ],
           "effects": {
             "wilful": -5
+          },
+          "put": {
+            "needs": [
+              "ev:evaluation"
+            ],
+            "line": "hk-x-press-put"
           }
         }
       ],
@@ -2251,6 +2263,16 @@
       "id": "s4-08b.outcome.achterberg.04",
       "speaker": "achterberg",
       "text": "Counsel. The law asked about the constable. It never asked about the sergeant. I'll be thinking about that longer than you will."
+    },
+    {
+      "id": "hk-x-press-put",
+      "speaker": "player",
+      "text": "These are your evaluations of him. Week six: notes too long, writes down everything the victim says. Fix. Week ten: fixed. You did that, and he's the one in the dock. Is that right, Sergeant?"
+    },
+    {
+      "id": "nk-x-press-put",
+      "speaker": "player",
+      "text": "This is page fourteen. Note it as spontaneous identification, in those words. Signed off by Detective Sergeant Hask. Whose note was it, then?"
     }
   ]
 }

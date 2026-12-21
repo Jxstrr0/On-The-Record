@@ -1001,7 +1001,13 @@
           "composure": 30,
           "holdLines": [
             "c3-05b.cross.mazur.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:odell"
+            ],
+            "line": "maz-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2034,6 +2040,11 @@
       "id": "c3-05b.bench.theo.01",
       "speaker": "theo",
       "text": "That two or three had been tearing up and down with blue lights all evening."
+    },
+    {
+      "id": "maz-x-press-put",
+      "speaker": "player",
+      "text": "At nine thirty-one you told Gil Odell you thought you'd hit a deer on the river. You couldn't see anything, but you saw a deer?"
     }
   ]
 }

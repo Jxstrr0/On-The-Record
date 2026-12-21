@@ -19,9 +19,10 @@ export const TUNING = {
     exhibit: 1,
     object: 1,
     recess: 3,
+    put: 1,
     rest: 0,
     closingPoint: 1,
-  } satisfies Record<CrossKind | 'exhibit' | 'object' | 'recess' | 'rest' | 'closingPoint', number>,
+  } satisfies Record<CrossKind | 'exhibit' | 'object' | 'recess' | 'put' | 'rest' | 'closingPoint', number>,
 
   /** Action points each side gets per phase. */
   ap: {
@@ -63,6 +64,12 @@ export const TUNING = {
     backlash: 0.25,
   },
 
+  /** "Put it to them": a denied press, answered with a fact the player found. */
+  put: {
+    /** Credibility the witness loses for having denied it. */
+    credibility: 10,
+  },
+
   /** A chosen theme multiplies a side's own helpful effects on its issues. */
   themeBonus: 1.2,
   /**
@@ -82,6 +89,14 @@ export const TUNING = {
     showman: { objectRate: 0.4, accuracy: 0.75, frivolous: 0.05, riskTaste: 0.7, pressTaste: 1.4, reserve: 1 },
     technician: { objectRate: 0.85, accuracy: 0.95, frivolous: 0.01, riskTaste: 0.1, pressTaste: 0.9, reserve: 2 },
   } satisfies Record<CounselStyle, StyleTuning>,
+
+  /**
+   * How much opposing counsel fancies the improper questions written for them
+   * (`bench` in a case file) in a career trial, by style: an ordinary question
+   * worth the same is 1. Over 1, they try it before better ones, so the
+   * player has something to object to.
+   */
+  tryOn: { grinder: 3, showman: 4, technician: 2.5 } satisfies Record<CounselStyle, number>,
 
   /** Appeals (game/rules/appeal.ts). */
   appeal: {

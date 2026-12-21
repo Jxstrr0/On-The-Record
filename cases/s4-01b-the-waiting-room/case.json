@@ -976,6 +976,12 @@
           ],
           "effects": {
             "doctor": 2
+          },
+          "put": {
+            "needs": [
+              "ev:rahimi"
+            ],
+            "line": "th-x-press-put"
           }
         }
       ],
@@ -2144,6 +2150,11 @@
       "id": "s4-01b.bench.boateng.01",
       "speaker": "boateng",
       "text": "A few hours, maybe. I'd like to think so."
+    },
+    {
+      "id": "th-x-press-put",
+      "speaker": "player",
+      "text": "Dr. Rahimi has read the chart. Double vision, trouble walking, fresh neck pain after a fall. That calls for the eye-movement tests, and they aren't here. Why not?"
     }
   ]
 }

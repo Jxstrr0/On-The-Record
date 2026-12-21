@@ -1029,7 +1029,13 @@
           ],
           "holdLines": [
             "c2-09b.cross.wasylyshen.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:photos-asked"
+            ],
+            "line": "was-underneath-put"
+          }
         },
         {
           "id": "was-earrings",
@@ -2064,6 +2070,11 @@
       "id": "c2-09b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Ms. Knelsen yourself. And her clerk. One of them is going to think it means the other did it."
+    },
+    {
+      "id": "was-underneath-put",
+      "speaker": "player",
+      "text": "Holly Gagne served you. You asked for the exact measurements, and you photographed that ring from three angles. For your sister, you said."
     }
   ],
   "recall": [

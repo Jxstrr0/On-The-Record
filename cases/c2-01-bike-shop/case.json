@@ -941,7 +941,13 @@
           "composure": 35,
           "holdLines": [
             "c2-01.cross.mailloux.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:locker"
+            ],
+            "line": "mai-x-press-put"
+          }
         },
         {
           "id": "mai-bench-why",
@@ -1917,6 +1923,11 @@
       "id": "c2-01.bench.mailloux.02",
       "speaker": "mailloux",
       "text": "No. He didn't leave."
+    },
+    {
+      "id": "mai-x-press-put",
+      "speaker": "player",
+      "text": "The police opened his storage locker. A flat pry bar and a bike charger, and not one bike. So I'll ask again. Whose charger is it?"
     }
   ],
   "recall": [

@@ -6,7 +6,7 @@
 import { debrief, isEmpty, type Debrief } from '../rules/debrief.ts';
 import { ON_ITCH } from './on-itch.ts';
 import { CaseRun } from '../rules/caserun.ts';
-import { GROUND_LABEL } from '../rules/stock.ts';
+import { GROUND_HELP, GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
 import { outcomeScene, recordPoints, threshold, type Outcome } from '../rules/verdict.ts';
 import type { DailyNote } from './daily.ts';
@@ -84,6 +84,9 @@ interface ScenePin {
   id: string;
   at: 'due' | 'close' | 'up';
 }
+
+/** One entry in a plain-words list: a name and what it means. */
+const howItem = (name: string, text: string) => el('div', { class: 'how__item' }, el('dt', {}, name), el('dd', {}, text));
 
 export class PlayScreen {
   private run: CaseRun;
@@ -316,6 +319,8 @@ export class PlayScreen {
     this.confirmEnd = false;
     if (id) this.boardTab = 'notes';
     this.render();
+    // On a small screen the note can start below the row of pins.
+    this.root.querySelector('.pins__note')?.scrollIntoView({ block: 'nearest' });
   }
 
   /** The Notes tab under a pinned board: a button per note, and the one picked in full. */
@@ -1394,7 +1399,6 @@ export class PlayScreen {
     const want = t.player === 'claim' ? `you want them at ${bar} or more` : `you want them kept under ${bar}`;
     const step = TUNING.ap.patienceStep;
     const d = this.c.difficulty;
-    const item = (name: string, text: string) => el('div', { class: 'how__item' }, el('dt', {}, name), el('dd', {}, text));
     return el(
       'section',
       { class: 'how', 'aria-label': 'How the numbers work' },
@@ -1402,37 +1406,37 @@ export class PlayScreen {
       el(
         'dl',
         { class: 'how__list' },
-        item(
+        howItem(
           'Actions',
           `Every move costs actions; the cost is on its button. Each part of the trial (each side's case, then closing) starts with a fresh set for each side: a base amount, more for every witness in that part, and 1 more or less for each ${step} points ${judge}'s patience is above or below 50. Left-over actions don't carry into the next part; resting early turns them into patience.`,
         ),
-        item(
+        howItem(
           appeal ? 'Grounds' : 'Issues',
           `Each meter shows how far ${claim} has made out that ${appeal ? 'ground' : 'issue'}, from 0 to 100, and the mark is the ${bar} it must reach: ${want}. Answers, exhibits, objections and closing arguments move them, and each change shows under the line that caused it.`,
         ),
-        item(
+        howItem(
           'Patience',
           `How ${judge} feels about you, from 0 to 100. Sustained objections and resting early raise it; overruled objections, questions that go nowhere, bullying a witness and points that aren't on the record lower it. It changes how many actions you get at the start of each part.`,
         ),
-        item(
+        howItem(
           'Composure and credibility',
           `Every witness has both, from 0 to 100, shown above your moves while they're on the stand. Composure is how steady they are: pressing and impeaching wear it down, a recess restores it, and a witness at 0 breaks and gives up what they were holding back. Credibility is how far the court believes them: it scales how much each answer moves the meters, and an impeachment cuts it (taking back part of what they already said).`,
         ),
-        item(
+        howItem(
           'Moves',
-          `Question: ask for an answer (1 action). Press: push a weak point hard (2): it lands more often on a shaken witness, but a calm one can hold firm and it swings back; pressing a sympathetic witness costs patience. Impeach: confront the witness with something you found that contradicts them (2); if they haven't said the thing yet, you pin them to it first. Exhibit: put evidence on the record through the witness on the stand (1). Object: before an answer, name the ground (1); a wrong one costs patience. Recess: once a trial, steady your own witness (3).`,
+          `Question: ask for an answer (1 action). Press: push a weak point hard (2): it lands more often on a shaken witness, but a calm one can hold firm and it swings back; pressing a sympathetic witness costs patience. Put it to them: when a witness denies something you found proof of, confront them with it (1); it always lands, and they're believed less after. Impeach: confront the witness with something you found that contradicts them (2); if they haven't said the thing yet, you pin them to it first. Exhibit: put evidence on the record through the witness on the stand (1). Object: opposing counsel will try questions the rules don't allow. Before the answer, name the ground (1): get it right and the answer never comes; a wrong one costs patience. Recess: once a trial, steady your own witness (3).`,
         ),
-        item(
+        howItem(
           appeal ? 'Your argument' : 'Theory and themes',
           appeal
             ? `The lead argument you picked in the factum shifts where the grounds start. Your two opening themes make your helpful moves on their grounds count 20% more.`
             : `The theory you picked in pretrial is your story of the case: it shifts where the meters start and decides which themes you can open on. Your two opening themes make your helpful moves on their issues count 20% more for the whole trial, closing included.`,
         ),
-        item(
+        howItem(
           'On the record',
           `Everything said in court, every exhibit entered and every impeachment. The "On the record" button lists it. ${appeal ? 'Only submissions the record supports land.' : 'A closing argument lands only if what it needs is on that list; the rest backfire.'}`,
         ),
-        item(
+        howItem(
           'Record points',
           `Only the result earns them: ${recordPoints(d, 'win')} for a win on this case, ${recordPoints(d, 'partial')} for a partial result (a deal counts as one), 0 for a loss. They add up across each stage of your career, and half a stage's possible points, plus a win in its make-or-break case, earns the promotion.`,
         ),
@@ -1600,6 +1604,19 @@ export class PlayScreen {
         const grounds = choices.filter((c) => c.action.type === 'object');
         const groundGrid = () =>
           grounds.length ? el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], cost(c.cost), () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${cost(c.cost)}`))) : null;
+        // What the four grounds mean, a tap away: open or shut, it stays that way through the trial.
+        const groundHelp = () => {
+          if (!grounds.length) return null;
+          const help = el(
+            'details',
+            { class: 'grounds' },
+            el('summary', {}, 'What do these mean?'),
+            el('dl', { class: 'how__list' }, ...grounds.map((c) => howItem(GROUND_LABEL[c.tag as Ground], GROUND_HELP[c.tag as Ground]))),
+          ) as HTMLDetailsElement;
+          help.open = this.groundsOpen;
+          help.addEventListener('toggle', () => (this.groundsOpen = help.open));
+          return help;
+        };
         // Stage 1 teaches objections with the full prompt on every question
         // (Kelbo's choice, playtest round 2, finding 25).
         if (this.c.stage === 1) {
@@ -1607,6 +1624,7 @@ export class PlayScreen {
           note = 'A wrong ground costs patience.';
           parts.push(groundGrid());
           for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
+          parts.push(groundHelp());
           break;
         }
         // From stage 2 the stop folds into the line (player experience
@@ -1617,7 +1635,7 @@ export class PlayScreen {
         if (this.objecting && grounds.length) {
           head = 'Object: on what ground?';
           note = 'A wrong ground costs patience.';
-          parts.push(groundGrid());
+          parts.push(groundGrid(), groundHelp());
           const back = el('button', { class: 'move move--quiet', type: 'button' }, 'Never mind: let them answer');
           back.addEventListener('click', () => {
             this.objecting = false;
@@ -1773,8 +1791,8 @@ export class PlayScreen {
       b.addEventListener('click', () => this.act(c.action));
       return b;
     }
-    const tag = c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
-    const b = this.move(tag, c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
+    const tag = c.tag === 'put' ? 'Proof' : c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
+    const b = this.move(tag, c.tag === 'put' ? `Put it to them: ${c.label}` : c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
     // What the button does, in words (player experience suggestion 4): who a
     // witness is, and how likely a press is to land.
     const says = this.moveWords(c);
@@ -1790,8 +1808,11 @@ export class PlayScreen {
       const stand = t.state.stand;
       const ws = t.ws(stand);
       const odds = pressWords(pressChance(ws));
-      return t.witness(stand).sympathetic ? `${odds} · sympathetic: the judge won't like it` : odds;
+      const line = t.witness(stand).cross.find((x) => x.id === (c.action as { id: string }).id);
+      const proof = line && t.canPut(line, t.player) ? ` · you can prove it: keep ${cost(TUNING.cost.put)} back in case they deny it` : '';
+      return `${odds}${proof}${t.witness(stand).sympathetic ? ` · sympathetic: the judge won't like it` : ''}`;
     }
+    if (c.tag === 'put') return 'They denied it, and you can prove it. This always lands.';
     return '';
   }
 
@@ -1863,6 +1884,8 @@ export class PlayScreen {
   private resultPage = 0;
   /** From stage 2: the player tapped Object and the grounds are showing. */
   private objecting = false;
+  /** "What do these mean?" under the grounds for objecting is open. */
+  private groundsOpen = false;
   /** The result's music sting has played. */
   private stung = false;
   /** The gallery and the clerk have answered the verdict (once, not on every page turn). */

@@ -845,7 +845,13 @@
           "composure": 40,
           "holdLines": [
             "d2-02.cross.rennick.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:thermometer"
+            ],
+            "line": "ren-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1938,6 +1944,11 @@
       "id": "d2-02.bench.lacasse.01",
       "speaker": "lacasse",
       "text": "That her door was open more often than it was shut."
+    },
+    {
+      "id": "ren-x-press-put",
+      "speaker": "player",
+      "text": "This is the thermometer on that cooler, over the long weekend. Fourteen degrees. Where were you, Mr. Rennick?"
     }
   ],
   "recall": [

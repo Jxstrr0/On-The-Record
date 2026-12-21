@@ -248,6 +248,47 @@ describe('a granted motion', () => {
   });
 });
 
+describe('put it to them', () => {
+  /** The eyewitness denies the first press the player tries, and the player holds (or doesn't) the proof. */
+  function denied(found: string[]) {
+    const c = structuredClone(MINI);
+    const eye = c.witnesses.find((w) => w.id === 'eye')!;
+    const press = eye.cross.find((x) => x.kind === 'press')!;
+    delete press.requires;
+    press.put = { needs: ['fact:glasses'], line: press.lines[0]! };
+    for (let i = 0; i < 200; i++) {
+      const t = new Trial(c, { ...FULL_PREP, found }, `put-${i}`);
+      t.act({ type: 'themes', ids: ['dark', 'accident'] });
+      while (t.prompt === 'objection') t.act({ type: 'allow' });
+      if (t.prompt !== 'cross' || !t.choices().some((x) => x.action.type === 'cross' && x.action.id === press.id)) continue;
+      t.act({ type: 'cross', id: press.id });
+      if (t.prompt === 'cross' && !t.state.record.includes(`said:${press.id}`)) return { t, press };
+    }
+    throw new Error('the witness never denied it');
+  }
+  const put = (t: Trial) => t.choices().find((x) => x.action.type === 'put');
+
+  it('opens when a witness denies what the player can prove, and always lands', () => {
+    const { t, press } = denied(FULL_PREP.found);
+    const ap = t.state.ap.defence;
+    const cred = t.ws('eye').credibility;
+    const proof = t.state.proof.identity!;
+    expect(put(t)?.cost).toBe(1);
+    t.act(put(t)!.action);
+    expect(t.state.ap.defence).toBe(ap - 1);
+    expect(t.ws('eye').credibility).toBeLessThan(cred);
+    expect(t.state.record).toContain(`said:${press.id}`);
+    expect(t.state.proof.identity!).toBeLessThan(proof);
+    expect(put(t)).toBeUndefined();
+  });
+
+  it("isn't offered to a player who never found the proof", () => {
+    const { t, press } = denied(FULL_PREP.found.filter((f) => f !== 'fact:glasses'));
+    expect(put(t)).toBeUndefined();
+    expect(() => t.act({ type: 'put', id: press.id })).toThrow();
+  });
+});
+
 describe('verdicts and points', () => {
   it('convicts only when every issue is proved beyond reasonable doubt', () => {
     expect(decideVerdict(MINI, { identity: 80, intent: 76 }).result).toBe('claim');
