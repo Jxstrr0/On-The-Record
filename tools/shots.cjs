@@ -20,7 +20,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.click('text=Play case 1');
   await shot('s2-intake', true);
   await p.click('text=Open the case board');
-  await p.click('.lead:has-text("Meet Tyler") >> text=Follow this lead');
+  await p.click('.lead:has-text("Sit down with Tyler") >> text=Follow this lead');
   await p.click('.lead:has-text("GPS") >> text=Follow this lead');
   await shot('s3-invest');
   await p.click('.lead:has-text("911") >> text=Follow this lead');

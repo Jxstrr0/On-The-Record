@@ -32,6 +32,11 @@ export interface TalkOptions {
   start?: number;
   /** Called with the line now showing, so a redraw can come back to it. */
   onLine?: (index: number) => void;
+  /** Called when the whole scene opens as a list. */
+  onList?: () => void;
+  /** Try to say a line again some other way than its recording alone (the
+   *  person in the room says it); false plays the recording as usual. */
+  replay?: () => boolean;
 }
 
 export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
@@ -75,6 +80,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
         ),
       );
       actions.replaceChildren(opts.done);
+      opts.onList?.();
       return;
     }
     list.replaceChildren();
@@ -83,7 +89,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     plate.classList.toggle('say__name--me', l?.who === opts.playerId);
     role.textContent = l?.role ?? '';
     text.textContent = l?.text ?? '';
-    const v = l ? voiceButton(l.lineId, l.who, opts.playerId) : null;
+    const v = l ? voiceButton(l.lineId, l.who, opts.playerId, opts.replay) : null;
     voice.replaceChildren(...(v ? [v] : []));
     count.textContent = lines.length > 1 ? `${at + 1} / ${lines.length}` : '';
     actions.replaceChildren(last ? opts.done : next);

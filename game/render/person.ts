@@ -194,6 +194,13 @@ export class Person {
    *  angle, up to a limit (radians). Someone at a desk looks down at their
    *  work with more of the head than a juror glances. */
   headTurn = { share: 0.5, limit: 0.45 };
+  /** How far this person leans forward from the upper back (radians; below 0
+   *  leans back), eased there: how someone sits, where react() is a moment. */
+  lean = 0;
+  private leaning = 0;
+  /** Hold the head up this much more than the clip does (radians), for a talk
+   *  up close: the seated clip looks a little down, as people do in court. */
+  chin = 0;
   /** How quickly this person's head turns (some are brisker than others). */
   private headRate = 2.5 + Math.random() * 2.5;
   /** The eyes' small flicks around the face they're looking at. */
@@ -517,6 +524,13 @@ export class Person {
     // hands in time with the line; seated people get the full size (their
     // clip only breathes), standing ones a smaller one over the talk clip
     const nod = this.hands ? this.hands.apply(this.body, this.speech ? this.speechAt : -1, this.seated ? 1 : 0.55, this.seated) : 0;
+    this.leaning += (this.lean - this.leaning) * (1 - Math.exp(-dt * 2));
+    if (this.chin || Math.abs(this.leaning) > 1e-3) {
+      // the head stays level, so a lean doesn't tip the eyes at the floor
+      V3.set(1, 0, 0).applyQuaternion(this.body.quaternion);
+      turnWorld(this.spine, V3, this.leaning);
+      turnWorld(this.bones.head, V3, -this.leaning * 0.9 - this.chin);
+    }
     this.steerGaze(dt);
     if (this.gazeWeight > 0) {
       const w = this.gazeWeight;
@@ -655,9 +669,11 @@ export class Person {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       mesh.geometry.dispose();
+      // every texture the material holds, and the bones' own (an office sees many people come and go)
       const m = mesh.material as THREE.MeshStandardMaterial;
-      for (const tex of [m.map, m.normalMap]) tex?.dispose();
+      for (const v of Object.values(m)) if (v instanceof THREE.Texture) v.dispose();
       m.dispose();
+      if (mesh instanceof THREE.SkinnedMesh) mesh.skeleton.dispose();
     });
     this.mask?.dispose();
   }

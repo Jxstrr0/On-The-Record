@@ -473,6 +473,7 @@
   "sutter": {"sex":"f","body":"mh_f_mid_18","top":"#5b6f82","bottom":"#2b3442","hair":"#c2a06a"},
   "sych": {"sex":"f","body":"b_female_adult_04","top":"#6b2b2b","bottom":"#2a3a2e","hair":"#6b4a2e"},
   "synnott": {"sex":"f","body":"mh_f_old_04","bottom":"#26282e","top":"#26282e","hair":"#5a2e1e"},
+  "szabo": {"sex":"m","age":58,"body":"mh_m_old_04","top":"#3d3d42","bottom":"#2b3442","hair":"#6f6c68"},
   "tanaka": {"sex":"m","body":"b_male_adult_12","top":"#43354f","bottom":"#2b3442","hair":"#4a3424"},
   "tanis": {"sex":"f","body":"mh_f_old_07","top":"#b5a27a","bottom":"#2b3442","hair":"#a07a4a"},
   "teagan": {"sex":"f","age":28,"body":"b_female_adult_08","top":"#7a4e63","bottom":"#6a6560","hair":"#a07a4a"},
