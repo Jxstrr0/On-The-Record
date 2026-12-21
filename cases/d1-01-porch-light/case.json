@@ -302,7 +302,34 @@
           "d1-01.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Tyler Dupuis", "lines": ["Tyler, 19. Our client."], "photo": "dupuis", "note": "Tyler Dupuis, 19, delivery driver. Charged with mischief under $5,000 for the windshield of Ray Szabo's truck. He says he was delivering noodles."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["Gault Street, 11:40 p.m.", "Windshield broken", "Neighbour names T. Dupuis", "Stopped 3 blocks away,", "red jacket", "\"Witness confirmed", "suspect at scene\""], "note": "The police report: a neighbour saw Tyler at the truck, and police stopped him three blocks away in a red jacket. 'Witness confirmed suspect at scene.'"},
+        {"id": "meet-tyler", "kind": "note", "title": "Tyler's story", "lines": ["On a delivery, Ferry St.", "Told Szabo he'd", "\"regret it\" (parking!)", "Red jacket = uniform"]},
+        {"id": "request-gps", "kind": "page", "title": "Swiftbite GPS log", "lines": ["Driver: T. Dupuis", "11:38  Drop-off", "1170 Ferry Street", "11:41  Ping", "still on Ferry Street"]},
+        {"id": "talk-becker", "kind": "photo", "title": "Mrs. Becker", "lines": ["Mrs. Becker. Glasses off!"], "photo": "becker"},
+        {"id": "visit-street", "kind": "photo", "title": "Gault Street", "lines": ["40 metres. No porch light."], "photo": "gault"},
+        {"id": "request-911", "kind": "page", "title": "911 call", "lines": ["Caller: L. Becker", "\"...a kid in a dark coat,", "I couldn't see his face.", "Please hurry,", "it's so cold.\""]},
+        {"id": "ask-reyes", "kind": "photo", "title": "Constable Reyes", "lines": ["Reyes: she saw one man, cuffed"], "photo": "reyes"},
+        {"id": "insurance", "kind": "page", "title": "Northmark Mutual", "lines": ["Claim: R. Szabo, truck", "November", "Stone chip, windshield,", "lower left", "Repair: deferred"]},
+        {"id": "talk-szabo", "kind": "note", "title": "Ray Szabo", "lines": ["One loud crack, 11:40", "\"like a tree splitting\"", "Minus 38 that night", "Truck not plugged in"]},
+        {"id": "canvass", "kind": "photo", "title": "Doorbell camera", "lines": ["Faces the alley. Just snow."], "photo": "alley"}
+      ],
+      "strings": [
+        {"from": "request-911", "to": "talk-becker", "why": "On the call she couldn't see his face. Now she's sure it was Tyler."},
+        {"from": "request-911", "to": "report", "why": "She told 911 a dark coat. Police stopped Tyler in a red one."},
+        {"from": "visit-street", "to": "talk-becker", "why": "Forty metres, no porch light, and her glasses were off."},
+        {"from": "visit-street", "to": "report", "why": "The Crown's case is one look across a dark street."},
+        {"from": "ask-reyes", "to": "report", "why": "\"Confirmed at scene\" meant Tyler in handcuffs beside a cruiser."},
+        {"from": "ask-reyes", "to": "talk-becker", "why": "She was driven past one man, already in handcuffs."},
+        {"from": "meet-tyler", "to": "report", "why": "The red jacket is a uniform. Every Swiftbite driver wears one."},
+        {"from": "request-gps", "to": "meet-tyler", "why": "The log backs up his story: Ferry Street, 11:38."},
+        {"from": "request-gps", "to": "talk-szabo", "why": "The crack came at 11:40. At 11:41 Tyler's phone was still on Ferry Street."},
+        {"from": "insurance", "to": "talk-szabo", "why": "A chipped windshield, minus thirty-eight, and one crack nobody saw made."}
+      ]
+    }
   },
   "motions": [
     {

@@ -24,6 +24,15 @@ import { holdChatter } from '../sound/chatter.ts';
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
 type Volume = import('../render/office.ts').Volume;
+type BoardShow = import('../render/case-board.ts').BoardShow;
+
+/** Part of the screen, in pixels. */
+export interface Gap {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
 
 export interface SceneRequest {
   /** The lawyer's office for the path and stage, or a judge's chambers (Bench mode) for the court `stage` (1 to 3). */
@@ -54,6 +63,14 @@ export interface SceneRequest {
   staff?: string[];
   /** Chambers: a bound volume on the shelves for each judgment. */
   judgments?: Volume[];
+  /**
+   * What's pinned to the case board, when the case has one. On the `board`
+   * shot the camera then fits the whole board (or the paper `focus`) into
+   * `gap`, the part of the screen the menus leave open; if there's hardly any
+   * gap, the shot stays as designed. A request without it clears the board.
+   * `onShown` is called if the room finishes loading after the request.
+   */
+  board?: BoardShow & { focus?: string | null; gap: () => Gap | null; onShown?: () => void };
   /**
    * Someone in the visitor's chair (visitor.ts). `show` false only fetches
    * them, for a scene about to start. While they're on their way the camera
@@ -124,6 +141,13 @@ function dress(req: SceneRequest): void {
   if (req.judgments) view.setJudgments(req.judgments);
 }
 
+/** The gap the menus leave, when a pinned board is what the shot looks at (not
+ *  someone in the visitor's chair) and the gap is big enough to show it. */
+function boardGap(req: SceneRequest): Gap | null {
+  const r = view?.hasBoard && req.shot === 'board' && !req.visitor?.show ? req.board?.gap() : null;
+  return r && r.bottom - r.top >= 80 ? r : null;
+}
+
 /** Who's in the visitor's chair with the camera on them, by cast id. */
 let seated: string | null = null;
 
@@ -148,11 +172,16 @@ function panelGap(): { top: number; bottom: number } | null {
 function aim(req: SceneRequest, cut = false): void {
   if (!view) return;
   dress(req);
-  view.setLift(...lift(req));
+  view.setCaseBoard(req.board ?? null);
+  const gap = boardGap(req);
+  // the gap's middle, as setLift's shares of the screen
+  if (gap) view.setLift(1 - (gap.top + gap.bottom) / window.innerHeight, 1 - (gap.left + gap.right) / window.innerWidth);
+  else view.setLift(...lift(req));
   const v = req.visitor;
   if (v?.show && v.castId === seated) return;
   seat(null);
-  view.go(req.shot, cut);
+  if (gap) view.goBoard(req.board?.focus ?? null, gap.right - gap.left, gap.bottom - gap.top, cut);
+  else view.go(req.shot, cut);
   const room = view;
   room.gap = panelGap;
   if (!v) return;
@@ -167,6 +196,16 @@ function aim(req: SceneRequest, cut = false): void {
       sfx('shot.chair');
       now.onSeated?.();
     });
+}
+
+/** Is the open case's board up in the 3D room? (Not with 3D off, or while the room loads.) */
+export function boardShown(): boolean {
+  return !!view?.hasBoard;
+}
+
+/** The paper on the case board at a point on the screen, if any. */
+export function boardAt(clientX: number, clientY: number): string | null {
+  return view?.boardAt(clientX, clientY) ?? null;
 }
 
 /** The talk's next line for whoever is in the visitor's chair (null: they just sit). */
@@ -230,6 +269,7 @@ export function setScene(req: SceneRequest | null): void {
       // ?debug3d lets the screenshot tests look inside, as in court.
       if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrOffice: v });
       aim(wanted, true);
+      if (v.hasBoard) wanted.board?.onShown?.();
       requestAnimationFrame(() => host?.classList.add('set--ready'));
     } catch {
       host?.classList.add('set--plain');
@@ -246,6 +286,9 @@ export function setScene(req: SceneRequest | null): void {
 // (Guarded so the tests can import screens without a browser.)
 if (typeof window !== 'undefined') {
   window.addEventListener('resize', () => {
-    if (wanted && view) view.setLift(...lift(wanted));
+    if (!wanted || !view) return;
+    // A board fitted to the menus' gap is framed again; any other shot only lifts.
+    if (boardGap(wanted)) aim(wanted, true);
+    else view.setLift(...lift(wanted));
   });
 }

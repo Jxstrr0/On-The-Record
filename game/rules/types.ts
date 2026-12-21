@@ -386,6 +386,8 @@ export interface CaseFile {
     /** Knowledge at intake: the file, and the Crown's disclosure on the defence path. */
     start: string[];
     leads: Lead[];
+    /** What pins up on the 3D case board as leads are followed. Without it the board stays plain. */
+    board?: CaseBoard;
   };
   motions: Motion[];
   offer?: Offer;
@@ -467,6 +469,30 @@ export interface Lead {
    * `note` tells the player what went over, in plain words.
    */
   disclose?: { ids: string[]; note: string };
+}
+
+/** One thing pinned to the 3D case board (game/render/case-board.ts). */
+export interface BoardPin {
+  /** The lead that finds it, or an id of its own when it's there from the `start`. */
+  id: string;
+  /** On the board from the first day: what the file came with. */
+  start?: boolean;
+  /** A print with a caption, a handwritten sheet, or a typed page. */
+  kind: 'photo' | 'note' | 'page';
+  /** Its short name: a page's heading, and its button under the board. */
+  title: string;
+  /** What's written on it, a few words a line. */
+  lines: string[];
+  /** A photo's picture: public/board/<photo>.webp. */
+  photo?: string;
+  /** A start pin's file note, in full (a lead's pin uses the lead's summary). */
+  note?: string;
+}
+
+export interface CaseBoard {
+  pins: BoardPin[];
+  /** Red string between two pins, tied once both are up. `why` says what connects them. */
+  strings: { from: string; to: string; why: string }[];
 }
 
 export interface Motion {

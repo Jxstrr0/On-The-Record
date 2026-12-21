@@ -1470,6 +1470,34 @@ html.has-set #app { position: relative; z-index: 1; }
 .note-card__disclosed { color: var(--set-muted); font-size: 0.82rem; }
 .note-card__more { font-size: 0.78rem; font-weight: 700; color: var(--steel); }
 
+/* the Notes tab under a 3D case board: a button per pin, and the one picked in full */
+.pins { display: grid; gap: 0.5rem; }
+/* the board keeps some of a small screen; a long note scrolls instead */
+.play--board:has(.pins) .set__window { min-height: 6.5rem; }
+.pins__row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pins__pin {
+  min-height: 40px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 6px;
+  background: rgb(28 36 48 / 0.9);
+  color: inherit;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pins__pin:hover { border-color: var(--steel); }
+.pins__pin--on { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.pins__note { display: grid; gap: 0.4rem; justify-items: start; font-size: 0.92rem; line-height: 1.4; }
+.pins__note p { margin: 0; }
+.pins__more { min-height: 40px; padding: 0; border: 0; background: none; color: var(--steel); font: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+.note-tied { display: grid; gap: 0.4rem; }
+/* what the string says: a red edge, and "Tied to" in words */
+.ties { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.86rem; line-height: 1.35; }
+.ties li { padding-left: 0.6rem; border-left: 3px solid #b3372a; color: var(--set-muted); }
+.ties b { color: var(--set-text); }
+
 /* pretrial: the offer, a theory, the motion */
 .tabs__mark { margin-left: 0.35rem; font-size: 0.8rem; color: var(--brass); }
 .tabs__mark--done { color: var(--steel); }
