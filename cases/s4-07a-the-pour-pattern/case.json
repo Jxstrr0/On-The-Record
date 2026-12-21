@@ -726,6 +726,12 @@
           ],
           "effects": {
             "rusnak": 4
+          },
+          "put": {
+            "needs": [
+              "fact:key"
+            ],
+            "line": "rx-press-put"
           }
         }
       ],
@@ -2038,6 +2044,11 @@
       "id": "s4-07a.outcome.crake.02",
       "speaker": "crake",
       "text": "Counsel. Mr. Rusnak asked me afterward whether he'd been right. I didn't know what to tell him."
+    },
+    {
+      "id": "rx-press-put",
+      "speaker": "player",
+      "text": "It's at page four hundred and thirteen, Mr. Rusnak. Nobody objected, and nobody asked how a fire could tell you that. I'm asking. Do you believe it now?"
     }
   ]
 }

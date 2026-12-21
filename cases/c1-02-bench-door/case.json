@@ -853,7 +853,13 @@
           ],
           "holdLines": [
             "c1-02.cross.kostiuk.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:sort-him-out"
+            ],
+            "line": "kos-size-put"
+          }
         },
         {
           "id": "kos-bench-cut",
@@ -1856,6 +1862,11 @@
       "id": "c1-02.bench.kostiuk.01",
       "speaker": "kostiuk",
       "text": "That's got nothing to do with this. Nothing."
+    },
+    {
+      "id": "kos-size-put",
+      "speaker": "player",
+      "text": "Mr. Dhaliwal heard you at the gate. I'll sort that kid out myself. Is that what a man says when he's been threatened?"
     }
   ],
   "memento": {

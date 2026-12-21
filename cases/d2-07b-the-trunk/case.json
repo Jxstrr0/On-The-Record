@@ -293,7 +293,9 @@
   "motions": [
     {
       "id": "exclude-search",
-      "shift": { "possession": -5 },
+      "shift": {
+        "possession": -5
+      },
       "label": "Exclude the tools: the search breached the Charter",
       "argument": "Constable Sinclair stopped Kiera for a tail light and searched the trunk on her \"I guess\". Consent to a search only counts if the person knows what they're agreeing to and that they can refuse. He told her neither. Ask the judge to find the search unreasonable under section 8 and exclude the tools under section 24(2). Needs the body camera video.",
       "requires": [
@@ -542,7 +544,13 @@
           ],
           "holdLines": [
             "d2-07b.cross.sinclair.03"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:no-refusal"
+            ],
+            "line": "sin-refuse-put"
+          }
         },
         {
           "id": "sin-hask",
@@ -1876,6 +1884,11 @@
       "id": "d2-07b.outcome.amadi.03",
       "speaker": "amadi",
       "text": "When the search is the weak point, the motion is the case. Make sure you have what it takes to bring it."
+    },
+    {
+      "id": "sin-refuse-put",
+      "speaker": "player",
+      "text": "Your camera has the whole conversation, Constable. She asks if it's okay, and you're already walking to the trunk. Where do you tell her she can say no?"
     }
   ],
   "recall": [

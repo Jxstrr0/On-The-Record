@@ -162,19 +162,19 @@
       "id": "injury",
       "name": "Bodily harm",
       "question": "Was Isaiah Quinlan seriously hurt by the blows?",
-      "start": 92
+      "start": 95
     },
     {
       "id": "blows",
       "name": "On the ground",
       "question": "Did Brodie Eberle keep hitting Isaiah after he went down?",
-      "start": 72
+      "start": 75
     },
     {
       "id": "force",
       "name": "Beyond self-defence",
       "question": "Was it more force than self-defence allows?",
-      "start": 67
+      "start": 70
     }
   ],
   "investigation": {
@@ -1268,7 +1268,13 @@
           ],
           "holdLines": [
             "c2-03b.cross.eberle.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:balcony"
+            ],
+            "line": "ebe-balcony-put"
+          }
         },
         {
           "id": "ebe-shoe",
@@ -2693,6 +2699,11 @@
       "id": "c2-03b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Mr. Quinlan yourself. He'll think it's because he shoved first. Tell him the truth, whatever it is."
+    },
+    {
+      "id": "ebe-balcony-put",
+      "speaker": "player",
+      "text": "Dawson's girlfriend was home that day. An hour, she says, out on the balcony, and Dawson went quiet about the case after it. What did you say to him?"
     }
   ],
   "recall": [

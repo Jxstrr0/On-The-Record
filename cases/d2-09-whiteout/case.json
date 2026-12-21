@@ -622,7 +622,13 @@
           "composure": 40,
           "holdLines": [
             "d2-09.cross.tetrault.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:radio-log"
+            ],
+            "line": "tet-x-blame-put"
+          }
         },
         {
           "id": "tet-bench-parked",
@@ -1831,6 +1837,11 @@
       "id": "d2-09.bench.dyck.01",
       "speaker": "dyck",
       "text": "Yes."
+    },
+    {
+      "id": "tet-x-blame-put",
+      "speaker": "player",
+      "text": "This is your radio log. Two forty-one in the morning: I'm at twelve, I'm done, my eyes are going. And you said: negative. He did know, Mr. Tetrault. He asked you."
     }
   ],
   "recall": [

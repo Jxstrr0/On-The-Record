@@ -557,7 +557,13 @@
           "composure": 30,
           "holdLines": [
             "d3-09b.cross.shaw.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:mulvaney"
+            ],
+            "line": "sha-x-press-put"
+          }
         },
         {
           "id": "sha-bench-crew",
@@ -1756,6 +1762,11 @@
       "id": "d3-09b.bench.rennert.01",
       "speaker": "rennert",
       "text": "Probably not. Half my tenants move out at night."
+    },
+    {
+      "id": "sha-x-press-put",
+      "speaker": "player",
+      "text": "Mulvaney says there's a third man he won't name, and that the driver was kept in the cab on purpose, so he couldn't say anything. You had the driver. You stopped."
     }
   ]
 }

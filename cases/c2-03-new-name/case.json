@@ -892,7 +892,13 @@
           ],
           "holdLines": [
             "c2-03.cross.ormsby.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:old-debts"
+            ],
+            "line": "orm-x-press-put"
+          }
         },
         {
           "id": "orm-bench-calls",
@@ -1954,6 +1960,11 @@
       "id": "c2-03.bench.fyfe.01",
       "speaker": "fyfe",
       "text": "Better than nothing, I suppose. Some come back from worse."
+    },
+    {
+      "id": "orm-x-press-put",
+      "speaker": "player",
+      "text": "This is the company's bank account. Fifty-nine hundred dollars of your customers' money went to tax arrears and an old supplier's judgment. Which kitchen was that for?"
     }
   ],
   "recall": [

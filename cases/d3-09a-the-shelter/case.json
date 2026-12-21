@@ -169,19 +169,19 @@
       "id": "force",
       "name": "More than reasonable",
       "question": "Was the hold more force than was reasonable to protect Walt and himself, in all the circumstances?",
-      "start": 86
+      "start": 81
     },
     {
       "id": "foresee",
       "name": "A risk anyone could see",
       "question": "Would a reasonable person see that the hold risked bodily harm that's more than brief or trivial?",
-      "start": 90
+      "start": 85
     },
     {
       "id": "cause",
       "name": "The cause",
       "question": "Was the hold a significant contributing cause of Terrence's death?",
-      "start": 92
+      "start": 87
     }
   ],
   "investigation": {
@@ -787,7 +787,7 @@
             "d3-09a.bench.vukovic.01"
           ],
           "effects": {
-            "force": 5
+            "force": 2
           },
           "objection": "speculation",
           "bench": true
@@ -879,7 +879,7 @@
             "d3-09a.bench.wiebe.01"
           ],
           "effects": {
-            "force": 5
+            "force": 2
           },
           "objection": "hearsay",
           "bench": true

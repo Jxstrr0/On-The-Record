@@ -842,7 +842,13 @@
           ],
           "holdLines": [
             "d1-04.cross.ambrose.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:ambrose-yard"
+            ],
+            "line": "amb-sure-put"
+          }
         }
       ],
       "broken": {
@@ -2193,6 +2199,11 @@
       "id": "d1-04.bench.fairbairn.01",
       "speaker": "fairbairn",
       "text": "Because if it's my fault, it isn't his. He'd rather a nurse pay for it than admit he knew."
+    },
+    {
+      "id": "amb-sure-put",
+      "speaker": "player",
+      "text": "You told me you saw something flapping, Mrs. Ambrose, in the evening, from down in the yard, and you took it for the curtain. Did you see an open window?"
     }
   ],
   "recall": [

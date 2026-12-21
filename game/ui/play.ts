@@ -6,7 +6,7 @@
 import { debrief, isEmpty, type Debrief } from '../rules/debrief.ts';
 import { ON_ITCH } from './on-itch.ts';
 import { CaseRun } from '../rules/caserun.ts';
-import { GROUND_LABEL } from '../rules/stock.ts';
+import { GROUND_HELP, GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
 import { outcomeScene, recordPoints, threshold, type Outcome } from '../rules/verdict.ts';
 import type { DailyNote } from './daily.ts';
@@ -1269,7 +1269,7 @@ export class PlayScreen {
         ),
         item(
           'Moves',
-          `Question: ask for an answer (1 action). Press: push a weak point hard (2): it lands more often on a shaken witness, but a calm one can hold firm and it swings back; pressing a sympathetic witness costs patience. Impeach: confront the witness with something you found that contradicts them (2); if they haven't said the thing yet, you pin them to it first. Exhibit: put evidence on the record through the witness on the stand (1). Object: before an answer, name the ground (1); a wrong one costs patience. Recess: once a trial, steady your own witness (3).`,
+          `Question: ask for an answer (1 action). Press: push a weak point hard (2): it lands more often on a shaken witness, but a calm one can hold firm and it swings back; pressing a sympathetic witness costs patience. Put it to them: when a witness denies something you found proof of, confront them with it (1); it always lands, and they're believed less after. Impeach: confront the witness with something you found that contradicts them (2); if they haven't said the thing yet, you pin them to it first. Exhibit: put evidence on the record through the witness on the stand (1). Object: opposing counsel will try questions the rules don't allow. Before the answer, name the ground (1): get it right and the answer never comes; a wrong one costs patience. Recess: once a trial, steady your own witness (3).`,
         ),
         item(
           appeal ? 'Your argument' : 'Theory and themes',
@@ -1449,6 +1449,19 @@ export class PlayScreen {
         const grounds = choices.filter((c) => c.action.type === 'object');
         const groundGrid = () =>
           grounds.length ? el('div', { class: 'moves__grid' }, ...grounds.map((c) => this.move(null, GROUND_LABEL[c.tag as Ground], cost(c.cost), () => this.act(c.action), undefined, `Object: ${GROUND_LABEL[c.tag as Ground]}, ${cost(c.cost)}`))) : null;
+        // What the four grounds mean, a tap away: open or shut, it stays that way through the trial.
+        const groundHelp = () => {
+          if (!grounds.length) return null;
+          const help = el(
+            'details',
+            { class: 'grounds' },
+            el('summary', {}, 'What do these mean?'),
+            el('dl', { class: 'how__list' }, ...grounds.map((c) => el('div', { class: 'how__item' }, el('dt', {}, GROUND_LABEL[c.tag as Ground]), el('dd', {}, GROUND_HELP[c.tag as Ground])))),
+          ) as HTMLDetailsElement;
+          help.open = this.groundsOpen;
+          help.addEventListener('toggle', () => (this.groundsOpen = help.open));
+          return help;
+        };
         // Stage 1 teaches objections with the full prompt on every question
         // (Kelbo's choice, playtest round 2, finding 25).
         if (this.c.stage === 1) {
@@ -1456,6 +1469,7 @@ export class PlayScreen {
           note = 'A wrong ground costs patience.';
           parts.push(groundGrid());
           for (const c of choices.filter((x) => x.action.type !== 'object')) parts.push(this.choiceMove(c));
+          parts.push(groundHelp());
           break;
         }
         // From stage 2 the stop folds into the line (player experience
@@ -1466,7 +1480,7 @@ export class PlayScreen {
         if (this.objecting && grounds.length) {
           head = 'Object: on what ground?';
           note = 'A wrong ground costs patience.';
-          parts.push(groundGrid());
+          parts.push(groundGrid(), groundHelp());
           const back = el('button', { class: 'move move--quiet', type: 'button' }, 'Never mind: let them answer');
           back.addEventListener('click', () => {
             this.objecting = false;
@@ -1622,8 +1636,8 @@ export class PlayScreen {
       b.addEventListener('click', () => this.act(c.action));
       return b;
     }
-    const tag = c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
-    const b = this.move(tag, c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
+    const tag = c.tag === 'put' ? 'Proof' : c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
+    const b = this.move(tag, c.tag === 'put' ? `Put it to them: ${c.label}` : c.label, c.cost ? cost(c.cost) : '', () => this.act(c.action));
     // What the button does, in words (player experience suggestion 4): who a
     // witness is, and how likely a press is to land.
     const says = this.moveWords(c);
@@ -1639,8 +1653,11 @@ export class PlayScreen {
       const stand = t.state.stand;
       const ws = t.ws(stand);
       const odds = pressWords(pressChance(ws));
-      return t.witness(stand).sympathetic ? `${odds} · sympathetic: the judge won't like it` : odds;
+      const line = t.witness(stand).cross.find((x) => x.id === (c.action as { id: string }).id);
+      const proof = line && t.canPut(line, t.player) ? ` · you can prove it: keep ${cost(TUNING.cost.put)} back in case they deny it` : '';
+      return `${odds}${proof}${t.witness(stand).sympathetic ? ` · sympathetic: the judge won't like it` : ''}`;
     }
+    if (c.tag === 'put') return 'They denied it, and you can prove it. This always lands.';
     return '';
   }
 
@@ -1712,6 +1729,8 @@ export class PlayScreen {
   private resultPage = 0;
   /** From stage 2: the player tapped Object and the grounds are showing. */
   private objecting = false;
+  /** "What do these mean?" under the grounds for objecting is open. */
+  private groundsOpen = false;
   /** The result's music sting has played. */
   private stung = false;
   /** The gallery and the clerk have answered the verdict (once, not on every page turn). */

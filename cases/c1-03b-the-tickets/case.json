@@ -1029,7 +1029,13 @@
           ],
           "holdLines": [
             "c1-03b.cross.strathy.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:gate-clip"
+            ],
+            "line": "str-gate-put"
+          }
         }
       ],
       "broken": {
@@ -2223,6 +2229,11 @@
       "id": "c1-03b.outcome.crake.04",
       "speaker": "crake",
       "text": "Call Ms. Mapplebeck yourself. She'll want to know why, and she deserves to hear it from you."
+    },
+    {
+      "id": "str-gate-put",
+      "speaker": "player",
+      "text": "This is the Gate B camera at four minutes past seven. The jacket, the build and the walk are yours. Would you like to look at it again?"
     }
   ],
   "memento": {

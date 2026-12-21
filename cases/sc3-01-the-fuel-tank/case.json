@@ -226,7 +226,7 @@
             "sc3-01.bench.odegaard.01"
           ],
           "effects": {
-            "beyond": 4,
+            "beyond": 2,
             "pointed": 2
           },
           "objection": "hearsay",
@@ -299,7 +299,13 @@
           ],
           "holdLines": [
             "sc3-01.cross.odegaard.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:dispatch-log"
+            ],
+            "line": "od-x-press-put"
+          }
         }
       ]
     },
@@ -354,7 +360,7 @@
             "sc3-01.bench.elaine.01"
           ],
           "effects": {
-            "beyond": -5
+            "beyond": -2
           },
           "objection": "hearsay",
           "bench": true
@@ -445,7 +451,7 @@
             "sc3-01.bench.arlen.01"
           ],
           "effects": {
-            "pointed": -6
+            "pointed": -2
           },
           "objection": "leading",
           "bench": true
@@ -1278,8 +1284,9 @@
         ]
       },
       "issueStart": {
-        "beyond": 76,
-        "pointed": 73
+        "beyond": 84,
+        "pointed": 81,
+        "confined": 100
       },
       "investigation": {
         "start": [
@@ -2260,6 +2267,11 @@
       "id": "sc3-01.bench.arlen.01",
       "speaker": "arlen",
       "text": "Never."
+    },
+    {
+      "id": "od-x-press-put",
+      "speaker": "defence",
+      "text": "This is the dispatch log. The only car on shift was at a rollover seventy kilometres away. It got to him at four thirty-seven. Until then he was alone with a stranger. What would you have done?"
     }
   ]
 }

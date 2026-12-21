@@ -630,7 +630,13 @@
           ],
           "holdLines": [
             "d1-06.cross.lachance.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:toque"
+            ],
+            "line": "the-sure-put"
+          }
         },
         {
           "id": "the-bench-decided",
@@ -773,7 +779,13 @@
           ],
           "holdLines": [
             "d1-06.cross.purcell.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:hask-photo"
+            ],
+            "line": "pur-hask-put"
+          }
         },
         {
           "id": "pur-stills",
@@ -2016,6 +2028,16 @@
       "id": "d1-06.bench.lachance.01",
       "speaker": "lachance",
       "text": "I suppose she'd already made up her mind it was him."
+    },
+    {
+      "id": "pur-hask-put",
+      "speaker": "player",
+      "text": "You told me how you were taught to do it, Detective. Show them the face. Who taught you that?"
+    },
+    {
+      "id": "the-sure-put",
+      "speaker": "player",
+      "text": "You told me he kept his toque and his sunglasses on the whole time. What was there to look at, except the card?"
     }
   ],
   "recall": [

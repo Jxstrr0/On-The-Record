@@ -258,8 +258,8 @@ New writing is small, because the cases already exist:
 - **Bench-only questions** (Kelbo's choice, 4 December 2026): about four
   improper questions per case, roughly two for each side, that only AI
   counsel ask and only in front of the player's bench (`"bench": true`,
-  rules in `docs/CASE-FORMAT.md`). Career trials never offer them, so career
-  balance doesn't move. Text only, no voice. Written one stage at a time,
+  rules in `docs/CASE-FORMAT.md`). Since 1.10.0.0 opposing counsel tries them
+  in career trials too, for the player to object to. Text only, no voice. Written one stage at a time,
   with a balance check before the next stage.
 
 ## 10. Voice and money

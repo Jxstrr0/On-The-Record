@@ -593,7 +593,13 @@
           ],
           "holdLines": [
             "d1-04b.cross.lessard.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:late-before"
+            ],
+            "line": "les-late-before-put"
+          }
         },
         {
           "id": "les-missed",
@@ -609,7 +615,13 @@
           "composure": 35,
           "holdLines": [
             "d1-04b.cross.lessard.07"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:missed-vows"
+            ],
+            "line": "les-missed-put"
+          }
         }
       ],
       "broken": {
@@ -2073,6 +2085,16 @@
       "speaker": "okafor",
       "text": "Counsel. Last time my patience ran out before your questions did. Let's reverse that.",
       "emotion": "stern"
+    },
+    {
+      "id": "les-late-before-put",
+      "speaker": "player",
+      "text": "Two couples wrote about it last summer, Ms. Lessard. One says you missed the first dance. How many is that, out of how many weddings?"
+    },
+    {
+      "id": "les-missed-put",
+      "speaker": "player",
+      "text": "The only film of those vows is on a cousin's phone, Ms. Lessard. You came in while they were signing the register. Is that a whole wedding?"
     }
   ],
   "recall": [

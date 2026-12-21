@@ -137,19 +137,19 @@
       "id": "driver",
       "name": "The driver",
       "question": "Was Kayla Strom driving?",
-      "start": 67
+      "start": 69
     },
     {
       "id": "impaired",
       "name": "Impaired",
       "question": "Was her ability to drive impaired by cannabis?",
-      "start": 74
+      "start": 76
     },
     {
       "id": "cause",
       "name": "Not the road",
       "question": "Was the crash down to her driving, not the road?",
-      "start": 78
+      "start": 80
     }
   ],
   "investigation": {
@@ -918,7 +918,13 @@
           ],
           "holdLines": [
             "c1-05.cross.strom.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:saw-woman"
+            ],
+            "line": "kay-swap-put"
+          }
         },
         {
           "id": "kay-bench-probation",
@@ -1854,6 +1860,11 @@
       "id": "c1-05.bench.strom.02",
       "speaker": "strom",
       "text": "I... yes. I don't see why that matters."
+    },
+    {
+      "id": "kay-swap-put",
+      "speaker": "player",
+      "text": "Rosalind Fenn watched a woman climb out of the driver's door, holding her head, and get back in on the passenger side. Who was that, Ms. Strom?"
     }
   ],
   "recall": [

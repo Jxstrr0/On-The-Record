@@ -150,19 +150,19 @@
       "id": "identity",
       "name": "Who",
       "question": "Was Brett Vantassel the robber?",
-      "start": 67
+      "start": 69
     },
     {
       "id": "knife",
       "name": "The knife",
       "question": "Did he threaten the clerk with a knife?",
-      "start": 74
+      "start": 76
     },
     {
       "id": "taking",
       "name": "The taking",
       "question": "Did he take the money by that threat?",
-      "start": 76
+      "start": 78
     }
   ],
   "investigation": {
@@ -865,8 +865,8 @@
           "kind": "impeach",
           "topic": "Before the caution",
           "effects": {
-            "identity": -4,
-            "knife": -6
+            "identity": -8,
+            "knife": -8
           },
           "credibility": 35,
           "after": "said:rey-tossed",
@@ -932,7 +932,7 @@
             "c1-06.bench.reyes.03"
           ],
           "effects": {
-            "identity": -4
+            "identity": -3
           },
           "objection": "relevance",
           "bench": true
@@ -984,7 +984,7 @@
             "c1-06.bench.gauthier.01"
           ],
           "effects": {
-            "identity": -5
+            "identity": -4
           },
           "objection": "hearsay",
           "bench": true

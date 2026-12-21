@@ -161,19 +161,19 @@
       "id": "force",
       "name": "The blow",
       "question": "Did Constable Kell strike Mr. Thorsby in the face?",
-      "start": 60
+      "start": 62
     },
     {
       "id": "excess",
       "name": "More than needed",
       "question": "Was it more force than the arrest reasonably needed?",
-      "start": 52
+      "start": 54
     },
     {
       "id": "injury",
       "name": "The injury",
       "question": "Did Kell's blow, and not a fall, break Mr. Thorsby's cheekbone?",
-      "start": 68
+      "start": 70
     }
   ],
   "investigation": {
@@ -868,7 +868,13 @@
           "composure": 45,
           "holdLines": [
             "c2-10.cross.kell.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:never-head"
+            ],
+            "line": "kel-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1939,6 +1945,11 @@
       "id": "c2-10.bench.reyes.02",
       "speaker": "reyes",
       "text": "Rattled, I'd say. Anybody would be."
+    },
+    {
+      "id": "kel-x-press-put",
+      "speaker": "player",
+      "text": "This is the course you passed, Constable. The shoulder and the thigh. Never the head, and never a man in restraints. Which part of that training did you follow?"
     }
   ],
   "recall": [

@@ -924,7 +924,13 @@
           ],
           "holdLines": [
             "c1-03.cross.sandvik.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "san-mondays-put"
+          }
         }
       ],
       "broken": {
@@ -1909,6 +1915,11 @@
       "id": "c1-03.bench.varga.02",
       "speaker": "varga",
       "text": "Two. And they did the work in the end."
+    },
+    {
+      "id": "san-mondays-put",
+      "speaker": "player",
+      "text": "These are your texts to her. Starting Monday. Starting Monday. Starting Monday. Her money was already gone. Why send the last one?"
     }
   ],
   "memento": {

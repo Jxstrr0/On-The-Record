@@ -881,7 +881,13 @@
           ],
           "holdLines": [
             "c1-04b.cross.kovacs.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:canister-ready"
+            ],
+            "line": "kov-ready-put"
+          }
         },
         {
           "id": "kov-step",
@@ -994,7 +1000,13 @@
           ],
           "holdLines": [
             "c1-04b.cross.kalyniuk.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:earlier-tow"
+            ],
+            "line": "kal-said-put"
+          }
         }
       ],
       "broken": {
@@ -2025,6 +2037,16 @@
       "id": "c1-04b.outcome.crake.04",
       "speaker": "crake",
       "text": "Phone Mr. Sawchyn and tell him why. Be kind about it. He can't see very well yet."
+    },
+    {
+      "id": "kov-ready-put",
+      "speaker": "player",
+      "text": "The tow truck has a rear camera, Ms. Kovacs. You straighten up out of that back seat with the canister already in your hand."
+    },
+    {
+      "id": "kal-said-put",
+      "speaker": "player",
+      "text": "She bought that canister two days after that drive. There's a note on the receipt: for tow guys. You still say she never said a word about them?"
     }
   ],
   "recall": [

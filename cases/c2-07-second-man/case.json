@@ -153,19 +153,19 @@
       "id": "taking",
       "name": "The robbery",
       "question": "Was the store robbed?",
-      "start": 96
+      "start": 99
     },
     {
       "id": "threat",
       "name": "The tire iron",
       "question": "Did the man at the door threaten violence?",
-      "start": 72
+      "start": 75
     },
     {
       "id": "identity",
       "name": "Isaac Okoro",
       "question": "Was Isaac Okoro the man at the door?",
-      "start": 56
+      "start": 59
     }
   ],
   "investigation": {
@@ -957,7 +957,13 @@
           "composure": 40,
           "holdLines": [
             "c2-07.cross.okoro.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:toque"
+            ],
+            "line": "oko-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1990,6 +1996,11 @@
       "id": "c2-07.bench.hask.02",
       "speaker": "hask",
       "text": "A break, I'd imagine. They usually do."
+    },
+    {
+      "id": "oko-x-press-put",
+      "speaker": "player",
+      "text": "The lab found one person's DNA on the toque in that doorway, Mr. Okoro, and it's yours. If you only lent out a car, who was wearing it?"
     }
   ],
   "recall": [

@@ -1755,6 +1755,10 @@ html.has-set #app { position: relative; z-index: 1; }
 .actions__dots i.spent { animation: spent 0.9s ease-out; }
 .actions__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @keyframes spent { from { background: var(--steel); border-color: var(--steel); transform: scale(1.4); } to { background: transparent; } }
+.grounds summary { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.4rem; font-size: 0.85rem; font-weight: 600; color: var(--steel); cursor: pointer; }
+.grounds summary::before { content: '›'; margin-right: 0.4rem; transition: transform 0.2s; }
+.grounds[open] summary::before { transform: rotate(90deg); }
+.grounds .how__list { padding: 0 0.4rem 0.6rem; }
 /* "How the numbers work" in the Board drawer */
 .how { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--glass-edge); }
 .how__title { margin: 0 0 0.5rem; font-size: 0.95rem; }
@@ -1773,7 +1777,8 @@ html.has-set #app { position: relative; z-index: 1; }
 .moves__note { margin: -0.2rem 0 0; padding: 0 0.25rem; font-size: 0.8rem; color: var(--set-muted); }
 .moves__list { display: grid; gap: 0.4rem; }
 .moves__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
-.moves__grid .move { padding-inline: 0.65rem; }
+.moves__grid .move { padding-inline: 0.55rem; gap: 0.35rem; font-size: 0.9rem; }
+.moves__grid .move__cost { font-size: 0.75rem; }
 .move {
   display: flex;
   align-items: center;
@@ -1802,7 +1807,7 @@ html.has-set #app { position: relative; z-index: 1; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.move__tag--impeach, .move__tag--object { background: rgb(var(--brass-rgb) / 0.32); color: #f8d3c4; }
+.move__tag--impeach, .move__tag--object, .move__tag--proof { background: rgb(var(--brass-rgb) / 0.32); color: #f8d3c4; }
 /* Pin: ask the other side's witness the question they were never asked, so an impeachment can follow */
 .move__tag--pin { background: rgb(242 236 223 / 0.16); color: var(--parchment); }
 .move__label { flex: 1; min-width: 0; }

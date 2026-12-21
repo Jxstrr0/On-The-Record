@@ -912,7 +912,13 @@
           "composure": 30,
           "holdLines": [
             "c3-03b.cross.penfold.07"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:nygaard"
+            ],
+            "line": "pen-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1810,6 +1816,11 @@
       "id": "c3-03b.bench.mackie.02",
       "speaker": "mackie",
       "text": "That he was the safest of all of us. Everybody said so."
+    },
+    {
+      "id": "pen-x-press-put",
+      "speaker": "player",
+      "text": "Halvor Nygaard was in the field at that corner. Two other vehicles came through his dust before you. Both slowed to a crawl. He never saw your brake lights. Not one."
     }
   ]
 }

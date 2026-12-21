@@ -54,6 +54,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **21 December 2026, 1.10.0.0.** Objections and confronting (Kelbo's pick
+  from the December audit). Opposing counsel now tries an improper question
+  about once a trial (it was about one trial in seven), using the ones written
+  for Bench mode, so "Object!" is worth listening for. The four grounds have a
+  plain-words explainer under them. New move, "Put it to them": when a witness
+  denies a press and the player found the proof, one action confronts them with
+  it, and it always lands (124 presses in the cases have one). Win rates were
+  measured again for every case and 28 were adjusted, so the averages by
+  difficulty stay within about four points of where they were.
+
 - **21 December 2026, 1.9.1.0.** Bug sweep from the December audit (Kelbo's
   pick: "Bugs, objections and confronting"). Winning a motion now sticks:
   lines and closing arguments about evidence the judge threw out are gone

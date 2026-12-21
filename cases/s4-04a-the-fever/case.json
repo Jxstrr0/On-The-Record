@@ -528,6 +528,12 @@
           "effects": {
             "cause": -4,
             "signs": -2
+          },
+          "put": {
+            "needs": [
+              "ev:expert"
+            ],
+            "line": "rz-x-press-put"
           }
         }
       ]
@@ -2333,6 +2339,11 @@
       "id": "s4-04a.bench.len.01",
       "speaker": "len",
       "text": "No. I don't think anybody would. Not from what we saw."
+    },
+    {
+      "id": "rz-x-press-put",
+      "speaker": "player",
+      "text": "Dr. Nyquist says amoxicillin by mouth can blunt the signs of meningitis for a day or more. An ear infection may be all there was to see. Could he already have had it?"
     }
   ]
 }

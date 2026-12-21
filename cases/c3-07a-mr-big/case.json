@@ -865,7 +865,13 @@
           "composure": 30,
           "holdLines": [
             "c3-07a.cross.lisowski.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "lis-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1827,6 +1833,11 @@
       "id": "c3-07a.bench.dube.02",
       "speaker": "dube",
       "text": "That half the night crew grabs one for home and writes whatever initials come to mind."
+    },
+    {
+      "id": "lis-x-press-put",
+      "speaker": "player",
+      "text": "Shauna sent a text at eight minutes to eleven that night. Emmett wants to talk. Meeting him at the pit road. She went there to meet you."
     }
   ]
 }

@@ -185,7 +185,13 @@
           ],
           "holdLines": [
             "sc3-02.cross.verna.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:photos-memo"
+            ],
+            "line": "vk-x-press-put"
+          }
         },
         {
           "id": "vk-bench-hurt",
@@ -343,7 +349,13 @@
           ],
           "holdLines": [
             "sc3-02.cross.mirza.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:folder-log"
+            ],
+            "line": "mz-x-press-put"
+          }
         },
         {
           "id": "mz-bench-save",
@@ -453,7 +465,13 @@
           ],
           "holdLines": [
             "sc3-02.cross.oskar.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:binder"
+            ],
+            "line": "ob-x-press-put"
+          }
         },
         {
           "id": "ob-bench-techs",
@@ -576,7 +594,13 @@
           ],
           "holdLines": [
             "sc3-02.cross.devin.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "fact:binder"
+            ],
+            "line": "dg-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -2458,6 +2482,26 @@
       "id": "sc3-02.bench.mirza.01",
       "speaker": "mirza",
       "text": "One said Oskar saves everything he opens. Out of habit."
+    },
+    {
+      "id": "mz-x-press-put",
+      "speaker": "defence",
+      "text": "This is your own log of that session. The folder is opened at one fifty-two. No file in it is opened. No file in it is changed. Is there a line in here that says anything else?"
+    },
+    {
+      "id": "vk-x-press-put",
+      "speaker": "defence",
+      "text": "This is your memo. Keep your family photos on the S drive. That's where his were. Did you ever tell him he couldn't go and get them?"
+    },
+    {
+      "id": "ob-x-press-put",
+      "speaker": "claim",
+      "text": "It's in his own binder, dated last August. Shared folders are under my account. Move them before this job ever runs on me. That job was always going to take them, wasn't it?"
+    },
+    {
+      "id": "dg-x-press-put",
+      "speaker": "claim",
+      "text": "This is your writing, from August. Move them to admin before this job ever runs on me. You were the one who got called at midnight, and you knew. Why was it still like that?"
     }
   ]
 }

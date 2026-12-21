@@ -162,19 +162,19 @@
       "id": "invoices",
       "name": "The invoices",
       "question": "Were the RL Custom Ag invoices for work that was never done?",
-      "start": 66
+      "start": 68
     },
     {
       "id": "dishonest",
       "name": "Dishonest",
       "question": "Would a reasonable person see paying herself this way as dishonest?",
-      "start": 63
+      "start": 65
     },
     {
       "id": "knew",
       "name": "She knew",
       "question": "Did Rosalie Lavallee know she had no right to the money?",
-      "start": 38
+      "start": 40
     }
   ],
   "investigation": {
@@ -798,7 +798,13 @@
           "composure": 30,
           "holdLines": [
             "c3-01b.cross.lavallee.05"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:minutes"
+            ],
+            "line": "lav-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1606,6 +1612,11 @@
       "id": "c3-01b.bench.halberg.02",
       "speaker": "halberg",
       "text": "Found the money for her, likely. We all knew what she did for us."
+    },
+    {
+      "id": "lav-x-press-put",
+      "speaker": "player",
+      "text": "June of 2019. Bookkeeper's request for salary review, declined. You typed those minutes yourself, Mrs. Lavallee. A month later, the first invoice was paid."
     }
   ]
 }

@@ -98,20 +98,30 @@ the Crown something.
 | `composure`, `credibility` | 1 to 100 |
 | `requires` | the calling side must know these to call them |
 | `direct` | testimony: `id`, `topic` (button label), `lines` (question then answer), `effects`, optional `objection` (the ground it's improper on), `group`, `requires`, `excludedBy` |
-| `cross` | lines: `id`, `kind` (`question`, `press`, `impeach`), `topic`, `lines`, `effects`, `composure` or `credibility` damage, `objection`, `group`, `requires`, `after` (impeach: the testimony it contradicts), `holdLines` (press: when the witness holds firm) |
+| `cross` | lines: `id`, `kind` (`question`, `press`, `impeach`), `topic`, `lines`, `effects`, `composure` or `credibility` damage, `objection`, `group`, `requires`, `after` (impeach: the testimony it contradicts), `holdLines` (press: when the witness holds firm), `put` (press: see below) |
 | `broken` | `lines` and `effects` when their composure hits zero |
 
 Two questions with the same `group` cover the same ground: once one is
 answered, the other closes. Use it for a leading version (bigger effect,
 `objection: "leading"`) and a proper one.
 
+### "Put it to them"
+
+A press the player can make may carry `put: { "needs": [...], "line": "<id>" }`.
+If the witness denies it and the player holds everything in `needs` (usually a
+`fact:`), they can confront the witness: `line` is counsel's question, and the
+press's own `lines` after its first give the answer, so write the question to
+lead into it. Name the proof plainly ("The meter says 2:14.
+Look at it."). Text only, no voice. Line ids are `<press id>-put`. The
+validator checks the press is one the player asks and that `needs` can be found.
+
 ### Bench-only questions
 
 `"bench": true` on a testimony or a cross line makes it a **bench-only
-question** (`docs/BENCH.md`): an improper question written for Bench mode,
-where the player is the judge and AI counsel ask it. Career trials never
-offer it, so it changes nothing about a case's balance. The validator
-checks that each one:
+question** (`docs/BENCH.md`): an improper question that only AI counsel ask.
+In Bench mode either side may try it; in a career trial only opposing counsel
+does, for the player to object to. So it does move a case's balance: check
+with `tools/lead-sets.ts` after writing one. The validator checks that each one:
 
 - has an `objection` (the ground it's improper on);
 - on cross, is a plain `question`, and not `leading` (counsel may lead on

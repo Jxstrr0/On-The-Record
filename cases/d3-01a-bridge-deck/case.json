@@ -643,7 +643,13 @@
           "composure": 35,
           "holdLines": [
             "d3-01a.cross.vachon.04"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:texts"
+            ],
+            "line": "vac-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1989,6 +1995,11 @@
       "id": "d3-01a.bench.fiorillo.02",
       "speaker": "fiorillo",
       "text": "That Halloran's people took it down. Not Laszlo's."
+    },
+    {
+      "id": "vac-x-press-put",
+      "speaker": "player",
+      "text": "This is the text, nine-twelve that morning. Pull the rail now, don't wait for Laszlo. It isn't from Laszlo, and you wrote back ok. Who told you, Mr. Vachon?"
     }
   ]
 }

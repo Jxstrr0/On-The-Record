@@ -178,19 +178,19 @@
       "id": "billed",
       "name": "Phantom visits",
       "question": "Did the clinic bill Borealis more than $5,000 for visits that never happened?",
-      "start": 62
+      "start": 64
     },
     {
       "id": "who",
       "name": "Whose hand",
       "question": "Was it Meredith Somers who submitted the false claims?",
-      "start": 51
+      "start": 53
     },
     {
       "id": "dishonest",
       "name": "Dishonest",
       "question": "Did she know the claims were false, rather than honestly believe they were proper?",
-      "start": 58
+      "start": 60
     }
   ],
   "investigation": {
@@ -999,7 +999,13 @@
           "composure": 30,
           "holdLines": [
             "c3-03a.cross.somers.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:hospital"
+            ],
+            "line": "som-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1935,6 +1941,11 @@
       "id": "c3-03a.bench.unger.01",
       "speaker": "unger",
       "text": "That everybody used it. The cleaner logged in once to check the weather."
+    },
+    {
+      "id": "som-x-press-put",
+      "speaker": "player",
+      "text": "One of those people was in a bed at Westbank General, on fourteen of the dates you billed her for forty-five minutes of manual therapy. What care was that?"
     }
   ]
 }

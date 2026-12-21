@@ -10,7 +10,7 @@ import { AGREED, BURDEN, asksReason, pendingRuling, type BenchSitting, type Find
 import benchScenes from '../../cases/career/bench-scenes.json';
 import { COURTS } from '../rules/benchcareer.ts';
 import { WRONG, type InstructionId } from '../rules/charge.ts';
-import { GROUND_LABEL } from '../rules/stock.ts';
+import { GROUND_HELP, GROUND_LABEL } from '../rules/stock.ts';
 import { TUNING } from '../rules/tuning.ts';
 import { threshold } from '../rules/verdict.ts';
 import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
@@ -36,14 +36,6 @@ export interface BenchScreenOptions {
   /** Back to chambers. */
   onQuit: () => void;
 }
-
-/** What each ground means, for the ruling (every ruling teaches the four grounds). */
-const GROUND_HELP: Record<Ground, string> = {
-  hearsay: 'It asks the witness to repeat what someone said outside this court.',
-  relevance: 'It has nothing to do with the issues the court must decide.',
-  leading: 'It puts the answer in the witness’s mouth. Allowed on cross-examination, not on direct.',
-  speculation: 'It asks the witness to guess at something they can’t know.',
-};
 
 const STRENGTH_WORD: Record<Strength, string> = {
   decisive: 'Decisive: it could have changed the result',

@@ -592,7 +592,13 @@
           "composure": 35,
           "holdLines": [
             "d2-08.cross.pruitt.06"
-          ]
+          ],
+          "put": {
+            "needs": [
+              "ev:door-audio"
+            ],
+            "line": "pru-x-press-put"
+          }
         }
       ],
       "broken": {
@@ -1887,6 +1893,11 @@
       "id": "d2-08.bench.marangoni.01",
       "speaker": "marangoni",
       "text": "Never."
+    },
+    {
+      "id": "pru-x-press-put",
+      "speaker": "player",
+      "text": "The front door has sound, Mr. Pruitt. You're banned, Shane. And you say: fine, I'll come in the back like last time. That isn't a man who went to talk."
     }
   ],
   "recall": [
