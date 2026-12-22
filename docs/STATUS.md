@@ -54,6 +54,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **22 December 2026, 1.12.0.1. Stamps clear the buttons.** On a phone the
+  big court stamps ("Objection!", "Sustained") landed behind the issue strip's
+  buttons. A stamp now sits just under them (`stamp`, `court-stage.ts`).
+  Computer screens keep the old place. Looks only.
 - **21 December 2026, 1.12.0.0. A real case board, one case first.** In
   R. v. Dupuis (d1-01) the office's board is now a cork board (Kelbo: "Do
   1-5, yes start", part 4 of the office ideas). Each lead followed pins up as
