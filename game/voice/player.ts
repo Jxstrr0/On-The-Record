@@ -8,7 +8,7 @@ import { el } from '../ui/dom.ts';
 import { VOICE_HOST, voiceKey, type PlayerPreset } from './lines.ts';
 import { LIBRARY_TAKES, takeKeys } from './plan.ts';
 import { voiceVolume } from '../settings.ts';
-import { watchVoice } from '../sound/engine.ts';
+import { stopLine, voiceWaiting, watchVoice } from '../sound/engine.ts';
 import { Fetched } from '../sound/fetched.ts';
 import { fileOf, isRecorded } from './timings.ts';
 
@@ -49,7 +49,7 @@ export function preset(): PlayerPreset {
  * waits on the voice never waits forever.
  */
 export function playVoice(key: string, onEnd?: (played: boolean) => void, level = 1): HTMLAudioElement {
-  current?.pause();
+  stopLine(current);
   const audio = new Audio(voiceSrc(key));
   audio.volume = voiceVolume() * level;
   watchVoice(audio);
@@ -62,9 +62,9 @@ export function playVoice(key: string, onEnd?: (played: boolean) => void, level 
   };
   audio.addEventListener('ended', () => end(true));
   audio.addEventListener('error', () => end(false));
-  // Paused by the next line: count it as done.
+  // Paused by the next line: count it as done (but not while the tab is hidden: it carries on).
   audio.addEventListener('pause', () => {
-    if (!audio.ended) end(false);
+    if (!audio.ended && !voiceWaiting(audio)) end(false);
   });
   audio.play().catch(() => {
     // Blocked or offline: the text is on screen anyway.
@@ -80,7 +80,7 @@ export function voiceBusy(): boolean {
 
 /** Stop whatever line is playing (leaving a scene, skipping it). */
 export function stopVoice(): void {
-  current?.pause();
+  stopLine(current);
   current = null;
 }
 

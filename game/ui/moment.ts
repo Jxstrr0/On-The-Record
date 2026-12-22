@@ -13,7 +13,7 @@
 // see game/voice/extras.ts) is spoken, and moves on a beat after the voice
 // ends instead of after the reading pause.
 
-import { el } from './dom.ts';
+import { el, whenSeen } from './dom.ts';
 import { setScene, type SceneRequest } from './scene.ts';
 import { cancelShots, preload, preloadMusic, setMusic, sfx, sting, stopSting } from '../sound/engine.ts';
 import type { MusicId, ShotId } from '../sound/mix.ts';
@@ -77,6 +77,8 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
   let step = -1;
   let line = 0;
   let timer = 0;
+  /** Bumped by every new wait, so one still held for the player's return can't fire late. */
+  let wait = 0;
   let done = false;
 
   const kicker = el('span', { class: 'moment__kicker' });
@@ -116,7 +118,8 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
 
   const later = (ms: number, go: () => void): void => {
     window.clearTimeout(timer);
-    timer = window.setTimeout(go, ms);
+    const mine = ++wait;
+    timer = window.setTimeout(() => whenSeen(() => !done && mine === wait && go()), ms);
   };
 
   const nextButton = (label: string, go: () => void): HTMLButtonElement => {

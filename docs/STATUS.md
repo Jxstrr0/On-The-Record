@@ -54,6 +54,17 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **22 December 2026, 1.12.2.0. Small fixes to how it plays.** The opening
+  card says what wins the case first ("To win, keep any one issue below 75"),
+  the same words as the Board drawer (`goalWords`, `play.ts`). Lock the phone
+  or switch tabs and the line being said stops, the trial and the career's
+  scenes wait, and the line carries on from the same word on return
+  (`stopLine`, `voiceWaiting` in `sound/engine.ts`; `whenSeen` in `dom.ts`).
+  In pretrial, once a tab is settled the big button leads to what's left
+  ("Decide on a motion"). The small buttons on the case screens take a
+  44 px tap. Android phones buzz under a stamp and the verdict (not with
+  effects off or reduced motion). Closing with nothing picked is no longer
+  the bright button. No rule, roll or save changed.
 - **22 December 2026, 1.12.1.0. Small look and wording fixes.** The app icon
   left the studio's purple and clay for the game's own ink navy and brass
   (`art/icon/make.py`), and so did the framed results on the office wall

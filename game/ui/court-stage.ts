@@ -10,7 +10,7 @@
 
 import type { Trial, TrialEvent } from '../rules/trial.ts';
 import type { CaseFile } from '../rules/types.ts';
-import { el } from './dom.ts';
+import { el, whenSeen } from './dom.ts';
 import { peopleLists } from './guest.ts';
 import { dressed, partyInCourt, type Casting, type Gallery, type GallerySeat, type Juries, type JurySeat } from '../casting.ts';
 import type { Look } from '../render/person.ts';
@@ -24,6 +24,7 @@ import type { Party } from '../rules/types.ts';
 import { preload, preloadMusic, setLoops, setMusic, sfx } from '../sound/engine.ts';
 import { courtLoops, REST_SECS, type MusicId } from '../sound/mix.ts';
 import { threshold } from '../rules/verdict.ts';
+import { settings } from '../settings.ts';
 
 type View = import('../render/court.ts').CourtView;
 /** Mirrors Seat in render/court.ts (kept here so this file loads without three.js). */
@@ -234,6 +235,12 @@ function beatFor(e: TrialEvent): Beat | null {
   }
   if (e.kind === 'note' && e.text.includes('credibility drops')) return { word: 'Impeached', kind: 'impeached', punch: 0.8, thump: true, cut: 'witness' };
   return null;
+}
+
+/** A short buzz on phones that can (Android) under a stamp or the verdict; none with effects off or reduced motion. */
+function buzz(pattern: number | number[]): void {
+  if (settings.sfx === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  navigator.vibrate?.(pattern);
 }
 
 /** Time to read a line of text that isn't spoken (with the 3D room on). */
@@ -673,9 +680,10 @@ export class CourtStage {
     const view = this.view;
     // With 3D off, the player taps to move on (skip()), like turning a page.
     if (!view) return;
-    const after = (ms: number) => window.setTimeout(() => step === this.step && this.next(), ms);
+    const after = (ms: number) => window.setTimeout(() => whenSeen(() => step === this.step && this.next()), ms);
     const beat = beatFor(e);
     if (beat) this.stamp(beat);
+    if (e.kind === 'verdict') buzz([40, 90, 80]);
     if (e.kind === 'phase') {
       view.cut('wide');
       // A new part of the trial says how many actions each side gets: time to read it.
@@ -717,7 +725,9 @@ export class CourtStage {
     };
     // Let each line breathe a moment before the next one; never hang on a
     // voice that doesn't finish.
-    const cap = <T,>(p: Promise<T>) => Promise.race([p, new Promise((r) => window.setTimeout(r, 20000))]);
+    // (With the phone locked the voice is only waiting, so the count starts again on return.)
+    const limit = (r: () => void): void => void window.setTimeout(() => (document.hidden ? whenSeen(() => limit(r)) : r()), 20000);
+    const cap = <T,>(p: Promise<T>) => Promise.race([p, new Promise<void>(limit)]);
     void cap(done).then(() => {
       const more = reply();
       if (more) void cap(more).then(() => after(350));
@@ -734,6 +744,7 @@ export class CourtStage {
     const bar = this.el.parentElement?.querySelector('.trial__top')?.getBoundingClientRect();
     if (bar) word.style.top = `max(22%, ${Math.round(bar.bottom - this.el.getBoundingClientRect().top + 16)}px)`;
     this.el.append(word);
+    buzz(35);
     if (beat.thump) sfx('shot.stamp', { level: 0.8 });
     window.setTimeout(() => word.remove(), 2200);
   }

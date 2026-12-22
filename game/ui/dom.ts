@@ -19,3 +19,14 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   }
   return node;
 }
+
+/** Run `go` now, or once the player is back if the tab is hidden or the phone locked, so no scene plays on without them. */
+export function whenSeen(go: () => void): void {
+  if (!document.hidden) return go();
+  const back = (): void => {
+    if (document.hidden) return;
+    document.removeEventListener('visibilitychange', back);
+    go();
+  };
+  document.addEventListener('visibilitychange', back);
+}
