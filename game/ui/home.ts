@@ -180,8 +180,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     ? menuButton(
         'Case of the day',
         [
-          d.done ? `Today: ${d.done}. Play it again for practice; a new case comes tomorrow.` : `${d.title}, ${d.chair}: one case, the same for everyone today.`,
-          d.streak > 0 ? `Day streak ${d.streak} · ${d.rank}` : 'Finish it to start a day streak and earn a daily rank.',
+          d.done ? `Today: ${d.done}. Play it again for practice; a new case comes tomorrow.` : `${d.title}, ${d.chair}: the same case for everyone today.`,
+          d.streak > 0 ? `Day streak ${d.streak} · ${d.rank}` : 'Finish it to start a day streak.',
         ],
         'menu__quick menu__daily',
       )
@@ -545,7 +545,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     const sums = {
       sound: () => (settings.sound ? `voices on · effects ${Math.round(settings.sfx * 100)}%` : `voices off · effects ${Math.round(settings.sfx * 100)}%`),
       display: () => `${settings.view3d ? '3D' : 'Text only'} · ${(DETAILS.find((d) => d.value === settings.detail)?.label ?? '').toLowerCase()} · text ${(TEXT_SIZES.find((x) => x.scale === settings.textScale)?.label ?? '').toLowerCase()}`,
-      help: () => 'credits, case packs, feedback',
+      help: () => 'credits, feedback',
     };
     const fold = (id: keyof typeof sums, name: string, ...body: (HTMLElement | null)[]): HTMLElement => {
       const sum = el('span', { class: 'mfold__sum' }, sums[id]());
@@ -687,7 +687,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
             el('li', {}, el('span', { class: 'credits__name' }, p.title), el('span', { class: 'credits__by' }, `${p.description} · ${p.cases.length} file${p.cases.length === 1 ? '' : 's'} · opens at stage ${p.opensAt}`)),
           ),
         )
-      : el('p', { class: 'panel__note' }, 'No packs yet. The main game comes first; packs follow after 1.0.');
+      : el('p', { class: 'panel__note' }, 'No packs yet. New ones will show up here.');
     return [intro, list];
   }
 

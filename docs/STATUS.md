@@ -54,6 +54,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **22 December 2026, 1.12.1.0. Small look and wording fixes.** The app icon
+  left the studio's purple and clay for the game's own ink navy and brass
+  (`art/icon/make.py`), and so did the framed results on the office wall
+  (steel blue for a win, brass for a partial,
+  as in the record list) and the firm's name on its wall,
+  now in Source Serif 4. On a phone the Quick case and Case of the day buttons
+  line up with the big button above them. The file picker on Load a career has
+  the game's own button, and a few lines are shorter.
 - **22 December 2026, 1.12.0.3. Constable Reyes's own patches.** The
   Rocketbox uniform came with a real country's flag and police badge on the
   sleeves, plain to see since people sit down in the office. They are now

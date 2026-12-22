@@ -1,5 +1,5 @@
 # The On the Record app icon: the arms of Northmark (the shield on the
-# courtroom wall, art/court/corner.py) on a slate and purple tile.
+# courtroom wall, art/court/corner.py) in brass on an ink navy tile.
 # Writes icon.svg (rounded tile: favicon, install icons) and icon-full.svg
 # (full square: iOS home screen, Android maskable). Then run
 #   node tools/icons.cjs
@@ -33,23 +33,23 @@ def svg(rounded):
   <!-- On the Record app icon ({'rounded tile' if rounded else 'full square'}): the arms of Northmark. Made by art/icon/make.py. -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0" stop-color="#33224d"/>
-      <stop offset="0.5" stop-color="#1c1824"/>
-      <stop offset="1" stop-color="#141413"/>
+      <stop offset="0" stop-color="#24344a"/>
+      <stop offset="0.5" stop-color="#161e29"/>
+      <stop offset="1" stop-color="#0f141b"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.44" r="0.48">
-      <stop offset="0" stop-color="#d97757" stop-opacity="0.38"/>
-      <stop offset="0.55" stop-color="#7b3fc4" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#7b3fc4" stop-opacity="0"/>
+      <stop offset="0" stop-color="#c9a45c" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#8fb3d9" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#8fb3d9" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#eeb070"/>
-      <stop offset="0.55" stop-color="#d98a52"/>
-      <stop offset="1" stop-color="#b9603c"/>
+      <stop offset="0" stop-color="#e6c988"/>
+      <stop offset="0.55" stop-color="#c9a45c"/>
+      <stop offset="1" stop-color="#97743a"/>
     </linearGradient>
     <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1ebe0"/>
+      <stop offset="1" stop-color="#f2ecdf"/>
     </linearGradient>
     <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
@@ -57,7 +57,7 @@ def svg(rounded):
     </linearGradient>
     <clipPath id="field"><path d="{INNER}"/></clipPath>
     <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
-      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#07060a" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#05080c" flood-opacity="0.55"/>
     </filter>
   </defs>
   <rect width="1024" height="1024" rx="{rx}" fill="url(#bg)"/>
@@ -65,7 +65,7 @@ def svg(rounded):
   <!-- 1.12x about the shield's middle: still inside the maskable safe circle (radius 410) -->
   <g transform="translate(512 517) scale(1.12) translate(-512 -517)">
   <path d="{SHIELD}" fill="url(#gold)" filter="url(#shadow)"/>
-  <path d="{INNER}" fill="none" stroke="#fff3e4" stroke-opacity="0.55" stroke-width="6"/>
+  <path d="{INNER}" fill="none" stroke="#fff6e0" stroke-opacity="0.55" stroke-width="6"/>
   <g clip-path="url(#field)">
     <path d="{star(512, 410, 104, 44)}" fill="url(#ivory)"/>
     <path d="{wave(300, 724, 586, 26, 58)}" fill="url(#ivory)"/>
