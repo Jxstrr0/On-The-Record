@@ -567,7 +567,7 @@ export class OfficeView {
     c.height = h;
     const g = c.getContext('2d');
     if (g) {
-      // black frame, ivory mat, the result printed like a certificate
+      // black frame, ivory mat, the result printed like a certificate (steel blue for a win, brass for a partial, like the record list)
       g.fillStyle = '#1d1c1a';
       g.fillRect(0, 0, w, h);
       g.fillStyle = '#faf9f5';
@@ -575,15 +575,15 @@ export class OfficeView {
       g.strokeStyle = '#c9c4b8';
       g.lineWidth = 2;
       g.strokeRect(44, 44, w - 88, h - 88);
-      g.fillStyle = f.outcome === 'win' ? '#7b3fc4' : f.outcome === 'partial' ? '#9a7444' : '#5c5f64';
-      g.font = '700 64px "Space Grotesk", system-ui, sans-serif';
+      g.fillStyle = f.outcome === 'win' ? '#2f5b8a' : f.outcome === 'partial' ? '#7a5716' : '#5c5f64';
+      g.font = '700 64px "Source Serif 4", Georgia, serif';
       g.textAlign = 'center';
       g.fillText(OUTCOME_TEXT[f.outcome], w / 2, 128);
-      g.fillStyle = '#141413';
-      g.font = '600 44px "Space Grotesk", system-ui, sans-serif';
+      g.fillStyle = '#0f141b';
+      g.font = '600 44px "Source Serif 4", Georgia, serif';
       wrap(g, f.title, w / 2, 200, w - 110, 48);
       g.fillStyle = '#5c5f64';
-      g.font = '400 28px "Space Grotesk", system-ui, sans-serif';
+      g.font = '400 28px "Source Serif 4", Georgia, serif';
       wrap(g, f.label, w / 2, 300, w - 110, 32);
     }
     const tex = new THREE.CanvasTexture(c);
@@ -730,7 +730,7 @@ function signMaterial(name: string, aspect: number): THREE.MeshStandardMaterial 
   if (g) {
     g.textAlign = 'center';
     g.textBaseline = 'alphabetic';
-    const font = (px: number) => `600 ${px}px "Space Grotesk", system-ui, sans-serif`;
+    const font = (px: number) => `600 ${px}px "Source Serif 4", Georgia, serif`;
     // the biggest size (from `start`, at most) at which every line fits the wall
     const fit = (lines: string[], start: number): number => {
       let size = start;
@@ -764,7 +764,7 @@ function signMaterial(name: string, aspect: number): THREE.MeshStandardMaterial 
       g.fillText(line, w / 2, y);
     });
     g.fillRect(w * 0.38, h * 0.71, w * 0.24, Math.max(3, h * 0.012));
-    g.font = `500 ${Math.round(h * 0.12)}px "Space Grotesk", system-ui, sans-serif`;
+    g.font = `500 ${Math.round(h * 0.12)}px "Source Serif 4", Georgia, serif`;
     if ('letterSpacing' in g) (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${Math.round(h * 0.03)}px`;
     g.fillText('BARRISTERS & SOLICITORS', w / 2, h * 0.9);
   }
