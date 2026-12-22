@@ -656,7 +656,7 @@ export class Trial {
         for (const e of this.availableExhibits(p)) out.push({ action: { type: 'exhibit', id: e.id }, label: `Enter ${e.name}`, cost: TUNING.cost.exhibit, tag: 'exhibit' });
         if (this.canRecess(p)) out.push({ action: { type: 'recess' }, label: 'Ask for a recess', cost: TUNING.cost.recess, tag: 'recess' });
         out.push({ action: { type: 'finish' }, label: 'Nothing further for this witness', cost: 0, tag: 'finish' });
-        out.push({ action: { type: 'rest' }, label: 'Rest for this phase', cost: 0, tag: 'rest' });
+        out.push({ action: { type: 'rest' }, label: 'Rest: no more questions in this part', cost: 0, tag: 'rest' });
         break;
       }
       case 'objection': {
@@ -706,6 +706,26 @@ export class Trial {
         break;
     }
     return out;
+  }
+
+  /**
+   * What the player would give up by resting in the middle of an examination:
+   * the moves still open with this witness, the other witnesses still to come
+   * in this part, and the chance to object while opposing counsel asks.
+   * Null when there is nothing left to lose, so resting needs no warning.
+   */
+  restGivesUp(): { moves: number; witnesses: number; objections: boolean } | null {
+    const s = this.state;
+    const p = this.player;
+    if (this.prompt !== 'direct' && this.prompt !== 'cross') return null;
+    const moves = this.choices().filter((c) => !['finish', 'rest', 'recess'].includes(c.action.type)).length;
+    const witnesses = this.callable(this.caller as Party).length;
+    // Opposing counsel still asks questions: crossing your witness now, or with any witness to come.
+    const theyAsk = witnesses > 0 || (s.exam === 'direct' && !s.rested[this.opponent] && s.ap[this.opponent] >= TUNING.cost.question);
+    const objections = theyAsk && s.ap[p] >= TUNING.cost.object;
+    // With no actions left, the witnesses to come are out of reach already.
+    const reach = s.ap[p] >= TUNING.cost.question ? witnesses : 0;
+    return moves || reach || objections ? { moves, witnesses: reach, objections } : null;
   }
 
   /**

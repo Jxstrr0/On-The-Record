@@ -1639,6 +1639,7 @@ export class PlayScreen {
 
   private act(a: Action): void {
     this.objecting = false;
+    this.resting = false;
     const t = this.run.trial;
     t.act(a);
     this.run.update();
@@ -1757,11 +1758,28 @@ export class PlayScreen {
         for (const c of choices) parts.push(this.choiceMove(c));
         break;
       case 'direct':
-      case 'cross':
+      case 'cross': {
+        // Resting can't be undone, so it asks first, but only while there is something to give up.
+        const lost = this.resting ? t.restGivesUp() : null;
+        if (lost) {
+          head = 'Rest for this part of the trial?';
+          note = this.restWarning(lost, prompt, stand);
+          const back = el('button', { class: 'btn btn--primary moves__next', type: 'button' }, 'Keep going');
+          back.addEventListener('click', () => {
+            this.resting = false;
+            this.drawMoves(t);
+          });
+          const rest = el('button', { class: 'btn', type: 'button' }, 'Rest');
+          rest.addEventListener('click', () => this.act({ type: 'rest' }));
+          parts.push(el('div', { class: 'moves__fold' }, back, rest));
+          requestAnimationFrame(() => back.focus());
+          break;
+        }
         head = `${prompt === 'direct' ? 'Direct examination' : 'Cross-examine'}: ${stand}`;
         note = this.witnessState(t);
         for (const c of choices) parts.push(this.choiceMove(c));
         break;
+      }
       case 'question': {
         const q = t.question;
         head = `${q ? this.name(q.justice) : 'The bench'} has a question`;
@@ -1877,7 +1895,13 @@ export class PlayScreen {
     const quiet = c.action.type === 'finish' || c.action.type === 'rest' || c.action.type === 'allow';
     if (quiet) {
       const b = el('button', { class: 'move move--quiet', type: 'button' }, c.label);
-      b.addEventListener('click', () => this.act(c.action));
+      b.addEventListener('click', () => {
+        const t = this.run.trial;
+        if (c.action.type === 'rest' && t.restGivesUp()) {
+          this.resting = true;
+          this.drawMoves(t);
+        } else this.act(c.action);
+      });
       return b;
     }
     const tag = c.tag === 'put' ? 'Proof' : c.tag && c.tag !== 'question' && c.tag !== 'answer' ? `${c.tag[0]?.toUpperCase()}${c.tag.slice(1)}` : null;
@@ -1887,6 +1911,17 @@ export class PlayScreen {
     const says = this.moveWords(c);
     if (says) b.querySelector('.move__label')?.append(el('span', { class: 'move__status' }, says));
     return b;
+  }
+
+  /** What resting now gives up, in words, before the player does it. */
+  private restWarning(lost: NonNullable<ReturnType<Trial['restGivesUp']>>, exam: 'direct' | 'cross', stand: string): string {
+    const items = [
+      lost.moves ? `${plural(lost.moves, 'move', 'moves')} with ${stand}` : '',
+      lost.witnesses ? `${exam === 'direct' ? 'calling' : 'cross-examining'} ${plural(lost.witnesses, 'more witness', 'more witnesses')}` : '',
+      lost.objections ? 'your objections' : '',
+    ].filter(Boolean);
+    const list = items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : items[0];
+    return `You give up ${list}. Your unused actions turn into patience. You can't undo this.`;
   }
 
   /** The line under a move's label, or '' for none. */
@@ -1973,6 +2008,8 @@ export class PlayScreen {
   private resultPage = 0;
   /** From stage 2: the player tapped Object and the grounds are showing. */
   private objecting = false;
+  /** The player tapped Rest with something still to lose, and is being asked if they're sure. */
+  private resting = false;
   /** "What do these mean?" under the grounds for objecting is open. */
   private groundsOpen = false;
   /** The result's music sting has played. */

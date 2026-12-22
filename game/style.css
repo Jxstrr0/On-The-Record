@@ -2178,7 +2178,7 @@ html.has-set #app { position: relative; z-index: 1; }
 
 /* From stage 2 the objection stop folds into the line (suggestion 1): Next beside Object. */
 .moves__fold { display: grid; grid-template-columns: 2fr 1fr; gap: 0.5rem; }
-.moves__fold .btn { min-height: 2.9rem; font-size: 1.05rem; }
+.moves__fold .btn { min-height: 2.9rem; font-size: 1.05rem; text-align: center; }
 .moves__object { border-color: var(--brass); color: var(--parchment); font-weight: 700; }
 
 /* ---- Moments: stage reviews and the ending as scenes (suggestion 3, game/ui/moment.ts) ---- */
