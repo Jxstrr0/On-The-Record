@@ -296,3 +296,22 @@ describe('save safety', () => {
     expect(tidyDaily({ v: 1, days, played: 2, won: 1, points: 1 })).toMatchObject({ run: 2, best: 2 });
   });
 });
+
+describe('a day that has not come yet', () => {
+  const entry = { id: 'a', outcome: 'win' as const, points: 5 };
+  const days = { '2026-12-21': entry, '2027-06-01': entry };
+  const log = tidyDaily({ v: 1, days, played: 2, won: 2, points: 10, run: 1, best: 1 });
+
+  it('does not stop today counting, or hide the streak', () => {
+    expect(dailyStreak(log, '2026-12-22')).toBe(1);
+    const r = recordDaily(log, '2026-12-22', entry);
+    expect(r.counted).toBe(true);
+    expect(r.log.run).toBe(2);
+    expect(Object.keys(r.log.days)).toEqual(['2026-12-21', '2026-12-22']);
+  });
+
+  it('is left alone when it is only days away (a clock set back)', () => {
+    const ahead = tidyDaily({ v: 1, days: { '2026-12-23': entry }, played: 1, won: 1, points: 5 });
+    expect(recordDaily(ahead, '2026-12-22', entry).counted).toBe(false);
+  });
+});
