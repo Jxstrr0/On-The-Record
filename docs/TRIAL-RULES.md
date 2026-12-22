@@ -62,7 +62,7 @@ change is logged with why (`kind: 'tally'`), so the trial screen can show
 | Pin | 1 | Cross only, player only. When you hold an impeachment but the other side never asked the question it needs, ask it yourself: the witness gives the answer they'd have given on direct, it goes on the record, and the impeachment opens (playtest round 1, finding 3). Shown with a "Pin" tag. |
 | Object | 1 | Before the answer: pick the ground (hearsay, relevance, leading, speculation). Right ground: sustained, the answer is struck (+1 patience). Wrong ground or a proper question: overruled, −5 patience (−3 in stage 1, where players learn the grounds). The judge gives a one-line reason after every ruling (`REASON` in `game/rules/stock.ts`). |
 | Recess | 3 | Once per trial, while your own witness is on the stand: +40 composure. |
-| Rest | 0 | End your part of the phase early. Each unused AP banks +2 patience. |
+| Rest | 0 | End your part of the phase early. Each unused AP banks +2 patience. Mid-examination the screen first says what you'd give up (`restGivesUp`), unless nothing is left to lose. |
 
 A witness whose **composure** reaches zero **breaks**: out comes the
 contradiction the writer gave them. **Credibility** scales how much their

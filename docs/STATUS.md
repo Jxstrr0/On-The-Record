@@ -54,6 +54,12 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **22 December 2026, 1.12.2.1. Resting asks first.** From the AI playtest:
+  "Rest for this phase" ended your cross-examination, and every later one in
+  that part, with no warning. The button now reads "Rest: no more questions in
+  this part", and a tap says what you'd give up before it happens. It rests
+  straight away when nothing is left to lose. No rules, balance or saves
+  changed.
 - **22 December 2026, 1.12.2.0. Small fixes to how it plays.** The opening
   card says what wins the case first ("To win, keep any one issue below 75"),
   the same words as the Board drawer (`goalWords`, `play.ts`). Lock the phone
