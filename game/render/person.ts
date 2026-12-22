@@ -12,7 +12,7 @@ import { visemeTrack, wordTimes, type VisemeKey, type WordTiming } from './visem
 import { Hands, planGestures } from './gestures.ts';
 import type { Emotion } from '../rules/types.ts';
 import { lighterFiles, voiceVolume } from '../settings.ts';
-import { watchVoice } from '../sound/engine.ts';
+import { stopLine, watchVoice } from '../sound/engine.ts';
 
 export interface PersonManifest {
   glb: string;
@@ -444,7 +444,7 @@ export class Person {
   /** Stop talking at once (anyone waiting on the line is told it ended). */
   stop(): void {
     this.hands?.stop();
-    this.voice?.pause();
+    stopLine(this.voice);
     this.voice = null;
     if (this.speech) {
       this.speech = null;

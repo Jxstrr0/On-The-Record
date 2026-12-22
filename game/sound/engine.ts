@@ -354,6 +354,14 @@ if (typeof window !== 'undefined') {
     const hidden = document.hidden;
     if (ctx) void (hidden ? ctx.suspend() : ctx.resume());
     for (const t of [...loops.values(), ...(music ? [music] : []), ...(stingTrack ? [stingTrack] : [])]) if (t instanceof ElementTrack) t.pause(hidden);
+    if (hidden) for (const v of [...voices]) setAside(v);
+    else {
+      for (const v of aside) {
+        // Not allowed to carry on: the line gives up, as if it had never loaded.
+        v.play().catch(() => v.dispatchEvent(new Event('error')));
+      }
+      aside.clear();
+    }
   });
 }
 
@@ -499,6 +507,25 @@ function setDuck(level: number, secs: number): void {
 const voices = new Set<HTMLAudioElement>();
 let holdTimer = 0;
 
+/** Lines cut off by leaving the tab or locking the phone: they carry on from the same word on return. */
+const aside = new Set<HTMLAudioElement>();
+
+function setAside(audio: HTMLAudioElement): void {
+  aside.add(audio);
+  audio.pause();
+}
+
+/** Stop a line, even one waiting for the player's return (which then never comes back). */
+export function stopLine(audio: HTMLAudioElement | null): void {
+  if (audio && aside.delete(audio)) audio.dispatchEvent(new Event('pause'));
+  else audio?.pause();
+}
+
+/** This line is only waiting for the player to come back: it hasn't ended. */
+export function voiceWaiting(audio: HTMLAudioElement): boolean {
+  return aside.has(audio);
+}
+
 /** Where the bed sits with the voices as they are now (a sting aside). */
 function voiceLevel(): number {
   return voices.size ? VOICE_DUCK : 1;
@@ -525,6 +552,8 @@ export function duckLevelNow(): number {
 /** Dip the music for as long as this voice line plays (two lines at once count as one dip). */
 export function watchVoice(audio: HTMLAudioElement): void {
   audio.addEventListener('playing', () => {
+    // It finished loading after the player left.
+    if (document.hidden) return setAside(audio);
     voices.add(audio);
     voicesChanged();
   });

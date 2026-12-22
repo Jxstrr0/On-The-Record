@@ -987,12 +987,17 @@ export class PlayScreen {
 
     // The way to court, once everything's settled; until then, what's left.
     if (!sheet) {
-      const missing = [
-        s.offer === 'open' ? 'answer the offer' : null,
-        !s.theory ? (appeal ? 'pick a lead argument' : 'pick a theory') : null,
-        !s.motionRuled ? (appeal ? 'decide on an application' : 'decide on a motion') : null,
-      ].filter(Boolean);
-      const go = this.button(appeal ? 'Go to the Court of Appeal ›' : 'Go to court ›', () => {
+      const left: { tab: 'offer' | 'theory' | 'motion'; words: string }[] = [];
+      if (s.offer === 'open') left.push({ tab: 'offer', words: 'answer the offer' });
+      if (!s.theory) left.push({ tab: 'theory', words: appeal ? 'pick a lead argument' : 'pick a theory' });
+      if (!s.motionRuled) left.push({ tab: 'motion', words: appeal ? 'decide on an application' : 'decide on a motion' });
+      const missing = left.map((x) => x.words);
+      // This tab is settled: the big button leads to the next one still open.
+      const nextUp = left.some((x) => x.tab === this.pretrialTab) ? undefined : left[0];
+      const go = nextUp ? this.button(`${nextUp.words[0]!.toUpperCase()}${nextUp.words.slice(1)} ›`, () => {
+        this.pretrialTab = nextUp.tab;
+        this.render();
+      }, 'btn btn--primary') : this.button(appeal ? 'Go to the Court of Appeal ›' : 'Go to court ›', () => {
         if (!ready) return;
         // Through the courtroom doors.
         sfx('shot.door.open');
@@ -1377,8 +1382,17 @@ export class PlayScreen {
     return el('div', { class: 'say__chips', role: 'status' }, this.skipped ? el('span', { class: 'say__since' }, 'While you skipped:') : '', ...chips);
   }
 
+  /** What wins this case, in one or two sentences: on the opening card and in the Board drawer. */
+  private goalWords(t: Trial): string {
+    const bar = threshold(this.c);
+    const claim = t.player === 'claim';
+    if (t.panel) return claim ? `Two of the three justices must accept any one ground at ${bar}.` : `Keep every ground below ${bar} for at least two of the three justices.`;
+    if (t.state.jury) return claim ? `Every juror must find every issue at ${bar} or more.` : `Every juror must find every issue at ${bar} to convict. Keep one issue below ${bar} in any juror's mind.`;
+    return claim ? `To win, bring every issue to ${bar} or more.` : `To win, keep any one issue below ${bar}.`;
+  }
+
   /**
-   * Before any evidence: the meters start where the file already stands, and
+   * Before any evidence: what wins, then that the meters start where the file already stands, and
    * an issue already over the line is as good as admitted (Kelbo's choice,
    * playtest round 2, finding 28). Null once anything has moved a meter.
    */
@@ -1388,11 +1402,11 @@ export class PlayScreen {
     const start = proofAt(t, 0);
     const over = this.c.issues.filter((i) => (start[i.id] ?? 0) >= bar).map((i) => i.name);
     const list = over.length > 1 ? `${over.slice(0, -1).join(', ')} and ${over[over.length - 1]}` : over[0];
-    const head = 'The meters start where the file already stands.';
+    const head = `${this.goalWords(t)} The meters start where the file already stands.`;
     if (!list) return head;
-    const them = over.length > 1 ? 'they' : 'it';
-    const theirs = t.player === 'claim' ? `Keep ${them} there.` : `To win on ${over.length > 1 ? 'one of them' : 'it'}, pull it below ${bar}.`;
-    return `${head} ${list} ${over.length > 1 ? 'start' : 'starts'} over the line: as good as admitted. ${theirs}`;
+    const them = over.length > 1 ? 'them' : 'it';
+    const keep = t.player === 'claim' ? ` Keep ${them} there.` : '';
+    return `${head} ${list} ${over.length > 1 ? 'start' : 'starts'} over the line: as good as admitted.${keep}`;
   }
 
   private drawBoard(node: HTMLElement, t: Trial): void {
@@ -1426,17 +1440,6 @@ export class PlayScreen {
         appeal ? '' : el('p', { class: 'issue__from' }, from >= bar ? `Started at ${from}, over the line: the file already proves it, as good as admitted.` : `Started at ${from}: what the file already shows.`),
       );
     });
-    const goal = appeal
-      ? me === 'claim'
-        ? `Two of the three justices must accept any one ground at ${bar}.`
-        : `Keep every ground below ${bar} for at least two of the three justices.`
-      : s.jury
-      ? me === 'defence'
-        ? `Every juror must find every issue at ${bar} to convict. Keep one issue below ${bar} in any juror's mind.`
-        : `Every juror must find every issue at ${bar} or more.`
-      : me === 'defence'
-        ? `You need any one issue below ${bar}.`
-        : `You need every issue at ${bar} or more.`;
     node.replaceChildren(
       el('div', { class: 'board__issues' }, ...meters),
       (appeal ? this.benchBox(t) : this.juryBox(t)) ?? '',
@@ -1447,7 +1450,7 @@ export class PlayScreen {
         el('span', {}, `Theirs ${Math.max(0, s.ap[t.opponent])}`),
         el('span', {}, `${appeal ? "The bench's" : "Judge's"} patience ${Math.round(s.patience[me])}`),
       ),
-      el('p', { class: 'board__goal' }, goal),
+      el('p', { class: 'board__goal' }, this.goalWords(t)),
       this.themesLine(t) ?? '',
       whosWho(this.c, this.metInTrial(t), (id) => this.name(id)) ?? '',
       this.howScoresWork(t),
@@ -1789,7 +1792,7 @@ export class PlayScreen {
         foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => {
           if (!this.picks.size && !window.confirm(t.panel ? 'Sit down without making a submission?' : 'Close without making an argument? This is your last word before the verdict.')) return;
           this.act({ type: 'close', ids: [...this.picks] });
-        }, 'btn btn--primary');
+        }, this.picks.size ? 'btn btn--primary' : 'btn btn--set');
         break;
       }
       case 'done':

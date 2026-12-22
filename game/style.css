@@ -2471,3 +2471,11 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
 @media (prefers-reduced-motion: reduce) {
   .beat { animation: beat-out 0.45s ease-in 1.6s forwards; }
 }
+
+/* ---- small buttons, thumb-sized taps ----
+   The case screens' small buttons keep their size, but the area that takes the tap is at least 44 px tall. */
+.hud__back, .tool, .say__tool, .voice-btn, .actions { position: relative; }
+.hud__back::after, .tool::after, .say__tool::after, .voice-btn::after, .actions::after { content: ''; position: absolute; inset: -5px 0; }
+.hud__back::after { inset: -4px; }
+.voice-btn::after { inset: -7px; }
+.actions::after { inset: -11px 0 -8px; }
