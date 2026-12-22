@@ -54,6 +54,12 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **22 December 2026, 1.12.0.3. Constable Reyes's own patches.** The
+  Rocketbox uniform came with a real country's flag and police badge on the
+  sleeves, plain to see since people sit down in the office. They are now
+  Carrow Police patches, drawn for the game
+  (`art/people/patches/reyes.svg`, `tools/patches.mjs`; the packers put them
+  on, so a rebuild keeps them). The other police bodies only say "POLICE".
 - **22 December 2026, 1.12.0.2. A day that hasn't come yet.** A phone whose
   clock had been set ahead could keep a case of the day dated in the future,
   and then no real day counted until that date. Such days are now left out

@@ -14,6 +14,7 @@
 //   node tools/repack.mjs                   every person and room
 //   node tools/repack.mjs provincial crake  just these (a room's name covers its props)
 //   node tools/repack.mjs --small-only      only (re)make the phone copies
+//                                          (and put on new patches, if any)
 //
 // The lightmap is read back from its KTX2 with three.js's own Basis
 // transcoder (public/basis/), so the half-size copy starts from what players
@@ -25,7 +26,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dequantize, meshopt } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
-import { decodeKTX2, encodeLightmap, halfLightmap, halveKTX2Textures, halveTextures, hasSmall } from './pack-lib.mjs';
+import { addPatches, decodeKTX2, encodeLightmap, halfLightmap, halveKTX2Textures, halveTextures, hasSmall } from './pack-lib.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = path.join(ROOT, 'public/proof');
@@ -77,10 +78,13 @@ for (const f of (await readdir(path.join(OUT, 'people'))).filter((f) => f.endsWi
   const manifest = JSON.parse(await readFile(file, 'utf8'));
   if (!manifest.glb) continue;
   const doc = await io.read(path.join(OUT, 'people', manifest.glb));
+  const patched = await addPatches(id, doc);
   if (!smallOnly) {
     // Back to plain numbers first: meshopt's filters work on unquantized
     // normals and clips, and "high" quantizes everything again itself.
     await doc.transform(dequantize(), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
+  }
+  if (!smallOnly || patched) {
     await io.write(path.join(OUT, 'people', manifest.glb), doc);
     written.push(`people/${manifest.glb}`);
   }

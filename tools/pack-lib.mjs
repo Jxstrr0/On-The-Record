@@ -9,7 +9,9 @@
 // textures. A phone screen shows
 // a face or a wall at far fewer pixels than the full textures hold, so the
 // halves look the same there, and a trial downloads about half as much.
+import { existsSync } from 'node:fs';
 import { copyFile, mkdtemp, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
@@ -73,6 +75,27 @@ export async function halfLightmap(input) {
  *  sharp costs little. */
 export function hasSmall(id) {
   return !id.startsWith('player_');
+}
+
+/** Lay a person's own cloth patches (art/people/patches/<id>.png, drawn by
+ *  tools/patches.mjs) over their body texture, in place: Constable Reyes's
+ *  body came with a real country's flag and police badge. The texture is
+ *  marked, so packing again doesn't squeeze it twice. True if it changed. */
+export async function addPatches(id, doc) {
+  const patches = path.join(ROOT, 'art/people/patches', `${id}.png`);
+  if (!existsSync(patches)) return false;
+  const tex = doc.getRoot().listTextures().find((t) => /_body_color/.test(t.getName()));
+  if (!tex) throw new Error(`${id} has patches but no body colour texture`);
+  const bytes = await readFile(patches);
+  const mark = createHash('sha1').update(bytes).digest('hex').slice(0, 8);
+  if (tex.getExtras().patches === mark) return false;
+  const [width, height] = tex.getSize();
+  const out = await sharp(Buffer.from(tex.getImage()))
+    .composite([{ input: await sharp(bytes).resize(width, height).png().toBuffer() }])
+    .webp({ quality: 90, effort: 6 })
+    .toBuffer();
+  tex.setImage(new Uint8Array(out)).setMimeType('image/webp').setExtras({ ...tex.getExtras(), patches: mark });
+  return true;
 }
 
 /** Textures this size or smaller stay as they are in the phone copy. */
