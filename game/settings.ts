@@ -65,9 +65,9 @@ export const DETAILS = [
 export type Detail = (typeof DETAILS)[number]['value'];
 
 /** The menus' accent colour. Lilac is a thank-you for Longlight Supporters;
- *  everyone else keeps clay, and nothing else about the game changes. */
+ *  everyone else keeps brass (stored as 'clay', its first colour), and nothing else about the game changes. */
 export const MENU_COLOURS = [
-  { value: 'clay', label: 'Clay' },
+  { value: 'clay', label: 'Brass' },
   { value: 'lilac', label: 'Lilac' },
 ] as const;
 export type MenuColour = (typeof MENU_COLOURS)[number]['value'];
