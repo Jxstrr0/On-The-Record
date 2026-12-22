@@ -24,7 +24,7 @@ import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer
 import { encodeToKTX2 } from 'ktx2-encoder';
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';
-import { encodeLightmap, halfLightmap, halveKTX2Textures, halveTextures, hasSmall, quiet } from './pack-lib.mjs';
+import { addPatches, encodeLightmap, halfLightmap, halveKTX2Textures, halveTextures, hasSmall, quiet } from './pack-lib.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const RAW = path.join(ROOT, 'art/out/tmp/raw');
@@ -148,6 +148,7 @@ async function packPerson(id) {
     // person comes out about a quarter smaller and looks the same (6 Dec 2026).
     meshopt({ encoder: MeshoptEncoder, level: 'high' }),
   );
+  await addPatches(id, doc);
   await io.write(path.join(OUT, 'people', `${id}.glb`), doc);
   // The phone copy: the same person with half-size textures. Not for a
   // player look: the look picker shows it up close (tools/pack-lib.mjs).
