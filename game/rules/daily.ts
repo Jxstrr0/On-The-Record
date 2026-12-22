@@ -230,8 +230,24 @@ function runsOf(days: Record<string, DailyEntry>): { best: number; last: number 
   return { best, last: run };
 }
 
+/**
+ * A log without days that haven't come yet (a phone whose clock was set ahead,
+ * then put right): kept, they would stop every real day counting until that
+ * date. Up to a week ahead is let be: a clock set back a few days still can't
+ * play a day twice.
+ */
+const AHEAD_DAYS = 7;
+function untilToday(log: DailyLog, today: string): DailyLog {
+  const n = dayNumber(today);
+  if (n === null) return log;
+  const days = Object.fromEntries(Object.entries(log.days).filter(([k]) => (dayNumber(k) ?? Infinity) <= n + AHEAD_DAYS));
+  if (Object.keys(days).length === Object.keys(log.days).length) return log;
+  return { ...log, days, run: runsOf(days).last };
+}
+
 /** The day streak: finished days in a row up to today (or up to yesterday, while today's case is still to play). */
-export function dailyStreak(log: DailyLog, today: string): number {
+export function dailyStreak(kept: DailyLog, today: string): number {
+  const log = untilToday(kept, today);
   const n = dayNumber(today);
   const last = newest(log.days);
   const at = last === null ? null : dayNumber(last);
@@ -244,7 +260,8 @@ export function dailyStreak(log: DailyLog, today: string): number {
  * Writes a day's result. Only the first finish of a day counts: a second
  * play is practice and leaves the log as it was (`counted` false).
  */
-export function recordDaily(log: DailyLog, today: string, entry: DailyEntry): { log: DailyLog; counted: boolean } {
+export function recordDaily(kept: DailyLog, today: string, entry: DailyEntry): { log: DailyLog; counted: boolean } {
+  const log = untilToday(kept, today);
   const n = dayNumber(today);
   const last = newest(log.days);
   // A day before the newest one kept can't be written (a phone's clock set back): the log only moves forward.

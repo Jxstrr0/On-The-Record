@@ -54,6 +54,10 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **22 December 2026, 1.12.0.2. A day that hasn't come yet.** A phone whose
+  clock had been set ahead could keep a case of the day dated in the future,
+  and then no real day counted until that date. Such days are now left out
+  (`untilToday`, `game/rules/daily.ts`; December security round).
 - **22 December 2026, 1.12.0.1. Stamps clear the buttons.** On a phone the
   big court stamps ("Objection!", "Sustained") landed behind the issue strip's
   buttons. A stamp now sits just under them (`stamp`, `court-stage.ts`).
