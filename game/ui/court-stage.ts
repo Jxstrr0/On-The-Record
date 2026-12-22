@@ -729,6 +729,10 @@ export class CourtStage {
   private stamp(beat: Beat): void {
     this.el.querySelector('.beat')?.remove();
     const word = el('p', { class: `beat beat--${beat.kind}` }, beat.word);
+    // The issue strip and its buttons sit over the room, and on a phone they reach
+    // lower than the stamp's usual place: keep the word clear of them.
+    const bar = this.el.parentElement?.querySelector('.trial__top')?.getBoundingClientRect();
+    if (bar) word.style.top = `max(22%, ${Math.round(bar.bottom - this.el.getBoundingClientRect().top + 16)}px)`;
     this.el.append(word);
     if (beat.thump) sfx('shot.stamp', { level: 0.8 });
     window.setTimeout(() => word.remove(), 2200);
