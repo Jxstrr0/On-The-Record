@@ -14,13 +14,13 @@ case gets one of five plans:
 | Plan | What | Takes |
 | --- | --- | --- |
 | `library` | Shared courtroom lines a recurring judge or lawyer says in every case: objections, sustained, overruled, nothing further, recess, cutting a witness off | 3 (`<key>`, `<key>.t2`, `<key>.t3`) |
-| `key` | A case's big beats: the whole briefing, the first line of the first interview, the pretrial ruling, the first line of the other side's opening and closing, each witness breaking (in the Court of Appeal, the questions from the bench and the dissent), and the verdict scene | 1 |
+| `key` | A case's big beats: the whole briefing, everything a visitor says in the office (`inOffice` leads), the first line of the first interview, the pretrial ruling, the first line of the other side's opening and closing, each witness breaking (in the Court of Appeal, the questions from the bench and the dissent), and the verdict scene | 1 |
 | `bark` | Short case lines heard often: calling a witness, resting, "I've told you what I know" | 1 |
 | `text` | Everything else: shown on screen, not recorded | 0 |
 | `player` | The player's own lines: silent for now | 0 |
 
 In detail: every non-player line in the `intake`, `motion`, `broken`,
-`question`, `dissent` and `outcome` scenes is `key`; in `lead`, `opening` and `closing` only the first
+`question`, `dissent` and `outcome` scenes is `key`, and so is every one in a lead marked `inOffice`; in `lead`, `opening` and `closing` only the first
 non-player line is. `cases/voice-plan.json` can add (`add`) or drop (`drop`)
 single lines for one case, by line ID, when the rule picks the wrong beat.
 
@@ -52,6 +52,7 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | The rest: the defence's stage 3 cases, the stage 3 second-chance files, stage 4 and the stage 4 second-chance files (0.90.8.0) | 1,215 | about 119,700 |
 | Career, bench and office extras (see below) | 718 | about 41,800 |
 | The 24 file pairs of stages 1 and 2 (d1-02b to d1-05b, c1-02b to c1-05b, d2-02b to d2-09b, c2-02b to c2-09b), their witness calls and three intake variants (0.99.9.1) | 754 | about 75,300 |
+| What visitors say in the office in the other stage 1 cases, and three Lam and Ostby lines again in women's voices (1.14.1.0) | 104 | about 11,600 |
 
 Every key moment, bark and library take is now recorded (0.90.8.0): 3,019
 files. The last 1,147 went through the regular ElevenLabs API instead of

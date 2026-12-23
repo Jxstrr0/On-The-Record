@@ -77,9 +77,9 @@ describe('voice lines', () => {
     it(`${c.id}: plans key moments for the cast, never for the silent player`, () => {
       const plan = planCase(c);
       const key = plan.filter((l) => l.plan === 'key');
-      // Big beats only: the briefing, the breaks and the verdict at least.
+      // Big beats only (what visitors say in the office is on top): the briefing, the breaks and the verdict at least.
       expect(key.length).toBeGreaterThanOrEqual(10);
-      expect(key.length).toBeLessThanOrEqual(30);
+      expect(key.length).toBeLessThanOrEqual(35);
       expect(key.some((l) => l.scene === 'outcome')).toBe(true);
       // A witness breaking; in an appeal with no witnesses, the bench's questions.
       expect(key.some((l) => l.scene === (c.witnesses.length ? 'broken' : 'question'))).toBe(true);

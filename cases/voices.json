@@ -341,10 +341,10 @@
     },
     "ostby": {
       "name": "Bev Ostby",
-      "direction": "Owner, Ostby Roofing.",
+      "direction": "Owner, Ostby Roofing. Busy, blunt, kind underneath.",
       "status": "cast",
-      "voice": "Porter",
-      "voice_id": "fh4Z6fexOfOKioQPKJ06"
+      "voice": "Marina Parrish - Calm & Friendly",
+      "voice_id": "z6IL64JEh0CBzgxqqwsE"
     },
     "brisbois": {
       "name": "Inge Brisbois",
@@ -621,10 +621,10 @@
     },
     "lam": {
       "name": "Wing Lam",
-      "direction": "Master plumber.",
+      "direction": "Master plumber. Plain and sure of herself.",
       "status": "cast",
-      "voice": "Noah - Old, Experienced and Wise",
-      "voice_id": "OlQWvlX92ByiBPMvucf0"
+      "voice": "Elisabeth - Clear, Expressive, Explainer",
+      "voice_id": "vuw8rJElcMQRFPMdcL7R"
     },
     "arcand": {
       "name": "Simone Arcand",
@@ -4349,6 +4349,27 @@
       "status": "cast",
       "voice": "Todd - Clear, Engaging and Educational",
       "voice_id": "g14YnDYCsy3k7XLlcKlO"
+    },
+    "mann": {
+      "name": "Jas Mann",
+      "direction": "The unit's previous tenant. Dry, done with the landlord.",
+      "status": "cast",
+      "voice": "Veronika - Sarcastic sassy & Lively",
+      "voice_id": "OKGMpOFvhRDBGmrIHdgO"
+    },
+    "ruel": {
+      "name": "Jayden Ruel",
+      "direction": "Cart attendant, Riverbend Foods, 17. Chatty.",
+      "status": "cast",
+      "voice": "Joshua - Friendly & conversationalist",
+      "voice_id": "8If8KZIREHzx1MdV2Lvx"
+    },
+    "fournier": {
+      "name": "Jace Fournier",
+      "direction": "Bartender at the Gantry. Easygoing.",
+      "status": "cast",
+      "voice": "Jason - Laid-back Pennsylvania Native",
+      "voice_id": "wsmWQZw0e2lG40JNeUVJ"
     }
   }
 }
