@@ -301,7 +301,33 @@
           "d1-02b.lead.player.05"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Ravi Bhullar", "lines": ["Ravi, 31. Our client."], "photo": "bhullar", "note": "Ravi Bhullar, 31, shift lead at a parcel depot. Charged with possession of stolen property. He says he bought the snowblower in December for $450 cash from a man named Kyle."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["Stolen: December", "Garage, Calder Heights", "Owner: G. Vandermeer", "Found: March", "Swapline ad, $1,100", "Seller: R. Bhullar"], "note": "The police report: Gail Vandermeer's snowblower went from her garage in December. In March she knew it from the photo in Ravi's Swapline ad, by the plywood chute guard and the broomstick handle."},
+        {"id": "meet-ravi", "kind": "note", "title": "Ravi's story", "lines": ["\"Moving sale\" ad", "Asked if it was stolen", "$450, donut shop lot", "Used it all winter"]},
+        {"id": "chat", "kind": "page", "title": "Swapline chat", "lines": ["December 17, 9:14 p.m.", "\"is it stolen lol\"", "", "\"lol no its my dads hes", "moving to the coast\"", "", "\"ok can u bring manual\""]},
+        {"id": "swapline", "kind": "page", "title": "Seller record", "lines": ["Account: kyle_sallow", "Opened: November", "14 listings reported", "stolen", "Every ad: \"moving sale\"", "Banned: January"]},
+        {"id": "serial-check", "kind": "page", "title": "Norcrest warranty", "lines": ["Registered December 20", "Name: Ravi Bhullar", "His address", "His phone number", "", "No earlier owner on file"]},
+        {"id": "neighbour", "kind": "photo", "title": "Mrs. Hrynchuk", "lines": ["He cleared her walk, 6 a.m."], "photo": "hrynchuk"},
+        {"id": "engine-shop", "kind": "photo", "title": "Arlo Brezden", "lines": ["$450: good, not impossible"], "photo": "petrenko"},
+        {"id": "arrest-video", "kind": "page", "title": "Body camera", "lines": ["March meet-up", "Purcell arrests Ravi", "Four questions first", "\"I knew it was cheap\"", "", "Then: right to a lawyer"]},
+        {"id": "donut-lot", "kind": "note", "title": "Daybreak Donuts", "lines": ["Nobody remembers Kyle", "Camera keeps 30 days", "December is long gone"]}
+      ],
+      "strings": [
+        {"from": "meet-ravi", "to": "report", "why": "He put a stolen machine up for sale under his own name."},
+        {"from": "chat", "to": "meet-ravi", "why": "It's there in writing: he asked if it was stolen, and he was told no."},
+        {"from": "swapline", "to": "chat", "why": "The seller who said \"no\" had fourteen listings reported stolen."},
+        {"from": "swapline", "to": "meet-ravi", "why": "The same \"moving sale\" line went on every ad the seller posted."},
+        {"from": "serial-check", "to": "report", "why": "He registered a stolen machine to himself, with his address on it."},
+        {"from": "serial-check", "to": "chat", "why": "The sale was December 17. He sent in the warranty three days later."},
+        {"from": "neighbour", "to": "meet-ravi", "why": "She watched him use it all winter, in full view of the street."},
+        {"from": "engine-shop", "to": "report", "why": "$1,100 in March is what everyone asks. $450 from someone in a hurry isn't proof of anything."},
+        {"from": "arrest-video", "to": "engine-shop", "why": "\"Cheap\" is what he said. A good deal, says the mechanic, not an impossible one."},
+        {"from": "arrest-video", "to": "meet-ravi", "why": "He said the questions came before the lawyer. Her own camera agrees."}
+      ]
+    }
   },
   "motions": [
     {

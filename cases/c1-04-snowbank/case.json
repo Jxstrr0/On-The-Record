@@ -285,7 +285,31 @@
           "c1-04.lead.player.03"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Leonard Haugen", "lines": ["Haugen, 63. The accused."], "photo": "haugen", "note": "Leonard Haugen, 63, retired. Charged with uttering threats. He says the word he shouted was \"bury\", as in snow."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Bluffside Crescent", "Complainant: C. Bellamy", "Haugen shouts from the", "end of his driveway:", "", "\"I'll burn your garage", "down\""], "note": "The police file: Curtis Bellamy says his neighbour shouted \"I'll burn your garage down\" from the end of his driveway, after a winter of snow blown onto it."},
+        {"id": "doorbell", "kind": "page", "title": "Doorbell clip", "lines": ["\"I'll b--- your garage,", "Bellamy!\"", "", "The name: clear", "The word: lost in wind"]},
+        {"id": "audio-expert", "kind": "page", "title": "Audio report", "lines": ["Dr. I. Varnum", "Wind filtered out", "An \"r\". Ends on \"n\".", "No \"d\", no \"ee\".", "", "\"Burn\": PROBABLE"]},
+        {"id": "meet-bellamys", "kind": "photo", "title": "Anjali Bellamy", "lines": ["She heard \"burn\""], "photo": "anjali"},
+        {"id": "ask-natarajan", "kind": "photo", "title": "Cst. Natarajan", "lines": ["Notes written next morning"], "photo": "natarajan"},
+        {"id": "complaints", "kind": "page", "title": "Police call history", "lines": ["Caller: L. Haugen", "About: snow, 3 times", "", "Last: 2 days before", "\"Caller says he'll deal", "with it himself\""]},
+        {"id": "street", "kind": "photo", "title": "Bluffside Crescent", "lines": ["Taller than the mailbox"], "photo": "snowbank"}
+      ],
+      "strings": [
+        {"from": "doorbell", "to": "police", "why": "The camera caught the shout and lost the one word that matters."},
+        {"from": "audio-expert", "to": "doorbell", "why": "With the wind taken out, the word ends on an \"n\"."},
+        {"from": "audio-expert", "to": "accused", "why": "\"Bury\" ends in \"ee\". She doesn't hear one, but she only says probable."},
+        {"from": "meet-bellamys", "to": "police", "why": "His wife heard \"burn\" through the kitchen window."},
+        {"from": "meet-bellamys", "to": "audio-expert", "why": "An ear at the window and an expert, and they hear the same word."},
+        {"from": "ask-natarajan", "to": "accused", "why": "He said \"bury\" that same night, at his own door."},
+        {"from": "ask-natarajan", "to": "police", "why": "Her notes say \"burn\", but she wrote them from Bellamy's complaint."},
+        {"from": "complaints", "to": "accused", "why": "Two days earlier he said he'd deal with it himself."},
+        {"from": "complaints", "to": "meet-bellamys", "why": "Neither side was being a good neighbour that week."},
+        {"from": "street", "to": "complaints", "why": "This is what the three calls were about."}
+      ]
+    }
   },
   "motions": [
     {

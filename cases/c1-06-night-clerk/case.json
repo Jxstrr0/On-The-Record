@@ -323,7 +323,34 @@
           "c1-06.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brett Vantassel", "lines": ["Vantassel, 29. The accused."], "photo": "vantassel", "note": "Brett Vantassel, 29. Charged with robbery. Constable Reyes stopped him twenty minutes later and six blocks east, with twenties and a roll of loonies in his pockets."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Ferry Street Market", "11 p.m.  Hooded man", "holds something up", "Taken: $340, from till", "20 min., 6 blocks east:", "stop, torn reflective", "strip on jacket"], "note": "The police file: a hooded man held something up to the night clerk at the Ferry Street Market and took $340 from the till."},
+        {"id": "clerk", "kind": "photo", "title": "Tomasz Wierzba", "lines": ["\"A knife or something\""], "photo": "wierzba"},
+        {"id": "cctv", "kind": "page", "title": "Store camera", "lines": ["Hood up, face down", "Dark work jacket", "Left sleeve strip: TORN", "Right hand: out of frame", "Takes: twenties, a roll", "of loonies"]},
+        {"id": "arrest-report", "kind": "page", "title": "Arrest report", "lines": ["Jacket: left strip torn", "$310 in twenties", "1 roll of loonies", "", "Caution given after \"a", "brief exchange about the", "weapon\""]},
+        {"id": "reyes-car", "kind": "photo", "title": "Constable Reyes", "lines": ["Asked before the caution"], "photo": "reyes"},
+        {"id": "lineup", "kind": "page", "title": "Photo lineup", "lines": ["10 photos, one at a time", "Picked: number 6", "\"Seventy percent.", "The eyes.\"", "", "First, he drew the blade:", "hooked tip"]},
+        {"id": "drain", "kind": "photo", "title": "Storm drain", "lines": ["Two blocks away. Hooked tip."], "photo": "drain"},
+        {"id": "phone", "kind": "page", "title": "Phone location", "lines": ["10:58  Sector facing the", "store", "Then: east, to the stop", "", "Lives 2 blocks away:", "there most nights"]},
+        {"id": "prints", "kind": "note", "title": "Fingerprints", "lines": ["A hundred hands a day", "Smudges", "Nothing usable"]}
+      ],
+      "strings": [
+        {"from": "clerk", "to": "police", "why": "He saw a silver blade with a curved tip. On the 911 call it was \"a knife or something\"."},
+        {"from": "cctv", "to": "clerk", "why": "The clerk saw a blade held low. The camera can't see that hand."},
+        {"from": "arrest-report", "to": "cctv", "why": "The torn strip and the loonies on camera are the ones Reyes found."},
+        {"from": "arrest-report", "to": "police", "why": "Three hundred and forty taken, three hundred and ten and a roll of loonies found."},
+        {"from": "reyes-car", "to": "arrest-report", "why": "The \"brief exchange\" was a question about the knife, before he was told of his rights."},
+        {"from": "lineup", "to": "accused", "why": "The clerk picked his photo, and said he was seventy percent sure."},
+        {"from": "lineup", "to": "clerk", "why": "He drew the blade before he saw a single photo."},
+        {"from": "drain", "to": "lineup", "why": "The knife from the drain has the hooked tip he drew."},
+        {"from": "drain", "to": "reyes-car", "why": "\"I tossed it\" is what sent the search to the drains. It was taken before any caution."},
+        {"from": "phone", "to": "accused", "why": "His phone was by the store at 10:58. But he lives two blocks from the store."},
+        {"from": "phone", "to": "arrest-report", "why": "East from the store to the spot where Reyes stopped him."}
+      ]
+    }
   },
   "motions": [
     {

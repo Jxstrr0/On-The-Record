@@ -220,7 +220,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "There's a camera over the bar. It doesn't see the till screen, but it sees who's standing at it.",
-        "summary": "On twenty-two of the thirty-one voids, Brynn is at the till. On nine the camera is blocked by a stack of glass racks. On two, a coworker, Jace Fournier, is at the till when a void goes through under her login.",
+        "summary": "On twenty of the thirty-one voids, Brynn is at the till. On nine the camera is blocked by a stack of glass racks. On two, a coworker, Jace Fournier, is at the till when a void goes through under her login.",
         "reveals": [
           "ev:camera",
           "fact:fournier-login"
@@ -305,7 +305,32 @@
           "c1-02b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brynn Varden", "lines": ["Varden, 31. The accused."], "photo": "varden", "note": "Brynn Varden, 31, bartender at the Gantry. Charged with theft under $5,000. She says four people use that till, the codes are no secret, and her cash deposits are tips."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["The Gantry, Old Market", "Missing: $1,940", "Six weeks last fall", "38 voids after cash paid", "31 on login 07, Varden", "", "4 bartenders, 1 till"], "note": "The police file: $1,940 went missing through drinks rung in and voided after the customer paid cash. Thirty-one of the thirty-eight voids were under Brynn's login."},
+        {"id": "meet-bachand", "kind": "photo", "title": "Declan Bachand", "lines": ["Tips pooled. Codes: birthdays!"], "photo": "bachand"},
+        {"id": "till-log", "kind": "page", "title": "Void report", "lines": ["38 voids, all cash", "Login 07:   31", "Others:      7", "", "Mostly 12:40 to 1:15,", "when 07 closes alone"]},
+        {"id": "bar-camera", "kind": "page", "title": "Bar camera", "lines": ["31 voids on login 07", "20  Varden at the till", "9  blocked, glass racks", "2  FOURNIER at the till"]},
+        {"id": "bank", "kind": "page", "title": "Bank records", "lines": ["B. Varden, Ferry Street", "Every Monday, in cash:", "$300 to $420", "Six weeks:     $2,310", "", "Before October: almost", "none"]},
+        {"id": "talk-trudel", "kind": "photo", "title": "Aimee Trudel", "lines": ["Saw a twenty in the apron"], "photo": "trudel"},
+        {"id": "ask-fournier", "kind": "note", "title": "Jace Fournier", "lines": ["Forgot his own code", "Used hers, twice", "A spilled pitcher", "Wrote it in shift book"]},
+        {"id": "regulars", "kind": "note", "title": "The Friday regulars", "lines": ["Won't talk to the Crown", "\"Brynn's a sweetheart\"", "Back to his crossword"]}
+      ],
+      "strings": [
+        {"from": "meet-bachand", "to": "accused", "why": "She calls the cash tips. Since October the tips go on payroll."},
+        {"from": "meet-bachand", "to": "police", "why": "The codes are birthdays, and the staff know each other's. A login isn't a person."},
+        {"from": "till-log", "to": "police", "why": "Most of her voids come at close, when she runs the till alone."},
+        {"from": "bar-camera", "to": "till-log", "why": "The till says whose code it was. The camera says who was standing there."},
+        {"from": "bar-camera", "to": "meet-bachand", "why": "Someone else did use her code, on camera, twice."},
+        {"from": "bank", "to": "accused", "why": "Tips, she says. But before October she deposited almost no cash at all."},
+        {"from": "bank", "to": "meet-bachand", "why": "Tips stopped being cash in October. That's when her cash deposits began."},
+        {"from": "talk-trudel", "to": "till-log", "why": "She saw a twenty go into the apron at close, when most of the voids happen."},
+        {"from": "ask-fournier", "to": "bar-camera", "why": "The two times the camera caught him, he can explain, and it's in the shift book."},
+        {"from": "ask-fournier", "to": "police", "why": "Two of the thirty-one are his. That leaves twenty-nine."}
+      ]
+    }
   },
   "motions": [
     {
@@ -431,11 +456,11 @@
       "shift": {
         "identity": 2
       },
-      "summary": "The bar camera shows Brynn at the till for twenty-two of the voids. The two nights a coworker used her login are in his shift book, explained. The rest are hers.",
+      "summary": "The bar camera shows Brynn at the till for twenty of the voids. The two nights a coworker used her login are in his shift book, explained. The rest are hers.",
       "themes": [
         {
           "id": "twenty-two",
-          "label": "Twenty-two times at the till",
+          "label": "Twenty times at the till",
           "issues": [
             "identity"
           ],
@@ -1061,7 +1086,7 @@
     {
       "id": "camera",
       "name": "the bar camera",
-      "description": "The bar camera at the void times: Brynn at the till for twenty-two voids; a stack of racks blocks nine; Jace Fournier at the till for two.",
+      "description": "The bar camera at the void times: Brynn at the till for twenty voids; a stack of racks blocks nine; Jace Fournier at the till for two.",
       "side": "claim",
       "through": [
         "bachand",
@@ -1131,7 +1156,7 @@
     {
       "id": "k-camera",
       "party": "claim",
-      "label": "She was at the till for twenty-two of them",
+      "label": "She was at the till for twenty of them",
       "issue": "identity",
       "delta": 8,
       "needs": [
@@ -1336,7 +1361,7 @@
     {
       "id": "c1-02b.lead.player.03",
       "speaker": "player",
-      "text": "Twenty-two voids, Brynn at the till. Nine, a rack of glasses in the way. And two where Jace Fournier is at the till and the void is on her login."
+      "text": "Twenty voids, Brynn at the till. Nine, a rack of glasses in the way. And two where Jace Fournier is at the till and the void is on her login."
     },
     {
       "id": "c1-02b.lead.player.04",
@@ -1437,7 +1462,7 @@
     {
       "id": "c1-02b.opening.player.07",
       "speaker": "player",
-      "text": "On twenty-two of those voids, the camera shows Ms. Varden at the till."
+      "text": "On twenty of those voids, the camera shows Ms. Varden at the till."
     },
     {
       "id": "c1-02b.opening.player.08",
@@ -1871,7 +1896,7 @@
     {
       "id": "c1-02b.exhibit.purcell.03",
       "speaker": "purcell",
-      "text": "Twenty-two voids, the accused at the till. Two, Mr. Fournier. Nine, the racks."
+      "text": "Twenty voids, the accused at the till. Two, Mr. Fournier. Nine, the racks."
     },
     {
       "id": "c1-02b.exhibit.player.04",
@@ -1901,7 +1926,7 @@
     {
       "id": "c1-02b.closing.player.03",
       "speaker": "player",
-      "text": "The camera shows her at the till for twenty-two of the voids. Not a login. Her."
+      "text": "The camera shows her at the till for twenty of the voids. Not a login. Her."
     },
     {
       "id": "c1-02b.closing.player.04",

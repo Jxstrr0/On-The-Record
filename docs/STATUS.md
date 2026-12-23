@@ -54,13 +54,25 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **23 December 2026, 1.13.1.0. Every stage 1 visitor speaks.** Kelbo said
+- **23 December 2026, 1.14.1.0. Every stage 1 visitor speaks.** Kelbo said
   "Record them all" to the 101 office lines that had no recording (limit
   12,000 credits; 11,565 characters used). The voice plan now records whatever
   a visitor says in an `inOffice` lead. New voices for Jas Mann, Jayden Ruel
   and Jace Fournier; Wing Lam and Bev Ostby recast to women, with their three
   older lines recorded again.
 
+- **23 December 2026, 1.14.0.0. Real notes and string in every stage 1
+  case.** The case board from R. v. Dupuis is now in the other 19 stage 1
+  trials, on both paths (Kelbo: "yeah we can run them in more cases"). Each
+  has its own notes, pages, portraits and string, and ten new place pictures
+  (`art/office/board_photos.py`): a parkade, an alley, a rink, a snowbank, a
+  storm drain. Board portraits are framed from the top of the head and taken
+  while the head is level (`tools/board-portraits.cjs`). Two slips in the
+  case text are fixed: the Gantry's bar camera counts add up to thirty-one
+  (R. v. Varden), and Juno's January licence no longer comes two weeks before
+  a September split (R. v. Redekop). The shared second-chance files have no
+  investigation, so no board. Stages 2 to 4 still need a `pinboard` in their
+  offices.
 - **23 December 2026, 1.13.0.0. People in the office, all of stage 1.** Kelbo
   liked the first case ("Look good, load good"), so all 22 stage 1 files (both
   chairs and the shared ones) now seat their people by your desk: the intake,

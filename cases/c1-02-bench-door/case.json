@@ -264,7 +264,30 @@
           "c1-02.lead.player.03"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Wade Kostiuk", "lines": ["Kostiuk, 44. The accused."], "photo": "kostiuk", "note": "Wade Kostiuk, 44, a hockey parent. Charged with assault. He says he slipped on a wet mat and grabbed the referee to stay up."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Ironbridge rink", "Referee: M. Oduya, 16", "Kostiuk came through the", "bench gate onto the ice", "Referee put on his back", "", "He says: wet mat, slipped"], "note": "The police file: at his son's game, Kostiuk came through the bench gate onto the ice and put Mateo Oduya, 16, on his back. He also says the referee was jabbing a finger in his face."},
+        {"id": "meet-mateo", "kind": "photo", "title": "Mateo Oduya", "lines": ["\"Bumped\", then \"shoved\""], "photo": "oduya"},
+        {"id": "talk-coach", "kind": "photo", "title": "Ravi Dhaliwal", "lines": ["\"I'll sort that kid out\""], "photo": "dhaliwal"},
+        {"id": "parent-video", "kind": "page", "title": "Parent's video", "lines": ["Mateo points at the door,", "a foot from his face", "Kostiuk opens the gate", "Steps onto the ice", "Shoves with both hands", "Mateo falls"]},
+        {"id": "rinkcast", "kind": "photo", "title": "Arena camera", "lines": ["From the rafters. Steady feet."], "photo": "rink"},
+        {"id": "ask-attendant", "kind": "photo", "title": "Jesse Brandvold", "lines": ["Dry mats, third period"], "photo": "brandvold"},
+        {"id": "association", "kind": "note", "title": "Discipline file", "lines": ["Two suspensions", "Abusing referees", "Can't use it: not proof", "of this time"]}
+      ],
+      "strings": [
+        {"from": "meet-mateo", "to": "police", "why": "He told him to leave the bench. Kostiuk opened the gate instead."},
+        {"from": "talk-coach", "to": "accused", "why": "He says he slipped. The coach heard what he said before he went through."},
+        {"from": "parent-video", "to": "accused", "why": "Both hands, on video. That isn't grabbing on to stay up."},
+        {"from": "parent-video", "to": "meet-mateo", "why": "\"He bumped me,\" he said that night. The video shows a shove, and his own finger first."},
+        {"from": "rinkcast", "to": "accused", "why": "From above, he's steady on his feet before the push."},
+        {"from": "rinkcast", "to": "parent-video", "why": "Two cameras, two angles, one push."},
+        {"from": "ask-attendant", "to": "accused", "why": "The mat he calls wet was laid dry that period."},
+        {"from": "ask-attendant", "to": "rinkcast", "why": "The attendant and the camera both saw him step through and push."},
+        {"from": "talk-coach", "to": "parent-video", "why": "\"I'll sort that kid out myself,\" and seconds later the gate opens."}
+      ]
+    }
   },
   "motions": [
     {

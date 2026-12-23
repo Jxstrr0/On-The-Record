@@ -20,7 +20,7 @@ Nothing non-commercial, no-derivatives or share-alike.
 | --- | --- | --- | --- |
 | Longlight Interactive logo (`public/brand/`) | Longlight Interactive | All rights reserved | Official press-kit files, unchanged |
 | On the Record app icon (`public/icons/`, `public/favicon.svg`) | Longlight Interactive | All rights reserved | The arms of Northmark, drawn in code (`art/icon/make.py`) |
-| Case board photos (`public/board/`) | Longlight Interactive | All rights reserved | Two night scenes modelled in code (`art/office/board_photos.py`), and portraits of the game's own 3D cast (`tools/board-portraits.cjs`; the bodies are credited under 3D) |
+| Case board photos (`public/board/`) | Longlight Interactive | All rights reserved | Places modelled in code (`art/office/board_photos.py`), and portraits of the game's own 3D cast (`tools/board-portraits.cjs`; the bodies are credited under 3D) |
 | Home screen pictures (`public/home/`) | Longlight Interactive | All rights reserved | The Provincial Court, rendered from the game's own room |
 
 ## 3D, textures, audio

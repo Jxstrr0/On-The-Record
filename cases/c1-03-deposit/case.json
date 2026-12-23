@@ -278,7 +278,31 @@
           "c1-03.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brock Sandvik", "lines": ["Sandvik, 51. The accused."], "photo": "sandvik", "note": "Brock Sandvik, 51, renovation contractor. Charged with fraud under $5,000. His lawyer says the business simply failed."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Complainant: H. Varga, 68", "Calder Heights", "Deposit paid:  $4,200", "For: new bathroom", "Start dates given:  3", "Work done:       none", "Repaid:          none"], "note": "The police file: Hilda Varga paid Sandvik a $4,200 deposit to redo her bathroom. He promised three start dates, did no work and never repaid her."},
+        {"id": "meet-hilda", "kind": "photo", "title": "Hilda Varga", "lines": ["\"Starting Monday.\" 3 Mondays."], "photo": "varga"},
+        {"id": "bank", "kind": "page", "title": "Company bank records", "lines": ["The 3rd", "In   Varga      $4,200", "Same afternoon", "Out  old debt   $4,000", "Next week", "Out  Tamarack     $600"]},
+        {"id": "supplier", "kind": "photo", "title": "Nora Sutter", "lines": ["Account frozen. No credit."], "photo": "sutter"},
+        {"id": "other-customers", "kind": "photo", "title": "Gwen Pelchat", "lines": ["Paid $3,000. Got nothing."], "photo": "pelchat"},
+        {"id": "registry", "kind": "page", "title": "Corporate registry", "lines": ["Sandvik Home Renovations", "STRUCK OFF, July", "Reason: did not file", "", "New: BSR Contracting", "A week after her last", "start date"]},
+        {"id": "site-visit", "kind": "photo", "title": "The bathroom", "lines": ["Pink tile, 1979. Untouched."], "photo": "bathroom"}
+      ],
+      "strings": [
+        {"from": "meet-hilda", "to": "police", "why": "She kept every text. Three Mondays, then nothing."},
+        {"from": "bank", "to": "police", "why": "Her cheque went in, and $4,000 went out to an old debt the same afternoon."},
+        {"from": "bank", "to": "meet-hilda", "why": "While he was texting \"starting Monday\", her money was already gone."},
+        {"from": "supplier", "to": "bank", "why": "The $600 of lumber went back for a refund two days later."},
+        {"from": "supplier", "to": "accused", "why": "His account was already frozen when he took her cheque."},
+        {"from": "other-customers", "to": "police", "why": "Four deposits that month. She wasn't the only one waiting."},
+        {"from": "other-customers", "to": "accused", "why": "One customer did get her deck. The defence will say that's a business failing, not a fraud."},
+        {"from": "registry", "to": "accused", "why": "The company that \"failed\" was struck off in July, before he took her money."},
+        {"from": "registry", "to": "meet-hilda", "why": "Her contract is with a company that no longer existed."},
+        {"from": "site-visit", "to": "meet-hilda", "why": "Nobody disputes this part. It's what he knew that you have to prove."}
+      ]
+    }
   },
   "motions": [
     {

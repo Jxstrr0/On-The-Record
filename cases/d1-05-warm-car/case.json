@@ -284,7 +284,33 @@
           "d1-05.lead.natarajan.02"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Simone Arcand", "lines": ["Simone, 41. Our client."], "photo": "arcand", "note": "Simone Arcand, 41, accountant. Charged with care or control of a vehicle over the legal limit. She never drove. She says she was waiting for a cab."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["Sallow Grand parkade", "Minus thirty-four", "Asleep, driver's seat", "Engine running", "Two breath tests:", "over the limit"], "note": "The police report: Simone was found asleep in the driver's seat of her running car after her office party. Two breath tests put her over the limit."},
+        {"id": "meet-simone", "kind": "note", "title": "Simone's story", "lines": ["Cab booked, 11:42", "50-minute wait", "Lobby locked", "Back seat full of boxes"]},
+        {"id": "cab-records", "kind": "page", "title": "Cab booking", "lines": ["Booked    11:42 p.m.", "Assigned  12:31", "Arrived   12:44", "", "\"I'm in my car, silver", "Civic, parkade level 2\""]},
+        {"id": "talk-declan", "kind": "photo", "title": "Declan Moss", "lines": ["He saw the cab booking"], "photo": "moss"},
+        {"id": "breath-video", "kind": "page", "title": "Breath room camera", "lines": ["1:01  She arrives", "1:04  Hiccup", "1:07  First sample", "", "6 minutes, not 15"]},
+        {"id": "calibration", "kind": "note", "title": "Breath machine", "lines": ["Checked on schedule", "Every test in range", "The machine was fine"]},
+        {"id": "visit-parkade", "kind": "photo", "title": "The parkade", "lines": ["No heat. Lobby locks at 12."], "photo": "parkade"},
+        {"id": "ask-guard", "kind": "photo", "title": "Arlo Pettigrew", "lines": ["\"Reached toward the door\""], "photo": "pettigrew"},
+        {"id": "ask-natarajan", "kind": "photo", "title": "Cst. Natarajan", "lines": ["Every box ticked"], "photo": "natarajan"}
+      ],
+      "strings": [
+        {"from": "meet-simone", "to": "report", "why": "Engine on for the heat, says Simone. Engine on is enough, says the Crown."},
+        {"from": "cab-records", "to": "meet-simone", "why": "The booking is real, and so is the wait."},
+        {"from": "cab-records", "to": "report", "why": "She told the driver to find her in that car. That isn't someone planning to drive."},
+        {"from": "talk-declan", "to": "cab-records", "why": "He saw the booking on her phone at the parkade door."},
+        {"from": "talk-declan", "to": "meet-simone", "why": "\"I'll wait in the car, it's warm,\" she told him."},
+        {"from": "breath-video", "to": "report", "why": "The first test came six minutes after she arrived, and after a hiccup."},
+        {"from": "calibration", "to": "breath-video", "why": "Nothing wrong with the machine. The trouble is how long they waited."},
+        {"from": "visit-parkade", "to": "meet-simone", "why": "The lobby does lock at midnight. The car was the warm place left."},
+        {"from": "ask-guard", "to": "report", "why": "She reached toward the door. That's where the window button is."},
+        {"from": "ask-natarajan", "to": "report", "why": "\"Unsteady on feet\" was ticked before Simone stood up."}
+      ]
+    }
   },
   "motions": [
     {

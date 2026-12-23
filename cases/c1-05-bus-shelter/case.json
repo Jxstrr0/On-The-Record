@@ -281,7 +281,32 @@
           "c1-05.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Kayla Strom", "lines": ["Strom, 24. The accused."], "photo": "strom", "note": "Kayla Strom, 24. Charged with impaired driving by cannabis. She says her friend Kai Lindell was driving and ran."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Gault Street, 2 a.m.", "Through a red light, into", "a bus shelter", "Owner: K. Strom, found in", "the PASSENGER seat", "Blood test: THC"], "note": "The police file: Kayla's car went through a red light and into a bus shelter. Police found her in the passenger seat with a head wound. A drug evaluator found her impaired, and her blood showed THC."},
+        {"id": "shelter-witness", "kind": "photo", "title": "Rosalind Fenn", "lines": ["Saw a woman, driver's door"], "photo": "fenn"},
+        {"id": "impound", "kind": "photo", "title": "The impound lot", "lines": ["Seat all the way forward"], "photo": "impound"},
+        {"id": "evaluator", "kind": "photo", "title": "Cst. Pankratz", "lines": ["Eye exam, in a hallway"], "photo": "pankratz"},
+        {"id": "road-log", "kind": "page", "title": "Road log", "lines": ["Gault Street", "12:50 a.m.  Sanded", "Minus 14, dry", "", "Other slides: none"]},
+        {"id": "car-log", "kind": "page", "title": "Car app log", "lines": ["1:41 a.m.", "Key fob 1 (hers)", "Profile: KAYLA", "Seat: her position", "", "Note: anyone with that", "fob loads her profile"]},
+        {"id": "find-kai", "kind": "photo", "title": "Kai Lindell", "lines": ["\"I ran because of the warrant\""], "photo": "lindell"},
+        {"id": "tox-expert", "kind": "note", "title": "Toxicologist", "lines": ["THC level: not much", "use on its own", "\"Consistent with", "recent use\""]}
+      ],
+      "strings": [
+        {"from": "shelter-witness", "to": "police", "why": "She was in the passenger seat when police came. The witness saw her get in on that side."},
+        {"from": "shelter-witness", "to": "accused", "why": "Kayla says he drove. Rosalind saw a woman climb out from behind the wheel."},
+        {"from": "impound", "to": "accused", "why": "The seat is set for someone five foot two. She is. Kai is six foot one."},
+        {"from": "evaluator", "to": "police", "why": "The evaluation and the blood test point the same way, but the eye exam was done in a hallway."},
+        {"from": "road-log", "to": "police", "why": "Sanded an hour before, and dry. The road didn't put that car in the shelter."},
+        {"from": "car-log", "to": "impound", "why": "The car moved the seat to her position about twenty minutes before the crash."},
+        {"from": "car-log", "to": "accused", "why": "It was her key and her profile. But anyone holding that key would load it."},
+        {"from": "find-kai", "to": "shelter-witness", "why": "He ran, as she saw. He says it was the warrant."},
+        {"from": "find-kai", "to": "accused", "why": "Each of them says the other was driving."},
+        {"from": "tox-expert", "to": "evaluator", "why": "A number on its own won't prove she was impaired. The evaluation has to."}
+      ]
+    }
   },
   "motions": [
     {

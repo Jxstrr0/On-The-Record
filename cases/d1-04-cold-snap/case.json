@@ -312,7 +312,35 @@
           "d1-04.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Owen Fairbairn", "lines": ["Owen, 29. Our client."], "photo": "fairbairn", "note": "Owen Fairbairn, 29, emergency nurse. His landlord is suing him for a burst pipe that flooded the unit below while he was away over New Year's."},
+        {"id": "report", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Rennick v. Fairbairn", "Unit below     $6,200", "Repainting     $2,100", "New carpet     $3,300", "Total         $11,600", "", "Cause: heat too low?"], "note": "The landlord's claim: three bills for the flood on Ferry Street. He says Owen let the flat freeze in a minus thirty-eight cold snap. Each bill is decided on the balance of probabilities."},
+        {"id": "meet-owen", "kind": "note", "title": "Owen's story", "lines": ["Heat left at 18", "Every window closed", "Four days in Greyhorn", "Carpet was already bad"]},
+        {"id": "thermo-log", "kind": "page", "title": "Thermostat history", "lines": ["Set to 18 all four days", "Indoors: 17 to 18", "", "January 3, 5:52 a.m.", "POWER LOST"]},
+        {"id": "move-in", "kind": "page", "title": "Move-in report", "lines": ["Carpet: worn, stained,", "bedroom and entry", "Walls: scuffs and nail", "holes throughout", "", "Signed: C. Rennick"]},
+        {"id": "last-tenant", "kind": "page", "title": "Email, last January", "lines": ["J. Mann:", "\"Kitchen pipe froze", "again, the wall is ice", "cold.\"", "C. Rennick:", "\"I'll get to it in the", "spring.\""]},
+        {"id": "visit-unit", "kind": "photo", "title": "The kitchen wall", "lines": ["No insulation. 1974 newspaper!"], "photo": "pipewall"},
+        {"id": "own-plumber", "kind": "photo", "title": "Wing Lam", "lines": ["It would freeze even at 18"], "photo": "lam"},
+        {"id": "ask-ambrose", "kind": "photo", "title": "Mrs. Ambrose", "lines": ["\"Something flapping\""], "photo": "ambrose"},
+        {"id": "photo-dates", "kind": "page", "title": "Photo dates", "lines": ["\"The damage\": walls,", "carpet", "Taken: January 24", "Flood: January 3", "", "Drywall already out"]},
+        {"id": "permits", "kind": "note", "title": "City permits", "lines": ["2009: new furnace", "Nothing since", "Proves nothing either way"]}
+      ],
+      "strings": [
+        {"from": "meet-owen", "to": "report", "why": "The claim says he let it freeze. He says he left the heat at 18."},
+        {"from": "thermo-log", "to": "meet-owen", "why": "The thermostat backs him up: 18 the whole four days."},
+        {"from": "thermo-log", "to": "report", "why": "It was never cold inside until the water reached the breaker."},
+        {"from": "move-in", "to": "report", "why": "He wants $3,300 for a carpet he'd signed for as worn and stained."},
+        {"from": "move-in", "to": "meet-owen", "why": "The carpet was bad before Owen ever lived there, and it's in writing."},
+        {"from": "last-tenant", "to": "report", "why": "The landlord knew that pipe froze. He'd said he'd get to it."},
+        {"from": "visit-unit", "to": "last-tenant", "why": "The ice-cold wall she wrote about has nothing in it but newspaper."},
+        {"from": "own-plumber", "to": "visit-unit", "why": "A bare line in a north wall. About $200 of foam would have fixed it."},
+        {"from": "own-plumber", "to": "thermo-log", "why": "At minus thirty-eight that pipe freezes with the heat at 18, and 18 is where it was."},
+        {"from": "ask-ambrose", "to": "visit-unit", "why": "What she saw flapping by the bathroom window was a broken vent, not a curtain."},
+        {"from": "photo-dates", "to": "report", "why": "His pictures of \"the damage\" came after his own crew started tearing out walls."}
+      ]
+    }
   },
   "motions": [
     {
