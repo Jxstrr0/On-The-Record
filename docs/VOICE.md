@@ -54,6 +54,7 @@ ElevenLabs `eleven_v4`. A case's key moments are 26 to 30 files and about
 | The 24 file pairs of stages 1 and 2 (d1-02b to d1-05b, c1-02b to c1-05b, d2-02b to d2-09b, c2-02b to c2-09b), their witness calls and three intake variants (0.99.9.1) | 754 | about 75,300 |
 | What visitors say in the office in the other stage 1 cases, and three Lam and Ostby lines again in women's voices (1.14.1.0) | 104 | about 11,600 |
 | What visitors say in the office in the stage 2 cases (1.15.0.0) | 112 | about 13,800 |
+| Holly Gagne's four lines (R. v. Wasylyshen) in a new voice, because her old one was switched off (1.15.0.1) | 4 | 422 |
 
 Every key moment, bark and library take is now recorded (0.90.8.0): 3,019
 files. The last 1,147 went through the regular ElevenLabs API instead of
