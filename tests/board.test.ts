@@ -34,8 +34,8 @@ describe('the case board', () => {
     }
   });
 
-  it('is there for every stage 1 trial, and something ties to the case\'s own papers', () => {
-    for (const id of readdirSync('cases').filter((d) => /^[cd]1-/.test(d))) {
+  it('is there for every stage 1 and 2 trial, and something ties to the case\'s own papers', () => {
+    for (const id of readdirSync('cases').filter((d) => /^[cd][12]-/.test(d))) {
       const b = load(id).investigation.board;
       expect(b, id).toBeDefined();
       const start = b!.pins.filter((p) => p.start).map((p) => p.id);

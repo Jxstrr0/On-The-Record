@@ -315,7 +315,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Ryan Delorme", "lines": ["Delorme, 27. The accused."], "photo": "delorme", "note": "Ryan Delorme, 27, Swiftbite driver. Charged with dangerous driving causing bodily harm. His lawyer says the light was changing and the cyclist was hard to see."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Gault and Quarter", "Thursday, 9:14 p.m.", "Cyclist: L. Sokolowski, 34", "Pelvis broken, 3 weeks in", "hospital", "", "Driver: 3 deliveries late"], "note": "The police file: a Swiftbite driver's hatchback went through the light at Gault and Quarter and hit Leah Sokolowski, 34, cycling home. She spent three weeks in hospital. He had three deliveries running late."},
+        {"id": "gps", "kind": "page", "title": "Swiftbite GPS", "lines": ["Gault St., last 2 blocks:", "71 km/h  (limit 50)", "", "9:14:09  Crosses Quarter", "", "No slowing until after"]},
+        {"id": "signal", "kind": "page", "title": "City signal log", "lines": ["Gault:", "  amber     4.0 s", "  all red   1.0 s", "Car enters: RED + 2.6 s", "", "Quarter:", "  green for 1.5 s"]},
+        {"id": "bus-video", "kind": "photo", "title": "The 4 bus camera", "lines": ["Red light. Her lights are on."], "photo": "crossing"},
+        {"id": "tkachuk", "kind": "photo", "title": "Deb Tkachuk", "lines": ["\"Blue light on his chin\""], "photo": "tkachuk"},
+        {"id": "app-log", "kind": "page", "title": "App server log", "lines": ["9:10  \"running late\"", "9:12  \"running late\"", "9:13  \"running late\"", "9:14:05  ORDER 4: ACCEPT", "", "(tapped while moving)"]},
+        {"id": "policy", "kind": "page", "title": "Driver handbook, p. 2", "lines": ["\"Never touch the app while", "your vehicle is moving.", "Pull over to accept", "orders.\"", "", "Signed: R. Delorme, March"]},
+        {"id": "recon", "kind": "page", "title": "Reconstruction", "lines": ["Braking before impact:", "NONE", "After:               11 m", "Brakes on: 0.3 s AFTER", "", "Eyes up: would have braked"]},
+        {"id": "doorbells", "kind": "note", "title": "Doorbell cameras", "lines": ["Two, both on porches", "One cat"]}
+      ],
+      "strings": [
+        {"from": "gps", "to": "police", "why": "Late, and doing 71 in a 50."},
+        {"from": "signal", "to": "gps", "why": "Put his clock beside the city's: the light had been red for 2.6 seconds."},
+        {"from": "signal", "to": "accused", "why": "\"The light was changing.\" It had changed."},
+        {"from": "bus-video", "to": "signal", "why": "The bus was stopped at the same red he drove through."},
+        {"from": "bus-video", "to": "accused", "why": "\"Hard to see.\" A white light in front and a red one behind."},
+        {"from": "tkachuk", "to": "bus-video", "why": "The driver of that bus saw his face as he went by."},
+        {"from": "app-log", "to": "tkachuk", "why": "Looking down at his lap. The app knows why."},
+        {"from": "app-log", "to": "gps", "why": "Order accepted at 9:14:05. In the intersection at 9:14:09."},
+        {"from": "policy", "to": "app-log", "why": "He signed the rule in March."},
+        {"from": "policy", "to": "accused", "why": "His lawyer blames the app. The app told him to pull over."},
+        {"from": "recon", "to": "app-log", "why": "No brakes until after he hit her."}
+      ]
+    }
   },
   "motions": [
     {

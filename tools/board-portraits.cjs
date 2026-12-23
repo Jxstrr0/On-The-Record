@@ -11,11 +11,17 @@ const fs = require('node:fs');
 
 const URL = process.env.URL || 'http://localhost:8124/';
 const PEOPLE = `
-  abbey abernathy ambrose anjali arcand bachand beaulac becker bekkers bhullar brandvold cheung dacosta
-  desjarlais dhaliwal dupuis fairbairn fediuk fenn finn haugen hiebert hrynchuk kostiuk kovacs lachance lam
-  lindell mapplebeck marangoni martel moss natarajan nordstrom oduya pankratz pelchat pelletier petrenko
-  pettigrew pruden purcell pyne quast redekop reyes rourke sadeghi sandvik sawchyn strathy strom sutter
-  thibodeau trudel vantassel varden varga whitecalf wierzba
+  abbey abernathy ambrose amundsen anjali arcand arsenault ashby babiuk bachand bayliss beaulac beaulieu
+  becker bekkers bhullar bly brandvold brekke brennan calloway charpentier cheung dacosta danylo delorme
+  desjarlais dhaliwal dmytruk dupuis dyck dziedzic eberle esau evan fairbairn fediuk fenn fiddler finn fisk
+  fyfe gagne gareau goertzen grewal haddad hanowski haugen haverstock hiebert hiltz holloway hrynchuk kachur
+  karimi kell kirkness kostash kostiuk kovacs kuzma kyle lachance lam lauzon lepine lindell lusk mapplebeck
+  marangoni martel moss mwangi nakamura natarajan ngo nolin nordstrom oduya okimaw okonjo okoro ostergaard
+  ouellette pahl pankratz peake pelchat pelletier pelly petrenko pettigrew poitras pruden purcell pyne quast
+  quinlan quintero redekop reimer reyes rourke ruthven ruzicka sadeghi sandvik sarna sawchyn seaborn semenko
+  solberg stobbe strathy strom sundqvist sutter teichroeb thakkar thibodeau tkachuk trudel tymchuk vandale
+  vandenberg vantassel varden varga villeneuve vold warkentin wasylyshen weber whitecalf whitfield wiens
+  wierzba wozniak yakimchuk zayac zurowski
 `.trim().split(/\s+/);
 // The backdrops, dealt out by name so a face keeps its own when others are added.
 const WALLS = ['#8d9299', '#9a8f76', '#5d6b7c', '#7f8a80', '#a08a7c'];
@@ -52,6 +58,9 @@ async function shoot(browser, name) {
       if (pool) await view.show(pool.body, { ...pool, face: name });
       // Catch them with their head level: watch a while, then stop at the next moment as good as the best.
       const p = view.person;
+      // eyes open: no blink starts while they're being watched
+      p.blinkStart = -1;
+      p.nextBlink = Infinity;
       const head = p.bones.head;
       const axes = [0, 1, 2].map((i) => head.position.clone().setFromMatrixColumn(head.matrixWorld, i).normalize().y);
       const up = axes.map(Math.abs).indexOf(Math.max(...axes.map(Math.abs)));

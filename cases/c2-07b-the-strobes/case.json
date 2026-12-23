@@ -307,7 +307,34 @@
           "c2-07b.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Vince Charpentier", "lines": ["Charpentier, 38. The accused."], "photo": "charpentier", "note": "Vince Charpentier, 38, parkade security guard. Charged with personating a peace officer. He says the lights are for car shows, and his cousin borrows the car."},
+        {"id": "dashcam", "start": true, "kind": "photo", "title": "Mackenzie's dashcam", "lines": ["\"Carrow Police, licence...\""], "photo": "strobes", "note": "Mackenzie Lepine's dashcam. Twice in November a black Charger with red and blue strobes pulled over a woman driving alone on Coulee Road. A man in a black jacket held up a gold badge and said \"Carrow Police\". There's no face and no front plate."},
+        {"id": "meet-zurowski", "kind": "photo", "title": "Jocelyn Zurowski", "lines": ["Read it in her mirror: GKV"], "photo": "zurowski"},
+        {"id": "read-tip", "kind": "page", "title": "Crime Stoppers tip", "lines": ["Anonymous", "\"Check out a guy called", "Tank who drives a black", "Charger in the Flats.\"", "", "Found: nobody"]},
+        {"id": "read-registry", "kind": "page", "title": "Plate search", "lines": ["GKV, black sedans:", "  Dodge Charger", "    V. CHARPENTIER", "  Malibu", "  Camry", "", "Chargers: ONE"]},
+        {"id": "search-charger", "kind": "page", "title": "Search warrant", "lines": ["Grille: red, blue strobes", "Dash: hidden switch", "Glovebox: gold badge,", "\"Special Constable\"", "Console: velcro patch,", "POLICE"]},
+        {"id": "get-order", "kind": "page", "title": "Strobeline order", "lines": ["September", "LED grille kit, red/blue", "Badge wallet, \"Special", "Constable\"", "Ship to: V. CHARPENTIER", "", "\"Show use only\""]},
+        {"id": "talk-lepine", "kind": "photo", "title": "Mackenzie Lepine", "lines": ["Kept her licence six minutes"], "photo": "lepine"},
+        {"id": "get-parkade-logs", "kind": "page", "title": "Parkade log & gate", "lines": ["Shift log: on post,", "10 p.m. to 6 a.m.", "", "Gate camera:", "11:40  Charger OUT", "12:35  Charger IN"]},
+        {"id": "canvass-gas", "kind": "note", "title": "The gas station", "lines": ["Keeps one week", "November is gone"]}
+      ],
+      "strings": [
+        {"from": "meet-zurowski", "to": "accused", "why": "A compass tattooed on the back of his right hand. That can be checked."},
+        {"from": "read-registry", "to": "meet-zurowski", "why": "Three letters, one black Charger in the province."},
+        {"from": "read-registry", "to": "read-tip", "why": "\"Tank\" is a name nobody can find. The plate has one."},
+        {"from": "search-charger", "to": "dashcam", "why": "The strobes, the badge and the patch, all in his car."},
+        {"from": "search-charger", "to": "accused", "why": "He says car shows. The badge was in the glovebox."},
+        {"from": "get-order", "to": "search-charger", "why": "He bought the lights and the badge wallet together."},
+        {"from": "get-order", "to": "accused", "why": "His card and his address, not his cousin's."},
+        {"from": "talk-lepine", "to": "dashcam", "why": "Her camera caught the voice. She remembers the rest."},
+        {"from": "talk-lepine", "to": "accused", "why": "He smelled of a parkade. Charpentier guards one."},
+        {"from": "get-parkade-logs", "to": "accused", "why": "On post all night, says his log. The gate saw his car leave."},
+        {"from": "get-parkade-logs", "to": "meet-zurowski", "why": "Her stop fits inside the hour the Charger was gone."}
+      ]
+    }
   },
   "motions": [
     {

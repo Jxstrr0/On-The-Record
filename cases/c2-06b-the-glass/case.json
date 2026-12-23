@@ -293,7 +293,32 @@
           "c2-06b.lead.player.09"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Jarrod Kuzma", "lines": ["Kuzma, 31. The accused."], "photo": "kuzma", "note": "Jarrod Kuzma, 31, line cook. Charged with break and enter. He says he cut his hand on Saturday night at his sister's, and that he shops there."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Tallgrass Cannabis", "Sunday, 3:14 a.m.", "Lower pane kicked in", "Seventy seconds", "Taken: $3,400 and till", "", "Blood on glass and floor:", "J. KUZMA"], "note": "The police file: at 3:14 a.m. on a Sunday someone kicked in the store's glass door and left seventy seconds later with $3,400 of product and the till drawer. The blood on the glass is Kuzma's."},
+        {"id": "read-ident", "kind": "photo", "title": "Scene photo", "lines": ["On the raw edge of the break"], "photo": "glass"},
+        {"id": "read-lab", "kind": "page", "title": "DNA report", "lines": ["Glass edge: male profile", "Floor, 2 drops: same", "Match: J. KUZMA", "Chance: under 1 in a", "trillion", "", "Swab: 9 hours in the van"]},
+        {"id": "watch-store-video", "kind": "page", "title": "Store camera, 3:14", "lines": ["Kicks the pane, crawls in", "Clutches RIGHT hand", "Drips across the floor", "Fills bag left-handed", "Pulls the till drawer", "", "No face"]},
+        {"id": "find-stobbe", "kind": "photo", "title": "Ervin Stobbe", "lines": ["Found the till in his bin"], "photo": "stobbe"},
+        {"id": "get-er-record", "kind": "page", "title": "Triage note", "lines": ["Sunday, 4:20 a.m.", "J. KUZMA", "Cut, RIGHT palm: 7", "stitches", "\"Cut hand on broken", "bottle at home\"", "", "Saturday: no visit"]},
+        {"id": "canvass-gault", "kind": "note", "title": "Gault Street, 3 a.m.", "lines": ["Bakery opens at five", "Bedrooms face the back", "No witnesses"]},
+        {"id": "phone-records", "kind": "note", "title": "His phone location", "lines": ["Lives two blocks away", "Always on Gault Street", "Proves nothing"]}
+      ],
+      "strings": [
+        {"from": "read-ident", "to": "police", "why": "That edge didn't exist until the pane was kicked in."},
+        {"from": "read-ident", "to": "accused", "why": "Shopping there doesn't put his blood inside a break."},
+        {"from": "read-lab", "to": "read-ident", "why": "The same man on the glass and on the floor."},
+        {"from": "read-lab", "to": "accused", "why": "It's his. The swab's nine hours in the van are the defence's best line."},
+        {"from": "watch-store-video", "to": "read-ident", "why": "He comes through the glass holding his hand, and leaves drops behind him."},
+        {"from": "find-stobbe", "to": "accused", "why": "Two doors down from where he lives."},
+        {"from": "find-stobbe", "to": "watch-store-video", "why": "The till drawer he pulled out, with a bloody paper towel in it."},
+        {"from": "get-er-record", "to": "watch-store-video", "why": "The right hand on camera. The right palm an hour later."},
+        {"from": "get-er-record", "to": "accused", "why": "He says Saturday, at his sister's. He told the nurse a bottle at home."},
+        {"from": "get-er-record", "to": "police", "why": "Sixty-six minutes after the glass broke."}
+      ]
+    }
   },
   "motions": [
     {

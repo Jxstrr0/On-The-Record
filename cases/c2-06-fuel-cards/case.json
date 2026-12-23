@@ -303,7 +303,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Kent Brennan", "lines": ["Brennan, 52. The accused."], "photo": "brennan", "note": "Kent Brennan, 52, yard foreman at Northline Grain Terminal. Charged with theft over $5,000. His lawyer says the yard ran on loose fuel all winter."},
+        {"id": "police", "start": true, "kind": "page", "title": "Fuel card log", "lines": ["Ironbridge Cardlock", "Cards: trucks 14 and 22", "Fills:                63", "Diesel:          $11,800", "", "Both trucks: parked, no", "batteries", "Card box key: Brennan"], "note": "The card log: over the winter the cards for two trucks were used 63 times, for $11,800 of diesel. Both trucks were parked with their batteries out. Brennan keeps the key to the card box."},
+        {"id": "camera", "kind": "photo", "title": "The pump camera", "lines": ["Silver pickup, 41 of 63"], "photo": "pump"},
+        {"id": "plate", "kind": "page", "title": "Registration", "lines": ["Silver pickup", "Owner: K. BRENNAN", "", "Insurance photos, spring:", "black headache rack", "transfer tank in the box"]},
+        {"id": "ostergaard", "kind": "photo", "title": "Arvid Ostergaard", "lines": ["Sixty cents a litre, cash"], "photo": "ostergaard"},
+        {"id": "roster", "kind": "page", "title": "Yard roster", "lines": ["Truck 14: back row Nov 4", "Truck 22: back row Nov 4", "Batteries: in the shop", "Moved: April", "", "Loaders: own tank on site"]},
+        {"id": "haverstock", "kind": "photo", "title": "Lorne Haverstock", "lines": ["\"He helped me write the rule\""], "photo": "haverstock"},
+        {"id": "fuel-book", "kind": "page", "title": "Yard fuel book", "lines": ["20 L   loader    K.B.", "40 L   loader    K.B.", "20 L   loader    K.B.", "", "Brennan signed: 11", "Cardlock fills: 0 of 63"]},
+        {"id": "red-pickup", "kind": "photo", "title": "Rollie Peake", "lines": ["Three fills, all signed for"], "photo": "peake"},
+        {"id": "other-customers", "kind": "note", "title": "Other cardlock users", "lines": ["Forty companies", "None tied to Northline"]}
+      ],
+      "strings": [
+        {"from": "camera", "to": "police", "why": "41 of the 63 fills went into one silver pickup."},
+        {"from": "plate", "to": "camera", "why": "The plate, the rack and the tank are all Brennan's."},
+        {"from": "plate", "to": "accused", "why": "His name is on the registration."},
+        {"from": "ostergaard", "to": "plate", "why": "The same truck and the same tank, delivering next door all winter."},
+        {"from": "ostergaard", "to": "accused", "why": "\"Leftover from work,\" he told his neighbour."},
+        {"from": "roster", "to": "police", "why": "Trucks with no batteries don't burn $11,800 of diesel."},
+        {"from": "haverstock", "to": "accused", "why": "The key is on his ring. The only spare is in the manager's desk."},
+        {"from": "fuel-book", "to": "haverstock", "why": "The rule: every can signed for. He helped write it."},
+        {"from": "fuel-book", "to": "police", "why": "He signed for jerry cans. Not one cardlock fill is in there."},
+        {"from": "red-pickup", "to": "camera", "why": "The red truck on three of the fills, explained."},
+        {"from": "red-pickup", "to": "fuel-book", "why": "Peake wrote his down the next morning."}
+      ]
+    }
   },
   "motions": [
     {

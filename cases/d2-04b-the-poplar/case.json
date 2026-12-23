@@ -279,7 +279,32 @@
           "d2-04b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Navdeep Grewal", "lines": ["Navdeep, 46. Our client."], "photo": "grewal", "note": "Navdeep Grewal, 46, transit dispatcher. His neighbour's thirty-metre poplar came down across his garage and the car inside it."},
+        {"id": "claim", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Grewal v. Gerwing", "Garage roof, deductible", "and cleanup:    $10,000", "", "She says: a freak storm,", "and nobody could have", "known"], "note": "Navdeep's claim against Greta Gerwing, 74, for the garage roof, his deductible and the cleanup: $10,000. The defence: a freak storm, and nobody could have known."},
+        {"id": "meet-navdeep", "kind": "note", "title": "Navdeep's story", "lines": ["Warned her, fall 2024", "Mushrooms at the base", "Dug a fence trench", "Snapped a metre up"]},
+        {"id": "stump", "kind": "photo", "title": "The stump", "lines": ["65% hollow at the break"], "photo": "stump"},
+        {"id": "tree-service", "kind": "page", "title": "Ilnicki Tree Care", "lines": ["Quote, May 2025", "Mrs. G. Gerwing", "\"Large poplar, heart rot", "at base, conks present.", "Recommend removal this", "season.\"          $1,900"]},
+        {"id": "mailbox-note", "kind": "page", "title": "Navdeep's note", "lines": ["October 2024", "\"Greta, I'm worried about", "this tree... Happy to", "share the cost.\"", "", "Her son: \"Mom got your", "note. We'll deal with it\""]},
+        {"id": "get-weather", "kind": "page", "title": "Weather record", "lines": ["Peak gust 1:20 a.m.", "91 km/h", "(over 90 most summers)", "Trees down: 14", "Poplar or willow: 11"]},
+        {"id": "garage-quotes", "kind": "page", "title": "Repair quotes", "lines": ["Roof A:          $8,400", "Roof B:          $8,900", "Deductible:      $1,000", "Tree removal:      $600"]},
+        {"id": "city-311", "kind": "note", "title": "City 311 file", "lines": ["One call: Navdeep", "\"Private property\"", "Nobody ever looked"]}
+      ],
+      "strings": [
+        {"from": "meet-navdeep", "to": "claim", "why": "She says nobody could have known. He says he told her."},
+        {"from": "mailbox-note", "to": "meet-navdeep", "why": "The note he remembers, with the photos and a date."},
+        {"from": "mailbox-note", "to": "claim", "why": "\"Mom got your note.\" So somebody did know."},
+        {"from": "tree-service", "to": "claim", "why": "A professional told her to take it down that season."},
+        {"from": "tree-service", "to": "stump", "why": "He saw heart rot from outside. The drill found it inside."},
+        {"from": "stump", "to": "meet-navdeep", "why": "It broke above the ground, through the rot. The roots by his trench held."},
+        {"from": "get-weather", "to": "claim", "why": "A strong gust, but not a freak one."},
+        {"from": "get-weather", "to": "stump", "why": "A sound tree that size should have stood up to that wind."},
+        {"from": "garage-quotes", "to": "claim", "why": "The roof, the deductible and the cleanup, with paper for each."},
+        {"from": "city-311", "to": "meet-navdeep", "why": "He says he called the city. They have the call."}
+      ]
+    }
   },
   "motions": [
     {

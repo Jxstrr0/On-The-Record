@@ -320,7 +320,35 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Nadia Kostash", "lines": ["Nadia. Our client."], "photo": "kostash", "note": "Nadia Kostash owns the Ballast Room. Shane Pruitt is suing her for a broken wrist."},
+        {"id": "claim", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Pruitt v. Kostash", "Wages, 12 weeks, and pain", "Total:          $14,500", "", "Kitchen, 1 a.m. Friday", "Doorman walked him out", "Four concrete steps", "(Pruitt was banned)"], "note": "Pruitt's claim: he got into the kitchen by the staff door at 1 a.m. though he was banned. Teo Marangoni walked him out by the arm, and he fell on the back steps. He wants $14,500 for twelve weeks of wages and his pain."},
+        {"id": "meet-nadia", "kind": "note", "title": "Nadia's story", "lines": ["New rule: call police", "Teo called 911 first", "She keeps a salt log", "(A slip in November)"]},
+        {"id": "grace", "kind": "photo", "title": "Grace Abernathy", "lines": ["He pulled free and swung"], "photo": "abernathy"},
+        {"id": "hospital", "kind": "page", "title": "Hospital records", "lines": ["Blood alcohol: 0.19", "Wrist: fall backwards on", "an open hand", "Cast off: week 6", "Cleared to work: week 7"]},
+        {"id": "employer", "kind": "page", "title": "Employer's letter", "lines": ["Laid off: December 15", "Recall:   March 1", "Returned: March 1", "", "Drywall, seasonal"]},
+        {"id": "nine-one-one", "kind": "page", "title": "911 call, 12:58 a.m.", "lines": ["TEO: \"Banned guy in our", "kitchen. I'm going to", "walk him out the back.\"", "DISPATCH: \"Twenty", "minutes.\"", "TEO: \"I'll be gentle.\""]},
+        {"id": "door-audio", "kind": "page", "title": "Front door, 12:40", "lines": ["TEO: \"You're banned,", "Shane.\"", "PRUITT: \"Fine. I'll come", "in the back like last", "time.\""]},
+        {"id": "salt", "kind": "page", "title": "Salt log", "lines": ["Back steps", "11:00 p.m.   salted  T.M.", "12:30 a.m.   salted", "", "Kept since November"]},
+        {"id": "dez", "kind": "note", "title": "Dez Brodeur", "lines": ["Went home at midnight", "Never saw the steps", "Only what Pruitt said"]},
+        {"id": "socials", "kind": "note", "title": "Pruitt's posts", "lines": ["Old hockey clips", "Hates bars", "Nothing this winter"]}
+      ],
+      "strings": [
+        {"from": "meet-nadia", "to": "claim", "why": "She has a rule for people who won't leave: call the police."},
+        {"from": "nine-one-one", "to": "meet-nadia", "why": "Teo followed her rule. He called before he touched him."},
+        {"from": "nine-one-one", "to": "grace", "why": "\"I'll be gentle,\" he said. Grace saw him walk Pruitt, not drag him."},
+        {"from": "grace", "to": "claim", "why": "He fell because he pulled loose and swung."},
+        {"from": "hospital", "to": "grace", "why": "Backwards, with a hand out behind him: the bone and the witness agree."},
+        {"from": "hospital", "to": "claim", "why": "He wants twelve weeks. The clinic cleared him at seven."},
+        {"from": "employer", "to": "claim", "why": "He was already laid off when he fell. There were no wages to lose."},
+        {"from": "door-audio", "to": "claim", "why": "Turned away at the front, he said he'd come in the back."},
+        {"from": "salt", "to": "meet-nadia", "why": "The log she started in November has the steps salted twice that night."},
+        {"from": "salt", "to": "claim", "why": "If he blames ice, there's a log."},
+        {"from": "dez", "to": "claim", "why": "His own witness had gone home before the fall."}
+      ]
+    }
   },
   "motions": [
     {

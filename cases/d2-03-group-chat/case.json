@@ -271,7 +271,33 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Joseph Mwangi", "lines": ["Joseph, 20. Our client."], "photo": "mwangi", "note": "Joseph Mwangi, 20, engineering student and flyer carrier. Charged with break and enter. A group chat had already posted his photo as \"the guy casing houses\"."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["47 Bluffside Crescent", "4:10 p.m.  Open garage", "Taken: set of golf clubs", "", "Doorbell clip: 6 seconds", "Homeowner \"recognized\"", "the flyer carrier"], "note": "The Crown's file: someone walked into Neil Ostlund's open garage at 4:10 p.m. and took a set of golf clubs. Ostlund \"recognized\" Joseph on six seconds of doorbell video."},
+        {"id": "meet-joseph", "kind": "note", "title": "Joseph's story", "lines": ["Yellow vest, always", "Every drop is logged", "Doesn't own a bike", "Someone took his picture"]},
+        {"id": "gps", "kind": "page", "title": "Drop log", "lines": ["3:52  47 Bluffside Cres.", "4:02  Ridgeback Close", "4:10  Ridgeback Close", "      a drop every 40 s"]},
+        {"id": "full-video", "kind": "photo", "title": "The whole video", "lines": ["Hoodie, no vest, and a bike"], "photo": "driveway"},
+        {"id": "chat", "kind": "page", "title": "Bluffside Watch", "lines": ["Oct 9:  \"Flyer kid,", "probably fine, just FYI.\"", "Oct 11, EDITED:", "\"Guy casing houses on", "Bluffside.\"", "", "Ostlund: \"It's HIM\""]},
+        {"id": "notes", "kind": "page", "title": "Natarajan's notes", "lines": ["Dated: the morning after", "\"Slim, 20s, grey hoodie,", "casing houses in the", "area\"", "", "Full video: not viewed"]},
+        {"id": "pelly", "kind": "photo", "title": "Agnes Pelly", "lines": ["\"He waves. This one didn't.\""], "photo": "pelly"},
+        {"id": "cameras", "kind": "note", "title": "Six more doorbells", "lines": ["Five see only a step", "One sees a bird feeder", "Nothing useful"]}
+      ],
+      "strings": [
+        {"from": "meet-joseph", "to": "report", "why": "He was on that street with flyers. He says he was there about four, and gone."},
+        {"from": "gps", "to": "report", "why": "At 4:10, when the clubs went, he was two streets away."},
+        {"from": "gps", "to": "meet-joseph", "why": "He said every drop is logged. The log has him at that door at 3:52."},
+        {"from": "full-video", "to": "report", "why": "The Crown has six seconds. The camera kept forty."},
+        {"from": "full-video", "to": "meet-joseph", "why": "No vest, and he rides off on a bike. Joseph has a vest and no bike."},
+        {"from": "full-video", "to": "gps", "why": "3:52 on the camera, 3:52 in the log: Joseph leaves a flyer and goes."},
+        {"from": "chat", "to": "report", "why": "Ostlund \"recognized\" a man the chat had already accused."},
+        {"from": "chat", "to": "meet-joseph", "why": "The picture the lady took in October, and what she wrote under it."},
+        {"from": "notes", "to": "chat", "why": "\"Casing houses\": the constable's words are the chat's words."},
+        {"from": "pelly", "to": "full-video", "why": "She saw what the camera saw: grey hoodie, a bike, a golf bag."},
+        {"from": "pelly", "to": "client", "why": "She knows him from his rounds, and says it wasn't him."}
+      ]
+    }
   },
   "motions": [
     {

@@ -282,7 +282,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Marvin Dyck", "lines": ["Marvin, 58. Our client."], "photo": "dyck", "note": "Marvin Dyck, 58, City of Carrow plow operator. Charged with dangerous driving causing bodily harm. He had been driving for fourteen hours."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Bridge Road, 4:40 a.m.", "Blowing snow", "Pedestrian: C. Bayliss,", "44. Leg, collarbone", "Average speed: 38 km/h", "Hours at the wheel: 14", "", "\"Tired, and too fast\""], "note": "The Crown's file: in blowing snow, Marvin's plow hit Colleen Bayliss, 44, as she crossed Bridge Road mid-block. The Crown says a tired man drove too fast into weather he couldn't see through."},
+        {"id": "meet-marvin", "kind": "note", "title": "Marvin's story", "lines": ["22 years, no claims", "Radioed in: \"I'm done\"", "Told to keep going", "Slowed. Lights all on."]},
+        {"id": "blade-log", "kind": "page", "title": "Truck's own log", "lines": ["Block before:  38 (avg)", "Last 150 m:    31, slowing", "Brake: 1.4 s before", "", "Wing plow: out, throwing", "right, away from the stop"]},
+        {"id": "dispatch", "kind": "page", "title": "Radio log", "lines": ["2:41 a.m.", "UNIT 14: \"I'm at twelve,", "I'm done, my eyes are", "going.\"", "TETRAULT: \"Negative.\"", "", "Past 12 hours: 6 drivers"]},
+        {"id": "weather", "kind": "page", "title": "Carrow airport", "lines": ["4:00 to 5:00 a.m.", "Blowing snow", "Visibility 200 m, 100 in", "gusts. Wind to 60", "", "Buses pulled: 4:15"]},
+        {"id": "solheim", "kind": "page", "title": "Engineer's report", "lines": ["Person visible at:   22 m", "To stop from 31:     30 m", "", "\"A perfect driver at", "thirty-one hits her too.\""]},
+        {"id": "scene", "kind": "photo", "title": "Bridge Road", "lines": ["A path worn in the snowbank"], "photo": "bridgeroad"},
+        {"id": "bayliss", "kind": "photo", "title": "Colleen Bayliss", "lines": ["\"I didn't see it either\""], "photo": "bayliss"},
+        {"id": "dashcam", "kind": "note", "title": "Dash cameras", "lines": ["City plows have none", "Two phones, wrong road"]}
+      ],
+      "strings": [
+        {"from": "meet-marvin", "to": "report", "why": "Fourteen hours, and he'd asked to stop at twelve."},
+        {"from": "dispatch", "to": "meet-marvin", "why": "He says he radioed in. It's on the log."},
+        {"from": "dispatch", "to": "report", "why": "\"My eyes are going.\" It helps him, and the Crown will read it too."},
+        {"from": "blade-log", "to": "report", "why": "38 was the block before. At the end he was at 31, and braking."},
+        {"from": "blade-log", "to": "meet-marvin", "why": "He says he'd slowed. The truck agrees."},
+        {"from": "weather", "to": "report", "why": "The city had already pulled its buses off the road."},
+        {"from": "solheim", "to": "blade-log", "why": "From 31, he needed 30 metres. He had 22."},
+        {"from": "solheim", "to": "bayliss", "why": "Nobody could see far in that. Not him, and not her."},
+        {"from": "scene", "to": "bayliss", "why": "She crossed where she always does. So does everyone."},
+        {"from": "scene", "to": "report", "why": "Mid-block, with the nearest crosswalk 280 metres away."},
+        {"from": "bayliss", "to": "dispatch", "why": "She doesn't want him in jail. She blames the fourteen hours."}
+      ]
+    }
   },
   "motions": [
     {

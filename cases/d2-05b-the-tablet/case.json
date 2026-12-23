@@ -296,7 +296,33 @@
           "d2-05b.lead.player.05"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Halyna Babiuk", "lines": ["Halyna, 52. Our client."], "photo": "babiuk", "note": "Halyna Babiuk, 52, night cleaner. Charged with theft under $5,000. She says she meant to hand the tablet in on her day off."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Tablet left on No. 9 bus", "Owner: W. Ngo, student", "Found at 1:10 a.m.", "Traced 13 days later to", "an apartment in the Flats", "", "Call to a pawn shop from", "the accused's phone"], "note": "The police file: Halyna found a tablet at the end of the number 9 line and took it home. Thirteen days later police followed it to her apartment. In between, someone phoned a pawn shop from her phone."},
+        {"id": "meet-halyna", "kind": "note", "title": "Halyna's story", "lines": ["Lost and found was shut", "Posted it next morning", "Battery died", "Going in on Saturday"]},
+        {"id": "group-post", "kind": "page", "title": "Flats Lost and Found", "lines": ["7:52 a.m.", "\"Found black tablet on #9", "bus last night. Tell me", "what's on the lock screen", "and it's yours.\"", "", "Seen by 31. Replies: 0"]},
+        {"id": "transit", "kind": "page", "title": "Transit lost & found", "lines": ["Counter: 9 to 4", "Weekdays only", "", "Tablet reported lost: the", "first morning"]},
+        {"id": "read-file", "kind": "page", "title": "Location & call record", "lines": ["Day 1    Lost Mode on", "Day 9    Charged. Message", "         shows", "Day 10   Call: pawn shop", "Day 13   Police. \"I was", "bringing it Saturday.\""]},
+        {"id": "talk-danylo", "kind": "photo", "title": "Danylo Babiuk", "lines": ["He made the call, not her"], "photo": "danylo"},
+        {"id": "ask-clerk", "kind": "photo", "title": "Stepan Dmytruk", "lines": ["\"Sounded like a kid\""], "photo": "dmytruk"},
+        {"id": "call-ngo", "kind": "photo", "title": "Wen Ngo", "lines": ["Not in the Flats group"], "photo": "ngo"},
+        {"id": "driver", "kind": "note", "title": "The number 9 driver", "lines": ["Remembers nothing", "\"Everyone's asleep,", "including me\""]}
+      ],
+      "strings": [
+        {"from": "meet-halyna", "to": "report", "why": "She took it home because everything was closed at 1:10 a.m."},
+        {"from": "group-post", "to": "meet-halyna", "why": "She says she posted it the next morning. Here it is, 7:52."},
+        {"from": "group-post", "to": "report", "why": "A thief doesn't usually ask who owns it."},
+        {"from": "transit", "to": "meet-halyna", "why": "It was shut that night. It's open on weekdays, though, not Saturdays."},
+        {"from": "read-file", "to": "meet-halyna", "why": "She told the police \"Saturday\" too, the moment they came."},
+        {"from": "talk-danylo", "to": "read-file", "why": "Day nine, his borrowed charger. Day ten, his call to the pawn shop."},
+        {"from": "talk-danylo", "to": "report", "why": "The call came from her phone. It was her son's voice."},
+        {"from": "ask-clerk", "to": "talk-danylo", "why": "The clerk heard a boy's voice cracking."},
+        {"from": "call-ngo", "to": "group-post", "why": "The owner never saw the post. She wasn't in the group."},
+        {"from": "call-ngo", "to": "transit", "why": "She reported it lost the first morning."}
+      ]
+    }
   },
   "motions": [
     {

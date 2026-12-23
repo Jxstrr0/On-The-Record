@@ -299,7 +299,34 @@
           "d2-03b.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Clint Kachur", "lines": ["Clint, 34. Our client."], "photo": "kachur", "note": "Clint Kachur, 34, furnace technician and Wednesday night defenceman. Charged with assault with a weapon causing bodily harm. He says he was playing the puck."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Ironbridge rink, 10:30 pm", "Second period, corner", "Stick on R. Dueck's hands", "Wrist: broken", "Referee: 2 min., slashing", "", "Charged that night"], "note": "The police file: in the second period of a men's league game, Clint's stick came down on Reuben Dueck's hands in the corner, and Reuben's wrist was broken. The referee called two minutes for slashing."},
+        {"id": "meet-clint", "kind": "note", "title": "Clint's story", "lines": ["Boarded from behind first", "Reached one-handed", "His glove came down", "Kept in dressing room"]},
+        {"id": "police-notes", "kind": "page", "title": "Chartrand's notes", "lines": ["11:40  \"Told accused to", "remain in dressing room\"", "\"I got him back for the", "hit.\"", "12:05  Arrest, rights", "", "Nothing before 12:05"]},
+        {"id": "get-game-sheet", "kind": "page", "title": "Game sheet", "lines": ["1st  6:12  DUECK", "     5 min., boarding", "2nd  9:48  KACHUR", "     2 min., slashing", "", "Match penalties: none"]},
+        {"id": "find-stream", "kind": "photo", "title": "The livestream", "lines": ["Stick, glove, then the fall"], "photo": "rink"},
+        {"id": "referee", "kind": "photo", "title": "Pascal Gareau", "lines": ["\"I call ten a night\""], "photo": "gareau"},
+        {"id": "surgeon", "kind": "page", "title": "X-ray report", "lines": ["Distal radius, bent back:", "fall on an open hand", "", "Ulna: intact", "(a stick snaps the ulna)"]},
+        {"id": "league-records", "kind": "page", "title": "Discipline binder", "lines": ["R. DUECK", "  Boarding, suspended", "  Fighting, suspended", "C. KACHUR", "  Slashing, 1 game,", "  two seasons ago"]},
+        {"id": "lounge", "kind": "note", "title": "The rink lounge", "lines": ["Nobody saw it", "Or everybody did", "No statements"]}
+      ],
+      "strings": [
+        {"from": "meet-clint", "to": "report", "why": "The same swing. He says it was at the puck."},
+        {"from": "police-notes", "to": "meet-clint", "why": "Told to stay in the room, asked questions, and no word of a lawyer."},
+        {"from": "police-notes", "to": "report", "why": "\"I got him back\" is the Crown's motive, taken before any rights were read."},
+        {"from": "get-game-sheet", "to": "meet-clint", "why": "He says he was boarded in the first. The sheet has the major."},
+        {"from": "get-game-sheet", "to": "report", "why": "Two minutes, and nobody was thrown out."},
+        {"from": "find-stream", "to": "meet-clint", "why": "One hand on the stick, and the glove comes down to meet it."},
+        {"from": "referee", "to": "get-game-sheet", "why": "He wrote a minor. For intent, he'd have written a match penalty."},
+        {"from": "surgeon", "to": "report", "why": "A fall broke that wrist, not a stick across the arm."},
+        {"from": "surgeon", "to": "find-stream", "why": "The stream shows him falling forward onto his hands."},
+        {"from": "league-records", "to": "referee", "why": "Running people all night, he says. The league has suspended Reuben for it."},
+        {"from": "league-records", "to": "client", "why": "One old slashing suspension of his own. The Crown can find it too."}
+      ]
+    }
   },
   "motions": [
     {

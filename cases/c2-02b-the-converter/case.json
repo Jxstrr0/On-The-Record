@@ -305,7 +305,31 @@
           "c2-02b.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brayden Enns", "lines": ["Enns, 29. The accused."], "photo": "wiens", "note": "Brayden Enns, 29, mobile mechanic. Charged with theft under $5,000. He says the converter came off a customer's car."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Willow Street, back lot", "3:05 a.m., February", "2009 Prius: catalytic", "converter sawn off", "", "8:20 a.m.  Enns sells a", "Prius converter, $610"], "note": "The police file: at about 3:05 a.m. someone sawed the catalytic converter off Agatha Morimoto's Prius. At 8:20 the same morning Enns sold a Prius converter to Kessock Metals for $610."},
+        {"id": "pull-scrap-log", "kind": "page", "title": "Kessock purchase log", "lines": ["8:20  1 converter, $610", "Seller: B. ENNS", "Both ends: fresh saw cuts", "Shell: patch ground off", "", "Invoice shown: C. Zayac", "Sold here since Nov: 11"]},
+        {"id": "talk-dziedzic", "kind": "photo", "title": "Brigid Dziedzic", "lines": ["Ladder rack, amber cab lights"], "photo": "dziedzic"},
+        {"id": "send-lab", "kind": "page", "title": "Lab report", "lines": ["Front cut: PHYSICAL MATCH", "to stubs on her Prius", "Rear cut: consistent", "", "Under ground patch: two", "characters, start of her", "plate"]},
+        {"id": "find-zayac", "kind": "photo", "title": "Cyril Zayac", "lines": ["His came off with bolts"], "photo": "zayac"},
+        {"id": "meet-nakamura", "kind": "photo", "title": "Agatha Morimoto", "lines": ["Had her plate etched on it"], "photo": "nakamura"},
+        {"id": "yard-camera", "kind": "note", "title": "Kessock cameras", "lines": ["Wiped every 72 hours", "That morning is gone"]}
+      ],
+      "strings": [
+        {"from": "pull-scrap-log", "to": "police", "why": "Five hours after the theft, with freshly sawn ends."},
+        {"from": "pull-scrap-log", "to": "accused", "why": "He says it's half his trade. He's sold eleven there since November."},
+        {"from": "talk-dziedzic", "to": "police", "why": "She heard the saw at 3:05 and saw a truck like his. On the call she said Dodge."},
+        {"from": "talk-dziedzic", "to": "accused", "why": "A plate starting C H, and his starts C H L."},
+        {"from": "send-lab", "to": "police", "why": "Her pipes and that converter were one piece."},
+        {"from": "send-lab", "to": "pull-scrap-log", "why": "Somebody ground off a patch. The lab read what was under it."},
+        {"from": "find-zayac", "to": "pull-scrap-log", "why": "The invoice he showed was for a job four months old."},
+        {"from": "find-zayac", "to": "send-lab", "why": "The customer's came off with bolts. This one was sawn."},
+        {"from": "meet-nakamura", "to": "send-lab", "why": "She had her plate etched on it. The lab raised the first two characters."},
+        {"from": "meet-nakamura", "to": "police", "why": "It was her car, and she kept the card with a photo of the etching."}
+      ]
+    }
   },
   "motions": [
     {

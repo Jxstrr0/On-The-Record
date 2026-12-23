@@ -304,7 +304,33 @@
           "d2-09b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Nestor Yakimchuk", "lines": ["Nestor, 41. Our client."], "photo": "yakimchuk", "note": "Nestor Yakimchuk, 41, night manager at the Ferry Street Tavern. Charged with arson by negligence. He smoked out back at 12:45."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Behind the tavern", "1:32 a.m., February", "Lost: M. Unruh's garage,", "and the car inside", "Origin: dumpster corral", "\"Probable discarded", "smoking material\""], "note": "The police file: at 1:32 a.m. the dumpster corral and Mavis Unruh's garage beside it caught fire. The Fire Department put the origin in the corral, and the cause as \"probable discarded smoking material\"."},
+        {"id": "meet-nestor", "kind": "note", "title": "Nestor's story", "lines": ["Smoked 12:45, back step", "Butt in the sand can", "Locked up 12:50", "Lid broken since Nov."]},
+        {"id": "read-fire-report", "kind": "page", "title": "Jutras's report", "lines": ["Cause: by elimination", "", "Garage, east wall: block", "heater cord in outlet.", "NOT EXAMINED", "", "Seized: butt can"]},
+        {"id": "canvass-doorbells", "kind": "photo", "title": "Doorbell camera", "lines": ["1:24. A glow at the garage."], "photo": "lane"},
+        {"id": "engineer", "kind": "page", "title": "Engineer's report", "lines": ["V burn: centred on outlet", "Cord: melted copper beads", "(it was live)", "Dumpster: worst on the", "side facing the garage", "", "Origin: the outlet"]},
+        {"id": "can", "kind": "page", "title": "Exhibit: butt can", "lines": ["14 butts, one brand", "All crushed, all cold", "Can: intact, unburned", "1 m from kitchen door"]},
+        {"id": "find-driver", "kind": "photo", "title": "Farid Karimi", "lines": ["Flicked it \"toward\" the bin"], "photo": "karimi"},
+        {"id": "talk-esau", "kind": "photo", "title": "Tyrel Esau", "lines": ["Fired in January. Worked days."], "photo": "esau"},
+        {"id": "regulars", "kind": "note", "title": "The regulars", "lines": ["Gone by 12:20", "Nobody out back"]}
+      ],
+      "strings": [
+        {"from": "meet-nestor", "to": "report", "why": "The Crown says a cigarette. He says his went in the sand."},
+        {"from": "can", "to": "meet-nestor", "why": "His brand, crushed out, in the can he says he uses."},
+        {"from": "can", "to": "report", "why": "The can by the door never burned."},
+        {"from": "read-fire-report", "to": "report", "why": "\"By elimination\", with a plugged-in cord left unexamined."},
+        {"from": "canvass-doorbells", "to": "report", "why": "The glow starts at the garage, minutes before the dumpster burns."},
+        {"from": "engineer", "to": "read-fire-report", "why": "She examined what he only photographed."},
+        {"from": "engineer", "to": "canvass-doorbells", "why": "The camera sees the first glow near that outlet."},
+        {"from": "find-driver", "to": "canvass-doorbells", "why": "The man in the delivery jacket, found. He admits the cigarette."},
+        {"from": "find-driver", "to": "report", "why": "If it was a cigarette, it may not have been Nestor's."},
+        {"from": "talk-esau", "to": "meet-nestor", "why": "He says Nestor always used the dumpster. He worked days, and Nestor fired him."}
+      ]
+    }
   },
   "motions": [
     {

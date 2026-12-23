@@ -294,7 +294,35 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Corey Lusk", "lines": ["Corey, 34. Our client."], "photo": "lusk", "note": "Corey Lusk, 34, roofer, fired from Ostby Roofing in July. Charged with fraud under $5,000. He says the yard foreman, Bev's nephew, gave him the two cheques as his last pay."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Ostby Roofing cheques", "No. 1:   $1,180", "No. 2:     $940", "Payee: C. Lusk", "Cashed: Bridgehead Cash", "Camera: face, and a", "swallow on his hand", "B. Ostby: \"Not mine\""], "note": "The police file: two Ostby Roofing cheques, $1,180 and $940, cashed in October on Corey's own licence. Bev Ostby says she never signed them. The camera shows his face and the swallow tattooed on his hand."},
+        {"id": "meet-lusk", "kind": "note", "title": "Corey's story", "lines": ["Kyle brought the cheques", "\"Bev says sorry\"", "Owed three weeks", "Theft conviction, 2016"]},
+        {"id": "texts", "kind": "page", "title": "Kyle's texts", "lines": ["\"Got your last pay from", "Bev. Daybreak on Gault,", "7.\"", "", "\"Cash it at Bridgehead,", "not our bank. Bev's", "embarrassed.\""]},
+        {"id": "payroll", "kind": "page", "title": "July payroll", "lines": ["Let go July 18: three", "Last 3 weeks: HOLD", "Never paid", "", "C. Lusk held:   $2,120"]},
+        {"id": "yard", "kind": "photo", "title": "Kyle Ostby", "lines": ["The same bird, same hand"], "photo": "kyle"},
+        {"id": "halvorsen", "kind": "page", "title": "Mitch's cheque", "lines": ["Pay to: M. Lofgren", "$760.00", "Signed: B. Ostby", "", "Never cashed.", "In his glovebox."]},
+        {"id": "purcell", "kind": "page", "title": "Purcell's file", "lines": ["Lineup: ten photos,", "one at a time", "Teller: \"the bird on", "the hand\"", "", "Bev named: Corey, only", "Nephew: by phone. Denies."]},
+        {"id": "handwriting", "kind": "page", "title": "Examiner's report", "lines": ["Cheques vs. Bev:", "  not her hand", "Cheques vs. yard orders:", "  very probably the same", "  hand"]},
+        {"id": "bridgehead", "kind": "note", "title": "Bridgehead Cash", "lines": ["ID matched", "Face on camera", "They cash anything", "Nothing new"]}
+      ],
+      "strings": [
+        {"from": "meet-lusk", "to": "report", "why": "He doesn't deny cashing them. He says who handed them to him."},
+        {"from": "texts", "to": "meet-lusk", "why": "Kyle set up the meeting, in writing, just as Corey says."},
+        {"from": "texts", "to": "report", "why": "Bridgehead was Kyle's idea."},
+        {"from": "payroll", "to": "report", "why": "$1,180 and $940 come to $2,120: exactly what the company held back."},
+        {"from": "payroll", "to": "meet-lusk", "why": "He says he was owed three weeks. The register says so too."},
+        {"from": "yard", "to": "report", "why": "The teller's camera caught a swallow on a hand. Kyle has one like it."},
+        {"from": "halvorsen", "to": "yard", "why": "The whole crew got the swallow on one job, Kyle too."},
+        {"from": "halvorsen", "to": "meet-lusk", "why": "Kyle gave Mitch a \"last pay from Bev\" as well."},
+        {"from": "purcell", "to": "yard", "why": "She spoke to the nephew by phone. She never saw his hand."},
+        {"from": "purcell", "to": "client", "why": "He told her about Kyle at his own door."},
+        {"from": "handwriting", "to": "yard", "why": "The orders pinned up in Kyle's trailer match the hand on the cheques."},
+        {"from": "handwriting", "to": "report", "why": "Bev told the truth: she didn't sign them."}
+      ]
+    }
   },
   "motions": [
     {

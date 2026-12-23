@@ -307,7 +307,32 @@
           "c2-03b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brodie Eberle", "lines": ["Eberle, 23. The accused."], "photo": "eberle", "note": "Brodie Eberle, 23, apprentice electrician. Charged with assault causing bodily harm."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Porch, 1:10 a.m.", "I. Quinlan, 24: broken eye", "socket, two teeth", "", "4 a.m.  D. Hanowski swears:", "hit him 3 times, 2 while", "down", "Last week: \"I didn't see\""], "note": "The police file: Isaiah Quinlan was knocked down the porch steps at a house party. Brodie's roommate, Dawson Hanowski, swore on video that Brodie hit him three times, twice while he was down. Last week Dawson said he saw nothing."},
+        {"id": "watch-statement", "kind": "photo", "title": "Dawson's statement", "lines": ["Sworn in, on camera, 4 a.m."], "photo": "hanowski"},
+        {"id": "get-phone-video", "kind": "page", "title": "Layla's phone, 9 sec.", "lines": ["Isaiah shoves", "Brodie punches", "Isaiah falls, out of frame", "Brodie goes after him", "(two thuds)", "\"Brodie, he's done!", "He's done!\""]},
+        {"id": "talk-bourassa", "kind": "page", "title": "Dawson's text", "lines": ["1:14 a.m., to Mei:", "\"brodie just lost it on", "some guy. he kept going.", "i had to pull him off.\""]},
+        {"id": "read-er-chart", "kind": "page", "title": "Emergency chart", "lines": ["Left: eye socket, broken", "Right: cheek cut, tread-", "      shaped bruise", "2 upper teeth broken", "", "One punch and one fall?"]},
+        {"id": "talk-quinlan", "kind": "photo", "title": "Isaiah Quinlan", "lines": ["He shoved first. Then nothing."], "photo": "quinlan"},
+        {"id": "meet-hanowski", "kind": "note", "title": "Dawson, now", "lines": ["\"I was drunk\"", "\"He kept asking\"", "Won't say why it changed", "Keeps checking his phone"]},
+        {"id": "canvass-party", "kind": "note", "title": "The other guests", "lines": ["All in the kitchen", "Nobody saw anything", "Worried about the beer"]}
+      ],
+      "strings": [
+        {"from": "watch-statement", "to": "police", "why": "He was sworn and warned before he said a word. He'd had eight beers, too."},
+        {"from": "get-phone-video", "to": "watch-statement", "why": "The punch, the steps, and Brodie going after him, just as Dawson swore."},
+        {"from": "get-phone-video", "to": "accused", "why": "Someone shouts his name: \"He's done!\""},
+        {"from": "talk-bourassa", "to": "police", "why": "Four minutes after it happened, he wrote it down himself."},
+        {"from": "talk-bourassa", "to": "watch-statement", "why": "The text and the oath say the same thing."},
+        {"from": "talk-bourassa", "to": "accused", "why": "He came by in May and talked to Dawson for an hour."},
+        {"from": "read-er-chart", "to": "get-phone-video", "why": "One punch on camera, two thuds off it, and both sides of his face."},
+        {"from": "read-er-chart", "to": "accused", "why": "A bruise shaped like a tread."},
+        {"from": "talk-quinlan", "to": "get-phone-video", "why": "He says he shoved first. So does the video."},
+        {"from": "meet-hanowski", "to": "talk-bourassa", "why": "He says he saw nothing. He texted her that he pulled Brodie off."}
+      ]
+    }
   },
   "motions": [
     {

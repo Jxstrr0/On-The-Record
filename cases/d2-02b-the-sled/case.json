@@ -303,7 +303,35 @@
           "d2-02b.lead.player.08"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Solveig Aasland", "lines": ["Solveig, 52. Our client."], "photo": "brekke", "note": "Solveig Aasland, 52, rural mail carrier. She paid Hrabok Powersports $7,400 for a used snowmobile. On her third ride the tunnel cracked and the suspension tore loose."},
+        {"id": "claim", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Aasland v. Hrabok", "2019 snowmobile, tow", "and inspection:  $8,050", "", "Under the paint: a weld", "", "Dealer: \"as is, where is\"", "and a nephew's jump"], "note": "Solveig's claim for the price, the tow and the inspection: $8,050. The dealer says the sled was sold \"as is, where is\", and that her nephew jumped it in a gravel pit."},
+        {"id": "meet-colleen", "kind": "note", "title": "Solveig's story", "lines": ["\"A clean sled, babied\"", "Three rides, on trails", "Then a bang", "Brody rode it once"]},
+        {"id": "read-bill", "kind": "page", "title": "Bill of sale", "lines": ["VIN, $7,400", "Comments, by hand:", "\"No accidents. 1 owner.\"", "", "Printed below:", "Sold as is, where is.", "No warranty."]},
+        {"id": "inspect", "kind": "page", "title": "Mechanic's report", "lines": ["Crack runs along an old", "weld, ground smooth and", "painted over", "Rust under fresh paint", "Wrong rivets", "", "A jump cracks across, not", "along a hidden weld"]},
+        {"id": "vin-history", "kind": "page", "title": "Trail registry", "lines": ["2019 snowmobile", "Owners before dealer: 1", "G. Ouellette, Pellam", "", "Traded in: October", "to Hrabok Powersports"]},
+        {"id": "call-ouellette", "kind": "photo", "title": "Gaston Ouellette", "lines": ["\"I told Merv it was welded\""], "photo": "ouellette"},
+        {"id": "get-trade-sheet", "kind": "page", "title": "Trade-in sheet", "lines": ["2019 sled", "\"Frame dmg, tunnel welded,", "cust. disclosed.\"", "-$400", "", "(Merv's handwriting)"]},
+        {"id": "trail-app", "kind": "page", "title": "Trail pass log", "lines": ["3 rides, groomed trails", "Top speed: 64 km/h", "", "Brody, 2nd weekend:", "20 min. off trail", "Gravel pit, 81 km/h"]},
+        {"id": "visit-shop", "kind": "note", "title": "Hrabok Powersports", "lines": ["Merv won't talk", "Tao Yuen nearly did", "Then his boss came by"]}
+      ],
+      "strings": [
+        {"from": "meet-colleen", "to": "claim", "why": "She was told it was a clean sled. It broke on the third ride."},
+        {"from": "read-bill", "to": "claim", "why": "\"As is\" is printed at the bottom. \"No accidents\" is written above it by hand."},
+        {"from": "read-bill", "to": "meet-colleen", "why": "What the salesman told her, he also wrote down."},
+        {"from": "inspect", "to": "claim", "why": "The break follows a weld somebody painted over."},
+        {"from": "inspect", "to": "trail-app", "why": "Brody did go to the pit. A jump doesn't crack a tunnel along an old weld."},
+        {"from": "trail-app", "to": "claim", "why": "The dealer is right that her nephew had it in the gravel pit."},
+        {"from": "vin-history", "to": "read-bill", "why": "One owner, as promised. He can be asked about the rest."},
+        {"from": "call-ouellette", "to": "vin-history", "why": "The one owner before the dealer, and he put it in a culvert."},
+        {"from": "call-ouellette", "to": "inspect", "why": "He knows about the weld: a friend of his did it."},
+        {"from": "call-ouellette", "to": "read-bill", "why": "He told Merv about the weld. The bill says \"no accidents\"."},
+        {"from": "get-trade-sheet", "to": "call-ouellette", "why": "He says Merv knocked off $400 for it. Merv wrote that down."},
+        {"from": "get-trade-sheet", "to": "read-bill", "why": "\"Tunnel welded\" coming in. \"No accidents\" going out."}
+      ]
+    }
   },
   "motions": [
     {

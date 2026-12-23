@@ -271,7 +271,30 @@
           "d2-06b.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Fergus Hiltz", "lines": ["Fergus, 44. Our client."], "photo": "hiltz", "note": "Fergus Hiltz, 44, city bus mechanic who flips used trucks. Charged with fraud over $5,000. He says the dash read 142,000 when he bought the truck."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["2016 pickup", "Bought, auction: $9,200", "Sold, 4 months: $18,500", "Advertised:  142,000 km", "Oil change:  268,000 km", "", "Crown: rolled back, or", "he knew"], "note": "The Crown's file: Fergus bought the pickup for $9,200 and sold it four months later for $18,500, advertised at 142,000 km. A history report shows an oil change at 268,000 km."},
+        {"id": "meet-arlen", "kind": "note", "title": "Fergus's story", "lines": ["Bid by phone, via cousin", "Dash read 142,000", "No tool to change it", "Wrote \"honest km\""]},
+        {"id": "auction-records", "kind": "page", "title": "Auction paperwork", "lines": ["Bill of sale, to Hiltz:", "  mileage: (nothing)", "", "Online listing:", "  flag \"TMU\"", "  true mileage unknown"]},
+        {"id": "ask-cousin", "kind": "note", "title": "The cousin in the lane", "lines": ["A loader, roaring", "Heard lot and price", "Nothing about mileage", "Passed on only numbers"]},
+        {"id": "call-kirkness", "kind": "photo", "title": "Barney Kirkness", "lines": ["Swapped the dash himself"], "photo": "kirkness"},
+        {"id": "scan", "kind": "page", "title": "Computer scan", "lines": ["Engine computer:", "  269,400 km", "Dash cluster:", "  never reprogrammed", "", "Read by dealer software", "only"]},
+        {"id": "past-buyers", "kind": "note", "title": "His other trucks", "lines": ["Five happy buyers", "One sends a card", "None will testify"]}
+      ],
+      "strings": [
+        {"from": "meet-arlen", "to": "report", "why": "The Crown says he rolled it back. He says that's how it came."},
+        {"from": "auction-records", "to": "report", "why": "The auction knew the reading was doubtful. The paper it gave him didn't say so."},
+        {"from": "auction-records", "to": "meet-arlen", "why": "He bid by phone. The warning was online and called out in the lane."},
+        {"from": "ask-cousin", "to": "auction-records", "why": "The auction says it's always read aloud. In that noise, his cousin heard none of it."},
+        {"from": "ask-cousin", "to": "meet-arlen", "why": "Everything Fergus knew about that lane came through his cousin."},
+        {"from": "call-kirkness", "to": "report", "why": "He put in a scrapyard dash reading 128,000, and he never met Fergus."},
+        {"from": "call-kirkness", "to": "auction-records", "why": "He told the auction \"true mileage unknown\", and the listing says it."},
+        {"from": "scan", "to": "call-kirkness", "why": "The engine count fits a dash that was swapped, not rolled back."},
+        {"from": "scan", "to": "meet-arlen", "why": "Nobody reprogrammed that dash, and the true count takes dealer software to read."}
+      ]
+    }
   },
   "motions": [
     {

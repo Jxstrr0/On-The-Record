@@ -308,7 +308,31 @@
           "c2-05b.lead.player.08"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Duane Semenko", "lines": ["Semenko, 46. The accused."], "photo": "semenko", "note": "Duane Semenko, 46, roofer and hockey dad. Charged with uttering threats. He says his son has the password and it was hockey talk."},
+        {"id": "police", "start": true, "kind": "page", "title": "Messages, Friday", "lines": ["From: dsroofing_46", "9:52 p.m.", "\"I know where you work.\"", "\"You'll be picking your", "teeth up off the lot.\"", "\"Enjoy your shift", "tomorrow.\""], "note": "Three messages to Riley Fiddler, a 17-year-old referee, at 9:52 p.m. after a game at the Ironbridge rink. The account, dsroofing_46, belongs to Duane Semenko, whose son played that night."},
+        {"id": "meet-fiddler", "kind": "photo", "title": "Riley Fiddler", "lines": ["Stayed inside all shift"], "photo": "fiddler"},
+        {"id": "get-carwash-video", "kind": "photo", "title": "Spotless Car Wash", "lines": ["2:41 p.m. Fourteen minutes."], "photo": "carwash"},
+        {"id": "get-league-file", "kind": "page", "title": "Email to the league", "lines": ["Saturday, 7:10 a.m.", "\"I was out of line last", "night. I said things to", "the ref I shouldn't have.", "Heat of the moment.\"", "", "D. Semenko"]},
+        {"id": "talk-vandale", "kind": "photo", "title": "Trina Vandale", "lines": ["Phones in the bin till 10:05"], "photo": "vandale"},
+        {"id": "account-records", "kind": "page", "title": "Account records", "lines": ["Sent from: home internet", "", "Logged in that week:", "  Duane's phone", "  Landon's phone"]},
+        {"id": "ask-coach", "kind": "note", "title": "The coach", "lines": ["On the bench", "Then on the phone", "Saw nothing"]},
+        {"id": "read-forums", "kind": "note", "title": "Parents' forum", "lines": ["40 posts, one bad call", "Nothing after the game"]}
+      ],
+      "strings": [
+        {"from": "meet-fiddler", "to": "police", "why": "\"Enjoy your shift tomorrow.\" The next day, a truck sat facing his bay."},
+        {"from": "get-carwash-video", "to": "accused", "why": "His own red pickup, ladder and all."},
+        {"from": "get-carwash-video", "to": "meet-fiddler", "why": "Riley remembers a long time. The camera counts fourteen minutes."},
+        {"from": "get-carwash-video", "to": "police", "why": "\"I know where you work.\""},
+        {"from": "get-league-file", "to": "police", "why": "He apologized before breakfast. He never said it was his son."},
+        {"from": "talk-vandale", "to": "police", "why": "9:52, and every boy's phone was in the bin."},
+        {"from": "talk-vandale", "to": "accused", "why": "She heard him in the lobby: \"I'm going to find out where that kid works.\""},
+        {"from": "account-records", "to": "talk-vandale", "why": "The son's phone used the account that week. That night it was in the bin."},
+        {"from": "account-records", "to": "accused", "why": "Sent from his house, where his son lives too."}
+      ]
+    }
   },
   "motions": [
     {

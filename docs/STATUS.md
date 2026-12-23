@@ -54,6 +54,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **23 December 2026, 1.16.0.0. Real notes and string in every stage 2
+  case.** All 36 stage 2 trials now have the pinned case board, on both paths
+  (Kelbo's yes covered visitors and boards). Each has its own notes, pages,
+  portraits and string. 25 new place pictures
+  (`art/office/board_photos_stage2.py`): camera stills with people in them, a
+  walk-in cooler, a rotten poplar, a burned garage, a jeweller's counter; and
+  82 more portraits of the cast. The shared second-chance files have no
+  investigation, so no board. Stages 3 and 4 still need a `pinboard` in their
+  offices.
+
 - **23 December 2026, 1.15.0.1. A new voice for Holly Gagne.** ElevenLabs
   switched off her old voice, which left one of her office lines in
   R. v. Wasylyshen silent. Her four recorded lines are done again in one new
