@@ -283,7 +283,35 @@
           "d1-06.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Jesse Brandvold", "lines": ["Jesse, 22. Our client."], "photo": "brandvold", "note": "Jesse Brandvold, 22, drives the ice resurfacer at the Ironbridge rink. Charged with fraud over three forged cheques. He says he's never seen them."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["3 forged cheques", "Ostby Roofing, $1,460 ea.", "Paid to: J. Brandvold", "Quarter Street Cash and", "Pawn, on his licence", "Teller picked his photo", "\"Admits\" it at his door"], "note": "The police report: three forged cheques were cashed on Jesse's driver's licence. The teller picked his photo, and a detective says he admitted it at his door."},
+        {"id": "meet-jesse", "kind": "note", "title": "Jesse's story", "lines": ["Lost wallet, August", "One cheque ever: June", "His own rink pay", "Said \"yes\" to Purcell"]},
+        {"id": "registry", "kind": "page", "title": "Licence history", "lines": ["Reported lost: Aug. 14", "Issue 02 printed: Aug. 20", "", "Store log, October:", "issue 01, three times"]},
+        {"id": "talk-therese", "kind": "photo", "title": "Therese Lachance", "lines": ["Shown one photo. Just one."], "photo": "lachance"},
+        {"id": "store-stills", "kind": "page", "title": "Counter camera", "lines": ["Three stills, one man", "Toque and sunglasses", "Right hand on counter:", "SWALLOW TATTOO", "", "Jesse has no tattoos"]},
+        {"id": "ask-purcell", "kind": "photo", "title": "Det. Cst. Purcell", "lines": ["One line, written in the car"], "photo": "purcell"},
+        {"id": "june-slip", "kind": "page", "title": "Receipt, June 21", "lines": ["Quarter Street", "City of Carrow", "Recreation", "Pay cheque    $612.40"]},
+        {"id": "ostby-yard", "kind": "note", "title": "Ostby Roofing", "lines": ["Cheque book stolen, Sept.", "Never heard of Jesse", "Fired a labourer:", "bird tattoo on his hand?"]},
+        {"id": "handwriting", "kind": "note", "title": "Handwriting examiner", "lines": ["Three hurried scrawls", "\"Inconclusive\"", "Two days gone"]}
+      ],
+      "strings": [
+        {"from": "meet-jesse", "to": "report", "why": "He said yes to cashing cheques there. He meant one, his own."},
+        {"from": "registry", "to": "meet-jesse", "why": "The wallet he lost in August had the licence used in October."},
+        {"from": "registry", "to": "report", "why": "The cheques were cashed on the lost card, not the one in his pocket."},
+        {"from": "talk-therese", "to": "report", "why": "She \"picked\" his photo out of one."},
+        {"from": "talk-therese", "to": "registry", "why": "She matched a face to a licence. Both cards carry the same picture."},
+        {"from": "store-stills", "to": "report", "why": "The man at the counter has a tattooed hand. Jesse doesn't."},
+        {"from": "store-stills", "to": "talk-therese", "why": "The toque and sunglasses she remembers, and a tattoo nobody asked about."},
+        {"from": "ask-purcell", "to": "meet-jesse", "why": "One question at the door, one line in the car. June never came up."},
+        {"from": "ask-purcell", "to": "talk-therese", "why": "One photo, \"the way Sergeant Hask taught us\"."},
+        {"from": "june-slip", "to": "meet-jesse", "why": "His mother kept the receipt. It was his own pay, as he said."},
+        {"from": "june-slip", "to": "ask-purcell", "why": "This is the cheque he said yes to."},
+        {"from": "ostby-yard", "to": "store-stills", "why": "A fired labourer with a bird on his hand, and a swallow on the camera."}
+      ]
+    }
   },
   "motions": [
     {

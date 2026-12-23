@@ -292,7 +292,34 @@
           "d1-02.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Doreen Pelletier", "lines": ["Doreen, 58. Our client."], "photo": "pelletier", "note": "Doreen Pelletier, 58, drives a school bus. Charged with theft under $5,000 for a space heater and an extension cord. She says she scanned them."},
+        {"id": "report", "start": true, "kind": "page", "title": "Store report", "lines": ["Ashdown Hardware", "Calder Heights, Saturday", "Paid at self-checkout:", "$46.17", "On the bottom rack:", "heater and cord, $214", "Stopped at the doors"], "note": "The store's report: Doreen paid $46.17 at a self-checkout and was stopped at the doors with a $214 heater and extension cord on the bottom rack of her cart. The store says she hid them."},
+        {"id": "meet-doreen", "kind": "note", "title": "Doreen's story", "lines": ["Used the hand scanner", "Machine froze", "Attendant: \"you're good\"", "Signed a form to go"]},
+        {"id": "get-receipt", "kind": "page", "title": "Receipt", "lines": ["Ashdown Hardware", "9:52 a.m.   Debit", "4 items      $46.17", "", "ATTENDANT ASSIST 0417"]},
+        {"id": "cctv", "kind": "page", "title": "Lane four camera", "lines": ["9:51  Attendant at her", "screen for 30 seconds", "Taps it four times", "Walks away", "", "Voss at the end of", "aisle nine, watching"]},
+        {"id": "pos-tech", "kind": "photo", "title": "Len Dacosta", "lines": ["Every override is logged"], "photo": "dacosta"},
+        {"id": "journal", "kind": "page", "title": "Lane four journal", "lines": ["Line 3", "SPACE HEATER  $189.99", "9:51:12  Scanned", "9:51:40  VOIDED", "by attendant 0417"]},
+        {"id": "ask-natarajan", "kind": "photo", "title": "Cst. Natarajan", "lines": ["Notes written Monday"], "photo": "natarajan"},
+        {"id": "rourke", "kind": "photo", "title": "Tamsin Rourke", "lines": ["A bonus for signed forms"], "photo": "rourke"},
+        {"id": "manager", "kind": "note", "title": "Store manager", "lines": ["Won't talk", "Head office: \"does not", "comment on ongoing", "matters\""]}
+      ],
+      "strings": [
+        {"from": "meet-doreen", "to": "report", "why": "She says she scanned the heater. The store says she hid it."},
+        {"from": "get-receipt", "to": "meet-doreen", "why": "The receipt shows an attendant stepped in, just as she said."},
+        {"from": "cctv", "to": "meet-doreen", "why": "The camera shows the attendant at her screen, tapping it."},
+        {"from": "cctv", "to": "report", "why": "The store says she hid them. Its own attendant was at her screen, with Voss watching from aisle nine."},
+        {"from": "pos-tech", "to": "get-receipt", "why": "\"Attendant assist\" is an override, and the machine keeps a line for every one."},
+        {"from": "journal", "to": "get-receipt", "why": "Attendant 0417 on the receipt is the one who voided the heater."},
+        {"from": "journal", "to": "report", "why": "The heater was scanned. The store's attendant took it off the bill."},
+        {"from": "journal", "to": "cctv", "why": "The four taps on camera, and the void at 9:51:40."},
+        {"from": "ask-natarajan", "to": "report", "why": "Her notes match the store's report word for word, spelling mistake and all."},
+        {"from": "rourke", "to": "meet-doreen", "why": "Doreen signed so she could leave. Voss's line was \"sign this and you can go\"."},
+        {"from": "rourke", "to": "report", "why": "Loss prevention is paid a bonus when a stop ends with a signed admission."}
+      ]
+    }
   },
   "motions": [
     {

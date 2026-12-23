@@ -314,7 +314,34 @@
           "c1-05b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Kyler Hiebert", "lines": ["Hiebert, 20. The accused."], "photo": "hiebert", "note": "Kyler Hiebert, 20. Charged with break and enter and theft. He has put in and pulled out the Nordstroms' dock for four years, and says that's why his print is there."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Sandbar Bay, Duckwater", "Night of November 8", "Window smashed", "Taken: 9.9 outboard, TV", "Rum bottle on the table:", "thumbprint, K. Hiebert"], "note": "The police file: someone smashed the lakeside window of Paula Nordstrom's cottage, took an outboard and a television, and drank from a bottle of rum at the kitchen table. Kyler's thumbprint is on the bottle."},
+        {"id": "meet-paula", "kind": "photo", "title": "Paula Nordstrom", "lines": ["The rum was new, November 1"], "photo": "nordstrom"},
+        {"id": "scene", "kind": "page", "title": "Scene report", "lines": ["Beach rock, glass inside", "Boathouse lock: cut", "Rum: a third gone", "ONE glass", "Thumbprint: Hiebert", "Boot print: size 11"]},
+        {"id": "point-camera", "kind": "photo", "title": "Trail camera", "lines": ["White truck, orange rack"], "photo": "trailcam"},
+        {"id": "ask-guides", "kind": "photo", "title": "Remi Desjarlais", "lines": ["Bought a 9.9 from Kyler, $600"], "photo": "desjarlais"},
+        {"id": "talk-finn", "kind": "photo", "title": "Finn Nordstrom", "lines": ["\"Never saw Kyler that weekend\""], "photo": "finn"},
+        {"id": "finn-phone", "kind": "page", "title": "Finn's texts", "lines": ["November 1, 8:40 p.m.", "Finn:", "\"come by mom's not here,", "bring ice\"", "", "Kyler:", "\"omw\""]},
+        {"id": "store", "kind": "note", "title": "Sandbar General", "lines": ["Size 11 work boot:", "only one they stock", "Everyone blames the", "Larocques. No reason."]},
+        {"id": "cottages", "kind": "note", "title": "The point", "lines": ["All shut for winter", "Six cards, six doors"]}
+      ],
+      "strings": [
+        {"from": "meet-paula", "to": "accused", "why": "Four years of docks can't explain a print on a week-old bottle."},
+        {"from": "meet-paula", "to": "scene", "why": "The bottle with the print on it was bought on November 1."},
+        {"from": "scene", "to": "police", "why": "One bottle, one glass, one thumbprint."},
+        {"from": "point-camera", "to": "police", "why": "A truck drove in at 1:52 that night and left at 2:41 with a load under a tarp."},
+        {"from": "point-camera", "to": "accused", "why": "Kyler drives a truck like that. So do at least three others on the lake."},
+        {"from": "ask-guides", "to": "police", "why": "Days after the break-in, Kyler sold a 9.9 with its serial number scratched."},
+        {"from": "ask-guides", "to": "point-camera", "why": "A load under a tarp on the 9th. A motor for sale on the 12th."},
+        {"from": "talk-finn", "to": "meet-paula", "why": "He told his mother he was alone that weekend, and he's telling you the same."},
+        {"from": "finn-phone", "to": "talk-finn", "why": "He said he never saw Kyler. His own phone says he invited him."},
+        {"from": "finn-phone", "to": "scene", "why": "The print may be from November 1, a week before the window was broken."},
+        {"from": "store", "to": "scene", "why": "Half the lake wears that size 11 boot."}
+      ]
+    }
   },
   "motions": [
     {

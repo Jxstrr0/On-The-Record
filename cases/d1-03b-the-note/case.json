@@ -278,7 +278,32 @@
           "d1-03b.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Lorraine Fediuk", "lines": ["Lorraine, 71. Our client."], "photo": "fediuk", "note": "Lorraine Fediuk, 71, retired piano teacher. Charged with failing to stop at the scene of an accident. She says she left a note under the wiper."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["Riverbend Foods lot", "December, 5:40 p.m.", "Buick backs into black", "pickup (D. Moar)", "Shopper: she looked,", "then drove away", "Damage: $2,800"], "note": "The police report: Lorraine backed her Buick into Dustin Moar's black pickup. A shopper saw her get out, look, get back in and drive away, and wrote down her plate."},
+        {"id": "meet-lorraine", "kind": "note", "title": "Lorraine's story", "lines": ["Felt a bump, got out", "Wrote: name, number,", "\"I'm so sorry\"", "TWO black trucks!"]},
+        {"id": "store-camera", "kind": "photo", "title": "Lot camera", "lines": ["5:41. Her light. Which truck?"], "photo": "lot"},
+        {"id": "cart-boy", "kind": "note", "title": "Jayden, cart attendant", "lines": ["Knows the other truck:", "Cecile Martel, a nurse", "Shops at 5:30", "Always the same corner"]},
+        {"id": "find-martel", "kind": "photo", "title": "Cecile Martel", "lines": ["She still has the note!"], "photo": "martel"},
+        {"id": "claims", "kind": "page", "title": "Old insurance claims", "lines": ["Claim 1: reported by", "L. Fediuk, same day", "Claim 2: reported by", "L. Fediuk, same day", "", "Phoned the other driver"]},
+        {"id": "reyes-notes", "kind": "photo", "title": "Constable Reyes", "lines": ["\"States she left a note\""], "photo": "reyes"},
+        {"id": "body-shop", "kind": "note", "title": "Body shop", "lines": ["Won't discuss it without", "Mr. Moar's signature", "He won't sign"]}
+      ],
+      "strings": [
+        {"from": "meet-lorraine", "to": "report", "why": "The shopper saw her look and leave. She says there was a note in between."},
+        {"from": "store-camera", "to": "meet-lorraine", "why": "Forty seconds with a flashlight, bending at a windshield. That's a note, not a getaway."},
+        {"from": "store-camera", "to": "report", "why": "The shopper saw her drive off. The camera saw what she did first."},
+        {"from": "cart-boy", "to": "meet-lorraine", "why": "There really were two black trucks, and he knows whose the other one was."},
+        {"from": "find-martel", "to": "cart-boy", "why": "The night nurse with the other black truck. The note went to her."},
+        {"from": "find-martel", "to": "meet-lorraine", "why": "Her name, her number, \"I'm so sorry\". Every word as she told it."},
+        {"from": "find-martel", "to": "store-camera", "why": "The camera couldn't tell which windshield. The note can."},
+        {"from": "claims", "to": "report", "why": "The Crown says she ran. Twice before, she reported herself the same day."},
+        {"from": "reyes-notes", "to": "report", "why": "She told him about the note at her door. He asked Mr. Moar, and stopped there."},
+        {"from": "reyes-notes", "to": "find-martel", "why": "He never checked the other truck. That's where the note was."}
+      ]
+    }
   },
   "motions": [
     {

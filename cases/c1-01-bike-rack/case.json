@@ -282,7 +282,32 @@
           "c1-01.lead.player.04"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Dallas Pruden", "lines": ["Pruden, 26. The accused."], "photo": "pruden", "note": "Dallas Pruden, 26, car wash attendant. Charged with theft under $5,000. He says he bought the e-bike for $200 from a stranger by a food truck."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Westbank General", "6:12 p.m.  E-bike cut", "off the staff rack", "Value: $3,400", "Stopped 40 min. later,", "riding it over the bridge", "ID: a nurse, at corner"], "note": "Constable Reyes's file: a $3,400 e-bike was cut off the staff rack at 6:12 p.m. Forty minutes later he stopped Pruden riding it, and a nurse identified him at the corner."},
+        {"id": "rack-video", "kind": "page", "title": "Rack video", "lines": ["6:12 p.m.", "Red hoodie, hood up", "Yellow backpack", "Small bolt cutters", "Rides off, blue e-bike", "", "No face"]},
+        {"id": "inventory", "kind": "page", "title": "Property inventory", "lines": ["Seized: D. Pruden", "1 backpack, yellow", "Inside:", "1 hoodie, red, rolled up", "1 bolt cutters, small"]},
+        {"id": "meet-nell", "kind": "photo", "title": "Nell Abbey", "lines": ["Saw him mostly from behind"], "photo": "abbey"},
+        {"id": "serial", "kind": "page", "title": "Bike registry", "lines": ["Voltaro e-bike, blue", "Value: $3,400", "Owner: Inge Brisbois", "Registered last spring", "", "Serial number: MATCH"]},
+        {"id": "talk-reyes", "kind": "photo", "title": "Constable Reyes", "lines": ["Never checked Pruden's phone"], "photo": "reyes"},
+        {"id": "perogy-truck", "kind": "photo", "title": "Grace Abernathy", "lines": ["He rode up alone, 6:30"], "photo": "abernathy"},
+        {"id": "canvass", "kind": "note", "title": "The Flats", "lines": ["Nobody saw a sale", "Nobody sold a bike", "A day of doors"]}
+      ],
+      "strings": [
+        {"from": "rack-video", "to": "police", "why": "The time fits, and the thief rides off on the bike Pruden was stopped on."},
+        {"from": "inventory", "to": "rack-video", "why": "The hoodie and the bolt cutters from the video were in his backpack."},
+        {"from": "inventory", "to": "police", "why": "Reyes listed them at the arrest and never mentioned them again."},
+        {"from": "meet-nell", "to": "rack-video", "why": "The nurse and the camera agree: red hoodie, yellow backpack."},
+        {"from": "meet-nell", "to": "police", "why": "Her identification was one man in handcuffs beside a police car."},
+        {"from": "serial", "to": "police", "why": "The bike he was riding is the one that was stolen."},
+        {"from": "talk-reyes", "to": "accused", "why": "He told Reyes about the $200 and the food truck that night, and said his texts would show it."},
+        {"from": "perogy-truck", "to": "accused", "why": "He says he bought it by the food truck. He rode up already on it."},
+        {"from": "perogy-truck", "to": "talk-reyes", "why": "\"A guy by the food truck\", he told Reyes. The truck's owner saw no sale."},
+        {"from": "perogy-truck", "to": "rack-video", "why": "Eighteen minutes after the lock was cut, he was at the truck, sweating."}
+      ]
+    }
   },
   "motions": [
     {

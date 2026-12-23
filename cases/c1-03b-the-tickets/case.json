@@ -301,7 +301,32 @@
           "c1-03b.lead.player.05"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Grady Strathy", "lines": ["Strathy, 28. The accused."], "photo": "strathy", "note": "Grady Strathy, 28, warehouse picker. Charged with fraud under $5,000. He says he bought the tickets in good faith and was cheated too."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["The Halyards, Ironbridge", "6 tickets sold, Swapline", "Total: $1,140", "6 buyers turned away:", "already scanned", "", "He blames a seller:", "jaybird_77"], "note": "The police file: Strathy sold six concert tickets for $1,140 by e-transfer. All six buyers were turned away at the gates. He told police he'd bought them from a Swapline seller called jaybird_77."},
+        {"id": "meet-shauna", "kind": "photo", "title": "Shauna Mapplebeck", "lines": ["\"Bought them at presale\""], "photo": "mapplebeck"},
+        {"id": "box-office", "kind": "page", "title": "Scan log", "lines": ["Sec. 104, Row J, Seat 9", "7:04  Gate B  ACCEPTED", "7:31 to 9:10", "Gates A, C  REJECTED x9", "", "Seat 10: no such seat"]},
+        {"id": "presale", "kind": "page", "title": "Order history", "lines": ["G. Strathy, presale", "1 ticket", "Sec. 104, Row J, Seat 9", "$95", "", "Other orders: none", "Transfers in: none"]},
+        {"id": "gate-camera", "kind": "page", "title": "Gate B camera", "lines": ["7:04 p.m.", "Grey Halyards toque", "Scarf over his face", "", "Jacket, build, walk:", "like Strathy"]},
+        {"id": "talk-quast", "kind": "photo", "title": "Devin Quast", "lines": ["Same seat as Shauna's!"], "photo": "quast"},
+        {"id": "swapline", "kind": "page", "title": "Swapline records", "lines": ["jaybird_77", "NO SUCH ACCOUNT", "", "G. Strathy, purchases:", "1 used bike rack"]},
+        {"id": "band", "kind": "note", "title": "The Halyards", "lines": ["Sent a press statement", "Fans, official resale", "Nothing you can use"]}
+      ],
+      "strings": [
+        {"from": "meet-shauna", "to": "police", "why": "He told her he bought them at the presale. He told police it was a stranger."},
+        {"from": "meet-shauna", "to": "box-office", "why": "He sold her Seats 9 and 10. There is no Seat 10."},
+        {"from": "box-office", "to": "police", "why": "One real barcode. It let one person in and turned the rest away."},
+        {"from": "presale", "to": "meet-shauna", "why": "\"Bought them at presale.\" He bought one."},
+        {"from": "presale", "to": "box-office", "why": "The one ticket he bought is the one that got scanned at 7:04."},
+        {"from": "gate-camera", "to": "box-office", "why": "The man at Gate B at 7:04 used the only ticket that worked."},
+        {"from": "gate-camera", "to": "accused", "why": "The jacket, build and walk match. The scarf hides most of the face."},
+        {"from": "talk-quast", "to": "meet-shauna", "why": "Two buyers, one seat. He sold the same ticket twice."},
+        {"from": "talk-quast", "to": "accused", "why": "\"First one in gets it,\" he wrote back. Does that sound like a man who was cheated?"},
+        {"from": "swapline", "to": "police", "why": "The seller he blames never existed."}
+      ]
+    }
   },
   "motions": [
     {
