@@ -13,6 +13,7 @@
     "summary": "At 11 p.m. a hooded man held something up to the night clerk at the Ferry Street Market, in the Flats, and took $340 from the till. Twenty minutes later and six blocks east, Constable Reyes stopped Brett Vantassel, 29, in a jacket with a torn reflective strip, with twenties and a roll of loonies in his pockets.",
     "client": "vantassel",
     "prepDays": 6,
+    "inOffice": true,
     "lines": [
       "c1-06.intake.crake.01",
       "c1-06.intake.crake.02",
@@ -187,6 +188,7 @@
           ],
           "note": "Tomasz's 911 call: \"a knife or something\"."
         },
+        "inOffice": true,
         "lines": [
           "c1-06.lead.wierzba.01",
           "c1-06.lead.wierzba.02"
@@ -235,6 +237,7 @@
         "reveals": [
           "fact:tossed-it"
         ],
+        "inOffice": true,
         "lines": [
           "c1-06.lead.reyes.01",
           "c1-06.lead.reyes.02"
@@ -259,6 +262,7 @@
           ],
           "note": "The lineup record: \"Seventy percent\"."
         },
+        "inOffice": true,
         "lines": [
           "c1-06.lead.brightwater.01"
         ]
@@ -1426,7 +1430,8 @@
       "id": "c1-06.lead.wierzba.02",
       "speaker": "wierzba",
       "text": "On the phone I said a knife or something. I was on the floor behind the lottery machine.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-06.lead.player.01",
@@ -1447,7 +1452,8 @@
       "id": "c1-06.lead.reyes.02",
       "speaker": "reyes",
       "text": "He said \"I tossed it.\" Then I cautioned him. It's all in my notebook. I didn't hide anything.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-06.lead.brightwater.01",

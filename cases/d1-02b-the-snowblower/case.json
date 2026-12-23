@@ -13,6 +13,7 @@
     "summary": "In March, Ravi Bhullar, 31, listed a red two-stage snowblower on Swapline for $1,100. Gail Vandermeer, 66, knew it from the photo: the plywood chute guard her late husband built, the broomstick pull handle. It had gone from her Calder Heights garage in December. Ravi says he bought it in December for $450 cash from a man named Kyle, in a doughnut shop parking lot, and used it all winter.",
     "client": "bhullar",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-02b.intake.amadi.01",
       "d1-02b.intake.amadi.02",
@@ -172,16 +173,17 @@
     "leads": [
       {
         "id": "meet-ravi",
-        "label": "Meet Ravi in the depot break room",
+        "label": "Sit down with Ravi",
         "kind": "interview",
         "days": 1,
-        "teaser": "He has twenty minutes at two in the morning and a vending machine coffee for you.",
+        "teaser": "He comes straight from the night shift, with a vending machine coffee for you.",
         "summary": "Ravi saw the ad on Swapline in December: \"moving sale, need gone this week\". He asked the seller if it was stolen. He met \"Kyle\" in the Daybreak Donuts lot, paid $450 and used it all winter on his own drive and his neighbour's. When Purcell arrested him at the March meet-up, she asked questions before she told him he could call a lawyer.",
         "reveals": [
           "fact:asked",
           "fact:used-it",
           "fact:no-lawyer"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02b.lead.bhullar.01",
           "d1-02b.lead.player.01",
@@ -249,6 +251,7 @@
         "reveals": [
           "fact:neighbour"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02b.lead.hrynchuk.01",
           "d1-02b.lead.hrynchuk.02"
@@ -264,6 +267,7 @@
         "reveals": [
           "fact:used-value"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02b.lead.petrenko.01",
           "d1-02b.lead.petrenko.02"
@@ -1494,7 +1498,8 @@
       "id": "d1-02b.lead.bhullar.03",
       "speaker": "bhullar",
       "text": "Then in March the cop is asking me where I got it before she says anything about a lawyer. I said I knew it was cheap. Because it was cheap.",
-      "emotion": "upset"
+      "emotion": "upset",
+      "tell": true
     },
     {
       "id": "d1-02b.lead.player.02",

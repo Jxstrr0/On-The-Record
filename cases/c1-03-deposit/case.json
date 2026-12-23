@@ -13,6 +13,7 @@
     "summary": "Brock Sandvik, 51, took a $4,200 deposit from Hilda Varga, 68, to redo her bathroom in Calder Heights, promised three start dates, and never did any work or repaid her. His lawyer says the business simply failed: a civil dispute, not a crime.",
     "client": "sandvik",
     "prepDays": 3,
+    "inOffice": true,
     "lines": [
       "c1-03.intake.crake.01",
       "c1-03.intake.crake.02",
@@ -170,10 +171,10 @@
     "leads": [
       {
         "id": "meet-hilda",
-        "label": "Meet Hilda Varga at her house",
+        "label": "Sit down with Hilda Varga",
         "kind": "interview",
         "days": 1,
-        "teaser": "Calder Heights. The bathroom is exactly as it was.",
+        "teaser": "She has brought every text he sent. Her bathroom is exactly as it was.",
         "summary": "Hilda kept every text: \"Starting Monday,\" three Mondays running, then nothing. Her contract also says start dates are \"estimates only\", which goes to the defence.",
         "reveals": [
           "ev:texts"
@@ -184,6 +185,7 @@
           ],
           "note": "Her contract, which says start dates are \"estimates only\"."
         },
+        "inOffice": true,
         "lines": [
           "c1-03.lead.varga.01",
           "c1-03.lead.varga.02"
@@ -221,6 +223,7 @@
           "fact:returned",
           "fact:no-backorder"
         ],
+        "inOffice": true,
         "lines": [
           "c1-03.lead.sutter.01",
           "c1-03.lead.sutter.02"
@@ -242,6 +245,7 @@
           ],
           "note": "One of the four, Faye Lund, did get her deck built."
         },
+        "inOffice": true,
         "lines": [
           "c1-03.lead.pelchat.01",
           "c1-03.lead.player.02"
@@ -1292,7 +1296,8 @@
       "id": "c1-03.lead.varga.02",
       "speaker": "varga",
       "text": "I signed his paper. I didn't read the small print. Who does?",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-03.lead.player.01",

@@ -13,6 +13,7 @@
     "summary": "Over New Year's, in a minus thirty-eight cold snap, a pipe burst in Owen Fairbairn's rented flat on Ferry Street while he was away, flooding the unit below. His landlord sues for three bills: the unit downstairs ($6,200), repainting ($2,100) and new carpet ($3,300). Each is decided on the balance of probabilities.",
     "client": "fairbairn",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-04.intake.amadi.01",
       "d1-04.intake.amadi.02",
@@ -167,15 +168,16 @@
     "leads": [
       {
         "id": "meet-owen",
-        "label": "Meet Owen after his night shift",
+        "label": "Sit down with Owen after his night shift",
         "kind": "interview",
         "days": 1,
-        "teaser": "He gets off at seven a.m. Bring coffee.",
+        "teaser": "He gets off at seven a.m. Have coffee ready.",
         "summary": "Owen left the heat at 18 on his smart thermostat and closed every window before four days at home in Greyhorn over New Year's. The bedroom carpet was stained and worn when he moved in; it's in the move-in report.",
         "reveals": [
           "fact:thermostat",
           "fact:old-carpet"
         ],
+        "inOffice": true,
         "lines": [
           "d1-04.lead.fairbairn.01",
           "d1-04.lead.fairbairn.02",
@@ -227,6 +229,7 @@
         "reveals": [
           "ev:complaint"
         ],
+        "inOffice": true,
         "lines": [
           "d1-04.lead.mann.01",
           "d1-04.lead.mann.02"
@@ -261,6 +264,7 @@
         "reveals": [
           "ev:plumber-opinion"
         ],
+        "inOffice": true,
         "lines": [
           "d1-04.lead.lam.01",
           "d1-04.lead.lam.02"

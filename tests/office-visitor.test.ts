@@ -1,8 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { dressed, visitorIn, type Casting } from '../game/casting.ts';
 import { moodFor, nextGaze, type Gaze } from '../game/render/visitor.ts';
-import type { CaseFile, Emotion } from '../game/rules/types.ts';
+import { expand } from '../game/rules/shared.ts';
+import type { CaseFile, Emotion, SharedCaseFile } from '../game/rules/types.ts';
 import { visitorLine } from '../game/ui/guest.ts';
 import porch from '../cases/d1-01-porch-light/case.json';
 
@@ -15,16 +16,32 @@ const casting = json<Casting>('public/proof/people/casting.json');
 const tyler = c.investigation.leads.find((l) => l.id === 'meet-tyler')!.lines!;
 
 describe('office visitors', () => {
+  // every file in cases/ (a shared one gives a file per chair)
+  const files = readdirSync('cases')
+    .filter((d) => existsSync(`cases/${d}/case.json`))
+    .flatMap((d) => expand(json<CaseFile | SharedCaseFile>(`cases/${d}/case.json`)));
+  const scenes = files.flatMap((f) => [f.intake, ...f.investigation.leads].filter((s) => s.inOffice).map((s) => ({ f, ids: s.lines ?? [] })));
+
   it('has a 3D body, and its light phone copy, for everyone who comes in', () => {
-    const scenes = [c.intake.lines!, ...c.investigation.leads.filter((l) => l.inOffice).map((l) => l.lines!)];
-    expect(scenes.length).toBe(4);
-    for (const ids of scenes) {
-      const who = visitorIn(c, ids);
-      expect(who).toBeTruthy();
+    expect(scenes.length).toBeGreaterThan(4);
+    for (const { f, ids } of scenes) {
+      const who = visitorIn(f, ids);
+      expect(who, `${f.id}: ${ids[0]}`).toBeTruthy();
       const { person } = dressed(who!, people, casting);
-      expect(people.has(person), who!).toBe(true);
+      expect(people.has(person), `${f.id}: ${who}`).toBe(true);
       expect(existsSync(`public/proof/people/${person}_small.glb`), person).toBe(true);
     }
+  });
+
+  it('brings in one person at a time', () => {
+    for (const { f, ids } of scenes) {
+      const talkers = new Set(ids.map((id) => f.lines.find((l) => l.id === id)!.speaker).filter((s) => s !== f.counsel.player));
+      expect(talkers.size, `${f.id}: ${ids[0]}`).toBe(1);
+    }
+  });
+
+  it('sits everyone in stage 1 at the intake', () => {
+    expect(files.filter((f) => f.stage === 1 && !f.intake.inOffice).map((f) => f.id)).toEqual([]);
   });
 
   it('has the chair and its three cameras in both stage 1 offices', () => {

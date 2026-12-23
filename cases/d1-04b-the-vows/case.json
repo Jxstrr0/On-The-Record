@@ -13,6 +13,7 @@
     "summary": "Jolene Beaulac hired Corinne Lessard to photograph her wedding at the Sallow Grand Hotel: $4,800, with $1,200 paid up front. The ceremony started at 3:00. Ms. Lessard arrived at 3:25, after the vows. Jolene refused to pay the rest. Ms. Lessard sues for the wedding day balance ($2,600), the album ($700) and an hour of overtime ($300). Each is decided on the balance of probabilities.",
     "client": "beaulac",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d1-04b.intake.amadi.01",
       "d1-04b.intake.amadi.02",
@@ -164,16 +165,17 @@
     "leads": [
       {
         "id": "meet-jolene",
-        "label": "Meet Jolene at the dental office after hours",
+        "label": "Sit down with Jolene after work",
         "kind": "interview",
         "days": 1,
-        "teaser": "She has her wedding album, or what there is of it, on a tablet in the staff room.",
+        "teaser": "She has her wedding album, or what there is of it, on a tablet.",
         "summary": "Jolene walked down the aisle at 3:00 with no photographer. Her cousin filmed it on a phone. Ms. Lessard came in during the register signing and shot everything after. Jolene never asked for overtime; the best man did, at midnight, very loudly. She did post some of the photos online, with a nice caption.",
         "reveals": [
           "fact:missed-vows",
           "fact:best-man",
           "fact:cousin"
         ],
+        "inOffice": true,
         "lines": [
           "d1-04b.lead.beaulac.01",
           "d1-04b.lead.player.01",
@@ -238,6 +240,7 @@
         "reveals": [
           "fact:pyne"
         ],
+        "inOffice": true,
         "lines": [
           "d1-04b.lead.pyne.01",
           "d1-04b.lead.pyne.02"
@@ -256,6 +259,7 @@
         "reveals": [
           "fact:best-man-asked"
         ],
+        "inOffice": true,
         "lines": [
           "d1-04b.lead.bekkers.01",
           "d1-04b.lead.bekkers.02"
@@ -1380,7 +1384,8 @@
       "id": "d1-04b.lead.beaulac.03",
       "speaker": "beaulac",
       "text": "And the overtime, I never asked for. That was Brent. The best man. At midnight. Doing the worm.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d1-04b.lead.player.02",

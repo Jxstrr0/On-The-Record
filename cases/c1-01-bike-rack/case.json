@@ -13,6 +13,7 @@
     "summary": "A $3,400 e-bike was cut off the staff rack at Westbank General at 6:12 p.m. Forty minutes later Constable Reyes stopped Dallas Pruden, 26, riding it across the bridge. A nurse identified him at the corner. He says he bought it for $200 from a stranger by a food truck.",
     "client": "pruden",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c1-01.intake.crake.01",
       "c1-01.intake.crake.02",
@@ -203,10 +204,10 @@
       },
       {
         "id": "meet-nell",
-        "label": "Meet the eyewitness, Nell Abbey",
+        "label": "Sit down with the eyewitness, Nell Abbey",
         "kind": "interview",
         "days": 1,
-        "teaser": "A nurse on her break. She's never testified before.",
+        "teaser": "A nurse, straight from her shift. She's never testified before.",
         "summary": "Nell saw the thief mostly from behind: red hoodie, yellow backpack, quick with the lock. At the corner Reyes showed her one man in handcuffs beside a police car and asked, \"Is this him?\" Her new statement goes to the defence.",
         "reveals": [
           "fact:backpack-seen",
@@ -218,6 +219,7 @@
           ],
           "note": "Nell's new statement: she saw the thief mostly from behind."
         },
+        "inOffice": true,
         "lines": [
           "c1-01.lead.abbey.01",
           "c1-01.lead.abbey.02"
@@ -247,6 +249,7 @@
         "reveals": [
           "fact:texts"
         ],
+        "inOffice": true,
         "lines": [
           "c1-01.lead.reyes.01",
           "c1-01.lead.reyes.02"
@@ -1297,7 +1300,8 @@
       "id": "c1-01.lead.abbey.02",
       "speaker": "abbey",
       "text": "Then the officer had a man in cuffs at the corner and asked, is this him? He had the backpack. I said yes.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-01.lead.player.03",

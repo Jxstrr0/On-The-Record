@@ -13,6 +13,7 @@
     "summary": "At 5:40 on a December evening, in the icy lot of Riverbend Foods on Gault Street, Lorraine Fediuk, 71, backed her Buick into the tailgate of Dustin Moar's black pickup. A shopper saw her get out, look, get back in and drive away, and wrote down her plate. The dent is $2,800. Lorraine says she left a note under the wiper.",
     "client": "fediuk",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-03b.intake.amadi.01",
       "d1-03b.intake.amadi.02",
@@ -172,15 +173,16 @@
     "leads": [
       {
         "id": "meet-lorraine",
-        "label": "Meet Lorraine in her living room",
+        "label": "Sit down with Lorraine",
         "kind": "interview",
         "days": 1,
-        "teaser": "There are two pianos in the living room and a plate of shortbread that is not optional.",
+        "teaser": "She has brought a plate of shortbread, and it is not optional.",
         "summary": "Lorraine felt a bump backing out, got out with her flashlight, saw a scuff on a black pickup's bumper and wrote a note on the pad she keeps in the glovebox: her name, her phone number, \"I'm so sorry.\" She tucked it under the wiper and drove home. There were two black trucks side by side.",
         "reveals": [
           "fact:wrote-note",
           "fact:two-trucks"
         ],
+        "inOffice": true,
         "lines": [
           "d1-03b.lead.fediuk.01",
           "d1-03b.lead.player.01",
@@ -213,6 +215,7 @@
           "fact:martel",
           "fact:two-trucks"
         ],
+        "inOffice": true,
         "lines": [
           "d1-03b.lead.ruel.01",
           "d1-03b.lead.ruel.02"
@@ -231,6 +234,7 @@
         "reveals": [
           "ev:note"
         ],
+        "inOffice": true,
         "lines": [
           "d1-03b.lead.martel.01",
           "d1-03b.lead.martel.02"
@@ -260,6 +264,7 @@
         "reveals": [
           "fact:no-follow-up"
         ],
+        "inOffice": true,
         "lines": [
           "d1-03b.lead.reyes.01",
           "d1-03b.lead.reyes.02"
@@ -1396,7 +1401,8 @@
       "id": "d1-03b.lead.reyes.02",
       "speaker": "reyes",
       "text": "I didn't think about a second truck. I should have thought about a second truck.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d1-03b.lead.player.04",
