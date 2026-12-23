@@ -13,6 +13,7 @@
     "summary": "Kieran Bly, now 18, watched the self-checkouts at Ashdown Hardware in Calder Heights for fourteen months. Two months after he testified in the Pelletier case, Ashdown fired him for \"time theft\" (clocking in a few minutes early) and kept his final cheque, $640, \"to recover the stolen time\". He sues for the cheque and two weeks' notice pay, $1,120. He has to prove each part on the balance of probabilities.",
     "client": "bly",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-04.intake.amadi.01",
       "d2-04.intake.player.01",
@@ -186,7 +187,7 @@
     "leads": [
       {
         "id": "meet-kieran",
-        "label": "Meet Kieran at the bus loop",
+        "label": "Sit down with Kieran",
         "kind": "interview",
         "days": 1,
         "teaser": "He kept his phone, his stubs and his grudge.",
@@ -196,6 +197,7 @@
           "fact:stub",
           "fact:fourteen-months"
         ],
+        "inOffice": true,
         "lines": [
           "d2-04.lead.bly.01",
           "d2-04.lead.bly.02"
@@ -229,6 +231,7 @@
         "reveals": [
           "ev:boot-log"
         ],
+        "inOffice": true,
         "lines": [
           "d2-04.lead.dacosta.01"
         ]
@@ -244,6 +247,7 @@
           "fact:approved",
           "fact:voss-started"
         ],
+        "inOffice": true,
         "lines": [
           "d2-04.lead.beaulieu.01"
         ]
@@ -258,6 +262,7 @@
         "reveals": [
           "fact:voss-grudge"
         ],
+        "inOffice": true,
         "lines": [
           "d2-04.lead.rourke.01"
         ]

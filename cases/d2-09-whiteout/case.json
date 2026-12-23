@@ -13,6 +13,7 @@
     "summary": "At 4:40 a.m. on a Tuesday in February, in blowing snow, a City of Carrow plow on Bridge Road in Westbank hit Colleen Bayliss, 44, a hospital porter crossing mid-block from the bus stop to Westbank General. She broke her leg and her collarbone and spent a week in hospital. The plow operator, Marvin Dyck, 58, had been driving for fourteen hours. The Crown says a tired man drove a twenty-tonne truck too fast into weather he couldn't see through.",
     "client": "dyck",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d2-09.intake.amadi.01",
       "d2-09.intake.player.01",
@@ -165,7 +166,7 @@
     "leads": [
       {
         "id": "meet-marvin",
-        "label": "Meet Marvin Dyck at his kitchen table",
+        "label": "Sit down with Marvin Dyck",
         "kind": "interview",
         "days": 1,
         "teaser": "Twenty-two years on the plows, and a clean record.",
@@ -174,6 +175,7 @@
           "fact:asked-off",
           "fact:lights-on"
         ],
+        "inOffice": true,
         "lines": [
           "d2-09.lead.dyck.01"
         ]
@@ -233,6 +235,7 @@
           "ev:solheim-report",
           "fact:unavoidable"
         ],
+        "inOffice": true,
         "lines": [
           "d2-09.lead.solheim.01"
         ]

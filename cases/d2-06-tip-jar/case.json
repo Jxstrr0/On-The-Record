@@ -13,6 +13,7 @@
     "summary": "Between February and April, $4,100 in Swiftbite drivers' tips went into an account at Ferryman Credit Union in the name of Amira Haddad, the night dispatcher. Swiftbite's Carrow manager, Darcy Maki, reported her to police in April. The account was logged into from the Swiftbite office during night shifts, and Amira works nights. She says she has never seen the account.",
     "client": "haddad",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-06.intake.amadi.01",
       "d2-06.intake.player.01",
@@ -172,7 +173,7 @@
     "leads": [
       {
         "id": "meet-amira",
-        "label": "Meet Amira on her night off",
+        "label": "Sit down with Amira on her night off",
         "kind": "interview",
         "days": 1,
         "teaser": "She asked for you by name.",
@@ -181,6 +182,7 @@
           "fact:never-opened",
           "fact:her-email-claim"
         ],
+        "inOffice": true,
         "lines": [
           "d2-06.lead.haddad.01",
           "d2-06.lead.haddad.02"
@@ -197,6 +199,7 @@
           "fact:party-fund",
           "fact:helped-drivers"
         ],
+        "inOffice": true,
         "lines": [
           "d2-06.lead.dupuis.01"
         ]
@@ -259,6 +262,7 @@
           "ev:change-log",
           "fact:dispatch-cant"
         ],
+        "inOffice": true,
         "lines": [
           "d2-06.lead.tanaka.01"
         ]

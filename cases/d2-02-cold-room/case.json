@@ -13,6 +13,7 @@
     "summary": "Grace Abernathy, who runs the Midnight Perogy food truck, rents a walk-in cooler in the basement commissary of Rennick Holdings' old bakery building on Ferry Street. Over the August long weekend the cooler's compressor died and $2,900 of perogies spoiled. When she moved out, Carl Rennick kept her $1,500 deposit \"for the door\". This time you're suing: she has to prove each part on the balance of probabilities.",
     "client": "abernathy",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d2-02.intake.ostrander.01",
       "d2-02.intake.ostrander.02",
@@ -166,16 +167,17 @@
     "leads": [
       {
         "id": "meet-grace",
-        "label": "Meet Grace at the truck",
+        "label": "Sit down with Grace",
         "kind": "interview",
         "days": 1,
-        "teaser": "She keeps everything, in a shoebox.",
+        "teaser": "She has brought everything, in a shoebox.",
         "summary": "Grace Abernathy keeps daily freezer sheets, every bag counted, and she photographs everything \"for the insurance I can't afford\". She props the cooler door with a milk crate while she loads, \"ten minutes, tops\", and Odile Prentice next door has made remarks about it.",
         "reveals": [
           "ev:sheets",
           "fact:crate",
           "fact:photographs"
         ],
+        "inOffice": true,
         "lines": [
           "d2-02.lead.abernathy.01",
           "d2-02.lead.abernathy.02"
@@ -223,6 +225,7 @@
         "reveals": [
           "fact:told-rennick"
         ],
+        "inOffice": true,
         "lines": [
           "d2-02.lead.wozniak.01"
         ]
@@ -254,6 +257,7 @@
         "reveals": [
           "ev:tech-report"
         ],
+        "inOffice": true,
         "lines": [
           "d2-02.lead.lacasse.01"
         ],
@@ -1322,7 +1326,8 @@
     {
       "id": "d2-02.lead.abernathy.01",
       "speaker": "abernathy",
-      "text": "I count every bag, every night. Sheets in a shoebox. And yes, I prop the door with a crate when I'm loading. Ten minutes!"
+      "text": "I count every bag, every night. Sheets in a shoebox. And yes, I prop the door with a crate when I'm loading. Ten minutes!",
+      "tell": true
     },
     {
       "id": "d2-02.lead.abernathy.02",

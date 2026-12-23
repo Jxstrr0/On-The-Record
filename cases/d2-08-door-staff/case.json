@@ -13,6 +13,7 @@
     "summary": "Shane Pruitt, banned from the Ballast Room since the night Marcus Thibodeau hit him, got into its kitchen through the staff door at 1 a.m. on a Friday in January. Teo Marangoni, the doorman, walked him out by the arm. On the four concrete steps down to the alley, Pruitt fell and broke his wrist. He sues the owner, Nadia Kostash, for $14,500: twelve weeks of lost wages as a drywaller and his pain. He has to prove each part on the balance of probabilities.",
     "client": "kostash",
     "prepDays": 6,
+    "inOffice": true,
     "lines": [
       "d2-08.intake.amadi.01",
       "d2-08.intake.player.01",
@@ -182,7 +183,7 @@
     "leads": [
       {
         "id": "meet-nadia",
-        "label": "Meet Nadia Kostash before opening",
+        "label": "Sit down with Nadia Kostash before opening",
         "kind": "interview",
         "days": 1,
         "teaser": "She owns the Ballast Room, and the rule.",
@@ -192,6 +193,7 @@
           "fact:called-911",
           "fact:salt-log-exists"
         ],
+        "inOffice": true,
         "lines": [
           "d2-08.lead.kostash.01"
         ]
@@ -206,6 +208,7 @@
         "reveals": [
           "fact:grace-saw"
         ],
+        "inOffice": true,
         "lines": [
           "d2-08.lead.abernathy.01"
         ]

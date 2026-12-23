@@ -40,12 +40,12 @@ describe('office visitors', () => {
     }
   });
 
-  it('sits everyone in stage 1 at the intake', () => {
-    expect(files.filter((f) => f.stage === 1 && !f.intake.inOffice).map((f) => f.id)).toEqual([]);
+  it('sits everyone in stages 1 and 2 at the intake, but for the two make-or-break files a pair hands over', () => {
+    expect(files.filter((f) => f.stage <= 2 && !f.intake.inOffice).map((f) => f.id)).toEqual(['c2-10-bodycam', 'd2-10-the-cabinet']);
   });
 
-  it('has the chair and its three cameras in both stage 1 offices', () => {
-    for (const room of ['office1', 'office1c']) {
+  it('has the chair and its three cameras in the stage 1 and 2 offices', () => {
+    for (const room of ['office1', 'office1c', 'office2', 'office2c']) {
       const m = json<{ visitor?: { seated: boolean }; cameras: { name: string }[] }>(`public/proof/court/${room}.json`);
       expect(m.visitor?.seated, room).toBe(true);
       const names = m.cameras.map((x) => x.name);

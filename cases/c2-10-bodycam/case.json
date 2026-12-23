@@ -191,6 +191,7 @@
         "reveals": [
           "fact:reyes-heard"
         ],
+        "inOffice": true,
         "lines": [
           "c2-10.lead.reyes.01"
         ],
@@ -1344,7 +1345,8 @@
       "id": "c2-10.lead.reyes.01",
       "speaker": "reyes",
       "text": "I was at the car door. I heard it. I didn't... I wrote that I didn't see. Can we leave it there?",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-10.lead.player.01",

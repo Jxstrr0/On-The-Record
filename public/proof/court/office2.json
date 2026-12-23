@@ -148,6 +148,51 @@
       ],
       "fov": 52,
       "aspect": 0.9
+    },
+    {
+      "name": "visitor_close",
+      "position": [
+        0.38,
+        1.24,
+        -1.42
+      ],
+      "target": [
+        -0.25,
+        1.06,
+        -0.1
+      ],
+      "fov": 30,
+      "aspect": 0.9
+    },
+    {
+      "name": "visitor_close2",
+      "position": [
+        0.1,
+        1.2,
+        -1.6
+      ],
+      "target": [
+        -0.25,
+        1.06,
+        -0.1
+      ],
+      "fov": 32,
+      "aspect": 0.9
+    },
+    {
+      "name": "visitor_wide",
+      "position": [
+        0.62,
+        1.42,
+        -1.72
+      ],
+      "target": [
+        -0.2,
+        0.86,
+        -0.14
+      ],
+      "fov": 46,
+      "aspect": 0.9
     }
   ],
   "objects": [
@@ -414,5 +459,33 @@
         "turn": -90
       }
     ]
+  },
+  "visitor": {
+    "feet": [
+      -0.25,
+      0.0,
+      -0.1
+    ],
+    "face": [
+      -0.46,
+      0.0,
+      -1.59
+    ],
+    "seated": true,
+    "back": 0.21
+  },
+  "pinboard": {
+    "centre": [
+      1.05,
+      1.425,
+      -2.054
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "width": 1.38,
+    "height": 0.91
   }
 }

@@ -13,6 +13,7 @@
     "summary": "At 1:32 a.m. on a February night, the dumpster corral behind the Ferry Street Tavern and Mavis Unruh's garage next to it caught fire. The garage and her late husband's car inside were destroyed. The Fire Department's investigator put the origin in the dumpster corral and the cause as \"probable discarded smoking material\". Nestor Yakimchuk, who closed the tavern that night, smoked out back at 12:45 and is charged with causing the fire by a marked departure from the care expected of someone in control of the property.",
     "client": "yakimchuk",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d2-09b.intake.amadi.01",
       "d2-09b.intake.amadi.02",
@@ -171,16 +172,17 @@
     "leads": [
       {
         "id": "meet-nestor",
-        "label": "Meet Nestor at the tavern before opening",
+        "label": "Sit down with Nestor before opening",
         "kind": "interview",
         "days": 1,
-        "teaser": "The kitchen door, the step, the coffee can of sand. He shows you the exact spot.",
+        "teaser": "The kitchen door, the step, the coffee can of sand. He draws you the exact spot.",
         "summary": "Nestor closed at 12:30 and smoked on the kitchen step at 12:45, as always, putting the butt in the coffee can of sand by the door. He locked up at 12:50 and drove home. The dumpster corral is three metres from the step; the lid had been broken since November and he'd asked the owner twice to fix it.",
         "reveals": [
           "fact:butt-can",
           "fact:left-1250",
           "fact:no-bin-lid"
         ],
+        "inOffice": true,
         "lines": [
           "d2-09b.lead.yakimchuk.01",
           "d2-09b.lead.yakimchuk.02",
@@ -232,6 +234,7 @@
           "fact:arc-beads",
           "fact:burn-direction"
         ],
+        "inOffice": true,
         "lines": [
           "d2-09b.lead.achtymichuk.01",
           "d2-09b.lead.achtymichuk.02"
@@ -264,6 +267,7 @@
         "reveals": [
           "fact:driver-flicked"
         ],
+        "inOffice": true,
         "lines": [
           "d2-09b.lead.karimi.01",
           "d2-09b.lead.karimi.02"
@@ -280,6 +284,7 @@
           "fact:fired",
           "fact:worked-days"
         ],
+        "inOffice": true,
         "lines": [
           "d2-09b.lead.esau.01",
           "d2-09b.lead.player.05",
@@ -1272,7 +1277,8 @@
       "id": "d2-09b.lead.yakimchuk.03",
       "speaker": "yakimchuk",
       "text": "Broken since November. I asked the owner twice. It's in the manager's log. That's going to look bad, isn't it.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-09b.lead.player.02",
@@ -1303,7 +1309,8 @@
       "id": "d2-09b.lead.karimi.01",
       "speaker": "karimi",
       "text": "I had a cigarette, yes. Two minutes. The lofts take forever to buzz you in.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-09b.lead.karimi.02",
@@ -1324,7 +1331,8 @@
       "id": "d2-09b.lead.esau.02",
       "speaker": "esau",
       "text": "I worked days, mostly. But I heard. And he fired me, so, you know. I don't owe him.",
-      "emotion": "smug"
+      "emotion": "smug",
+      "tell": true
     },
     {
       "id": "d2-09b.lead.player.06",

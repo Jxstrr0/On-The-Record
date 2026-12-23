@@ -13,6 +13,7 @@
     "summary": "At 6:12 on a dark January morning, Edith Villeneuve, 81, was walking along Ferry Street to the bus when something knocked her into the snowbank by the shelter. She broke her hip. A city sidewalk plow, unit SW-14, went down that block at that minute and kept going. Its operator, Wilbert Teichroeb, 59, says the blade hits buried curbs all morning, he wore the hearing protection the city makes him wear, and he never saw or heard anyone.",
     "client": "teichroeb",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-08b.intake.crake.01",
       "c2-08b.intake.crake.02",
@@ -225,6 +226,7 @@
         "reveals": [
           "fact:shout"
         ],
+        "inOffice": true,
         "lines": [
           "c2-08b.lead.warkentin.01",
           "c2-08b.lead.warkentin.02"

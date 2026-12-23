@@ -13,6 +13,7 @@
     "summary": "Wednesday night men's league at the Ironbridge rink, 10:30 p.m. In the second period, Clint Kachur's stick came down on Reuben Dueck's hands in the corner. Reuben's wrist is broken. Clint says he was playing the puck, and that Reuben had boarded him from behind in the first. The referee called two minutes for slashing. A constable came to the rink that night and charged him.",
     "client": "kachur",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-03b.intake.amadi.01",
       "d2-03b.intake.amadi.02",
@@ -172,16 +173,17 @@
     "leads": [
       {
         "id": "meet-clint",
-        "label": "Meet Clint at the rink before his next game",
+        "label": "Sit down with Clint before his next game",
         "kind": "interview",
         "days": 1,
-        "teaser": "He has his gear bag and a coffee and a lot of feelings about the first period.",
+        "teaser": "He has brought his gear bag, a coffee and a lot of feelings about the first period.",
         "summary": "Clint says Reuben drove him into the boards from behind in the first period and got a major for it. In the second, the puck was in the corner, Clint reached for it one-handed, and Reuben's glove came down on top of it. He felt the stick hit glove. The constable kept him in the dressing room and asked him questions; nobody mentioned a lawyer.",
         "reveals": [
           "fact:boarded",
           "fact:one-handed",
           "fact:kept-in-room"
         ],
+        "inOffice": true,
         "lines": [
           "d2-03b.lead.kachur.01",
           "d2-03b.lead.kachur.02",
@@ -245,6 +247,7 @@
         "reveals": [
           "fact:ref-minor"
         ],
+        "inOffice": true,
         "lines": [
           "d2-03b.lead.gareau.01",
           "d2-03b.lead.player.05",
@@ -262,6 +265,7 @@
           "ev:xray-report",
           "fact:foosh"
         ],
+        "inOffice": true,
         "lines": [
           "d2-03b.lead.laliberte.01",
           "d2-03b.lead.laliberte.02"

@@ -13,6 +13,7 @@
     "summary": "In January, a space heater set fire to Delia Okimaw's house on Quarter Street. The next morning her neighbour, Robyn Goertzen, 38, started an online fundraiser, \"Every dollar goes straight to Delia and the kids,\" and raised $14,620 from 212 donors. The Okimaws got about $3,100 in motel nights, groceries and gift cards. Robyn says the rest went on real expenses and a loan to herself she always meant to pay back.",
     "client": "goertzen",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-04b.intake.crake.01",
       "c2-04b.intake.crake.02",
@@ -176,7 +177,7 @@
     "leads": [
       {
         "id": "meet-okimaw",
-        "label": "Visit Delia Okimaw at the rental she moved into",
+        "label": "Sit down with Delia Okimaw",
         "kind": "interview",
         "days": 1,
         "teaser": "Three kids, a rental with borrowed furniture, and a lot of questions she's been told to stop asking.",
@@ -192,6 +193,7 @@
           ],
           "note": "Ms. Okimaw's statement, including her text telling Robyn to take something for gas."
         },
+        "inOffice": true,
         "lines": [
           "c2-04b.lead.okimaw.01",
           "c2-04b.lead.okimaw.02",
@@ -241,6 +243,7 @@
         "reveals": [
           "fact:donor-reason"
         ],
+        "inOffice": true,
         "lines": [
           "c2-04b.lead.weber.01",
           "c2-04b.lead.weber.02"
@@ -1387,7 +1390,8 @@
     {
       "id": "c2-04b.lead.okimaw.03",
       "speaker": "okimaw",
-      "text": "No. Well. I texted her once to take something for gas, because she was driving my kids to school. Gas. Not fourteen thousand dollars."
+      "text": "No. Well. I texted her once to take something for gas, because she was driving my kids to school. Gas. Not fourteen thousand dollars.",
+      "tell": true
     },
     {
       "id": "c2-04b.lead.player.02",

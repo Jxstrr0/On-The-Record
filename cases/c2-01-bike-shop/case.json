@@ -13,6 +13,7 @@
     "summary": "At 3 a.m. someone pried the back door of Westbank Cycle Works and took three e-bikes. The owner hides trackers in his best bikes; one pinged at 4:10 a.m. in the parkade of Quarter Street Lofts, where Dallas Pruden, 27, lives, then went dark. Constable Reyes found a pry bar and an e-bike charger in Pruden's storage locker, but no bikes.",
     "client": "pruden",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c2-01.intake.crake.01",
       "c2-01.intake.crake.02",
@@ -171,7 +172,7 @@
     "leads": [
       {
         "id": "owner",
-        "label": "Meet the shop owner",
+        "label": "Sit down with the shop owner",
         "kind": "interview",
         "days": 1,
         "teaser": "Bohdan Tymchuk hides trackers in his best bikes.",
@@ -181,6 +182,7 @@
           "fact:pried",
           "fact:wedged"
         ],
+        "inOffice": true,
         "lines": [
           "c2-01.lead.tymchuk.01",
           "c2-01.lead.tymchuk.02"
@@ -283,6 +285,7 @@
         "reveals": [
           "ev:toolmarks"
         ],
+        "inOffice": true,
         "lines": [
           "c2-01.lead.oyelaran.01"
         ],
@@ -1341,7 +1344,8 @@
       "id": "c2-01.lead.tymchuk.02",
       "speaker": "tymchuk",
       "text": "The lock had been sticking. I was wedging it with a chair. I told the other lawyer's guy already. Was that wrong?",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-01.lead.player.01",

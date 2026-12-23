@@ -166,6 +166,9 @@ judgment_slots: list[tuple[float, float, float]] = []
 
 # The glass case board on the back wall, right of the desk.
 BOARD = {"x": (0.45, 1.65), "z": (1.0, 1.85)}
+# Where the game pins a case's notes, photos and string (three.js
+# coordinates): the cork sheet it lays over the glass board and its cards.
+PINBOARD = {"centre": [1.05, 1.425, -2.054], "normal": [0, 0, 1], "width": 1.38, "height": 0.91}
 
 
 def _cam(name, position, target, fov, preview=(900, 1000)):
@@ -183,7 +186,16 @@ CAMERAS = [
     _cam("shelf", (-0.3, 0.2, 1.55), (X1, 0.2, 1.4), 54),
     _cam("window", (0.2, 0.3, 1.55), (-1.3, 12.0, 2.5), 50),
     _cam("door", (0.6, 1.2, 1.6), (-1.1, Y0, 1.2), 52),
+    # Whoever comes in to talk (VISITOR), from your chair: two close shots and a wider one.
+    _cam("visitor_close", (0.38, 1.42, 1.24), (-0.25, 0.1, 1.06), 30),
+    _cam("visitor_close2", (0.1, 1.6, 1.2), (-0.25, 0.1, 1.06), 32),
+    _cam("visitor_wide", (0.62, 1.72, 1.42), (-0.2, 0.14, 0.86), 46),
 ]
+
+# The visitor sits in the clients' chair by the door (build_furniture), clear
+# of the case board (game/render/visitor.ts).
+VISITOR_CHAIR = (-0.25, 0.1)
+VISITOR = {"feet": (*VISITOR_CHAIR, 0.0), "face": (-0.46, 1.59, 0.0), "seated": True, "back": 0.21}
 
 OBJECTS = [
     {"name": "casefile", "label": "Case file", "at": on_desk((-0.45, 0.32, DESK_TOP + 0.03)), "radius": 0.22, "camera": "desk", "action": "case"},
@@ -342,7 +354,7 @@ def build_furniture(b: kit.Builder) -> None:
     b.box("rug_edge", (-1.05, 1.25), (-0.55, 1.95), (0.0, 0.008), skip="b")
     b.box("rug", (-0.97, 1.17), (-0.47, 1.87), (0.008, 0.01), skip="bnsew")
     office_chair(b, DESK_CENTRE[0], DESK_Y[1] + 0.38, 0)
-    visitor_chair(b, -0.25, 0.1, 8)
+    visitor_chair(b, *VISITOR_CHAIR, 8)
     visitor_chair(b, 0.55, 0.12, -6)
     # a low walnut credenza under the case board, files and a plant on it
     b.box("walnut", (0.35, 1.75), (Y1 - 0.45, Y1), (0.0, 0.62), skip="b")
@@ -550,6 +562,7 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
                 "aspect": round(c["preview"][0] / c["preview"][1], 4),
             }
             for c in CAMERAS
+            if not (CHAMBERS and c["name"].startswith("visitor"))
         ],
         "objects": [{**o, "at": kit.to_three(o["at"])} for o in OBJECTS if not (CHAMBERS and o["name"] in ("board", "record"))],
         **(
@@ -560,6 +573,7 @@ def write_manifest(quality: str, baked: bool, q: dict, scale: float) -> None:
         # The bookcase faces -x (Blender), so the models (which face -y) turn
         # by -90 degrees.
         "mementos": {"file": "mementos_props.glb", "slots": [{"at": kit.to_three(p), "turn": -90} for p in MEMENTO_SLOTS]},
+        **({} if CHAMBERS else {"pinboard": PINBOARD, "visitor": {**VISITOR, "feet": kit.to_three(VISITOR["feet"]), "face": kit.to_three(VISITOR["face"])}}),
     }
     (OUT_GAME / f"{NAME}.json").write_text(json.dumps(manifest, indent=2) + "\n")
 

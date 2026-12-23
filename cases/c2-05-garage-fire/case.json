@@ -13,6 +13,7 @@
     "summary": "At 2:20 a.m. on a minus-twenty night in February, the detached garage behind Gordon Holloway's house on Gault Street in the Flats burned to the slab. Holloway, 46, runs Holloway Yard & Snow, a landscaping and snow-clearing business. In October he nearly tripled the contents coverage on the garage with Northmark Mutual. Four days after the fire he claimed $91,000. His lawyer says it was a block heater cord.",
     "client": "holloway",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-05.intake.crake.01",
       "c2-05.intake.player.01",
@@ -197,7 +198,7 @@
       },
       {
         "id": "adjuster",
-        "label": "Call Northmark Mutual's claims investigator",
+        "label": "Sit down with Northmark Mutual's claims investigator",
         "kind": "interview",
         "days": 1,
         "teaser": "The police file has the policy and the claim. The insurer has more.",
@@ -206,6 +207,7 @@
           "fact:only-key",
           "fact:sled-claimed"
         ],
+        "inOffice": true,
         "lines": [
           "c2-05.lead.thakkar.01"
         ]
@@ -254,6 +256,7 @@
         "reveals": [
           "fact:sled-moved"
         ],
+        "inOffice": true,
         "lines": [
           "c2-05.lead.ruthven.01"
         ]

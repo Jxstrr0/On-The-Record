@@ -13,6 +13,7 @@
     "summary": "Twice in November, a black Dodge Charger with red and blue strobes in its grille pulled over a woman driving alone on Coulee Road after midnight. A man in a black jacket showed a gold badge, said \"Carrow Police,\" took her licence, asked where she was going and whether anyone was waiting for her, and let her go with a warning. Vince Charpentier, 38, a parkade security guard, owns a black Charger. He says the lights are for car shows and his cousin borrows the car.",
     "client": "charpentier",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-07b.intake.crake.01",
       "c2-07b.intake.crake.02",
@@ -176,7 +177,7 @@
     "leads": [
       {
         "id": "meet-zurowski",
-        "label": "Visit Jocelyn Zurowski, the second driver",
+        "label": "Sit down with Jocelyn Zurowski, the second driver",
         "kind": "interview",
         "days": 1,
         "teaser": "She kept her head. She watched him go in her mirror.",
@@ -186,6 +187,7 @@
           "fact:alone",
           "fact:tattoo"
         ],
+        "inOffice": true,
         "lines": [
           "c2-07b.lead.zurowski.01",
           "c2-07b.lead.zurowski.02",
@@ -270,6 +272,7 @@
         "reveals": [
           "fact:building"
         ],
+        "inOffice": true,
         "lines": [
           "c2-07b.lead.lepine.01",
           "c2-07b.lead.lepine.02"
@@ -1492,7 +1495,8 @@
       "id": "c2-07b.lead.lepine.02",
       "speaker": "lepine",
       "text": "I told him. I don't know why I told him. I moved in December.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-07b.lead.nault.01",

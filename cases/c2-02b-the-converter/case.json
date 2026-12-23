@@ -13,6 +13,7 @@
     "summary": "At about 3:05 on a February morning, someone slid under Agatha Morimoto's 2009 Prius in the lot behind her Willow Street fourplex and sawed off the catalytic converter. At 8:20 the same morning, Brayden Enns, 29, a mobile mechanic, sold one Prius converter to Kessock Metals in Ironbridge for $610. He says it came off a customer's car and selling old converters is half his trade.",
     "client": "wiens",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c2-02b.intake.crake.01",
       "c2-02b.intake.crake.02",
@@ -217,6 +218,7 @@
           ],
           "note": "Ms. Dziedzic's 911 call, in which she said she thought the truck was a Dodge."
         },
+        "inOffice": true,
         "lines": [
           "c2-02b.lead.dziedzic.01",
           "c2-02b.lead.dziedzic.02",
@@ -264,6 +266,7 @@
           "fact:bolted",
           "ev:invoice"
         ],
+        "inOffice": true,
         "lines": [
           "c2-02b.lead.zayac.01",
           "c2-02b.lead.player.05",
@@ -1580,7 +1583,8 @@
       "id": "c2-02b.lead.dziedzic.03",
       "speaker": "dziedzic",
       "text": "On the phone I think I said a Dodge. I'm a nurse, not a mechanic. It was grey and it had the rack and the lights.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-02b.lead.player.04",

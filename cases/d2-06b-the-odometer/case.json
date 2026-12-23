@@ -13,6 +13,7 @@
     "summary": "Fergus Hiltz bought a 2016 pickup at the Ironbridge Auto Auction for $9,200 and sold it four months later on Prairie Trader for $18,500, advertised at 142,000 km. The buyer's mechanic found service records at 268,000 km. The Crown says he rolled the odometer back, or sold it knowing the reading was false. Fergus says the dash read 142,000 when he bought it and he never touched it.",
     "client": "hiltz",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-06b.intake.amadi.01",
       "d2-06b.intake.amadi.02",
@@ -172,7 +173,7 @@
     "leads": [
       {
         "id": "meet-arlen",
-        "label": "Meet Fergus at the city works yard after his shift",
+        "label": "Sit down with Fergus after his shift",
         "kind": "interview",
         "days": 1,
         "teaser": "He smells of diesel and coffee, in that order.",
@@ -182,6 +183,7 @@
           "fact:no-tool",
           "fact:honest-km"
         ],
+        "inOffice": true,
         "lines": [
           "d2-06b.lead.hiltz.01",
           "d2-06b.lead.hiltz.02",
@@ -250,6 +252,7 @@
           "fact:never-reprogrammed",
           "fact:dealer-only"
         ],
+        "inOffice": true,
         "lines": [
           "d2-06b.lead.loewen.01",
           "d2-06b.lead.loewen.02"
@@ -1306,7 +1309,8 @@
     {
       "id": "d2-06b.lead.hiltz.01",
       "speaker": "hiltz",
-      "text": "I buy them, I fix the little stuff, I sell them. Six in two years. It's not a business, it's a hobby that pays for my kid's braces."
+      "text": "I buy them, I fix the little stuff, I sell them. Six in two years. It's not a business, it's a hobby that pays for my kid's braces.",
+      "tell": true
     },
     {
       "id": "d2-06b.lead.hiltz.02",
