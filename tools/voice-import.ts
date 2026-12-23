@@ -98,8 +98,9 @@ for (const r of results) {
   console.log(`| ${voiceFile(r.key, rev)} (${line.speaker}) | ElevenLabs voice "${r.voice}"${r.model ? `, ${r.model}` : ''} | ${today}${r.credits ? `, ${r.credits} credits` : ''} | |`);
 }
 
-// Keep the file in a stable order so diffs stay small.
+// Keep the file in a stable order, one recording per line: small diffs, and under the repo's 5 MB limit.
 timings.lines = Object.fromEntries(Object.entries(timings.lines).sort(([a], [b]) => a.localeCompare(b)));
-writeFileSync(timingsPath, JSON.stringify(timings, null, 2).replace(/\{\n\s+"word": ("[^"]*"),\n\s+"start": ([\d.]+),\n\s+"end": ([\d.]+)\n\s+\}/g, '{ "word": $1, "start": $2, "end": $3 }') + '\n');
+const entries = Object.entries(timings.lines).map(([key, t]) => `    ${JSON.stringify(key)}: ${JSON.stringify(t)}`);
+writeFileSync(timingsPath, `{\n  "about": ${JSON.stringify(timings.about)},\n  "lines": {\n${entries.join(',\n')}\n  }\n}\n`);
 console.log(`\n${results.length - bad} imported, ${bad} refused.`);
 if (bad) process.exit(1);

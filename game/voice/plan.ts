@@ -12,6 +12,8 @@
 //   side's opening and closing, each witness breaking, and the verdict. In
 //   the Court of Appeal, where there are usually no witnesses to break, the
 //   justices' questions from the bench and the dissent take that place.
+//   So does everything a visitor says in the office (`inOffice` leads): they
+//   sit across the desk, so moving lips with no voice stand out.
 // - "bark": short case-specific stock lines (calling a witness, resting, a
 //   witness refusing to say more), one take. Cheap, and heard often.
 // Anything else is "text": shown on screen, not recorded.
@@ -51,12 +53,13 @@ export function planCase(c: CaseFile, overrides?: PlanOverrides): PlannedLine[] 
   const player = c.counsel.player;
   const add = new Set(overrides?.cases[c.id]?.add ?? []);
   const drop = new Set(overrides?.cases[c.id]?.drop ?? []);
+  const visits = new Set(c.investigation.leads.filter((l) => l.inOffice).flatMap((l) => l.lines ?? []));
   const firstSeen = new Set<string>();
   return caseVoiceLines(c).map((l) => {
     let plan: Plan;
     if (l.speaker === player) plan = 'player';
     else if (l.scene === 'stock') plan = LIBRARY_KEYS.test(l.id) ? 'library' : 'bark';
-    else if (ALL_OF.has(l.scene)) plan = 'key';
+    else if (ALL_OF.has(l.scene) || visits.has(l.id)) plan = 'key';
     else if (FIRST_OF.has(l.scene) && !firstSeen.has(l.scene)) plan = 'key';
     else plan = 'text';
     if (FIRST_OF.has(l.scene) && l.speaker !== player) firstSeen.add(l.scene);
