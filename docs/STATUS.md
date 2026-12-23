@@ -54,6 +54,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **23 December 2026, 1.16.1.0. Faces that suit the names.** The case boards
+  put a face beside every name, and some didn't go together, so Kelbo asked
+  for a recast. 32 people from the stage 1 and 2 boards have another body from
+  the pool (`art/people/casting.json`), the same on the board, in the office
+  and in court: Joseph Mwangi, Ravi Bhullar, Agatha Morimoto, Danylo Babiuk
+  and Mateo Oduya among them. Their voices and lines are the same. People who
+  only appear in stages 3 and 4 are as they were.
+
 - **23 December 2026, 1.16.0.0. Real notes and string in every stage 2
   case.** All 36 stage 2 trials now have the pinned case board, on both paths
   (Kelbo's yes covered visitors and boards). Each has its own notes, pages,
