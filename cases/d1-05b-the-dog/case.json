@@ -13,6 +13,7 @@
     "summary": "Mason Redekop, 27, and Tara Fitzpatrick, 26, adopted Juno, a husky cross, two years ago. They split up in September and Tara kept her. In November, while Tara was at work, Mason lifted Juno over the fence of her yard in the Flats and took her home. Tara called the police. The adoption contract is in Tara's name. Mason says Juno is his dog too, and always was.",
     "client": "redekop",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-05b.intake.amadi.01",
       "d1-05b.intake.amadi.02",
@@ -172,16 +173,17 @@
     "leads": [
       {
         "id": "meet-mason",
-        "label": "Meet Mason, and Juno",
+        "label": "Sit down with Mason",
         "kind": "interview",
         "days": 1,
-        "teaser": "He has Juno back at his place while the Crown decides what to do with her. She will sit on your feet.",
+        "teaser": "Juno is back at his place while the Crown decides what to do with her. He has brought pictures. Many pictures.",
         "summary": "Mason did the home visit for the rescue, paid most of the vet bills and walked Juno every morning. After the split Tara texted that Juno was his too and he could have her on weekends. Then she stopped answering. He took Juno from the yard and taped a note to Tara's door: \"Juno's with me. She's mine too. Call me.\" The peace bond in his file is from a bar fight five years ago.",
         "reveals": [
           "fact:note",
           "fact:weekends",
           "fact:bond-old"
         ],
+        "inOffice": true,
         "lines": [
           "d1-05b.lead.redekop.01",
           "d1-05b.lead.player.01",
@@ -259,6 +261,7 @@
         "reveals": [
           "fact:co-adopters"
         ],
+        "inOffice": true,
         "lines": [
           "d1-05b.lead.cheung.01"
         ]
@@ -1462,7 +1465,8 @@
       "id": "d1-05b.lead.redekop.03",
       "speaker": "redekop",
       "text": "The peace bond's from when I was twenty-two, a guy at the Gantry. Nothing to do with Tara. Nothing to do with anything.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d1-05b.lead.player.02",

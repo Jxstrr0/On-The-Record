@@ -85,8 +85,9 @@ you call them or go to them ("Come in, come in, you'll freeze"). A line's
 question that leads to it. `"tell": true` on a line makes them look away and
 shift as they finish: they're leaving something out. Players with 3D off never
 see it, so a tell must never be the only clue. Run `node tools/casting.ts`
-after marking a scene, in case the visitor has no body yet. So far only d1-01
-uses this, in the stage 1 offices (`visitor` in the room's manifest).
+after marking a scene, in case the visitor has no body yet. Every stage 1
+case uses this; the later offices still need a `visitor` mark and cameras in
+the room's manifest.
 
 **Disclosure (Crown path).** The Crown must disclose what it finds. A lead
 can carry `disclose: { "ids": [...], "note": "..." }`: following it also hands

@@ -13,6 +13,7 @@
     "summary": "At 2 a.m. a car went through a red light on Gault Street in the Flats and into a bus shelter. Police found its owner, Kayla Strom, 24, in the passenger seat with a head wound. She says her friend Kai Lindell was driving and ran. A drug evaluator found her impaired by cannabis; a blood test found THC.",
     "client": "strom",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c1-05.intake.crake.01",
       "c1-05.intake.crake.02",
@@ -173,6 +174,7 @@
           ],
           "note": "Rosalind's 911 call: \"a guy ran off from the driver's side\"."
         },
+        "inOffice": true,
         "lines": [
           "c1-05.lead.fenn.01",
           "c1-05.lead.fenn.02"
@@ -194,7 +196,7 @@
       },
       {
         "id": "evaluator",
-        "label": "Meet the drug recognition evaluator",
+        "label": "Sit down with the drug recognition evaluator",
         "kind": "interview",
         "days": 1,
         "teaser": "The officer who ran the twelve-step evaluation at the station.",
@@ -208,6 +210,7 @@
           ],
           "note": "The evaluator's report: the eye exam was done in a hallway, not the dark room."
         },
+        "inOffice": true,
         "lines": [
           "c1-05.lead.pankratz.01",
           "c1-05.lead.pankratz.02"
@@ -260,6 +263,7 @@
         "reveals": [
           "fact:kai-says"
         ],
+        "inOffice": true,
         "lines": [
           "c1-05.lead.lindell.01"
         ]
@@ -1201,7 +1205,8 @@
       "id": "c1-05.lead.fenn.02",
       "speaker": "fenn",
       "text": "On the phone I said the guy ran from the driver's side. I meant he ran past it. I was shaking like a leaf.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-05.lead.player.01",
@@ -1222,7 +1227,8 @@
       "id": "c1-05.lead.pankratz.02",
       "speaker": "pankratz",
       "text": "The dark room was in use, so I did the eyes in the hallway. The defence will chew on that.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-05.lead.player.03",

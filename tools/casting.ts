@@ -39,6 +39,7 @@
 //   when no other body fits (women: Rocketbox has few in everyday clothes);
 // - uniforms (police, security, doctors, paramedics, cooks) only for those jobs;
 // - someone 58 or older prefers a body whose hair can go grey;
+// - fair and red hair only on bodies it suits (the rest get dark shades);
 // - repeats are kept apart: a body is avoided in the cases just before and
 //   after (the next slot, either file), then spread as evenly as possible.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -55,6 +56,8 @@ interface PoolBody {
   /** a MakeHuman body: its identity shapes give each character on it their
    *  own face (art/people/makehuman.py IDENTITY), so it's preferred */
   faces: boolean;
+  /** hair on this body looks natural only in dark shades (or grey) */
+  darkHair: boolean;
 }
 interface CastPerson {
   id: string;
@@ -64,7 +67,7 @@ interface CastPerson {
   /** a juror: the pool body it's a lighter copy of */
   juror?: string;
   pool?: { age: Age; tags?: string[] };
-  makehuman?: unknown;
+  makehuman?: { race?: { caucasian: number } };
 }
 
 const args = new Set(process.argv.slice(2));
@@ -76,7 +79,7 @@ const REDRESS = args.has('--redress');
 const castFile = JSON.parse(readFileSync('art/people/cast.json', 'utf8')) as { people: CastPerson[] };
 const POOL: PoolBody[] = castFile.people
   .filter((p) => p.pool)
-  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [], faces: !!p.makehuman }));
+  .map((p) => ({ id: p.id, sex: p.sex, age: p.pool!.age, tags: p.pool!.tags ?? [], faces: !!p.makehuman, darkHair: (p.makehuman?.race?.caucasian ?? 1) <= 0.6 }));
 // Bodies whose hair can change colour (the built manifest has a hair
 // average; fair hair on fair skin, bald heads and hats can't): an older
 // character goes grey, so they prefer these.
@@ -284,6 +287,8 @@ const TOPS = ['#2f3e5c', '#6b2b2b', '#4a5a3a', '#8a6a44', '#5b6f82', '#3d3d42', 
 const BOTTOMS = ['#2b3442', '#1f1f24', '#4b4033', '#3a4a5e', '#55504a', '#2a3a2e', '#6a6560', '#33302c'];
 const SUITS = ['#26282e', '#1e2433', '#2e2b29', '#3a3d44', '#2a2f3a'];
 const HAIR = ['#1c1714', '#2e221a', '#4a3424', '#6b4a2e', '#8a5a33', '#a07a4a', '#c2a06a', '#5a2e1e'];
+const DARK_HAIR = HAIR.slice(0, 3);
+const FAIR_HAIR = HAIR.slice(3);
 const GREY = ['#8e8a84', '#a9a6a0', '#c8c5bf', '#6f6c68'];
 function pick<T>(list: T[], key: string): T {
   return list[mix(hash(key)) % list.length]!;
@@ -311,7 +316,11 @@ function dress(ch: Character, b: PoolBody): CastingEntry {
     }
   }
   e.hair = (ch.age ?? 40) >= 58 ? pick(GREY, `${ch.id}:hair`) : pick(HAIR, `${ch.id}:hair`);
-  return e;
+  return naturalHair(e, ch.id, b);
+}
+/** Fair or red hair on a body it doesn't suit becomes a dark shade. */
+function naturalHair(e: CastingEntry, id: string, b: PoolBody): CastingEntry {
+  return b.darkHair && FAIR_HAIR.includes(e.hair ?? '') ? { ...e, hair: pick(DARK_HAIR, `${id}:hair`) } : e;
 }
 
 // Keep everyone already cast (unless --recast or a rule now breaks), then
@@ -329,7 +338,7 @@ for (const ch of chars.values()) {
   if (b && FACES && !b.faces && b.age !== 'child' && !b.tags.some((t) => UNIFORMS.has(t))) b = undefined;
   if (b && fits(b, ch, jobsOf(ch))) {
     take(b, ch);
-    out[ch.id] = REDRESS ? { ...dress(ch, b), ...(prev!.age !== undefined ? { age: prev!.age } : {}) } : { ...prev!, sex: ch.sex };
+    out[ch.id] = REDRESS ? { ...dress(ch, b), ...(prev!.age !== undefined ? { age: prev!.age } : {}) } : naturalHair({ ...prev!, sex: ch.sex }, ch.id, b);
   } else todo.push(ch);
 }
 const rank = (ch: Character) => {

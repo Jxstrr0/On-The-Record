@@ -54,6 +54,21 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **23 December 2026, 1.13.0.0. People in the office, all of stage 1.** Kelbo
+  liked the first case ("Look good, load good"), so all 22 stage 1 files (both
+  chairs and the shared ones) now seat their people by your desk: the intake,
+  and every lead where one person talks to you. Leads that are paperwork, that
+  happen somewhere else (the cottage, the perogy truck, Mrs. Ambrose's yard)
+  or have two people talking still play over the board. Lead names and teasers
+  that said "at her kitchen table" now fit the office. Up close: skin no longer
+  shows through at a seated waist (`dressUnder`, `waistLift`,
+  `game/render/person.ts`), fair hair only goes on bodies it suits
+  (`tools/casting.ts`), and Brightwater, Rourke, Pyne and Ruel have better
+  clothes and ages. Six men whose fringe hid an eye have other bodies. Wing Lam and Bev Ostby, women in the text, had men's
+  bodies: fixed, and their voices in `cases/voices.json` still need recasting
+  before anything of theirs is recorded. About 100 of these lead lines have no
+  recording, so those people move their lips silently for now.
+
 - **22 December 2026, 1.12.2.1. Resting asks first.** From the AI playtest:
   "Rest for this phase" ended your cross-examination, and every later one in
   that part, with no warning. The button now reads "Rest: no more questions in

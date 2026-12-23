@@ -13,6 +13,7 @@
     "summary": "After her office party at the Sallow Grand Hotel, Simone Arcand, 41, was found asleep in the driver's seat of her running car in the hotel parkade at minus thirty-four. Two breath tests put her over the limit. She never drove; she says she was waiting for a cab.",
     "client": "arcand",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-05.intake.amadi.01",
       "d1-05.intake.amadi.02",
@@ -158,7 +159,7 @@
     "leads": [
       {
         "id": "meet-simone",
-        "label": "Meet Simone at her office",
+        "label": "Sit down with Simone",
         "kind": "interview",
         "days": 1,
         "teaser": "She's been suspended from driving. She takes the bus now and hates it.",
@@ -168,6 +169,7 @@
           "fact:boxes",
           "fact:declan"
         ],
+        "inOffice": true,
         "lines": [
           "d1-05.lead.arcand.01",
           "d1-05.lead.arcand.02",
@@ -204,6 +206,7 @@
         "reveals": [
           "fact:declan-saw"
         ],
+        "inOffice": true,
         "lines": [
           "d1-05.lead.moss.01"
         ]
@@ -259,6 +262,7 @@
         "reveals": [
           "fact:window-button"
         ],
+        "inOffice": true,
         "lines": [
           "d1-05.lead.pettigrew.01",
           "d1-05.lead.player.05"
@@ -274,6 +278,7 @@
         "reveals": [
           "fact:checklist"
         ],
+        "inOffice": true,
         "lines": [
           "d1-05.lead.natarajan.01",
           "d1-05.lead.natarajan.02"
@@ -1282,7 +1287,8 @@
     {
       "id": "d1-05.lead.pettigrew.01",
       "speaker": "pettigrew",
-      "text": "I knocked, she woke up, she reached toward the door. I figured she was going to open it or something."
+      "text": "I knocked, she woke up, she reached toward the door. I figured she was going to open it or something.",
+      "tell": true
     },
     {
       "id": "d1-05.lead.player.05",
@@ -1298,7 +1304,8 @@
       "id": "d1-05.lead.natarajan.02",
       "speaker": "natarajan",
       "text": "I filled it out at the car. She was sitting down, sure. You can tell.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d1-05.motion.lisle.01",

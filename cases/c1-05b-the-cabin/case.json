@@ -13,6 +13,7 @@
     "summary": "Some time on the night of November 8, someone smashed the lakeside window of Paula Nordstrom's cottage on Sandbar Bay at Duckwater. A 9.9-horsepower outboard was taken from the boathouse and a television from the wall, and someone sat at the kitchen table and drank from a bottle of rum. Kyler Hiebert's thumbprint is on the bottle. Kyler, 20, has put in and pulled out the Nordstroms' dock for four years, and says that's why.",
     "client": "hiebert",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c1-05b.intake.crake.01",
       "c1-05b.intake.crake.02",
@@ -257,6 +258,7 @@
         "reveals": [
           "fact:finn-denies"
         ],
+        "inOffice": true,
         "lines": [
           "c1-05b.lead.finn.01",
           "c1-05b.lead.player.03",
@@ -1442,7 +1444,8 @@
       "id": "c1-05b.lead.finn.02",
       "speaker": "finn",
       "text": "No. Why would I?",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-05b.lead.player.04",

@@ -13,6 +13,7 @@
     "summary": "Three forged Ostby Roofing cheques, $1,460 each, made out to Jesse Brandvold, 22, were cashed at Quarter Street Cash and Pawn on his driver's licence. The teller picked his photo for the police, and a detective says he admitted it at his door. He says he lost his wallet in August and has never seen the cheques.",
     "client": "brandvold",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-06.intake.amadi.01",
       "d1-06.intake.amadi.02",
@@ -157,16 +158,17 @@
     "leads": [
       {
         "id": "meet-jesse",
-        "label": "Meet Jesse at the rink",
+        "label": "Sit down with Jesse",
         "kind": "interview",
         "days": 1,
-        "teaser": "He's on the early shift. He'll talk between floods.",
+        "teaser": "He's come straight from the early shift at the rink.",
         "summary": "Jesse lost his wallet on a city bus in August and got a new licence. He's cashed one cheque at Quarter Street in his life: his own rink paycheque in June, before he had a bank account. Detective Purcell asked him at his door if he'd \"ever cashed cheques at Quarter Street\". He said yes.",
         "reveals": [
           "fact:lost-wallet",
           "fact:june-cheque",
           "fact:door-question"
         ],
+        "inOffice": true,
         "lines": [
           "d1-06.lead.brandvold.01",
           "d1-06.lead.brandvold.02",
@@ -201,6 +203,7 @@
           "fact:one-photo",
           "fact:toque"
         ],
+        "inOffice": true,
         "lines": [
           "d1-06.lead.lachance.01",
           "d1-06.lead.lachance.02"
@@ -217,6 +220,7 @@
           "ev:stills",
           "fact:tattoo"
         ],
+        "inOffice": true,
         "lines": [
           "d1-06.lead.tollefson.01",
           "d1-06.lead.player.02"
@@ -233,6 +237,7 @@
           "fact:car-notes",
           "fact:hask-photo"
         ],
+        "inOffice": true,
         "lines": [
           "d1-06.lead.purcell.01",
           "d1-06.lead.purcell.02"
@@ -257,14 +262,15 @@
       },
       {
         "id": "ostby-yard",
-        "label": "Visit Ostby Roofing about the stolen cheque book",
-        "kind": "scene",
+        "label": "Ask Bev Ostby about the stolen cheque book",
+        "kind": "interview",
         "days": 1,
         "teaser": "Somebody had to get the blank cheques first.",
         "summary": "The cheque book was taken from Bev Ostby's truck in a September break-in, along with a toolbox. She's never heard of Jesse. A former labourer she fired that summer had a bird tattoo on his hand, she thinks; she gave the name to the police, who didn't follow it up.",
         "reveals": [
           "fact:fired-labourer"
         ],
+        "inOffice": true,
         "lines": [
           "d1-06.lead.ostby.01",
           "d1-06.lead.ostby.02"
@@ -1339,7 +1345,8 @@
       "id": "d1-06.lead.lachance.02",
       "speaker": "lachance",
       "text": "Toque and sunglasses, all three times. A lot of them do, in October. I look at the card, not the sunglasses.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d1-06.lead.tollefson.01",
@@ -1375,7 +1382,8 @@
       "id": "d1-06.lead.ostby.02",
       "speaker": "ostby",
       "text": "I let a fella go that summer. Bird on his hand, I think. I told the detective. She wrote it down. I think.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d1-06.lead.player.04",
