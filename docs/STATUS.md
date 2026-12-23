@@ -64,6 +64,12 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   investigation, so no board. Stages 3 and 4 still need a `pinboard` in their
   offices.
 
+- **23 December 2026, 1.15.0.1. A new voice for Holly Gagne.** ElevenLabs
+  switched off her old voice, which left one of her office lines in
+  R. v. Wasylyshen silent. Her four recorded lines are done again in one new
+  voice (Kelbo's limit 450 credits; 422 characters used), so every stage 2
+  visitor now speaks.
+
 - **23 December 2026, 1.15.0.0. People in the office, all of stage 2.** Kelbo
   said yes to stage 2, so all 38 stage 2 files seat their people in the
   clients' chair of the bigger office, on both paths: the intake, and the

@@ -4190,6 +4190,7 @@ recorded again is `<line ID>.r2.mp3`). Only the word timings are here, in
 | c2-08b.outcome.villeneuve.02 (villeneuve) | ElevenLabs voice "Alese Johnston Pro", eleven_v4 | 5 December 2026, 55 credits | |
 | c2-08b.outcome.villeneuve.03 (villeneuve) | ElevenLabs voice "Alese Johnston Pro", eleven_v4 | 5 December 2026, 60 credits | |
 | c2-09b.broken.gagne.01 (gagne) | ElevenLabs voice "Khadija– Warm, Youthful,  Conversational", eleven_v4 | 5 December 2026, 104 credits | |
+| c2-09b.broken.gagne.01.r2 (gagne) | ElevenLabs voice "Angela - Conversational", eleven_v4 | 23 December 2026, 104 credits | |
 | c2-09b.broken.knelsen.01 (knelsen) | ElevenLabs voice "Anne Marie – Warm & Engaging Narrator", eleven_v4 | 5 December 2026, 87 credits | |
 | c2-09b.broken.vandenberg.01 (vandenberg) | ElevenLabs voice "Lotte - Smoky, Intimate & Contemporary", eleven_v4 | 5 December 2026, 103 credits | |
 | c2-09b.broken.wasylyshen.01 (wasylyshen) | ElevenLabs voice "Faye 1", eleven_v4 | 5 December 2026, 172 credits | |
@@ -4199,6 +4200,8 @@ recorded again is `<line ID>.r2.mp3`). Only the word timings are here, in
 | c2-09b.intake.crake.02 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 5 December 2026, 146 credits | |
 | c2-09b.intake.crake.03 (crake) | ElevenLabs voice "Claire - Crisp & Unhurried", eleven_v4 | 5 December 2026, 198 credits | |
 | c2-09b.lead.gagne.01 (gagne) | ElevenLabs voice "Khadija– Warm, Youthful,  Conversational", eleven_v4 | 5 December 2026, 151 credits | |
+| c2-09b.lead.gagne.01.r2 (gagne) | ElevenLabs voice "Angela - Conversational", eleven_v4 | 23 December 2026, 151 credits | |
+| c2-09b.lead.gagne.02 (gagne) | ElevenLabs voice "Angela - Conversational", eleven_v4 | 23 December 2026, 141 credits | |
 | c2-09b.motion.lisle.01 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 5 December 2026, 94 credits | |
 | c2-09b.motion.lisle.02 (lisle) | ElevenLabs voice "Michael - Articulate Black Male Voice", eleven_v4 | 5 December 2026, 55 credits | |
 | c2-09b.opening.marr.01 (marr) | ElevenLabs voice "Eric - Smooth, Trustworthy", eleven_v4 | 5 December 2026, 172 credits | |
@@ -4553,6 +4556,7 @@ recorded again is `<line ID>.r2.mp3`). Only the word timings are here, in
 | stock.finn.hold (finn) | ElevenLabs voice "Adam - Authentic & Engaging Conversationalist", eleven_v4 | 5 December 2026, 26 credits | |
 | stock.fitzpatrick.hold (fitzpatrick) | ElevenLabs voice "Alexandra - Conversational and Real", eleven_v4 | 5 December 2026, 26 credits | |
 | stock.gagne.hold (gagne) | ElevenLabs voice "Khadija– Warm, Youthful,  Conversational", eleven_v4 | 5 December 2026, 26 credits | |
+| stock.gagne.hold.r2 (gagne) | ElevenLabs voice "Angela - Conversational", eleven_v4 | 23 December 2026, 26 credits | |
 | stock.gareau.hold (gareau) | ElevenLabs voice "MArk -The Voting Zone", eleven_v4 | 5 December 2026, 26 credits | |
 | stock.gerwing.hold (gerwing) | ElevenLabs voice "Jane Hackett (Me)", eleven_v4 | 5 December 2026, 26 credits | |
 | stock.gillespie.hold (gillespie) | ElevenLabs voice "Mark - Conversational, Story Telling", eleven_v4 | 5 December 2026, 26 credits | |
