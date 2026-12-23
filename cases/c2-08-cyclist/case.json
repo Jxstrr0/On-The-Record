@@ -13,6 +13,7 @@
     "summary": "At 9:14 on a Thursday night in October, a Swiftbite driver's hatchback went through the light at Gault and Quarter and hit Leah Sokolowski, 34, a music teacher cycling home. She spent three weeks in hospital with a broken pelvis. The driver, Ryan Delorme, 27, had three deliveries running late. His lawyer says the light was changing, the cyclist was hard to see, and the real driver that night was the Swiftbite app.",
     "client": "delorme",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-08.intake.crake.01",
       "c2-08.intake.player.01",
@@ -234,6 +235,7 @@
         "reveals": [
           "fact:lit-face"
         ],
+        "inOffice": true,
         "lines": [
           "c2-08.lead.tkachuk.01"
         ],
@@ -1526,7 +1528,8 @@
       "id": "c2-08.lead.tkachuk.01",
       "speaker": "tkachuk",
       "text": "Blue light on his chin. He was looking down. I've seen that face a thousand times out my window, and I lean on the horn every time.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-08.lead.player.03",

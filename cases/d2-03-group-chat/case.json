@@ -13,6 +13,7 @@
     "summary": "Joseph Mwangi, 20, an engineering student, delivers flyers in Calder Heights. A week after the Bluffside Watch group chat posted his photo as \"the guy casing houses\", someone walked into Neil Ostlund's open garage on Bluffside Crescent at 4:10 p.m. and took a set of golf clubs. Ostlund \"recognized\" Joseph on his doorbell video.",
     "client": "mwangi",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-03.intake.amadi.01",
       "d2-03.intake.amadi.02",
@@ -166,7 +167,7 @@
     "leads": [
       {
         "id": "meet-joseph",
-        "label": "Meet Joseph at the library",
+        "label": "Sit down with Joseph",
         "kind": "interview",
         "days": 1,
         "teaser": "He has a route, a vest and a schedule.",
@@ -176,6 +177,7 @@
           "fact:no-bike",
           "fact:app"
         ],
+        "inOffice": true,
         "lines": [
           "d2-03.lead.mwangi.01",
           "d2-03.lead.mwangi.02"

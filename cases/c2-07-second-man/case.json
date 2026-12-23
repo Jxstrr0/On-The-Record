@@ -13,6 +13,7 @@
     "summary": "At 10:51 p.m. on a Saturday in January, two men in bandanas robbed Old Market Liquor. One went over the counter for the till; the other stood at the door with a tire iron. Twenty minutes later Detective Sergeant Wendell Hask stopped Isaac Okoro's grey hatchback with Cody Lauzon, 22, at the wheel and $1,340 in the console. After a talk in the cruiser, Lauzon named Okoro, 24, as the man at the door. Lauzon will testify. Okoro says he lent Lauzon his car and was home all night.",
     "client": "okoro",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-07.intake.crake.01",
       "c2-07.intake.player.01",
@@ -183,6 +184,7 @@
         "reveals": [
           "fact:hask-chat"
         ],
+        "inOffice": true,
         "lines": [
           "c2-07.lead.hask.01"
         ],
@@ -1370,7 +1372,8 @@
     {
       "id": "c2-07.lead.hask.01",
       "speaker": "hask",
-      "text": "I told the young man I'd see what I could do. That's all. I don't make deals. You do. I'd have thought you'd be pleased he's helping."
+      "text": "I told the young man I'd see what I could do. That's all. I don't make deals. You do. I'd have thought you'd be pleased he's helping.",
+      "tell": true
     },
     {
       "id": "c2-07.lead.player.01",

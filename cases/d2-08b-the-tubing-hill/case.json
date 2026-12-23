@@ -13,6 +13,7 @@
     "summary": "On a Friday night in January, Celine Belcourt and her friend went down lane 4 of Sundqvist Hill Tubing with their tubes linked together. At the bottom their tubes spun past the hay bales and into a fence post. Celine broke her ankle. She sues the park for ten weeks of lost wages and her pain: $16,000. She had checked a box agreeing to a release when she bought the tickets online. Two bales on lane 4 had been moved by the groomer that evening and not put back. Each part of the claim is decided on the balance of probabilities.",
     "client": "sundqvist",
     "prepDays": 6,
+    "inOffice": true,
     "lines": [
       "d2-08b.intake.amadi.01",
       "d2-08b.intake.amadi.02",
@@ -166,14 +167,15 @@
     "leads": [
       {
         "id": "meet-ingrid",
-        "label": "Meet Britt in the chalet at the top of the hill",
+        "label": "Sit down with Britt",
         "kind": "interview",
         "days": 1,
-        "teaser": "Wood stove, a coffee urn, and a binder of every incident since 1998. There are eleven.",
+        "teaser": "She has brought a binder of every incident since 1998. There are eleven.",
         "summary": "Britt explains the hill: four lanes, a run-out, hay bales across the bottom of each lane in front of the fence. Her son grooms the lanes midway through the evening. Tickets are sold online with a release riders accept before they pay. Rules are posted at the top and called out by staff: one rider per tube, no linking, feet first.",
         "reveals": [
           "fact:rules"
         ],
+        "inOffice": true,
         "lines": [
           "d2-08b.lead.sundqvist.01",
           "d2-08b.lead.sundqvist.02",
@@ -222,6 +224,7 @@
           "fact:linked",
           "fact:rum"
         ],
+        "inOffice": true,
         "lines": [
           "d2-08b.lead.ruzicka.01",
           "d2-08b.lead.ruzicka.02"
@@ -268,6 +271,7 @@
           "ev:expert-report",
           "fact:linked-faster"
         ],
+        "inOffice": true,
         "lines": [
           "d2-08b.lead.gillespie.01",
           "d2-08b.lead.gillespie.02"
@@ -1244,7 +1248,8 @@
     {
       "id": "d2-08b.lead.sundqvist.02",
       "speaker": "sundqvist",
-      "text": "Erik grooms at half past seven. Then the bales get checked. That is the rule. I am not sure, now, that it happened. I am very sorry about it."
+      "text": "Erik grooms at half past seven. Then the bales get checked. That is the rule. I am not sure, now, that it happened. I am very sorry about it.",
+      "tell": true
     },
     {
       "id": "d2-08b.lead.player.01",
@@ -1275,7 +1280,8 @@
       "id": "d2-08b.lead.ruzicka.02",
       "speaker": "ruzicka",
       "text": "When I got to her she smelled like rum. Both of them. And yeah. I didn't check the bales after Erik groomed. Nobody said I had to after. I just didn't.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-08b.lead.player.04",

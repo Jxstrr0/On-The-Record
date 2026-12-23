@@ -13,6 +13,7 @@
     "summary": "At 9:52 on a Friday night in February, after a U15 game at the Ironbridge rink, Riley Fiddler, a 17-year-old referee, got three direct messages from an account called dsroofing_46: \"I know where you work.\" \"You'll be picking your teeth up off the lot.\" \"Enjoy your shift tomorrow.\" The account belongs to Duane Semenko, 46, whose son played that night. He says his son has the password and it was hockey talk anyway.",
     "client": "semenko",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-05b.intake.crake.01",
       "c2-05b.intake.crake.02",
@@ -175,16 +176,17 @@
     "leads": [
       {
         "id": "meet-fiddler",
-        "label": "Meet Riley Fiddler and his mother",
+        "label": "Sit down with Riley Fiddler",
         "kind": "interview",
         "days": 1,
-        "teaser": "He's seventeen. He's quit refereeing since. His mother will do some of the talking.",
+        "teaser": "He's seventeen. He's quit refereeing since. His mother is in the waiting room.",
         "summary": "Riley works Saturdays at Spotless Car Wash on Quarter Street. The afternoon after the game, a red pickup with a roofing ladder sat across the lot for a long time, facing his bay. He didn't go out to the lot to get the vacuums all afternoon. He has quit refereeing. He also tells you he missed a tripping call in the third period that broke a player's wrist; the league has the video.",
         "reveals": [
           "fact:car-wash",
           "fact:quit",
           "fact:missed-call"
         ],
+        "inOffice": true,
         "lines": [
           "c2-05b.lead.fiddler.01",
           "c2-05b.lead.fiddler.02",
@@ -251,6 +253,7 @@
           "fact:find-out",
           "fact:phone-bin"
         ],
+        "inOffice": true,
         "lines": [
           "c2-05b.lead.vandale.01",
           "c2-05b.lead.vandale.02",
@@ -1378,7 +1381,8 @@
     {
       "id": "c2-05b.lead.fiddler.02",
       "speaker": "fiddler",
-      "text": "Next afternoon there's a red truck with a ladder on it parked across from my bay. Just sitting there. I didn't go out to do the vacuums all shift."
+      "text": "Next afternoon there's a red truck with a ladder on it parked across from my bay. Just sitting there. I didn't go out to do the vacuums all shift.",
+      "tell": true
     },
     {
       "id": "c2-05b.lead.player.01",

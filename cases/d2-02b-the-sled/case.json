@@ -13,6 +13,7 @@
     "summary": "In December, Solveig Aasland paid Hrabok Powersports $7,400 for a used 2019 snowmobile advertised as \"no accidents, never raced, garage kept\". On her third ride, on a groomed trail outside Greyhorn, the tunnel cracked and the rear suspension tore loose. Under the paint there is a weld. She sues for the price, the tow and the inspection: $8,050. The dealer says the bill of sale reads \"as is, where is\", and that her nephew jumped it in a gravel pit. Each part of her claim is decided on the balance of probabilities.",
     "client": "brekke",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d2-02b.intake.amadi.01",
       "d2-02b.intake.amadi.02",
@@ -168,16 +169,17 @@
     "leads": [
       {
         "id": "meet-colleen",
-        "label": "Meet Solveig at the Greyhorn post office after her route",
+        "label": "Sit down with Solveig after her route",
         "kind": "interview",
         "days": 1,
-        "teaser": "She keeps everything in a freezer bag: the ad, the receipt, a bolt.",
+        "teaser": "She has driven in from Greyhorn with everything in a freezer bag: the ad, the receipt, a bolt.",
         "summary": "Solveig bought the sled from a Hrabok online ad: \"2019, 4,100 km, no accidents, never raced, garage kept.\" The salesman, Tao Yuen, called it \"a clean sled, one owner, babied\". Three rides, all on groomed trails; on the third the back end dropped with a bang. Her nephew Brody rode it once, on the second weekend.",
         "reveals": [
           "fact:ad",
           "fact:clean-sled",
           "fact:nephew"
         ],
+        "inOffice": true,
         "lines": [
           "d2-02b.lead.brekke.01",
           "d2-02b.lead.player.01",
@@ -1411,7 +1413,8 @@
       "id": "d2-02b.lead.brekke.03",
       "speaker": "brekke",
       "text": "My nephew took it out once. Brody. He's seventeen. I don't know everything he did with it, and I'd rather you heard that from me.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-02b.lead.player.02",

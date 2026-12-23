@@ -13,6 +13,7 @@
     "summary": "At 3:14 on a Sunday morning in March, someone kicked in the lower pane of Tallgrass Cannabis's glass door on Gault Street, crawled through, and left seventy seconds later with $3,400 of product and the till drawer. Whoever it was bled on the broken glass and the floor. The blood is Jarrod Kuzma's, 31, a line cook who lives two blocks away. He says he cut his hand on Saturday night at his sister's, and he shops there.",
     "client": "kuzma",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-06b.intake.crake.01",
       "c2-06b.intake.crake.02",
@@ -238,6 +239,7 @@
           "fact:dumpster",
           "fact:paper-towel"
         ],
+        "inOffice": true,
         "lines": [
           "c2-06b.lead.stobbe.01",
           "c2-06b.lead.stobbe.02"

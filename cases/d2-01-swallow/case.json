@@ -13,6 +13,7 @@
     "summary": "Two Ostby Roofing cheques, $1,180 and $940, made out to Corey Lusk, 34, a roofer Bev Ostby fired in July, were cashed in October at Bridgehead Cash in Westbank, on his own licence. Bev says she never signed them. The counter camera shows his face and the swallow tattooed on his hand. He says the yard foreman, Bev's nephew, gave them to him as the wages he was still owed.",
     "client": "lusk",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-01.intake.amadi.01",
       "d2-01.intake.amadi.02",
@@ -162,7 +163,7 @@
     "leads": [
       {
         "id": "meet-lusk",
-        "label": "Meet Corey Lusk",
+        "label": "Sit down with Corey Lusk",
         "kind": "interview",
         "days": 1,
         "teaser": "He says the foreman handed him the cheques.",
@@ -172,6 +173,7 @@
           "fact:owed",
           "fact:record"
         ],
+        "inOffice": true,
         "lines": [
           "d2-01.lead.lusk.01",
           "d2-01.lead.lusk.02"
@@ -241,6 +243,7 @@
           "ev:mitch-cheque",
           "fact:crew-tattoo"
         ],
+        "inOffice": true,
         "lines": [
           "d2-01.lead.halvorsen.01",
           "d2-01.lead.halvorsen.02"
@@ -1447,7 +1450,8 @@
     {
       "id": "d2-01.lead.lusk.02",
       "speaker": "lusk",
-      "text": "Three weeks, she owed me. I've got a record, a generator off a site in 2016. I'm not proud of it. I didn't do this."
+      "text": "Three weeks, she owed me. I've got a record, a generator off a site in 2016. I'm not proud of it. I didn't do this.",
+      "tell": true
     },
     {
       "id": "d2-01.lead.player.01",

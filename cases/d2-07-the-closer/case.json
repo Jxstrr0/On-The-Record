@@ -13,6 +13,7 @@
     "summary": "At 8:47 p.m. on a Tuesday in March, a man in a grey hoodie passed a note across the counter at Heights Pharmacy on Tamblyn Road: \"I have a knife. Cash and the oxy.\" He left with $640 and three bottles of pills. Nine days later, after an anonymous tip, Danny Seaborn, 19, sat in an interview room with Detective Sergeant Wendell Hask for six hours and confessed. He says he only said it so he could go home.",
     "client": "seaborn",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d2-07.intake.amadi.01",
       "d2-07.intake.player.01",
@@ -161,7 +162,7 @@
     "leads": [
       {
         "id": "meet-danny",
-        "label": "Meet Danny at his mother's apartment",
+        "label": "Sit down with Danny",
         "kind": "interview",
         "days": 1,
         "teaser": "Nineteen, and nine days of not sleeping.",
@@ -171,6 +172,7 @@
           "fact:go-home-claim",
           "fact:height"
         ],
+        "inOffice": true,
         "lines": [
           "d2-07.lead.seaborn.01",
           "d2-07.lead.seaborn.02"
@@ -236,6 +238,7 @@
           "fact:taller",
           "fact:no-lineup"
         ],
+        "inOffice": true,
         "lines": [
           "d2-07.lead.sarna.01"
         ]
@@ -266,6 +269,7 @@
           "fact:lobby",
           "ev:rhonda-text"
         ],
+        "inOffice": true,
         "lines": [
           "d2-07.lead.rhonda.01"
         ]

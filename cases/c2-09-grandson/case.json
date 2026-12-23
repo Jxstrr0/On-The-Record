@@ -13,6 +13,7 @@
     "summary": "\"Grandma, it's me. I'm in jail.\" On a Wednesday in November, Hedda Vold, 81, of Calder Heights, took $9,000 out of the credit union and handed it in a shoebox to a young man at her door who said he was the lawyer's courier. Her grandson was never in jail. Two hours later, Detective Constable Leanne Purcell arrested Brandon Arsenault, 23, at a third door on Bluffside Crescent. He says he was a gig driver who answered a job ad and never knew what was in the boxes.",
     "client": "arsenault",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-09.intake.crake.01",
       "c2-09.intake.player.01",
@@ -190,7 +191,7 @@
       },
       {
         "id": "evan",
-        "label": "Call Mrs. Vold's grandson",
+        "label": "Sit down with Mrs. Vold's grandson",
         "kind": "interview",
         "days": 1,
         "teaser": "Where was he really?",
@@ -198,6 +199,7 @@
         "reveals": [
           "ev:grandson"
         ],
+        "inOffice": true,
         "lines": [
           "c2-09.lead.evan.01"
         ]

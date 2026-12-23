@@ -13,6 +13,7 @@
     "summary": "On the night 9 bus at minus thirty, Elmer Pahl, 67, grabbed the driver, Bernadette Desrosiers, and shoved her against her safety screen. She hurt her shoulder. Pahl, a type 1 diabetic for forty years, remembers getting on the bus and then waking up in an ambulance. The paramedics measured his blood sugar at 2.1.",
     "client": "pahl",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-05.intake.amadi.01",
       "d2-05.intake.player.01",
@@ -168,10 +169,10 @@
     "leads": [
       {
         "id": "meet-elmer",
-        "label": "Meet Elmer at his kitchen table",
+        "label": "Sit down with Elmer",
         "kind": "interview",
         "days": 1,
-        "teaser": "Forty years of insulin, and a glucose kit on the table.",
+        "teaser": "Forty years of insulin, and a glucose kit in his coat pocket.",
         "summary": "Elmer visits his wife at her care home every evening. That night the kitchen there was closed for an inspection, so he took his supper insulin for a meal that never came. He remembers getting on the night 9. Then the ambulance. His phone lives on silent in his coat at the care home; it's the rule there. There was an unopened juice box in his pocket.",
         "reveals": [
           "fact:no-memory",
@@ -179,6 +180,7 @@
           "fact:silent-phone",
           "fact:juice"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05.lead.pahl.01",
           "d2-05.lead.pahl.02"
@@ -222,6 +224,7 @@
         "reveals": [
           "fact:triage"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05.lead.fairbairn.01"
         ]
@@ -257,6 +260,7 @@
         "reveals": [
           "ev:endo-report"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05.lead.rostami.01"
         ]

@@ -4807,6 +4807,118 @@ recorded again is `<line ID>.r2.mp3`). Only the word timings are here, in
 | sc1-02.lead.oakes.01 (oakes) | ElevenLabs voice "Apple - Hip, fun, relatable & conversational narrator", eleven_v4 | 23 December 2026, 98 credits | |
 | stock.lam.hold.r2 (lam) | ElevenLabs voice "Elisabeth - Clear, Expressive, Explainer", eleven_v4 | 23 December 2026, 26 credits | |
 | stock.ostby.hold.r2 (ostby) | ElevenLabs voice "Marina Parrish - Calm & Friendly", eleven_v4 | 23 December 2026, 26 credits | |
+| c2-01.lead.oyelaran.01 (oyelaran) | ElevenLabs voice "Ernie - Mature, Calm, Reassuring, Deep", eleven_v4 | 23 December 2026, 112 credits | |
+| c2-01.lead.tymchuk.02 (tymchuk) | ElevenLabs voice "John Jay - Mature Midwest American Male", eleven_v4 | 23 December 2026, 123 credits | |
+| c2-02.lead.okonjo.01 (okonjo) | ElevenLabs voice "Robert - Natural Texas Conversational", eleven_v4 | 23 December 2026, 110 credits | |
+| c2-02.lead.tolland.01 (tolland) | ElevenLabs voice "Renez", eleven_v4 | 23 December 2026, 110 credits | |
+| c2-02b.lead.dziedzic.02 (dziedzic) | ElevenLabs voice "Katie — authentic and versatile", eleven_v4 | 23 December 2026, 116 credits | |
+| c2-02b.lead.dziedzic.03 (dziedzic) | ElevenLabs voice "Katie — authentic and versatile", eleven_v4 | 23 December 2026, 123 credits | |
+| c2-02b.lead.zayac.01 (zayac) | ElevenLabs voice "Brian Hale", eleven_v4 | 23 December 2026, 83 credits | |
+| c2-02b.lead.zayac.02 (zayac) | ElevenLabs voice "Brian Hale", eleven_v4 | 23 December 2026, 164 credits | |
+| c2-03.lead.fyfe.01 (fyfe) | ElevenLabs voice "Roger - Laid-Back, Casual, Resonant", eleven_v4 | 23 December 2026, 148 credits | |
+| c2-03.lead.sutter.01 (sutter) | ElevenLabs voice "Leslie - Confident & Friendly", eleven_v4 | 23 December 2026, 130 credits | |
+| c2-03b.lead.bourassa.01 (bourassa) | ElevenLabs voice "kaylee", eleven_v4 | 23 December 2026, 99 credits | |
+| c2-03b.lead.bourassa.02 (bourassa) | ElevenLabs voice "kaylee", eleven_v4 | 23 December 2026, 196 credits | |
+| c2-03b.lead.hanowski.01 (hanowski) | ElevenLabs voice "Jay - POV, Storytime & Explainers", eleven_v4 | 23 December 2026, 102 credits | |
+| c2-03b.lead.hanowski.02 (hanowski) | ElevenLabs voice "Jay - POV, Storytime & Explainers", eleven_v4 | 23 December 2026, 78 credits | |
+| c2-03b.lead.quinlan.01 (quinlan) | ElevenLabs voice "Matt Landon - The Guy Next Door", eleven_v4 | 23 December 2026, 131 credits | |
+| c2-03b.lead.quinlan.02 (quinlan) | ElevenLabs voice "Matt Landon - The Guy Next Door", eleven_v4 | 23 December 2026, 57 credits | |
+| c2-03b.lead.quinlan.03 (quinlan) | ElevenLabs voice "Matt Landon - The Guy Next Door", eleven_v4 | 23 December 2026, 133 credits | |
+| c2-04.lead.solberg.02 (solberg) | ElevenLabs voice "Julie Schneck", eleven_v4 | 23 December 2026, 119 credits | |
+| c2-04.lead.whitfield.01 (whitfield) | ElevenLabs voice "William - Calm & Clear", eleven_v4 | 23 December 2026, 86 credits | |
+| c2-04b.lead.okimaw.02 (okimaw) | ElevenLabs voice "Vanessa Voyce - Warm & Relatable", eleven_v4 | 23 December 2026, 157 credits | |
+| c2-04b.lead.okimaw.03 (okimaw) | ElevenLabs voice "Vanessa Voyce - Warm & Relatable", eleven_v4 | 23 December 2026, 133 credits | |
+| c2-04b.lead.weber.01 (weber) | ElevenLabs voice "Jeanette - Audiobook (2025-02-08_1330)", eleven_v4 | 23 December 2026, 142 credits | |
+| c2-04b.lead.weber.02 (weber) | ElevenLabs voice "Jeanette - Audiobook (2025-02-08_1330)", eleven_v4 | 23 December 2026, 83 credits | |
+| c2-05.lead.ruthven.01 (ruthven) | ElevenLabs voice "Jim - Calm & Friendly", eleven_v4 | 23 December 2026, 146 credits | |
+| c2-05.lead.thakkar.01 (thakkar) | ElevenLabs voice "Ananya - Calm, Professional Recovery", eleven_v4 | 23 December 2026, 129 credits | |
+| c2-05b.lead.fiddler.02 (fiddler) | ElevenLabs voice "Josh - Teacher for Kids", eleven_v4 | 23 December 2026, 146 credits | |
+| c2-05b.lead.fiddler.03 (fiddler) | ElevenLabs voice "Josh - Teacher for Kids", eleven_v4 | 23 December 2026, 72 credits | |
+| c2-05b.lead.fiddler.04 (fiddler) | ElevenLabs voice "Josh - Teacher for Kids", eleven_v4 | 23 December 2026, 149 credits | |
+| c2-05b.lead.vandale.01 (vandale) | ElevenLabs voice "Maya - Friendly and Cheerful", eleven_v4 | 23 December 2026, 129 credits | |
+| c2-05b.lead.vandale.02 (vandale) | ElevenLabs voice "Maya - Friendly and Cheerful", eleven_v4 | 23 December 2026, 132 credits | |
+| c2-05b.lead.vandale.03 (vandale) | ElevenLabs voice "Maya - Friendly and Cheerful", eleven_v4 | 23 December 2026, 57 credits | |
+| c2-06.lead.haverstock.01 (haverstock) | ElevenLabs voice "Todd - Serious", eleven_v4 | 23 December 2026, 160 credits | |
+| c2-06.lead.ostergaard.01 (ostergaard) | ElevenLabs voice "Matthew Schmitz - Old Outlaw Cowboy", eleven_v4 | 23 December 2026, 102 credits | |
+| c2-06b.lead.stobbe.02 (stobbe) | ElevenLabs voice "Opa Dave - Entertainment Santa", eleven_v4 | 23 December 2026, 94 credits | |
+| c2-07b.lead.lepine.01 (lepine) | ElevenLabs voice "Laura - Enthusiast, Quirky Attitude", eleven_v4 | 23 December 2026, 130 credits | |
+| c2-07b.lead.lepine.02 (lepine) | ElevenLabs voice "Laura - Enthusiast, Quirky Attitude", eleven_v4 | 23 December 2026, 71 credits | |
+| c2-07b.lead.zurowski.02 (zurowski) | ElevenLabs voice "Kerrigan", eleven_v4 | 23 December 2026, 100 credits | |
+| c2-07b.lead.zurowski.03 (zurowski) | ElevenLabs voice "Kerrigan", eleven_v4 | 23 December 2026, 92 credits | |
+| c2-08.lead.tkachuk.01 (tkachuk) | ElevenLabs voice "Heather Rey", eleven_v4 | 23 December 2026, 141 credits | |
+| c2-08b.lead.warkentin.01 (warkentin) | ElevenLabs voice "John authoritative", eleven_v4 | 23 December 2026, 168 credits | |
+| c2-08b.lead.warkentin.02 (warkentin) | ElevenLabs voice "John authoritative", eleven_v4 | 23 December 2026, 147 credits | |
+| c2-09.lead.evan.01 (evan) | ElevenLabs voice "Nero Long - Young Asian Man, Soft, Sharp", eleven_v4 | 23 December 2026, 116 credits | |
+| c2-09b.lead.knelsen.01 (knelsen) | ElevenLabs voice "Anne Marie – Warm & Engaging Narrator", eleven_v4 | 23 December 2026, 108 credits | |
+| c2-09b.lead.knelsen.02 (knelsen) | ElevenLabs voice "Anne Marie – Warm & Engaging Narrator", eleven_v4 | 23 December 2026, 119 credits | |
+| c2-09b.lead.knelsen.03 (knelsen) | ElevenLabs voice "Anne Marie – Warm & Engaging Narrator", eleven_v4 | 23 December 2026, 175 credits | |
+| c2-09b.lead.vandenberg.01 (vandenberg) | ElevenLabs voice "Lotte - Smoky, Intimate & Contemporary", eleven_v4 | 23 December 2026, 129 credits | |
+| c2-09b.lead.vandenberg.02 (vandenberg) | ElevenLabs voice "Lotte - Smoky, Intimate & Contemporary", eleven_v4 | 23 December 2026, 97 credits | |
+| d2-01.lead.halvorsen.01 (halvorsen) | ElevenLabs voice "Brad - Phone Memos", eleven_v4 | 23 December 2026, 117 credits | |
+| d2-01.lead.halvorsen.02 (halvorsen) | ElevenLabs voice "Brad - Phone Memos", eleven_v4 | 23 December 2026, 89 credits | |
+| d2-01.lead.lusk.02 (lusk) | ElevenLabs voice "Mark Boulder", eleven_v4 | 23 December 2026, 115 credits | |
+| d2-02.lead.abernathy.02 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 23 December 2026, 72 credits | |
+| d2-02.lead.lacasse.01 (lacasse) | ElevenLabs voice "Queen Kat", eleven_v4 | 23 December 2026, 124 credits | |
+| d2-02.lead.wozniak.01 (wozniak) | ElevenLabs voice "Mike Deez", eleven_v4 | 23 December 2026, 122 credits | |
+| d2-02b.lead.brekke.02 (brekke) | ElevenLabs voice "Lauren B - Friendly & Comforting", eleven_v4 | 23 December 2026, 148 credits | |
+| d2-02b.lead.brekke.03 (brekke) | ElevenLabs voice "Lauren B - Friendly & Comforting", eleven_v4 | 23 December 2026, 139 credits | |
+| d2-03.lead.mwangi.02 (mwangi) | ElevenLabs voice "Kofi Safo", eleven_v4 | 23 December 2026, 101 credits | |
+| d2-03b.lead.gareau.01 (gareau) | ElevenLabs voice "MArk -The Voting Zone", eleven_v4 | 23 December 2026, 92 credits | |
+| d2-03b.lead.gareau.02 (gareau) | ElevenLabs voice "MArk -The Voting Zone", eleven_v4 | 23 December 2026, 161 credits | |
+| d2-03b.lead.kachur.02 (kachur) | ElevenLabs voice "Eric - Young, Honest, Warm, Relatable", eleven_v4 | 23 December 2026, 166 credits | |
+| d2-03b.lead.kachur.03 (kachur) | ElevenLabs voice "Eric - Young, Honest, Warm, Relatable", eleven_v4 | 23 December 2026, 182 credits | |
+| d2-03b.lead.laliberte.01 (laliberte) | ElevenLabs voice "Dr. Thresia - calm, honest, comforting", eleven_v4 | 23 December 2026, 122 credits | |
+| d2-03b.lead.laliberte.02 (laliberte) | ElevenLabs voice "Dr. Thresia - calm, honest, comforting", eleven_v4 | 23 December 2026, 168 credits | |
+| d2-04.lead.beaulieu.01 (beaulieu) | ElevenLabs voice "Leslie - Believable Explainer & Podcast", eleven_v4 | 23 December 2026, 143 credits | |
+| d2-04.lead.bly.02 (bly) | ElevenLabs voice "sain voice", eleven_v4 | 23 December 2026, 124 credits | |
+| d2-04.lead.dacosta.01 (dacosta) | ElevenLabs voice "Miles - AI Agent & Customer Support", eleven_v4 | 23 December 2026, 125 credits | |
+| d2-04.lead.rourke.01 (rourke) | ElevenLabs voice "Maven – True Crime & Mystery Narrator", eleven_v4 | 23 December 2026, 104 credits | |
+| d2-04b.lead.grewal.02 (grewal) | ElevenLabs voice "Mithlesh newsroom", eleven_v4 | 23 December 2026, 118 credits | |
+| d2-04b.lead.grewal.03 (grewal) | ElevenLabs voice "Mithlesh newsroom", eleven_v4 | 23 December 2026, 134 credits | |
+| d2-05.lead.fairbairn.01 (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 23 December 2026, 132 credits | |
+| d2-05.lead.pahl.02 (pahl) | ElevenLabs voice "Christopher", eleven_v4 | 23 December 2026, 116 credits | |
+| d2-05.lead.rostami.01 (rostami) | ElevenLabs voice "Dr. Eddyee Siingh - Warm and Mature", eleven_v4 | 23 December 2026, 143 credits | |
+| d2-05b.lead.babiuk.02 (babiuk) | ElevenLabs voice "Kate Ukraine", eleven_v4 | 23 December 2026, 150 credits | |
+| d2-05b.lead.babiuk.03 (babiuk) | ElevenLabs voice "Kate Ukraine", eleven_v4 | 23 December 2026, 137 credits | |
+| d2-05b.lead.danylo.01 (danylo) | ElevenLabs voice "Todd - Clear, Engaging and Educational", eleven_v4 | 23 December 2026, 146 credits | |
+| d2-05b.lead.danylo.02 (danylo) | ElevenLabs voice "Todd - Clear, Engaging and Educational", eleven_v4 | 23 December 2026, 169 credits | |
+| d2-05b.lead.danylo.03 (danylo) | ElevenLabs voice "Todd - Clear, Engaging and Educational", eleven_v4 | 23 December 2026, 103 credits | |
+| d2-05b.lead.dmytruk.01 (dmytruk) | ElevenLabs voice "Kostya", eleven_v4 | 23 December 2026, 133 credits | |
+| d2-05b.lead.ngo.01 (ngo) | ElevenLabs voice "Sarah - Cute, young, vibrant", eleven_v4 | 23 December 2026, 117 credits | |
+| d2-05b.lead.ngo.02 (ngo) | ElevenLabs voice "Sarah - Cute, young, vibrant", eleven_v4 | 23 December 2026, 103 credits | |
+| d2-06.lead.dupuis.01 (dupuis) | ElevenLabs voice "Lip - Sincere, Clear & Warm", eleven_v4 | 23 December 2026, 135 credits | |
+| d2-06.lead.haddad.02 (haddad) | ElevenLabs voice "Hope - Conversational Agent", eleven_v4 | 23 December 2026, 61 credits | |
+| d2-06.lead.tanaka.01 (tanaka) | ElevenLabs voice "Jacob L. - Clear eLearning & Explainers", eleven_v4 | 23 December 2026, 103 credits | |
+| d2-06b.lead.hiltz.02 (hiltz) | ElevenLabs voice "Easton calm friendly", eleven_v4 | 23 December 2026, 160 credits | |
+| d2-06b.lead.hiltz.03 (hiltz) | ElevenLabs voice "Easton calm friendly", eleven_v4 | 23 December 2026, 95 credits | |
+| d2-06b.lead.loewen.01 (loewen) | ElevenLabs voice "Emily E-Soft Female Storytelling, Prayer", eleven_v4 | 23 December 2026, 154 credits | |
+| d2-06b.lead.loewen.02 (loewen) | ElevenLabs voice "Emily E-Soft Female Storytelling, Prayer", eleven_v4 | 23 December 2026, 161 credits | |
+| d2-07.lead.rhonda.01 (rhonda) | ElevenLabs voice "Rachel - Clear, Calm, Narrative", eleven_v4 | 23 December 2026, 139 credits | |
+| d2-07.lead.sarna.01 (sarna) | ElevenLabs voice "Meera - Gentle and Clear", eleven_v4 | 23 December 2026, 141 credits | |
+| d2-07.lead.seaborn.02 (seaborn) | ElevenLabs voice "Sebastian - The Financial Narrator", eleven_v4 | 23 December 2026, 90 credits | |
+| d2-07b.lead.castellano.01 (castellano) | ElevenLabs voice "Adam - Deep English Story Voice", eleven_v4 | 23 December 2026, 96 credits | |
+| d2-07b.lead.castellano.02 (castellano) | ElevenLabs voice "Adam - Deep English Story Voice", eleven_v4 | 23 December 2026, 66 credits | |
+| d2-07b.lead.nolin.02 (nolin) | ElevenLabs voice "Elise - Warm, Natural and Engaging", eleven_v4 | 23 December 2026, 156 credits | |
+| d2-08.lead.abernathy.01 (abernathy) | ElevenLabs voice "Jessica - Engaging, textured, grounded", eleven_v4 | 23 December 2026, 167 credits | |
+| d2-08b.lead.gillespie.01 (gillespie) | ElevenLabs voice "Mark - Conversational, Story Telling", eleven_v4 | 23 December 2026, 101 credits | |
+| d2-08b.lead.gillespie.02 (gillespie) | ElevenLabs voice "Mark - Conversational, Story Telling", eleven_v4 | 23 December 2026, 199 credits | |
+| d2-08b.lead.ruzicka.01 (ruzicka) | ElevenLabs voice "Omar", eleven_v4 | 23 December 2026, 172 credits | |
+| d2-08b.lead.ruzicka.02 (ruzicka) | ElevenLabs voice "Omar", eleven_v4 | 23 December 2026, 161 credits | |
+| d2-08b.lead.sundqvist.02 (sundqvist) | ElevenLabs voice "Autumn Veil:  Warm. Reflective. Immersive. A", eleven_v4 | 23 December 2026, 141 credits | |
+| d2-08b.lead.sundqvist.03 (sundqvist) | ElevenLabs voice "Autumn Veil:  Warm. Reflective. Immersive. A", eleven_v4 | 23 December 2026, 156 credits | |
+| d2-09.lead.solheim.01 (solheim) | ElevenLabs voice "Lauren B - Friendly & Engaging Customer Care Agent", eleven_v4 | 23 December 2026, 130 credits | |
+| d2-09b.lead.achtymichuk.01 (achtymichuk) | ElevenLabs voice "Clara - Relaxing", eleven_v4 | 23 December 2026, 120 credits | |
+| d2-09b.lead.achtymichuk.02 (achtymichuk) | ElevenLabs voice "Clara - Relaxing", eleven_v4 | 23 December 2026, 236 credits | |
+| d2-09b.lead.esau.01 (esau) | ElevenLabs voice "Louis", eleven_v4 | 23 December 2026, 56 credits | |
+| d2-09b.lead.esau.02 (esau) | ElevenLabs voice "Louis", eleven_v4 | 23 December 2026, 90 credits | |
+| d2-09b.lead.karimi.01 (karimi) | ElevenLabs voice "Bishnu calm", eleven_v4 | 23 December 2026, 85 credits | |
+| d2-09b.lead.karimi.02 (karimi) | ElevenLabs voice "Bishnu calm", eleven_v4 | 23 December 2026, 133 credits | |
+| d2-09b.lead.yakimchuk.02 (yakimchuk) | ElevenLabs voice "Darko warm deep", eleven_v4 | 23 December 2026, 104 credits | |
+| d2-09b.lead.yakimchuk.03 (yakimchuk) | ElevenLabs voice "Darko warm deep", eleven_v4 | 23 December 2026, 120 credits | |
+| d2-10.lead.fairbairn.01 (fairbairn) | ElevenLabs voice "David Edward", eleven_v4 | 23 December 2026, 150 credits | |
+| sc2-01.lead.gretchen.01 (gretchen) | ElevenLabs voice "Storyteller Mom", eleven_v4 | 23 December 2026, 69 credits | |
+| sc2-02.lead.shayla.01 (shayla) | ElevenLabs voice "Jill - Young Adult Fiction Audiobook", eleven_v4 | 23 December 2026, 74 credits | |
+| sc2-02.lead.shayla.02 (shayla) | ElevenLabs voice "Jill - Young Adult Fiction Audiobook", eleven_v4 | 23 December 2026, 67 credits | |
 
 ## Code
 

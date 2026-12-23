@@ -172,7 +172,7 @@
     "leads": [
       {
         "id": "meet-rachel",
-        "label": "Meet Rachel at a coffee shop off the ward",
+        "label": "Sit down with Rachel",
         "kind": "interview",
         "days": 1,
         "teaser": "Suspended, and still checking her phone for the schedule.",
@@ -181,6 +181,7 @@
           "fact:badge-left",
           "fact:complaint"
         ],
+        "inOffice": true,
         "lines": [
           "d2-10.lead.calloway.01"
         ]
@@ -196,6 +197,7 @@
           "fact:culture",
           "fact:blind-cosign"
         ],
+        "inOffice": true,
         "lines": [
           "d2-10.lead.fairbairn.01"
         ]
@@ -1278,7 +1280,8 @@
       "id": "d2-10.lead.calloway.01",
       "speaker": "calloway",
       "text": "You leave it in the reader during a code. Everybody does. Four seconds is a long time when someone's crashing. And I complained about Maureen's staffing in writing. Two months later, this.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-10.lead.fairbairn.01",

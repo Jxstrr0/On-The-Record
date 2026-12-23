@@ -13,6 +13,7 @@
     "summary": "On a Saturday in October, Larissa Wasylyshen, 34, spent twenty-five minutes trying on engagement rings at Halcyon Jewellers downtown, saying she was going to propose to her partner. Nine days later, Graziella Knelsen put a loupe to the store's $9,800 diamond solitaire for another customer and found a cubic zirconia in plated silver. Larissa says she tried rings on like anybody, and that nine days and a clerk with a key leave a lot of room.",
     "client": "wasylyshen",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-09b.intake.crake.01",
       "c2-09b.intake.crake.02",
@@ -207,6 +208,7 @@
           ],
           "note": "Ms. Gagne's statement, including that she is behind on her rent and has keys to the cases."
         },
+        "inOffice": true,
         "lines": [
           "c2-09b.lead.gagne.01",
           "c2-09b.lead.gagne.02"
@@ -224,6 +226,7 @@
           "fact:cw-mark",
           "fact:insurance-claim"
         ],
+        "inOffice": true,
         "lines": [
           "c2-09b.lead.knelsen.01",
           "c2-09b.lead.knelsen.02",
@@ -279,6 +282,7 @@
           ],
           "note": "Ms. Vandenberg's statement, given after she was told she would not be charged."
         },
+        "inOffice": true,
         "lines": [
           "c2-09b.lead.vandenberg.01",
           "c2-09b.lead.vandenberg.02"
@@ -1359,7 +1363,8 @@
       "id": "c2-09b.lead.gagne.02",
       "speaker": "gagne",
       "text": "And I know what you're going to ask. Yes, I have keys. Yes, I'm behind on rent. I'd never. I've worked for Graziella for six years.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-09b.lead.knelsen.01",
@@ -1401,7 +1406,8 @@
     {
       "id": "c2-09b.lead.vandenberg.02",
       "speaker": "vandenberg",
-      "text": "She gave me a hundred for gas and lunch. I didn't think. You don't think your roommate's a thief."
+      "text": "She gave me a hundred for gas and lunch. I didn't think. You don't think your roommate's a thief.",
+      "tell": true
     },
     {
       "id": "c2-09b.lead.player.06",

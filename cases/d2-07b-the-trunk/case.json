@@ -13,6 +13,7 @@
     "summary": "At 11:05 p.m. on Highway 6, Constable Sinclair pulled over Kiera Nolin for a burnt-out tail light. She was driving her boyfriend's car to her mother's in Greyhorn. He asked to look in the trunk; she said \"I guess\". Under a tarp were canvas bags holding $9,400 of power tools stolen from Castellano Homes building sites. Her boyfriend has since pleaded guilty to the thefts. Kiera says she never opened the trunk.",
     "client": "nolin",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "d2-07b.intake.amadi.01",
       "d2-07b.intake.amadi.02",
@@ -168,16 +169,17 @@
     "leads": [
       {
         "id": "meet-kiera",
-        "label": "Meet Kiera at the daycare after the children go home",
+        "label": "Sit down with Kiera after work",
         "kind": "interview",
         "days": 1,
-        "teaser": "Tiny chairs. She folds herself into one and holds a juice box like a stress ball.",
+        "teaser": "She has come straight from the daycare, holding a juice box like a stress ball.",
         "summary": "Kiera borrowed Jaxon's car to visit her mother. Jaxon texted that the trunk was a mess and not to open it, so she put her laundry bag on the back seat. When the constable asked to look in the trunk, she said \"I guess\" because she thought she had to. Nobody told her she could say no. They broke up the day after.",
         "reveals": [
           "fact:borrowed",
           "fact:back-seat",
           "fact:i-guess"
         ],
+        "inOffice": true,
         "lines": [
           "d2-07b.lead.nolin.01",
           "d2-07b.lead.player.01",
@@ -269,6 +271,7 @@
         "reveals": [
           "fact:in-bags"
         ],
+        "inOffice": true,
         "lines": [
           "d2-07b.lead.castellano.01",
           "d2-07b.lead.player.06",
@@ -1222,7 +1225,8 @@
       "id": "d2-07b.lead.nolin.02",
       "speaker": "nolin",
       "text": "He said, you don't mind if I take a look, right? Like it was already decided. I said I guess. I thought that's what you say. I thought you had to.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-07b.lead.player.02",

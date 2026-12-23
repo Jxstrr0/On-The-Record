@@ -54,6 +54,22 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **23 December 2026, 1.15.0.0. People in the office, all of stage 2.** Kelbo
+  said yes to stage 2, so all 38 stage 2 files seat their people in the
+  clients' chair of the bigger office, on both paths: the intake, and the
+  leads where one person talks to you. The stage 2 offices have a `visitor`
+  mark and three cameras (`art/office/stage2.py`), and a `pinboard` place for
+  the case boards to come. The two make-or-break files (R. v. Kell, R. v.
+  Calloway) keep their intake over the desk, because two people hand them
+  over. Leads that happen somewhere else (Ms. Morimoto's tea, Mrs. Vold's
+  kitchen, the hospital, the sled on its lift) stay over the board. Hugh
+  Ostrander has a body, and ten people have better ones: no fringe over an
+  eye, no police vest on the tool mark examiner, no bright pink suit on the
+  toxicologist. 112 of the 113 lines without a recording are now recorded,
+  with the voices these people already had (Kelbo's limit 14,500 credits;
+  13,847 characters used). Holly Gagne's second line (R. v. Wasylyshen) is
+  silent until she's recast: ElevenLabs switched off her voice.
+
 - **23 December 2026, 1.14.1.0. Every stage 1 visitor speaks.** Kelbo said
   "Record them all" to the 101 office lines that had no recording (limit
   12,000 credits; 11,565 characters used). The voice plan now records whatever

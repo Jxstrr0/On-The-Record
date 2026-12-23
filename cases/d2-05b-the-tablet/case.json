@@ -13,6 +13,7 @@
     "summary": "At 1:10 a.m. at the end of the number 9 line, Halyna Babiuk found a tablet on the seat behind her and took it home. Thirteen days later, police followed its location to her apartment in the Flats. The owner, a graduate student, had her thesis notes on it. Halyna says she meant to hand it in on her day off. In between, someone phoned a pawn shop from her phone asking whether they buy locked tablets.",
     "client": "babiuk",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d2-05b.intake.amadi.01",
       "d2-05b.intake.amadi.02",
@@ -167,16 +168,17 @@
     "leads": [
       {
         "id": "meet-halyna",
-        "label": "Meet Halyna at her kitchen table in the Flats",
+        "label": "Sit down with Halyna before her night shift",
         "kind": "interview",
         "days": 1,
-        "teaser": "She has made you tea and written everything down on the back of a calendar page.",
+        "teaser": "She has written everything down on the back of a calendar page.",
         "summary": "Halyna found the tablet at the end of the line; the driver had gone and the transit lost and found was shut. She posted about it in a Flats lost and found group the next morning. The battery died that day and she had no charger that fit. Her son found one at a friend's on day nine. She meant to take it downtown on Saturday, her day off; police came on Thursday.",
         "reveals": [
           "fact:posted-claim",
           "fact:battery",
           "fact:saturday"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05b.lead.babiuk.01",
           "d2-05b.lead.babiuk.02",
@@ -240,6 +242,7 @@
         "reveals": [
           "fact:son-called"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05b.lead.danylo.01",
           "d2-05b.lead.danylo.02",
@@ -259,6 +262,7 @@
         "reveals": [
           "fact:kid-voice"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05b.lead.dmytruk.01"
         ]
@@ -273,6 +277,7 @@
         "reveals": [
           "fact:wen-forgives"
         ],
+        "inOffice": true,
         "lines": [
           "d2-05b.lead.ngo.01",
           "d2-05b.lead.ngo.02"
@@ -1255,7 +1260,8 @@
       "id": "d2-05b.lead.danylo.01",
       "speaker": "danylo",
       "text": "I charged it. It said it was lost and to call somebody. I didn't. I phoned the pawn shop instead. On Mom's phone. Mine's got no minutes.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "d2-05b.lead.danylo.02",

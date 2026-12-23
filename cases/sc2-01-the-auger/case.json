@@ -823,6 +823,7 @@
         "summary": "Olav Aasen farmed near Pellam until he died in February. His widow, Gretchen, sold the home quarter and the yard to the neighbour, Murray Toews, and auctioned the equipment in June. One lot didn't sell: a fifty-two-foot grain auger with a drive Olav built with their son. Under the land deal, anything left on the yard after July 15 became Toews's. At 1:40 a.m. on August 9, Toews's trail camera caught Kristoffer Aasen, 34, driving up the yard road with his lights off. He cut Toews's padlock on the quonset and took the auger home. He told police: \"It's ours.\"",
         "client": "kris",
         "prepDays": 4,
+        "inOffice": true,
         "lines": [
           "sc2-01.intake.amadi.01",
           "sc2-01.intake.amadi.02"
@@ -892,7 +893,7 @@
         "leads": [
           {
             "id": "meet-kris",
-            "label": "Meet Kris Aasen",
+            "label": "Sit down with Kris Aasen",
             "kind": "interview",
             "days": 1,
             "teaser": "Quiet, stubborn, and not sorry.",
@@ -903,16 +904,17 @@
               "fact:offered-back",
               "fact:mentions-mom"
             ],
+            "inOffice": true,
             "lines": [
               "sc2-01.lead.kris.01"
             ]
           },
           {
             "id": "gretchen",
-            "label": "Visit Gretchen Aasen",
+            "label": "Sit down with Gretchen Aasen",
             "kind": "interview",
             "days": 1,
-            "teaser": "The executor, in a rented condo in Carrow.",
+            "teaser": "The executor. She rents a condo in Carrow now.",
             "requires": [
               "fact:mentions-mom"
             ],
@@ -921,6 +923,7 @@
               "ev:may-text",
               "fact:phone-call"
             ],
+            "inOffice": true,
             "lines": [
               "sc2-01.lead.gretchen.01"
             ]
@@ -1173,6 +1176,7 @@
         "summary": "Olav Aasen farmed near Pellam until he died in February. His widow, Gretchen, sold the home quarter and the yard to the neighbour, Murray Toews, and auctioned the equipment in June. One lot didn't sell: a fifty-two-foot grain auger with a drive Olav built with their son. Under the land deal, anything left on the yard after July 15 became Toews's. At 1:40 a.m. on August 9, Toews's trail camera caught Kristoffer Aasen, 34, driving up the yard road with his lights off. He cut Toews's padlock on the quonset and took the auger home. He told police: \"It's ours.\"",
         "client": "toews",
         "prepDays": 4,
+        "inOffice": true,
         "lines": [
           "sc2-01.intake.crake.01",
           "sc2-01.intake.crake.02"
@@ -1246,7 +1250,7 @@
         "leads": [
           {
             "id": "toews",
-            "label": "Meet Murray Toews",
+            "label": "Sit down with Murray Toews",
             "kind": "interview",
             "days": 1,
             "teaser": "The complainant, and a neighbour of thirty years.",
@@ -1261,6 +1265,7 @@
               ],
               "note": "Murray Toews offered to sell the auger to Kris Aasen for $3,000 in late July; Kris said Toews couldn't sell him his own father's auger."
             },
+            "inOffice": true,
             "lines": [
               "sc2-01.lead.toews.01"
             ]
@@ -2061,7 +2066,8 @@
     {
       "id": "sc2-01.lead.toews.01",
       "speaker": "toews",
-      "text": "I'm not out to ruin the kid. I'm out to not have people driving up my yard at two in the morning."
+      "text": "I'm not out to ruin the kid. I'm out to not have people driving up my yard at two in the morning.",
+      "tell": true
     },
     {
       "id": "sc2-01.lead.pasichnyk.01",

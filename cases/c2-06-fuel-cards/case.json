@@ -13,6 +13,7 @@
     "summary": "Over the winter, the fuel cards for two Northline Grain Terminal trucks were used 63 times at the Ironbridge Cardlock: $11,800 of diesel. Both trucks were parked in the yard all winter with their batteries out. Kent Brennan, 52, the terminal's yard foreman for eighteen years, keeps the key to the box where the cards live. His lawyer says the yard ran on loose fuel all winter, and everybody knew it.",
     "client": "brennan",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-06.intake.crake.01",
       "c2-06.intake.player.01",
@@ -218,6 +219,7 @@
           "fact:sold-diesel",
           "ev:calendar"
         ],
+        "inOffice": true,
         "lines": [
           "c2-06.lead.ostergaard.01"
         ]
@@ -249,6 +251,7 @@
           "fact:brennan-wrote-it",
           "fact:old-boss-known"
         ],
+        "inOffice": true,
         "lines": [
           "c2-06.lead.haverstock.01"
         ]
@@ -1358,7 +1361,8 @@
       "id": "c2-06.lead.ostergaard.01",
       "speaker": "ostergaard",
       "text": "Sixty cents a litre. I didn't ask. I should have asked. It's all on my calendar, every load.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-06.lead.player.02",

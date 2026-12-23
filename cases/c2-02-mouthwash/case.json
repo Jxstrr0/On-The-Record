@@ -13,6 +13,7 @@
     "summary": "Leaving the Bluffside School fundraiser at 11:40 p.m., Dr. Philippa Ashby, 52, a Calder Heights dentist, was stopped at a check stop on Tamblyn Road. Constable Natarajan failed her on the roadside device; at the station Constable Amundsen's instrument read 120 and then 110. The legal limit is 80. Her lawyer says mouthwash.",
     "client": "ashby",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-02.intake.crake.01",
       "c2-02.intake.player.01",
@@ -203,6 +204,7 @@
         "reveals": [
           "fact:asked-mouth"
         ],
+        "inOffice": true,
         "lines": [
           "c2-02.lead.amundsen.01"
         ]
@@ -231,6 +233,7 @@
         "reveals": [
           "ev:bar-tab"
         ],
+        "inOffice": true,
         "lines": [
           "c2-02.lead.okonjo.01"
         ]
@@ -265,6 +268,7 @@
         "reveals": [
           "ev:tox-report"
         ],
+        "inOffice": true,
         "lines": [
           "c2-02.lead.tolland.01"
         ],
@@ -1314,7 +1318,8 @@
     {
       "id": "c2-02.lead.amundsen.01",
       "speaker": "amundsen",
-      "text": "I count from the call-ahead. Always have. But I asked her, both times, anything in your mouth. She said no. It's on the form."
+      "text": "I count from the call-ahead. Always have. But I asked her, both times, anything in your mouth. She said no. It's on the form.",
+      "tell": true
     },
     {
       "id": "c2-02.lead.player.02",

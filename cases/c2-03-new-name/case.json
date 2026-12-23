@@ -13,6 +13,7 @@
     "summary": "Brock Sandvik, 52, registered a new company, BSR Contracting, and in one month took three deposits: $6,800 for a kitchen, $5,500 for a deck and $4,900 for a basement. No work was started and nothing was repaid. Gideon Marr says it's the same as last time: a business that failed, not a crime.",
     "client": "sandvik",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-03.intake.crake.01",
       "c2-03.intake.player.01",
@@ -235,6 +236,7 @@
           "ev:declined",
           "fact:insolvent"
         ],
+        "inOffice": true,
         "lines": [
           "c2-03.lead.fyfe.01"
         ],
@@ -255,6 +257,7 @@
         "reveals": [
           "ev:refund"
         ],
+        "inOffice": true,
         "lines": [
           "c2-03.lead.sutter.01"
         ]
@@ -1363,7 +1366,8 @@
     {
       "id": "c2-03.lead.fyfe.01",
       "speaker": "fyfe",
-      "text": "Declined, two days before he took the first deposit. I told him straight: with the lien and the arrears, this company is insolvent the day it opens."
+      "text": "Declined, two days before he took the first deposit. I told him straight: with the lien and the arrears, this company is insolvent the day it opens.",
+      "tell": true
     },
     {
       "id": "c2-03.lead.sutter.01",

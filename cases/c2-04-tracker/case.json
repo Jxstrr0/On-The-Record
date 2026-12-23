@@ -13,6 +13,7 @@
     "summary": "Mara Solberg, 27, a graduate student at the university, broke up with Trevor Fisk in February. By May he was turning up wherever she went: her gym, the lab parking lot, her sister's street. Then she found a GPS tag taped inside her car's rear wheel well. Fisk, 31, an HVAC technician, says Carrow is a small city and the tag dates from when they shared the car.",
     "client": "fisk",
     "prepDays": 5,
+    "inOffice": true,
     "lines": [
       "c2-04.intake.crake.01",
       "c2-04.intake.crake.02",
@@ -172,7 +173,7 @@
     "leads": [
       {
         "id": "meet-mara",
-        "label": "Meet Mara at the Crown office",
+        "label": "Sit down with Mara Solberg",
         "kind": "interview",
         "days": 1,
         "teaser": "She found the tag herself.",
@@ -182,6 +183,7 @@
           "fact:sent-text",
           "fact:counselling"
         ],
+        "inOffice": true,
         "lines": [
           "c2-04.lead.solberg.01",
           "c2-04.lead.solberg.02"
@@ -235,6 +237,7 @@
         "reveals": [
           "fact:jonah-saw"
         ],
+        "inOffice": true,
         "lines": [
           "c2-04.lead.whitfield.01"
         ]
@@ -1357,7 +1360,8 @@
       "id": "c2-04.lead.solberg.02",
       "speaker": "solberg",
       "text": "And yes, I texted him in March. About the dog. Feist is going to make it sound like a love letter, isn't she?",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c2-04.lead.solberg.03",
