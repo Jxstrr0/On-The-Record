@@ -292,7 +292,33 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Dr. Philippa Ashby", "lines": ["Dr. Ashby, 52. The accused."], "photo": "ashby", "note": "Dr. Philippa Ashby, 52, dentist. Charged with driving over 80. Her lawyer says mouthwash."},
+        {"id": "police", "start": true, "kind": "page", "title": "Breath certificate", "lines": ["Check stop, Tamblyn Road", "11:40 p.m.", "Roadside device: FAIL", "Test 1:  120", "Test 2:  110", "Limit:    80", "", "Sheet: \"unsteady\""], "note": "The police file: Dr. Ashby was stopped at a check stop at 11:40 p.m. leaving a school fundraiser. She failed the roadside device, then blew 120 and 110 at the station. The limit is 80."},
+        {"id": "breath-video", "kind": "page", "title": "Breath room video", "lines": ["12:22  Walked in", "12:31  Test 1", "       (9 min., not 15)", "12:52  Test 2", "       (30 min.)"]},
+        {"id": "amundsen", "kind": "photo", "title": "Constable Amundsen", "lines": ["He asked. She said \"No.\""], "photo": "amundsen"},
+        {"id": "tow-sheet", "kind": "page", "title": "Tow inventory", "lines": ["Console: mouthwash, mint,", "500 mL, SEAL INTACT", "", "Glovebox: dental tray, in", "case, dry"]},
+        {"id": "gala", "kind": "photo", "title": "Remy Okonjo", "lines": ["Four large glasses of red"], "photo": "okonjo"},
+        {"id": "dashcam", "kind": "page", "title": "Cruiser dash camera", "lines": ["11:46  Steps out, walks", "       a straight line", "", "Impaired sheet: 11:41", "\"Unsteady on feet\"", "(five minutes BEFORE)"]},
+        {"id": "toxicologist", "kind": "page", "title": "Toxicology report", "lines": ["Rinse: gone in 15 to 20", "minutes", "Test 2 at 30 min.: cannot", "be mouthwash", "120 to 110: normal", "", "Tray: never tested"]},
+        {"id": "calibration", "kind": "note", "title": "The instrument", "lines": ["Checked a week before", "Every test passed", "Machine is fine"]}
+      ],
+      "strings": [
+        {"from": "breath-video", "to": "police", "why": "The first test came six minutes early. The second didn't."},
+        {"from": "amundsen", "to": "breath-video", "why": "He started his fifteen minutes at the radio call, not at the door."},
+        {"from": "amundsen", "to": "accused", "why": "Before each test he asked if she had anything in her mouth."},
+        {"from": "tow-sheet", "to": "accused", "why": "Her lawyer says mouthwash. The bottle in her car was never opened."},
+        {"from": "tow-sheet", "to": "amundsen", "why": "The tray was dry in the glovebox, and she'd told him her mouth was empty."},
+        {"from": "gala", "to": "police", "why": "Four large glasses over the evening, and she drove home."},
+        {"from": "gala", "to": "accused", "why": "The bar tab is in her name."},
+        {"from": "dashcam", "to": "police", "why": "The sheet says unsteady. The camera has her walking a straight line, five minutes later."},
+        {"from": "toxicologist", "to": "breath-video", "why": "By the second test, half an hour in, a rinse would be long gone."},
+        {"from": "toxicologist", "to": "tow-sheet", "why": "A tray could hold alcohol longer. Hers was in its case."},
+        {"from": "toxicologist", "to": "police", "why": "120 falling to 110 is wine leaving the body."}
+      ]
+    }
   },
   "motions": [
     {

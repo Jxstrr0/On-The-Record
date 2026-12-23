@@ -291,7 +291,33 @@
           "d2-07b.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Kiera Nolin", "lines": ["Kiera, 23. Our client."], "photo": "nolin", "note": "Kiera Nolin, 23, early childhood educator. Charged with possession of stolen property. She was driving her boyfriend's car, and says she never opened the trunk."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Highway 6, 11:05 p.m.", "Stopped: tail light out", "Trunk: canvas bags under", "a tarp", "Tools worth:     $9,400", "Castellano Homes", "\"Driver consented\""], "note": "The police file: Constable Sinclair stopped Kiera for a burnt-out tail light and asked to look in the trunk. Under a tarp were bags holding $9,400 of stolen power tools."},
+        {"id": "meet-kiera", "kind": "note", "title": "Kiera's story", "lines": ["Borrowed the car", "Laundry on back seat", "Never opened the trunk", "Thought she had to say OK"]},
+        {"id": "get-bodycam", "kind": "page", "title": "Body camera", "lines": ["SINCLAIR: \"You don't mind", "if I take a quick look,", "right?\"", "NOLIN: \"I guess? Is", "that... okay?\"", "", "He is already walking."]},
+        {"id": "notes", "kind": "page", "title": "Sinclair's notes", "lines": ["\"Driver nervous, avoided", "eye contact.\"", "\"Consent obtained (Sgt.", "Hask roadside method)\"", "", "Told she could refuse?", "Not recorded"]},
+        {"id": "read-texts", "kind": "page", "title": "Texts, that day", "lines": ["4:12  \"can i take ur car", "to moms tonight?\"", "\"ya. dont open the trunk", "lol its a disaster\"", "\"gross ok\""]},
+        {"id": "talk-jaxon", "kind": "photo", "title": "Jaxon Poitras", "lines": ["\"I told her not to look\""], "photo": "poitras"},
+        {"id": "ask-mother", "kind": "note", "title": "Kiera's mother", "lines": ["Sunday is laundry day", "Blue canvas bag", "Milk from the Co-op", "Expecting her"]},
+        {"id": "castellano-site", "kind": "photo", "title": "Castellano's tools", "lines": ["Bags zipped, under a tarp"], "photo": "trunk"},
+        {"id": "jaxon-friends", "kind": "note", "title": "The framing crew", "lines": ["Jaxon is trouble", "She's too good for him", "Know nothing on tools"]}
+      ],
+      "strings": [
+        {"from": "meet-kiera", "to": "report", "why": "Her laundry was on the back seat. She says she never saw what was in the trunk."},
+        {"from": "get-bodycam", "to": "meet-kiera", "why": "\"I guess?\" She thought she had to."},
+        {"from": "get-bodycam", "to": "report", "why": "The file calls that consent."},
+        {"from": "notes", "to": "get-bodycam", "why": "\"Consent obtained,\" he wrote. The camera has him walking before she answers."},
+        {"from": "read-texts", "to": "meet-kiera", "why": "Jaxon did tell her to stay out of the trunk. She says it was just a mess."},
+        {"from": "read-texts", "to": "talk-jaxon", "why": "The same warning, in his words and on her phone."},
+        {"from": "talk-jaxon", "to": "report", "why": "He says the tools were his doing, and he hid them from her."},
+        {"from": "ask-mother", "to": "meet-kiera", "why": "The laundry bag was real, and it was expected."},
+        {"from": "castellano-site", "to": "report", "why": "His name is on every tool, but they were zipped away under a tarp."},
+        {"from": "castellano-site", "to": "talk-jaxon", "why": "Three sites, he says, and Jaxon says three."}
+      ]
+    }
   },
   "motions": [
     {

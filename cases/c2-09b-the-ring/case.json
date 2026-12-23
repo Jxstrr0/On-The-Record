@@ -325,7 +325,33 @@
           "c2-09b.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Larissa Wasylyshen", "lines": ["Wasylyshen, 34. The accused."], "photo": "wasylyshen", "note": "Larissa Wasylyshen, 34, real estate assistant. Charged with theft over $5,000. She says she tried rings on like anybody."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Halcyon Jewellers", "Saturday, October", "25 minutes, trying rings", "", "9 days later, by loupe:", "$9,800 solitaire is a FAKE", "", "A clerk has a key"], "note": "The police file: Larissa spent twenty-five minutes trying on rings at Halcyon Jewellers. Nine days later the owner found that the store's $9,800 diamond solitaire had been swapped for a fake."},
+        {"id": "watch-video", "kind": "photo", "title": "The counter camera", "lines": ["2:41. Three seconds, below."], "photo": "jeweller"},
+        {"id": "talk-gagne", "kind": "photo", "title": "Holly Gagne", "lines": ["Photos \"for my sister\""], "photo": "gagne"},
+        {"id": "examine-fake", "kind": "page", "title": "The fake, up close", "lines": ["Cubic zirconia, silver", "Cast from a 3D model", "Inscription: hand-stamped", "", "Inside, polished away:", "\"CW\""]},
+        {"id": "read-try-log", "kind": "page", "title": "Try-on log", "lines": ["The solitaire, 9 days:", "  Customer 1, with G.K.", "  Customer 2, with G.K.", "", "Left alone with it: none"]},
+        {"id": "pawn-records", "kind": "page", "title": "Greyhorn Pawn & Gold", "lines": ["3 days after the visit", "1.5 ct solitaire: $1,400", "Laser inscription: MATCH", "", "Seller: P. VANDENBERG"]},
+        {"id": "talk-vandenberg", "kind": "photo", "title": "Pippa Vandenberg", "lines": ["\"Her grandmother's ring\""], "photo": "vandenberg"},
+        {"id": "castwell-order", "kind": "page", "title": "Castwell order", "lines": ["12 days BEFORE the visit", "Account: her email", "1.5 ct solitaire, silver,", "cubic zirconia", "Ship to: her address", "", "Model built from photos"]},
+        {"id": "ask-neighbours", "kind": "note", "title": "Other jewellers", "lines": ["Nobody remembers her", "One tried to sell me one"]}
+      ],
+      "strings": [
+        {"from": "watch-video", "to": "police", "why": "In twenty-five minutes, three seconds when nobody could see her hands."},
+        {"from": "talk-gagne", "to": "accused", "why": "She asked for exact measurements, and photos from three angles."},
+        {"from": "talk-gagne", "to": "police", "why": "The clerk with the key. She told you about her rent herself."},
+        {"from": "read-try-log", "to": "police", "why": "Nine days leave a lot of room, she says. Two people tried it on, both watched."},
+        {"from": "examine-fake", "to": "castwell-order", "why": "\"CW\": the maker's mark somebody tried to polish off."},
+        {"from": "pawn-records", "to": "police", "why": "The store's real ring, sold in Greyhorn for $1,400."},
+        {"from": "talk-vandenberg", "to": "pawn-records", "why": "Her name is on the slip. She says whose ring she thought it was."},
+        {"from": "talk-vandenberg", "to": "accused", "why": "Larissa kept the money and gave her a hundred for the drive."},
+        {"from": "castwell-order", "to": "accused", "why": "Her email and her address, before she ever tried it on that day."},
+        {"from": "castwell-order", "to": "talk-gagne", "why": "The model came from photographs. Holly remembers her taking some."}
+      ]
+    }
   },
   "motions": [
     {

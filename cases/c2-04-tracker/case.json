@@ -286,7 +286,32 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Trevor Fisk", "lines": ["Fisk, 31. The accused."], "photo": "fisk", "note": "Trevor Fisk, 31, HVAC technician. Charged with criminal harassment. He says Carrow is a small city, and the tag dates from when they shared the car."},
+        {"id": "tag", "start": true, "kind": "photo", "title": "The GPS tag", "lines": ["In her rear wheel well"], "photo": "geotag", "note": "The tag police took from Mara Solberg's car. She'd broken up with Fisk in February. By May he was turning up wherever she went, and she found this taped inside the rear wheel well."},
+        {"id": "meet-mara", "kind": "photo", "title": "Mara Solberg", "lines": ["Eight times. She counted."], "photo": "solberg"},
+        {"id": "prep", "kind": "note", "title": "Ready for court", "lines": ["Two hours, empty room", "The dog text, first", "The counselling, first", "In her own words"]},
+        {"id": "tag-account", "kind": "page", "title": "Tag account", "lines": ["Owner: T. FISK (email)", "Card:  T. FISK", "Activated: February 26", "", "Pings:             2,300", "App opened: 40 times/day"]},
+        {"id": "whitfield", "kind": "photo", "title": "Jonah Whitfield", "lines": ["Walked her to her car"], "photo": "whitfield"},
+        {"id": "warning", "kind": "page", "title": "Reyes's report", "lines": ["May 9, at his door:", "\"Ms. Solberg is frightened", "of you. Stay away.\"", "", "FISK: \"She's being", "dramatic.\"", "A week on: still pinging"]},
+        {"id": "his-texts", "kind": "page", "title": "His texts, unanswered", "lines": ["\"Nice parka. Red suits", "you.\"", "(bought that morning)", "", "\"Say hi to your sister.\"", "(she was at her sister's)", "", "March to May: 11"]},
+        {"id": "prints", "kind": "note", "title": "Prints on the tag", "lines": ["Wiped", "Hardware store tape", "Nothing"]}
+      ],
+      "strings": [
+        {"from": "meet-mara", "to": "accused", "why": "Her gym, her lab, her sister's street. He calls it a small city."},
+        {"from": "meet-mara", "to": "tag", "why": "Her own phone warned her it was there."},
+        {"from": "tag-account", "to": "tag", "why": "His email and his card."},
+        {"from": "tag-account", "to": "accused", "why": "He says it's from when they shared the car. It was switched on after she'd left with it."},
+        {"from": "whitfield", "to": "meet-mara", "why": "He saw the truck in the lab lot too, three times, with the engine running."},
+        {"from": "warning", "to": "accused", "why": "Told to his face that she was frightened."},
+        {"from": "warning", "to": "tag-account", "why": "He was warned on May 9, and the tag kept on reporting."},
+        {"from": "his-texts", "to": "meet-mara", "why": "She never answered. He kept telling her where she'd been."},
+        {"from": "his-texts", "to": "tag-account", "why": "\"Say hi to your sister.\" He didn't guess that."},
+        {"from": "prep", "to": "meet-mara", "why": "The text about the dog is hers to explain, before anyone asks."}
+      ]
+    }
   },
   "motions": [
     {

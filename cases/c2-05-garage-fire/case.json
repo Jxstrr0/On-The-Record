@@ -303,7 +303,33 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Gordon Holloway", "lines": ["Holloway, 46. The accused."], "photo": "holloway", "note": "Gordon Holloway, 46, owner of Holloway Yard & Snow. Charged with arson to defraud an insurer. His lawyer says it was a block heater cord."},
+        {"id": "police", "start": true, "kind": "page", "title": "Fire & claim file", "lines": ["Gault Street garage", "2:20 a.m., minus twenty", "Burned to the slab", "Arc beads on heater cord", "", "October: coverage tripled", "Claim, 4 days on: $91,000"], "note": "The file: Holloway's detached garage burned to the slab at 2:20 a.m. He'd nearly tripled its contents coverage in October, and claimed $91,000 four days after the fire. The fire report notes arc beads on an extension cord."},
+        {"id": "scene", "kind": "photo", "title": "The burned garage", "lines": ["Low, deep, under the bench"], "photo": "burned"},
+        {"id": "adjuster", "kind": "photo", "title": "Nadine Thakkar", "lines": ["No receipts. A $14,000 sled."], "photo": "thakkar"},
+        {"id": "padlock", "kind": "photo", "title": "The padlock", "lines": ["Open. Not cut, not forced."], "photo": "padlock"},
+        {"id": "lane", "kind": "photo", "title": "Kaminski's dashcam", "lines": ["2:09, in at the side door"], "photo": "backlane"},
+        {"id": "sled", "kind": "photo", "title": "Glen Ruthven", "lines": ["In his shed since October"], "photo": "ruthven"},
+        {"id": "lab", "kind": "page", "title": "Lab result", "lines": ["Debris, under workbench:", "GASOLINE", "Control, by door: none", "", "2 gas cans, front shelf:", "caps on, not burst"]},
+        {"id": "books", "kind": "page", "title": "Business bank records", "lines": ["Skid steer loan: 3", "payments behind", "Demand letter: October 3", "", "Dry autumn, late snow"]},
+        {"id": "teenagers", "kind": "note", "title": "The boys on the lane", "lines": ["Two fourteen-year-olds", "At a tournament", "Not them"]}
+      ],
+      "strings": [
+        {"from": "scene", "to": "police", "why": "The fire began in the far corner. The cord only burned when it got there."},
+        {"from": "scene", "to": "lab", "why": "Low and deep under the bench, where the lab found gasoline."},
+        {"from": "adjuster", "to": "accused", "why": "He says he locks that door every night and has the only key."},
+        {"from": "padlock", "to": "adjuster", "why": "The only key is on his ring, and the lock was open."},
+        {"from": "padlock", "to": "lane", "why": "Someone walked in at the side door. Nobody had to break it."},
+        {"from": "lane", "to": "accused", "why": "In at 2:09, out at 2:12, and off toward his house."},
+        {"from": "lane", "to": "police", "why": "Eight minutes after he walks out, the window glows."},
+        {"from": "sled", "to": "adjuster", "why": "He claimed the snowmobile burned. It was in Duckwater."},
+        {"from": "lab", "to": "police", "why": "The cord didn't pour gasoline."},
+        {"from": "books", "to": "police", "why": "The lender's demand came in October. So did the new coverage."}
+      ]
+    }
   },
   "motions": [
     {

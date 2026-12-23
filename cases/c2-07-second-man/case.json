@@ -299,7 +299,33 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Isaac Okoro", "lines": ["Okoro, 24. The accused."], "photo": "okoro", "note": "Isaac Okoro, 24. Charged with robbery. He says he lent Lauzon his car and was home all night."},
+        {"id": "lauzon", "start": true, "kind": "photo", "title": "Cody Lauzon", "lines": ["He named Okoro"], "photo": "lauzon", "note": "Cody Lauzon, 22, one of the two men who robbed Old Market Liquor at 10:51 p.m. Twenty minutes later Detective Sergeant Hask stopped him driving Okoro's car, with $1,340 in the console. After a talk in the cruiser he named Okoro as the man at the door."},
+        {"id": "hask", "kind": "note", "title": "Hask, on the cruiser", "lines": ["\"I'd see what I could do\"", "\"Not a deal, it's manners\"", "Nothing in his notes"]},
+        {"id": "write-it", "kind": "page", "title": "Letter to counsel", "lines": ["Re: C. Lauzon", "For his evidence:", "NOTHING IS PROMISED.", "", "His own charge: dealt", "with on its merits"]},
+        {"id": "lineup", "kind": "page", "title": "Photo lineup", "lines": ["Double-blind, 8 photos", "K. Morrow: No. 4", "\"The scar through his", "left eyebrow. When the", "bandana slipped.\"", "\"Seventy percent.\""]},
+        {"id": "store-video", "kind": "page", "title": "Store camera", "lines": ["Man at the door:", "tire iron, shoulder high", "Black hinged knee brace,", "LEFT leg", "", "10:51:40  bandana slips,", "one second"]},
+        {"id": "booking", "kind": "page", "title": "Booking photos", "lines": ["I. OKORO, 9:20 a.m.", "Left knee: black hinged", "brace, under track pants", "Surgery: December 12"]},
+        {"id": "toque", "kind": "photo", "title": "The navy toque", "lines": ["Under the edge of the mat"], "photo": "toque"},
+        {"id": "phone", "kind": "page", "title": "Phone records", "lines": ["I. Okoro", "10:24 p.m.  off network", "11:38 p.m.  back", "", "Only gap over 10 minutes", "that month"]},
+        {"id": "drains", "kind": "note", "title": "The tire iron", "lines": ["Three blocks of drains", "Hockey pucks", "No tire iron"]}
+      ],
+      "strings": [
+        {"from": "hask", "to": "lauzon", "why": "What Lauzon was told before he gave a name."},
+        {"from": "write-it", "to": "hask", "why": "Whatever was hinted in the cruiser, this is what's on paper."},
+        {"from": "write-it", "to": "lauzon", "why": "He expected a deal. Now everyone knows there isn't one."},
+        {"from": "lineup", "to": "accused", "why": "She stopped at his photo, and she was careful about how sure."},
+        {"from": "lineup", "to": "store-video", "why": "She saw his face when the bandana slipped. The camera has the second."},
+        {"from": "booking", "to": "store-video", "why": "The brace on the man at the door, the brace on Okoro the next morning."},
+        {"from": "booking", "to": "accused", "why": "The same knee, and a surgery that's on record."},
+        {"from": "toque", "to": "accused", "why": "The only DNA on it is his. He says he was at home."},
+        {"from": "toque", "to": "lauzon", "why": "Nobody has to take Lauzon's word for who stood at the door."},
+        {"from": "phone", "to": "accused", "why": "\"Home all night,\" with his phone off for the hour that mattered."}
+      ]
+    }
   },
   "motions": [
     {

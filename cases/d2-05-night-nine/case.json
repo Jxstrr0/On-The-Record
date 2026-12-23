@@ -278,7 +278,32 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Elmer Pahl", "lines": ["Elmer, 67. Our client."], "photo": "pahl", "note": "Elmer Pahl, 67, retired grain hauler, a type 1 diabetic for forty years. He remembers getting on the bus, and then an ambulance."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Night 9 bus, minus 30", "Grabbed the driver, then", "shoved her into screen", "B. Desrosiers: shoulder", "", "Bus clip: 12 seconds", "Paramedics: sugar 2.1"], "note": "The Crown's file: on the night 9 bus, Elmer grabbed the driver, Bernadette Desrosiers, and shoved her against her safety screen. She hurt her shoulder. The paramedics measured his blood sugar at 2.1."},
+        {"id": "meet-elmer", "kind": "note", "title": "Elmer's story", "lines": ["Took supper insulin", "The meal never came", "Phone on silent, in coat", "Juice box, unopened"]},
+        {"id": "ems", "kind": "page", "title": "Paramedics' run sheet", "lines": ["11:52  Glucose 2.1", "\"Confused, sweating,", "combative\"", "11:55  Glucose by IV", "12:05  \"Alert. Asks", "whether he hurt anyone.\""]},
+        {"id": "full-video", "kind": "photo", "title": "The full bus video", "lines": ["Coat open, at minus thirty"], "photo": "bus"},
+        {"id": "fairbairn", "kind": "photo", "title": "Owen Fairbairn", "lines": ["\"They come back mortified\""], "photo": "fairbairn"},
+        {"id": "pump", "kind": "page", "title": "Insulin pump", "lines": ["9:40   Supper bolus", "11:31  LOW GLUCOSE alert", "11:38  LOW GLUCOSE alert", "Sent to: phone", "Acknowledged: no"]},
+        {"id": "rostami", "kind": "page", "title": "Dr. Rostami's opinion", "lines": ["At 2.1 the brain starves", "Acts without awareness", "Old diabetics lose the", "warning signs", "\"The hands go looking for", "something to hold.\""]},
+        {"id": "passengers", "kind": "note", "title": "The other passenger", "lines": ["Earbuds in, asleep", "Woke up to police"]}
+      ],
+      "strings": [
+        {"from": "meet-elmer", "to": "client", "why": "Insulin for a meal that never came."},
+        {"from": "ems", "to": "report", "why": "When the paramedics reached him his sugar was 2.1 and he couldn't follow a command."},
+        {"from": "full-video", "to": "report", "why": "The Crown has twelve seconds. The bus kept four minutes."},
+        {"from": "full-video", "to": "ems", "why": "Sweating at minus thirty on the bus, sweating on the stretcher."},
+        {"from": "fairbairn", "to": "ems", "why": "In the ambulance and at triage, he kept asking about the driver."},
+        {"from": "pump", "to": "meet-elmer", "why": "The pump warned his phone. His phone was on silent in his coat."},
+        {"from": "pump", "to": "full-video", "why": "The first low alert was at 11:31. The Crown will ask why he didn't act on it."},
+        {"from": "rostami", "to": "full-video", "why": "He grabs her arm as if to steady himself. The doctor says that's typical."},
+        {"from": "rostami", "to": "pump", "why": "Two alerts missed. After years of diabetes, many stop feeling the lows."},
+        {"from": "fairbairn", "to": "rostami", "why": "The nurse has seen it on the ward. The doctor can say why."}
+      ]
+    }
   },
   "motions": [
     {

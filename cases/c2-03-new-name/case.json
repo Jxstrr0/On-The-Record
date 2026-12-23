@@ -306,7 +306,32 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brock Sandvik", "lines": ["Sandvik, 52. The accused."], "photo": "sandvik", "note": "Brock Sandvik, 52, owner of BSR Contracting. Charged with fraud over $5,000. His lawyer says it's a business that failed, not a crime."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["BSR Contracting", "Kitchen:         $6,800", "Deck:            $5,500", "Basement:        $4,900", "One month", "", "Work started:    none", "Repaid:          none"], "note": "The police file: a new company, BSR Contracting, took three deposits in one month: $6,800, $5,500 and $4,900. No work was started and nothing was repaid."},
+        {"id": "customers", "kind": "photo", "title": "The three customers", "lines": ["\"Monday for sure.\" Three times"], "photo": "quintero"},
+        {"id": "bank", "kind": "page", "title": "BSR bank account", "lines": ["In:             $17,200", "Tamarack Lumber: $9,000", "Tax, old debt:   $5,900", "Cash:            $1,800", "Left:              $500"]},
+        {"id": "lender", "kind": "photo", "title": "Dominic Fyfe", "lines": ["\"Insolvent on day one\""], "photo": "fyfe"},
+        {"id": "tamarack", "kind": "photo", "title": "Nora Sutter", "lines": ["\"New name, same face\""], "photo": "sutter"},
+        {"id": "scripts", "kind": "page", "title": "Texts, side by side", "lines": ["VARGA, last time:", "\"Crew's finishing a job in", "Westbank, Monday for sure\"", "BSR, this time:", "\"Crew's finishing a job in", "Westbank, Monday for sure\""]},
+        {"id": "website", "kind": "page", "title": "BSR's website", "lines": ["\"Twenty years, no", "complaints, fully bonded\"", "", "Bond: none", "Old company: struck off", "last year"]},
+        {"id": "cash", "kind": "note", "title": "The $1,800 in cash", "lines": ["Three ATMs, one casino", "Nothing after that", "Bank already showed it"]}
+      ],
+      "strings": [
+        {"from": "customers", "to": "police", "why": "The same visit, the same handshake and the same texts, three times over."},
+        {"from": "bank", "to": "police", "why": "The three deposits, in and out inside a month."},
+        {"from": "lender", "to": "police", "why": "He was refused a loan two days before he took the first deposit."},
+        {"from": "lender", "to": "bank", "why": "Their money paid his old debts."},
+        {"from": "tamarack", "to": "bank", "why": "The $9,000 for materials looks good, until you hear he cancelled the order."},
+        {"from": "tamarack", "to": "accused", "why": "The refund went to his own card."},
+        {"from": "scripts", "to": "customers", "why": "What he texted them, he'd texted before."},
+        {"from": "scripts", "to": "accused", "why": "\"Same as last time,\" his lawyer says. Word for word."},
+        {"from": "website", "to": "lender", "why": "\"Fully bonded,\" said the site. \"Insolvent,\" said the credit union."},
+        {"from": "website", "to": "customers", "why": "What it promised people who looked him up."}
+      ]
+    }
   },
   "motions": [
     {

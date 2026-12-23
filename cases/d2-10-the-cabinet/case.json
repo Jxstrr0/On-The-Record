@@ -288,7 +288,33 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Rachel Calloway", "lines": ["Rachel, 31. Our client."], "photo": "calloway", "note": "Rachel Calloway, 31, an emergency nurse for seven years. Charged with theft of hydromorphone. She says badges get left in the cabinets on busy nights."},
+        {"id": "report", "start": true, "kind": "page", "title": "Pharmacy audit", "lines": ["Westbank General, ER", "Hydromorphone: 14 vials", "Six weeks", "Badge and PIN: CALLOWAY", "Charted to a patient: 0", "", "Reported by: charge nurse"], "note": "The audit: over six weeks, fourteen vials of hydromorphone came out of the locked cabinets under Rachel's badge and PIN, and none was charted to a patient. The charge nurse reported her."},
+        {"id": "meet-rachel", "kind": "note", "title": "Rachel's story", "lines": ["Badges left in readers", "PIN typed in a crowd", "She complained in writing", "It named the charge nurse"]},
+        {"id": "fairbairn", "kind": "photo", "title": "Owen Fairbairn", "lines": ["\"Co-signed in name only\""], "photo": "fairbairn"},
+        {"id": "full-log", "kind": "page", "title": "Cabinet access log", "lines": ["Badge left in, 10+ min:", "  9 of 14", "", "Pod A, then Pod C in under", "40 seconds: 4 times", "90 m, two locked doors"]},
+        {"id": "ehr", "kind": "page", "title": "Charting system", "lines": ["3 of the 14 withdrawals:", "CALLOWAY logged in at", "Trauma Bay 1, charting a", "resuscitation", "", "Far end from the cabinet"]},
+        {"id": "cosigns", "kind": "page", "title": "Waste co-signatures", "lines": ["Wasted or returned: 11", "Co-signed D. PRYCE:  10", "Nearly all: last 5 min.", "of his shift", "", "Audit: never looked"]},
+        {"id": "return-bin", "kind": "page", "title": "Return bin, on paper", "lines": ["Unopened, back by lot", "number:          6 of 14", "Never put in computer", "", "Month-end count: balanced", "in 2 of 6 weeks"]},
+        {"id": "hair-test", "kind": "page", "title": "Hair test", "lines": ["R. Calloway", "3 cm, about 90 days", "Hydromorphone: NEGATIVE", "Other opioids: NEGATIVE"]},
+        {"id": "patients", "kind": "note", "title": "The patients", "lines": ["Names need a court order", "Two wrote back", "\"A nice nurse\""]}
+      ],
+      "strings": [
+        {"from": "meet-rachel", "to": "report", "why": "Her badge and PIN. She says anyone in that alcove could have both."},
+        {"from": "fairbairn", "to": "meet-rachel", "why": "She isn't the only one who says badges live in the readers."},
+        {"from": "full-log", "to": "meet-rachel", "why": "Nine times, her badge sat there logged in."},
+        {"from": "full-log", "to": "report", "why": "Two cabinets, 90 metres apart, in under 40 seconds. That wasn't one person."},
+        {"from": "ehr", "to": "report", "why": "For three of the fourteen, she was charting at the other end of the department."},
+        {"from": "cosigns", "to": "report", "why": "The audit has her name. It never looked at who signed beside it."},
+        {"from": "cosigns", "to": "fairbairn", "why": "Nobody watches, he says. One name is on ten of eleven."},
+        {"from": "return-bin", "to": "report", "why": "Six of the \"missing\" vials were never missing."},
+        {"from": "hair-test", "to": "client", "why": "She wasn't using it."},
+        {"from": "ehr", "to": "full-log", "why": "Her badge was at the cabinet. She was somewhere else."}
+      ]
+    }
   },
   "motions": [
     {

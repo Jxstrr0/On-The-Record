@@ -104,7 +104,7 @@ the Crown something.
 
 Optional `investigation.board`: what pins up on the 3D case board as leads are
 followed (`game/rules/board.ts`, drawn by `game/render/case-board.ts`). Only
-the stage 1 offices have a place for it so far (`pinboard` in the room's
+the stage 1 and 2 offices have a place for it so far (`pinboard` in the room's
 manifest). With 3D off the notes stay a list, and still say what they're tied
 to. It never changes what the player knows.
 

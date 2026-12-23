@@ -297,7 +297,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Amira Haddad", "lines": ["Amira. Our client."], "photo": "haddad", "note": "Amira Haddad, night dispatcher at Swiftbite Delivery. Charged with theft under $5,000. She says she has never seen the account."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Swiftbite drivers' tips", "Feb. to April:   $4,100", "Into: Ferryman Credit", "Union, name A. Haddad", "Logins: Swiftbite office,", "at night", "", "Reported by: D. Maki"], "note": "The Crown's file: $4,100 in drivers' tips went into an account in Amira's name. It was logged into from the Swiftbite office during night shifts, and Amira works nights. Her manager, Darcy Maki, reported her."},
+        {"id": "meet-amira", "kind": "note", "title": "Amira's story", "lines": ["Never banked there", "Saw the tips were light", "Emailed head office", "Then police, his office"]},
+        {"id": "tyler", "kind": "photo", "title": "Tyler Dupuis", "lines": ["A \"party fund\". No party."], "photo": "dupuis"},
+        {"id": "her-email", "kind": "page", "title": "Amira's email", "lines": ["March 9", "\"Drivers' tips look about", "8% low since February.", "Can someone check?\"", "", "Forwarded to: D. Maki", "March 23: he calls police"]},
+        {"id": "opening", "kind": "page", "title": "Account opening file", "lines": ["Opened online, Feb 1", "ID: scan of her licence", "Stamp: SWIFTBITE HR,", "RECEIVED", "", "Card mailed to: the", "Swiftbite office"]},
+        {"id": "fobs", "kind": "page", "title": "Door fob log", "lines": ["Night logins:         31", "Amira on shift:       22", "Maki's fob, within the", "hour before:          31"]},
+        {"id": "script", "kind": "page", "title": "Change log", "lines": ["Feb 2  Tip pooling edited", "8% to \"staff events\"", "Account ...4471", "Login: D. MAKI (admin)", "", "Dispatch: no access"]},
+        {"id": "atm", "kind": "photo", "title": "The ATM still", "lines": ["April 4, $400. No face."], "photo": "atm"},
+        {"id": "chat", "kind": "note", "title": "Drivers' group chat", "lines": ["Slow tips, wild theories", "None about Amira", "Not for court"]}
+      ],
+      "strings": [
+        {"from": "meet-amira", "to": "report", "why": "Her name is on the account. She banks somewhere else."},
+        {"from": "her-email", "to": "meet-amira", "why": "She says she flagged it first. Here's the email."},
+        {"from": "her-email", "to": "report", "why": "The man who reported her had been sent her complaint about the tips."},
+        {"from": "tyler", "to": "script", "why": "\"A bit of every tip, set aside automatically.\" The change log shows how."},
+        {"from": "opening", "to": "report", "why": "The licence was scanned from the company's own HR file."},
+        {"from": "opening", "to": "meet-amira", "why": "The bank card went to the office, not to her."},
+        {"from": "fobs", "to": "report", "why": "Nine of those night logins came when she wasn't at work."},
+        {"from": "script", "to": "opening", "why": "The account opened on February 1. The tips were rerouted the next day."},
+        {"from": "script", "to": "fobs", "why": "His login made the change, and his fob was in the door every time."},
+        {"from": "atm", "to": "opening", "why": "Somebody at Swiftbite had that card. He wore the company fleece."},
+        {"from": "tyler", "to": "client", "why": "She taught the drivers to check their tips. Odd, for a thief."}
+      ]
+    }
   },
   "motions": [
     {

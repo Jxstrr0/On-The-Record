@@ -305,7 +305,33 @@
           "c2-08b.lead.player.08"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Wilbert Teichroeb", "lines": ["Teichroeb, 59. The accused."], "photo": "teichroeb", "note": "Wilbert Teichroeb, 59, city sidewalk plow operator. Charged with failing to stop after an accident. He says he never saw or heard anyone."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Ferry Street bus shelter", "6:12 a.m., January, dark", "E. Villeneuve, 81: broken", "hip, found in snowbank", "", "Plow SW-14 on that block", "Did not stop"], "note": "The police file: at 6:12 a.m. something knocked Edith Villeneuve, 81, into the snowbank by the bus shelter and broke her hip. Sidewalk plow SW-14 went down that block at that minute and kept going."},
+        {"id": "get-gps", "kind": "page", "title": "SW-14 track", "lines": ["6:12:40  At the shelter", "         9 km/h", "         3 km/h", "         12 seconds", "         9 km/h", "", "No other stop like it"]},
+        {"id": "get-radio", "kind": "page", "title": "Roads radio", "lines": ["6:14  \"Hit something solid", "on Ferry by the bus", "shelter. Blade's fine.", "Carrying on.\"", "\"Copy, probably a buried", "curb.\"", "6:20  Blade check"]},
+        {"id": "talk-warkentin", "kind": "photo", "title": "Tunde Warkentin", "lines": ["A thump, then a shout"], "photo": "warkentin"},
+        {"id": "read-reconstruction", "kind": "photo", "title": "The blade, SW-14", "lines": ["Red fibres under the bolt"], "photo": "blade"},
+        {"id": "meet-villeneuve", "kind": "photo", "title": "Edith Villeneuve", "lines": ["Yelled \"Stop!\""], "photo": "villeneuve"},
+        {"id": "get-shift-sheet", "kind": "page", "title": "End-of-shift sheet", "lines": ["Unit SW-14, 9:40 a.m.", "", "Incidents or contact with", "property or persons:", "", "[x] None", "", "W. Teichroeb"]},
+        {"id": "ask-bus-riders", "kind": "note", "title": "The 6:20 riders", "lines": ["Three, all on phones", "Saw an ambulance"]},
+        {"id": "ask-union", "kind": "note", "title": "The noise study", "lines": ["From 2019, old machines", "SW-14 is a 2023"]}
+      ],
+      "strings": [
+        {"from": "get-gps", "to": "police", "why": "The one place it stopped all morning was beside her."},
+        {"from": "get-radio", "to": "get-gps", "why": "Two minutes after the pause, he called it in as something solid."},
+        {"from": "get-radio", "to": "accused", "why": "He says he thought it was a curb. Dispatch thought so too."},
+        {"from": "talk-warkentin", "to": "get-gps", "why": "He saw the orange lights stop, then go on."},
+        {"from": "talk-warkentin", "to": "accused", "why": "Heard from across the street, over the plow."},
+        {"from": "meet-villeneuve", "to": "talk-warkentin", "why": "She yelled as loud as she ever has. The baker heard her."},
+        {"from": "read-reconstruction", "to": "meet-villeneuve", "why": "The red fibres match her scarf."},
+        {"from": "read-reconstruction", "to": "get-radio", "why": "He logged a blade check at 6:20. The fibres were on the face of it."},
+        {"from": "get-shift-sheet", "to": "get-radio", "why": "On the radio, \"something solid\". On the sheet, \"none\"."},
+        {"from": "get-shift-sheet", "to": "police", "why": "By 9:40 the police had been at that shelter for three hours."}
+      ]
+    }
   },
   "motions": [
     {

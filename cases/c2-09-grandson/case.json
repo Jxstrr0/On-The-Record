@@ -293,7 +293,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Brandon Arsenault", "lines": ["Arsenault, 23. The accused."], "photo": "arsenault", "note": "Brandon Arsenault, 23. Charged with fraud over $5,000. He says he answered a job ad and never knew what was in the boxes."},
+        {"id": "shoebox", "start": true, "kind": "photo", "title": "The shoebox", "lines": ["$9,000, in a shoebox"], "photo": "shoebox", "note": "Hedda Vold, 81, handed $9,000 in a shoebox to a young man at her door. A caller had said her grandson was in jail. Two hours later police arrested Arsenault at a third door."},
+        {"id": "meet-hedda", "kind": "photo", "title": "Hedda Vold", "lines": ["\"Just the driver,\" he said"], "photo": "vold"},
+        {"id": "evan", "kind": "photo", "title": "Evan Vold", "lines": ["At work all day. Never jailed."], "photo": "evan"},
+        {"id": "phones", "kind": "page", "title": "Prepaid phone no. 2", "lines": ["From \"B\": 81, 77, 84", "\"Make them say BAIL before", "you take it. Don't come", "inside. Smile.\"", "Reply: \"done 1\" \"done 2\"", "\"this one's on the window,", "she looks nervous\""]},
+        {"id": "doors", "kind": "page", "title": "Three doors", "lines": ["1:10  H. Vold, 81: $9,000", "2:05  B. Pidsadny, 77:", "      $4,500", "3:20  Age 84: her son", "      called police", "", "All asked to say \"bail\""]},
+        {"id": "ride-log", "kind": "page", "title": "Northrider log", "lines": ["B. Arsenault", "Logged OFF: 12:40 to 4:00", "App jobs: none", "", "Pays by deposit. No cash."]},
+        {"id": "money", "kind": "page", "title": "His bank account", "lines": ["Fridays, e-transfer:", "  $900", "  $1,350", "  $1,200", "From: a numbered company", "", "Each: 10% of that week"]},
+        {"id": "job-ad", "kind": "page", "title": "Classified ad", "lines": ["\"Courier. Cash daily. Own", "car. Discreet. No", "questions, no stress.\"", "", "Same wording: 2 other", "scam files"]},
+        {"id": "boss", "kind": "note", "title": "Number saved as \"B\"", "lines": ["Prepaid, fake name", "Off since the arrest", "Gone"]}
+      ],
+      "strings": [
+        {"from": "meet-hedda", "to": "shoebox", "why": "The box she handed over, after he asked her to say \"bail\"."},
+        {"from": "evan", "to": "meet-hedda", "why": "The grandson on the phone was never her grandson."},
+        {"from": "phones", "to": "meet-hedda", "why": "\"Make them say BAIL.\" He did, at her door."},
+        {"from": "phones", "to": "doors", "why": "81, 77, 84: the three ages, in the order he knocked."},
+        {"from": "phones", "to": "accused", "why": "\"She looks nervous.\" He knew there was something to be nervous about."},
+        {"from": "doors", "to": "shoebox", "why": "Her shoebox was the first of three stops that afternoon."},
+        {"from": "ride-log", "to": "accused", "why": "He calls it a gig. He was logged off the app all afternoon."},
+        {"from": "ride-log", "to": "doors", "why": "None of the three stops was a ride job."},
+        {"from": "money", "to": "accused", "why": "A delivery driver isn't paid a tenth of what's in the box."},
+        {"from": "job-ad", "to": "accused", "why": "The ad is real, as he says. It also says \"no questions\"."},
+        {"from": "money", "to": "job-ad", "why": "\"Cash daily,\" says the ad. He was paid on Fridays, by a numbered company."}
+      ]
+    }
   },
   "motions": [
     {

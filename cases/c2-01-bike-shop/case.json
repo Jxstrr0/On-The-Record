@@ -323,7 +323,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Dallas Pruden", "lines": ["Pruden, 27. The accused."], "photo": "pruden", "note": "Dallas Pruden, 27, car wash attendant. Charged with break and enter."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Westbank Cycle Works", "3 a.m.  Back door pried", "Taken: 3 e-bikes", "4:10 a.m.  Tracker pings,", "Quarter Street Lofts", "(Pruden lives there)", "", "Locker: pry bar, charger"], "note": "The police file: someone pried the shop's back door at 3 a.m. and took three e-bikes. A hidden tracker pinged at 4:10 in the parkade of Pruden's building. Constable Reyes found a pry bar and an e-bike charger in his locker, but no bikes."},
+        {"id": "owner", "kind": "photo", "title": "Bohdan Tymchuk", "lines": ["The lock had been sticking"], "photo": "tymchuk"},
+        {"id": "tracker-log", "kind": "page", "title": "Tracker log", "lines": ["3:07  Moving east", "4:10  Quarter St. Lofts", "      parkade", "4:11  No signal", "", "Accuracy: 40 m", "(takes in next door)"]},
+        {"id": "locker", "kind": "page", "title": "Search report", "lines": ["Locker: D. Pruden", "1 flat pry bar, 18\"", "1 Voltaro charger", "0 bikes", "", "\"Bikes? I don't even ride", "anymore.\""]},
+        {"id": "fob", "kind": "page", "title": "Parkade fob log", "lines": ["4:12 a.m.", "Fob: D. PRUDEN", "", "Manager: roommate uses it", "too (S. Collard, own fob", "cancelled)"]},
+        {"id": "listing", "kind": "page", "title": "Buy and sell listing", "lines": ["E-bike, like new: $1,100", "Serial: MATCH", "Posted: 2 days after", "Account: new", "", "Phone: D. Pruden's"]},
+        {"id": "toolmarks", "kind": "page", "title": "Tool mark report", "lines": ["Bar width: consistent", "Chip in blade: consistent", "", "CONSISTENT, NOT MATCHED", "Any bar with a similar", "chip could do it"]},
+        {"id": "alley", "kind": "photo", "title": "Café camera", "lines": ["3:02 a.m. Something long."], "photo": "cafe"},
+        {"id": "prints", "kind": "note", "title": "The back door", "lines": ["Gloves", "Smudges, bike grease", "Nothing usable"]}
+      ],
+      "strings": [
+        {"from": "owner", "to": "police", "why": "Three bikes gone, about $9,600, and a tracker hidden in each."},
+        {"from": "tracker-log", "to": "police", "why": "The bike went from the shop to his building in an hour. Forty metres takes in next door too."},
+        {"from": "locker", "to": "accused", "why": "\"I don't even ride anymore,\" with an e-bike charger in his locker."},
+        {"from": "fob", "to": "tracker-log", "why": "The tracker says 4:10. His fob opens the parkade at 4:12."},
+        {"from": "fob", "to": "accused", "why": "His fob, but his roommate uses it too."},
+        {"from": "listing", "to": "police", "why": "One of the three stolen bikes, by serial number."},
+        {"from": "listing", "to": "accused", "why": "The number to call is his own phone."},
+        {"from": "listing", "to": "fob", "why": "The roommate had the fob. The listing has Pruden's phone."},
+        {"from": "toolmarks", "to": "locker", "why": "The bar from his locker could have made those marks. So could another."},
+        {"from": "toolmarks", "to": "owner", "why": "The jamb was split by a bar, sticking lock or not."},
+        {"from": "alley", "to": "police", "why": "Right around the break-in, a man heads for that back door with something long under his arm."}
+      ]
+    }
   },
   "motions": [
     {

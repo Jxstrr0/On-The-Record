@@ -287,7 +287,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Danny Seaborn", "lines": ["Danny, 19. Our client."], "photo": "seaborn", "note": "Danny Seaborn, 19, dishwasher. Charged with robbery. He confessed after six hours in an interview room, and says he only said it so he could go home."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police file", "lines": ["Heights Pharmacy", "Tuesday, 8:47 p.m.", "Grey hoodie, a note:", "\"I have a knife.\"", "Taken: $640, 3 bottles", "", "Nine days later:", "CONFESSED, to Hask"], "note": "The Crown's file: at 8:47 p.m. a man in a grey hoodie passed a note across the counter at Heights Pharmacy and left with $640 and three bottles of pills. After an anonymous tip, Danny confessed to Detective Sergeant Hask."},
+        {"id": "meet-danny", "kind": "note", "title": "Danny's story", "lines": ["Off work 8:30, the 9 bus", "Five foot seven", "\"You can go home\"", "So he said he did it"]},
+        {"id": "tap", "kind": "page", "title": "Transit card", "lines": ["8:44  On, Route 9", "      Westbank General", "9:06  Transfer, Downtown", "", "Pharmacy: 25 min. by car,", "across the river"]},
+        {"id": "interview", "kind": "page", "title": "Interview, 6 hours", "lines": ["5:40  HASK: \"Tell me the", "truth and you go home", "with her tonight.\"", "5:52  HASK: \"The black gym", "bag, right?\"", "DANNY: \"Yeah. A black", "bag.\""]},
+        {"id": "store-video", "kind": "photo", "title": "The store video", "lines": ["Blue store bag. Six foot one."], "photo": "pharmacy"},
+        {"id": "sarna", "kind": "photo", "title": "Imelda Sarna", "lines": ["\"Older than a teenager\""], "photo": "sarna"},
+        {"id": "patrol", "kind": "page", "title": "First patrol report", "lines": ["911 caller, parking lot:", "\"fled on foot carrying a", "black gym bag\"", "60 m away, in the dark", "", "Hask read this BEFORE the", "interview"]},
+        {"id": "rhonda", "kind": "page", "title": "Rhonda's text", "lines": ["9:04 p.m., to her sister:", "\"Detective says Danny", "home tonight if he's", "sensible??\""]},
+        {"id": "tip", "kind": "note", "title": "The anonymous tip", "lines": ["No caller, no recording", "A name and a street", "Dead end"]}
+      ],
+      "strings": [
+        {"from": "meet-danny", "to": "report", "why": "He confessed. He says why."},
+        {"from": "tap", "to": "report", "why": "Three minutes before the robbery he got on a bus across the river."},
+        {"from": "tap", "to": "meet-danny", "why": "The 9 bus, just as he said."},
+        {"from": "interview", "to": "meet-danny", "why": "The promise he remembers is on the tape."},
+        {"from": "store-video", "to": "interview", "why": "Hask said a black gym bag, so Danny did. The robber used a blue store bag."},
+        {"from": "store-video", "to": "meet-danny", "why": "The robber passes the strip at six foot one. Danny is five foot seven."},
+        {"from": "sarna", "to": "store-video", "why": "Tall, she says, and the height strip agrees."},
+        {"from": "sarna", "to": "report", "why": "The only eyewitness was never shown a photo of him."},
+        {"from": "patrol", "to": "interview", "why": "The black gym bag came from a caller in the dark, then from Hask."},
+        {"from": "patrol", "to": "store-video", "why": "The report has the wrong bag. So does the confession."},
+        {"from": "rhonda", "to": "interview", "why": "He told the mother the same thing he told the son."}
+      ]
+    }
   },
   "motions": [
     {

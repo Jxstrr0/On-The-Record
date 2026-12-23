@@ -294,7 +294,32 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Kieran Bly", "lines": ["Kieran, 18. Our client."], "photo": "bly", "note": "Kieran Bly, 18, watched the self-checkouts at Ashdown Hardware for fourteen months. He was fired two months after he testified in the Pelletier case."},
+        {"id": "claim", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Bly v. Ashdown Hardware", "Final cheque:      $640", "Notice, 2 weeks: $1,120", "Total:           $1,760", "", "Store: \"time theft\",", "clocked in early"], "note": "Kieran's claim: the $640 final cheque the store kept \"to recover the stolen time\", and $1,120 for two weeks' notice. Ashdown says he was clocking in a few minutes early."},
+        {"id": "meet-kieran", "kind": "note", "title": "Kieran's story", "lines": ["Boss asked him in early", "He has her texts", "Lanes take 10 min.", "Never agreed to the $640"]},
+        {"id": "stub", "kind": "page", "title": "Final pay stub", "lines": ["Time recovery:     $640", "", "97 early minutes: $24.25", "\"Fraud investigation", "fee\":            the rest", "Signed consent:    none"]},
+        {"id": "boot-log", "kind": "page", "title": "Lane start-up journal", "lines": ["14 Saturdays", "Lanes 1 to 8: ON within", "2 min. of his punch", "Attendant 0417"]},
+        {"id": "manager", "kind": "photo", "title": "Rosalind Beaulieu", "lines": ["She approved every punch"], "photo": "beaulieu"},
+        {"id": "rourke", "kind": "photo", "title": "Tamsin Rourke", "lines": ["\"That kid cost me,\" he said"], "photo": "rourke"},
+        {"id": "code", "kind": "page", "title": "Employment Standards", "lines": ["After 1 year: 2 weeks", "notice, or pay instead", "No deductions without", "written consent", "", "Seasonal: ends with the", "season"]},
+        {"id": "union", "kind": "note", "title": "Union grievance?", "lines": ["No union", "Never had one", "Court it is"]}
+      ],
+      "strings": [
+        {"from": "meet-kieran", "to": "claim", "why": "He was early because the store asked him to be."},
+        {"from": "stub", "to": "claim", "why": "$24.25 of minutes became a $640 deduction."},
+        {"from": "stub", "to": "meet-kieran", "why": "He never agreed to it, and there's no signed form in his file."},
+        {"from": "boot-log", "to": "meet-kieran", "why": "The lanes came on when he did, every one of those Saturdays."},
+        {"from": "boot-log", "to": "claim", "why": "The \"stolen\" minutes were spent starting the store's machines."},
+        {"from": "manager", "to": "meet-kieran", "why": "She asked him in early, and she'll say so."},
+        {"from": "manager", "to": "rourke", "why": "Voss opened the file. Voss told Tamsin he'd \"find something\"."},
+        {"from": "rourke", "to": "client", "why": "He testified in the Pelletier case. Voss lost a bonus over it."},
+        {"from": "code", "to": "stub", "why": "No deduction without written consent. There isn't any."},
+        {"from": "code", "to": "claim", "why": "Fourteen months earns two weeks' notice, or the pay."}
+      ]
+    }
   },
   "motions": [
     {

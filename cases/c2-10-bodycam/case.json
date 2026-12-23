@@ -305,7 +305,34 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Constable Bryce Kell", "lines": ["Constable Kell. The accused."], "photo": "kell", "note": "Constable Bryce Kell, 29. Charged with assault causing bodily harm. He says Thorsby fought him and fell against the curb."},
+        {"id": "police", "start": true, "kind": "page", "title": "Kell's arrest report", "lines": ["Ferry Street Market", "Friday, 11:02 p.m.", "W. Thorsby, 38", "\"Resisted. Fell against", "the curb.\"", "Cheekbone: broken", "", "Body camera: \"never on\""], "note": "Kell's arrest report: he and Constable Reyes arrested Wade Thorsby outside the Ferry Street Market. He wrote that Thorsby resisted and fell against the curb. His body camera was \"never switched on\"."},
+        {"id": "reyes", "kind": "photo", "title": "Constable Reyes", "lines": ["\"I did not see,\" he wrote"], "photo": "reyes"},
+        {"id": "cam-log", "kind": "page", "title": "Camera device log", "lines": ["Unit: KELL", "Charged: 100%", "11:02:14  RECORD pressed", "11:02:18  STOP pressed", "", "Footage: 4 seconds"]},
+        {"id": "reyes-cam", "kind": "page", "title": "Reyes's camera, audio", "lines": ["\"Stop resisting.\" (x3)", "(no sound of a struggle)", "(a heavy thud. A scream.)", "KELL, quietly:", "\"That's for the vest.\""]},
+        {"id": "store-video", "kind": "photo", "title": "The market camera", "lines": ["11:02:40. Already cuffed."], "photo": "market"},
+        {"id": "medical", "kind": "page", "title": "Emergency record", "lines": ["Left cheekbone: depressed", "fracture", "A direct, heavy blow from", "above", "", "\"A curb leaves a line.", "This is a dent.\""]},
+        {"id": "dispatch", "kind": "page", "title": "Radio log", "lines": ["11:03:05  KELL: \"One in", "custody, no injuries.\"", "", "11:09:40  KELL: \"EMS for a", "male who fell during", "arrest.\""]},
+        {"id": "training", "kind": "page", "title": "Training file", "lines": ["Field trainer: Sgt. HASK", "\"Closes it on the street.\"", "Knee strikes taught:", "shoulder, thigh", "Never the head", "Never when restrained"]},
+        {"id": "canvass", "kind": "note", "title": "Ferry Street", "lines": ["One was asleep", "One won't talk, ever", "Door shut"]}
+      ],
+      "strings": [
+        {"from": "reyes", "to": "police", "why": "Kell's partner wrote that he didn't see it. That isn't the same as what he heard."},
+        {"from": "reyes-cam", "to": "reyes", "why": "His camera was facing the cruiser door, as he said. It was still listening."},
+        {"from": "cam-log", "to": "police", "why": "\"Never switched on.\" It was on for four seconds, and somebody stopped it."},
+        {"from": "cam-log", "to": "accused", "why": "Two presses, four seconds apart."},
+        {"from": "store-video", "to": "police", "why": "The curb is three metres away."},
+        {"from": "store-video", "to": "reyes-cam", "why": "The thud you hear is the knee you see."},
+        {"from": "medical", "to": "store-video", "why": "A heavy blow from above, and there it is."},
+        {"from": "medical", "to": "police", "why": "The doctor rules out the curb."},
+        {"from": "dispatch", "to": "accused", "why": "\"No injuries,\" and six and a half minutes later, an ambulance."},
+        {"from": "training", "to": "store-video", "why": "He was taught never the head, and never a man in cuffs."},
+        {"from": "training", "to": "accused", "why": "His first year was under Hask."}
+      ]
+    }
   },
   "motions": [
     {

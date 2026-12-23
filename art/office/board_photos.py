@@ -8,6 +8,7 @@ Cycles, then aged a little like a print or a security camera's picture.
   python3 art/office/board_photos.py --only gault    one of them
 
 Writes public/board/<name>.webp (480 x 400). Needs `pip install bpy pillow`.
+Stage 2's places are in board_photos_stage2.py.
 """
 
 import argparse
@@ -776,12 +777,12 @@ def drain(rng):
 PHOTOS = {f.__name__: f for f in (gault, alley, snowbank, parkade, perogy, pipewall, lot, bathroom, trailcam, impound, rink, drain)}
 
 
-def main():
+def main(photos=PHOTOS):
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
     args = ap.parse_args(sys.argv[1:])
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, make in PHOTOS.items():
+    for name, make in photos.items():
         if args.only and name != args.only:
             continue
         make(random.Random(38)).save(OUT / f"{name}.webp", quality=66, method=6)

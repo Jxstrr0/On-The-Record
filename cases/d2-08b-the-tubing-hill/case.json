@@ -290,7 +290,33 @@
           "d2-08b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Britt Sundqvist", "lines": ["Britt. Our client."], "photo": "sundqvist", "note": "Britt Sundqvist owns Sundqvist Hill Tubing. Celine Belcourt broke her ankle on lane 4 and is suing the park."},
+        {"id": "claim", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Belcourt v. Sundqvist", "Lost wages and pain", "Total:          $16,000", "", "Lane 4, tubes linked", "Past the bales, into a", "fence post", "Note: off work 10 weeks"], "note": "Celine's claim: $16,000 for ten weeks of lost wages and her pain. She and a friend went down linked together and spun past the hay bales into a fence post. Two bales had been moved and not put back. A clinic note says ten weeks off work."},
+        {"id": "meet-ingrid", "kind": "note", "title": "Britt's story", "lines": ["Bales across every lane", "One rider per tube", "No linking", "Release before you pay"]},
+        {"id": "ticketing", "kind": "page", "title": "Ticket record", "lines": ["C. Belcourt", "Bought: 4 times, 2 years", "[x] I have read and agree", "", "Box opens only after", "scrolling to the end", "\"...negligence of the", "operator\""]},
+        {"id": "salon", "kind": "page", "title": "Salon calendar", "lines": ["C. BELCOURT", "Weeks 1 to 5   off", "Week 6   clients, 4 days", "Week 7   clients, 4 days", "Week 8   clients, 4 days", "", "(stool, boot up)"]},
+        {"id": "talk-mateo", "kind": "photo", "title": "Casimir Ruzicka", "lines": ["They went anyway, laughing"], "photo": "ruzicka"},
+        {"id": "find-story", "kind": "photo", "title": "Brandi's video", "lines": ["8:37. The sign, the flask."], "photo": "tubing"},
+        {"id": "read-checklist", "kind": "page", "title": "Hill checklists", "lines": ["6:00  Bales checked", "7:30  Lanes 1-4 groomed", "      (no bale check)", "8:40  Accident, lane 4"]},
+        {"id": "expert", "kind": "page", "title": "Consultant's report", "lines": ["Lane 4: meets guideline,", "single riders", "Linked: 40% faster, and", "they spin", "Two bales out: gap at the", "post"]},
+        {"id": "reviews", "kind": "note", "title": "Online reviews", "lines": ["4.5 stars", "Good hot chocolate", "\"Too strict\", 2021"]}
+      ],
+      "strings": [
+        {"from": "meet-ingrid", "to": "claim", "why": "The rules say no linking. They were linked."},
+        {"from": "ticketing", "to": "claim", "why": "She agreed to the release, four times."},
+        {"from": "ticketing", "to": "meet-ingrid", "why": "Nobody can pay without going through it."},
+        {"from": "salon", "to": "claim", "why": "She claims ten weeks. Her calendar has her back in six."},
+        {"from": "talk-mateo", "to": "find-story", "why": "He saw them link up and shouted. Her friend's own video shows it."},
+        {"from": "talk-mateo", "to": "read-checklist", "why": "He admits he didn't check the bales again. So does the sheet."},
+        {"from": "find-story", "to": "meet-ingrid", "why": "They linked up right under the sign."},
+        {"from": "read-checklist", "to": "claim", "why": "The groomer moved the bales, and nobody looked again for over an hour."},
+        {"from": "expert", "to": "claim", "why": "The gap at the post is real, and he won't hide it."},
+        {"from": "expert", "to": "find-story", "why": "Linked tubes run about 40% faster and spin."}
+      ]
+    }
   },
   "motions": [
     {

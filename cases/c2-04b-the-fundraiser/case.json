@@ -278,7 +278,32 @@
           "c2-04b.lead.player.07"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Robyn Goertzen", "lines": ["Goertzen, 38. The accused."], "photo": "goertzen", "note": "Robyn Goertzen, 38, dental receptionist. Charged with fraud over $5,000. She says the rest was real expenses and a loan to herself."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["\"Every dollar goes straight", "to Delia and the kids\"", "", "Donors:              212", "Raised:          $14,620", "Family got:      $3,100"], "note": "The police file: the morning after a fire at Delia Okimaw's house, Robyn started an online fundraiser. It raised $14,620 from 212 donors. The Okimaws got about $3,100."},
+        {"id": "meet-okimaw", "kind": "photo", "title": "Delia Okimaw", "lines": ["Told: \"held for ninety days\""], "photo": "okimaw"},
+        {"id": "platform-records", "kind": "page", "title": "GiveCircle records", "lines": ["In:   212 gifts, $14,620", "Out:  5 times,   $14,180", "To:   R. GOERTZEN", "Holds: none", "", "March 9, page edited:", "\"+ costs of organizing\""]},
+        {"id": "call-storage", "kind": "photo", "title": "Gunther Reimer", "lines": ["No account. Never had one."], "photo": "reimer"},
+        {"id": "find-donor", "kind": "photo", "title": "Edwina Weber", "lines": ["Passed a hat: $640"], "photo": "weber"},
+        {"id": "bank-records", "kind": "page", "title": "Robyn's bank", "lines": ["Overdue rent:     $2,400", "Car loan:         $1,900", "Phone:            $1,250", "Everyday:         $1,450", "Okimaws:          $3,100", "", "After charge: $500 back"]},
+        {"id": "ask-givecircle", "kind": "note", "title": "GiveCircle fraud team", "lines": ["No statement", "Need a subpoena", "\"Organizers alone\""]}
+      ],
+      "strings": [
+        {"from": "meet-okimaw", "to": "police", "why": "$3,100 in motel nights, groceries and gift cards."},
+        {"from": "platform-records", "to": "meet-okimaw", "why": "She was told the site was holding the money. It never held a cent."},
+        {"from": "platform-records", "to": "police", "why": "\"Every dollar.\" The other line was added in March, after Delia asked."},
+        {"from": "platform-records", "to": "accused", "why": "Every withdrawal went to her own account."},
+        {"from": "call-storage", "to": "accused", "why": "Her expense sheet says $2,400 for storage. They've never heard of her."},
+        {"from": "call-storage", "to": "meet-okimaw", "why": "Storage for what? Delia had nothing left."},
+        {"from": "find-donor", "to": "police", "why": "Her club gave because of that one sentence."},
+        {"from": "find-donor", "to": "platform-records", "why": "She'd never have given a cent for organizing. The page didn't mention it then."},
+        {"from": "bank-records", "to": "platform-records", "why": "Out of the fundraiser, and into her rent within a week."},
+        {"from": "bank-records", "to": "accused", "why": "She calls it a loan. The $500 came back two days after she was charged."},
+        {"from": "bank-records", "to": "call-storage", "why": "There's $2,400 here, for rent. Storage was never paid."}
+      ]
+    }
   },
   "motions": [
     {

@@ -298,7 +298,33 @@
         ],
         "deadEnd": true
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Grace Abernathy", "lines": ["Grace. Our client."], "photo": "abernathy", "note": "Grace Abernathy runs the Midnight Perogy food truck. She rented a walk-in cooler from Rennick Holdings. She sues for the food she lost and the deposit he kept."},
+        {"id": "claim", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Abernathy v. Rennick", "Spoiled stock:   $2,900", "Deposit kept:    $1,500", "Total:           $4,400", "", "He says: \"for the door\""], "note": "Grace's claim: over the August long weekend the cooler's compressor died and $2,900 of perogies spoiled. When she moved out, Rennick kept her $1,500 deposit \"for the door\"."},
+        {"id": "meet-grace", "kind": "page", "title": "Grace's freezer sheets", "lines": ["Every bag, every day", "Photos of everything", "", "Milk crate in the door:", "\"ten minutes, tops\"", "(Odile has remarked)"]},
+        {"id": "lease", "kind": "page", "title": "The lease", "lines": ["9. Landlord maintains all", "fixed equipment, incl.", "refrigeration.", "14. Deposit returned less", "damage beyond ordinary", "wear and tear."]},
+        {"id": "photos", "kind": "photo", "title": "Grace's photos", "lines": ["Long weekend: 14 degrees"], "photo": "cooler"},
+        {"id": "wozniak", "kind": "photo", "title": "Stan Wozniak", "lines": ["\"I told Carl: replace it\""], "photo": "wozniak"},
+        {"id": "maint-log", "kind": "page", "title": "Maintenance log", "lines": ["Apr. #2 hinge cracked,", "taped", "Sep 12. #2 compressor", "short-cycling. Replace", "before winter.", "", "\"Next spring. CR.\""]},
+        {"id": "tech", "kind": "page", "title": "Technician's report", "lines": ["2009 compressor, original", "Windings burned out", "Bearings worn", "\"It died of old age.\"", "", "A door left open for hours", "would overwork any unit"]},
+        {"id": "invoices", "kind": "page", "title": "Supplier invoices", "lines": ["Flour, potatoes, cheddar,", "onions: ten days before", "Ingredients:     $1,240", "With labour:     $2,860"]},
+        {"id": "outage", "kind": "note", "title": "Power that weekend", "lines": ["No outage", "All of Ferry Street", "He never claimed one"]}
+      ],
+      "strings": [
+        {"from": "meet-grace", "to": "claim", "why": "She counted every bag, so she can show what was in there."},
+        {"from": "invoices", "to": "meet-grace", "why": "The sheets say what she had. The invoices say what it cost to make."},
+        {"from": "invoices", "to": "claim", "why": "She claims $2,900. The paper gets to $2,860."},
+        {"from": "lease", "to": "claim", "why": "The cooler was his to maintain, and wear and tear isn't hers to pay for."},
+        {"from": "photos", "to": "claim", "why": "The hinge was cracked and taped the day she moved in. He kept $1,500 for that door."},
+        {"from": "wozniak", "to": "lease", "why": "His handyman told him to replace what the lease makes him maintain."},
+        {"from": "maint-log", "to": "wozniak", "why": "Stan wrote it down, and Rennick answered: \"Next spring.\""},
+        {"from": "maint-log", "to": "photos", "why": "His own log has the hinge cracked in April, before she had the cooler."},
+        {"from": "tech", "to": "maint-log", "why": "Short-cycling in the log, burned out on the bench."},
+        {"from": "tech", "to": "meet-grace", "why": "Hours of open door would hurt it. She says ten minutes."}
+      ]
+    }
   },
   "motions": [
     {
