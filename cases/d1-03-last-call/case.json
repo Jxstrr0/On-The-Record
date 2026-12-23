@@ -292,7 +292,33 @@
           "d1-03.lead.player.05"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Marcus Thibodeau", "lines": ["Marcus, 24. Our client."], "photo": "thibodeau", "note": "Marcus Thibodeau, 24, line cook at the Ballast Room. Charged with assault causing bodily harm. He says Pruitt came at him first."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["Saturday, 1:40 a.m.", "Behind the Ballast Room", "Thibodeau punches Pruitt", "once. Pruitt falls.", "Broken nose", "Head split on the curb"], "note": "The police report: at 1:40 on a Saturday morning, behind the Ballast Room, Marcus punched Shane Pruitt once. Pruitt broke his nose and split his head on the curb."},
+        {"id": "meet-marcus", "kind": "note", "title": "Marcus's story", "lines": ["Refused him a sandwich", "Thrown out at 12:30", "1:40, taking out garbage", "\"Remember me?\""]},
+        {"id": "bar-camera", "kind": "page", "title": "Door camera", "lines": ["12:31 a.m., with sound", "Pruitt, on his way out:", "", "\"Tell the cook", "I'll be waiting.\""]},
+        {"id": "talk-teo", "kind": "photo", "title": "Teo Marangoni", "lines": ["Heard it. Never called police."], "photo": "marangoni"},
+        {"id": "ems", "kind": "page", "title": "Paramedics' report", "lines": ["Face: one injury, nose", "Scalp: one cut, curb", "Right hand: fresh", "scrapes on knuckles", "", "\"Heavily intoxicated\""]},
+        {"id": "walk-alley", "kind": "photo", "title": "The alley", "lines": ["Door locks. Truck at 30 m."], "photo": "perogy"},
+        {"id": "find-grace", "kind": "photo", "title": "Grace Abernathy", "lines": ["She filmed him lunging"], "photo": "abernathy"},
+        {"id": "ask-reyes", "kind": "photo", "title": "Constable Reyes", "lines": ["He wrote it all down this time"], "photo": "reyes"},
+        {"id": "pruitt-record", "kind": "note", "title": "Pruitt, history", "lines": ["Court registry: nothing", "Bar bans aren't public"]}
+      ],
+      "strings": [
+        {"from": "meet-marcus", "to": "report", "why": "The report starts with the punch. Marcus starts an hour earlier."},
+        {"from": "bar-camera", "to": "meet-marcus", "why": "Pruitt said he'd wait for the cook, and he was at the door at 1:40."},
+        {"from": "talk-teo", "to": "bar-camera", "why": "The bouncer heard the same threat the camera did."},
+        {"from": "ems", "to": "report", "why": "One punch, one fall. And Pruitt's own knuckles were scraped."},
+        {"from": "walk-alley", "to": "meet-marcus", "why": "The staff door locks behind you. He couldn't just step back in."},
+        {"from": "find-grace", "to": "walk-alley", "why": "From the truck she could see right down the alley to the staff door."},
+        {"from": "find-grace", "to": "report", "why": "Her phone shows what the report leaves out: Pruitt lunges first."},
+        {"from": "find-grace", "to": "bar-camera", "why": "He said he'd be waiting. She watched him pace."},
+        {"from": "ask-reyes", "to": "find-grace", "why": "\"He came at me,\" Marcus told Reyes that night. The video shows it."},
+        {"from": "ask-reyes", "to": "talk-teo", "why": "Reyes took the bouncer's name and never took his statement."}
+      ]
+    }
   },
   "motions": [
     {

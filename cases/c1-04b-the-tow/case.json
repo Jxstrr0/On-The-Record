@@ -292,7 +292,32 @@
           "c1-04b.lead.player.05"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "accused", "start": true, "kind": "photo", "title": "Dani Kovacs", "lines": ["Kovacs, 41. The accused."], "photo": "kovacs", "note": "Dani Kovacs, 41. Charged with assault with a weapon. She says the tow driver blocked her door and she was afraid of him."},
+        {"id": "police", "start": true, "kind": "page", "title": "Police file", "lines": ["Tamblyn Road strip", "Tow driver: T. Sawchyn", "Hooking up her car", "Argued: fee, car seat", "Bear spray to the face", "Burns to both eyes"], "note": "The police file: Troy Sawchyn was towing Dani's car when she came out of the pharmacy. They argued over the fee and her son's car seat, and she sprayed him in the face with bear spray."},
+        {"id": "truck-camera", "kind": "page", "title": "Tow truck camera", "lines": ["No sound", "She leans in: car seat", "His hand on door frame", "Canister in her hand", "Sprays, 1 metre", "Steps back, phones"]},
+        {"id": "ask-whitecalf", "kind": "photo", "title": "Constable Whitecalf", "lines": ["\"He had it coming\""], "photo": "whitecalf"},
+        {"id": "find-filmer", "kind": "photo", "title": "Hamid Sadeghi", "lines": ["Filmed it, with sound"], "photo": "sadeghi"},
+        {"id": "meet-sawchyn", "kind": "photo", "title": "Troy Sawchyn", "lines": ["\"Might've said something\""], "photo": "sawchyn"},
+        {"id": "hospital", "kind": "page", "title": "Emergency record", "lines": ["T. Sawchyn", "Burns, both corneas", "Eyes flushed 90 min.", "Off work 3 days", "", "\"Sprayed at close range,", "full face\""]},
+        {"id": "trace-spray", "kind": "page", "title": "Receipt, October 9", "lines": ["Dunlop Outfitters", "1 bear spray", "", "Written on it:", "\"for tow guys lol\""]},
+        {"id": "canvass", "kind": "note", "title": "The strip", "lines": ["Pharmacy: nothing", "Vape store: nothing", "Tax office: nothing", "Noodle shop: a phone!"]}
+      ],
+      "strings": [
+        {"from": "truck-camera", "to": "accused", "why": "His hand is on the door frame, above her. The canister is already in hers."},
+        {"from": "truck-camera", "to": "police", "why": "The camera has the whole thing, except what anyone said."},
+        {"from": "ask-whitecalf", "to": "accused", "why": "\"He had it coming\" doesn't sound afraid. \"He wouldn't let me get Eli's seat\" might."},
+        {"from": "find-filmer", "to": "truck-camera", "why": "The phone has the words the truck's camera missed."},
+        {"from": "find-filmer", "to": "ask-whitecalf", "why": "She shouted about her son's seat before the spray, and told the officer the same."},
+        {"from": "meet-sawchyn", "to": "truck-camera", "why": "He says she went for his tow controls. The camera has her in the back seat of her own car."},
+        {"from": "meet-sawchyn", "to": "find-filmer", "why": "What he \"might've said\": \"Touch that car again and see what happens.\""},
+        {"from": "hospital", "to": "truck-camera", "why": "About a metre away on camera, \"close range, full face\" in the record."},
+        {"from": "trace-spray", "to": "accused", "why": "She bought it two days after the same company towed her the first time."},
+        {"from": "trace-spray", "to": "ask-whitecalf", "why": "\"They robbed me last time,\" she told the officer. The receipt is from right after."}
+      ]
+    }
   },
   "motions": [
     {

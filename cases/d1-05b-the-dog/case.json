@@ -197,7 +197,7 @@
         "kind": "records",
         "days": 1,
         "teaser": "Every dog in Carrow needs a licence. Somebody renews it every January.",
-        "summary": "The City of Carrow dog licence for Juno: owner Mason Redekop, his address, renewed by him three Januaries running, the last one two weeks before the split.",
+        "summary": "The City of Carrow dog licence for Juno: owner Mason Redekop, his address, renewed by him three Januaries running.",
         "reveals": [
           "ev:licence"
         ],
@@ -293,7 +293,33 @@
           "d1-05b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Mason Redekop", "lines": ["Mason, 27. Our client."], "photo": "redekop", "note": "Mason Redekop, 27. Charged with theft under $5,000 for taking Juno, a husky cross, out of his ex's yard. He says Juno is his dog too, and always was."},
+        {"id": "report", "start": true, "kind": "page", "title": "Police report", "lines": ["November, the Flats", "Taken from yard: Juno,", "husky cross", "Complainant:", "T. Fitzpatrick", "Adoption contract in", "her name only"], "note": "The police report: Mason lifted Juno over Tara Fitzpatrick's fence while she was at work. The adoption contract is in Tara's name."},
+        {"id": "meet-mason", "kind": "note", "title": "Mason's story", "lines": ["Walked her every morning", "\"Weekends,\" Tara said", "Left a note on her door", "Bar fight: 5 years ago"]},
+        {"id": "city-licence", "kind": "page", "title": "City dog licence", "lines": ["Name: JUNO", "Owner: Mason Redekop", "His address", "Renewed: 3 Januaries", "running, by him"]},
+        {"id": "vet", "kind": "page", "title": "Vet records", "lines": ["Owners: both of them", "Visits", "Mason       11 of 14", "Paid by Mason", "$2,240 of $2,610"]},
+        {"id": "chip", "kind": "page", "title": "Microchip history", "lines": ["Adoption day:", "M. Redekop and", "T. Fitzpatrick", "", "September 22:", "M. Redekop REMOVED", "by T. Fitzpatrick"]},
+        {"id": "pull-texts", "kind": "page", "title": "Texts, last fall", "lines": ["Tara, September 18:", "\"she's yours too, I know", "that. take her weekends\"", "", "Mason, October:", "6 texts. No answer."]},
+        {"id": "rescue", "kind": "photo", "title": "Bev Cheung", "lines": ["Her notes: \"co-adopters\""], "photo": "cheung"},
+        {"id": "neighbour-camera", "kind": "page", "title": "Doorbell video", "lines": ["Lifts Juno over fence", "Walks to Tara's door", "Tapes up a note", "Looks at the camera", "Waves"]},
+        {"id": "dog-park", "kind": "note", "title": "Dog park", "lines": ["Everybody knows Juno", "Nobody knows last names", "\"Juno's mom\"?"]}
+      ],
+      "strings": [
+        {"from": "meet-mason", "to": "report", "why": "The contract has one name on it. He says the dog had two people."},
+        {"from": "city-licence", "to": "report", "why": "The contract says Tara. The city says Mason."},
+        {"from": "vet", "to": "meet-mason", "why": "Eleven visits of fourteen, and most of the bills. He looked after her."},
+        {"from": "vet", "to": "chip", "why": "The vet lists both of them. So did the chip, until September."},
+        {"from": "chip", "to": "report", "why": "Tara took his name off a week after they split, before she called the police."},
+        {"from": "pull-texts", "to": "meet-mason", "why": "\"Take her weekends.\" It's just as he told you."},
+        {"from": "pull-texts", "to": "chip", "why": "Four days after \"she's yours too\", she took him off the chip."},
+        {"from": "rescue", "to": "report", "why": "The form only takes one name. The rescue's notes have both."},
+        {"from": "neighbour-camera", "to": "meet-mason", "why": "The note was real, and he waved at the camera."},
+        {"from": "neighbour-camera", "to": "report", "why": "Thieves don't usually leave a note and wave."}
+      ]
+    }
   },
   "motions": [
     {
@@ -1471,7 +1497,7 @@
     {
       "id": "d1-05b.lead.player.02",
       "speaker": "player",
-      "text": "Juno, husky cross, spayed. Owner: Mason Redekop. Renewed every January by him, the last time two weeks before they split."
+      "text": "Juno, husky cross, spayed. Owner: Mason Redekop. Renewed every January by him, three years running."
     },
     {
       "id": "d1-05b.lead.ferraro.01",

@@ -292,7 +292,34 @@
           "d1-04b.lead.player.06"
         ]
       }
-    ]
+    ],
+    "board": {
+      "pins": [
+        {"id": "client", "start": true, "kind": "photo", "title": "Jolene Beaulac", "lines": ["Jolene, 29. Our client."], "photo": "beaulac", "note": "Jolene Beaulac, 29, the bride. She won't pay the rest of her photographer's bill, because the photographer missed the vows."},
+        {"id": "report", "start": true, "kind": "page", "title": "Statement of claim", "lines": ["Lessard v. Beaulac", "Wedding day    $2,600", "Album            $700", "Overtime         $300", "Total          $3,600", "", "$1,200 already paid"], "note": "The photographer's claim: the wedding day balance, the album and an hour of overtime. Ms. Lessard arrived at 3:25 for a ceremony that started at 3:00."},
+        {"id": "meet-jolene", "kind": "note", "title": "Jolene's story", "lines": ["Down the aisle at 3:00", "No photographer", "Cousin filmed it", "Best man wanted overtime"]},
+        {"id": "fine-print", "kind": "page", "title": "The contract", "lines": ["3: Arrive 30 min early,", "cover ceremony in full", "9: Overtime only at the", "client's written request", "11: Album not invoiced", "until delivered"]},
+        {"id": "raw-files", "kind": "page", "title": "Camera timestamps", "lines": ["First frame of the day:", "3:27 p.m.", "Blurry. Register table.", "", "Ceremony: 3:00 to 3:22"]},
+        {"id": "cousin", "kind": "page", "title": "Cousin's video", "lines": ["Third row, 22 minutes", "No photographer", "", "At the end: a woman with", "two cameras hurries in,", "side door"]},
+        {"id": "commissioner", "kind": "photo", "title": "Gerald Pyne", "lines": ["Waited two minutes for her"], "photo": "pyne"},
+        {"id": "coordinator", "kind": "photo", "title": "Shannon Bekkers", "lines": ["11:58: \"keep going, I'll pay\""], "photo": "bekkers"},
+        {"id": "reviews", "kind": "note", "title": "Online reviews", "lines": ["Mostly glowing", "Two say she came late", "Other weddings, though"]},
+        {"id": "assistant", "kind": "note", "title": "Tyson Bray, assistant", "lines": ["Strand says no", "Not before trial"]}
+      ],
+      "strings": [
+        {"from": "meet-jolene", "to": "report", "why": "A bill for the whole wedding day, less the part she missed."},
+        {"from": "fine-print", "to": "report", "why": "The album isn't owed until it's delivered, and overtime has to be asked for in writing."},
+        {"from": "fine-print", "to": "meet-jolene", "why": "Thirty minutes early, the contract says. She wasn't there at 3:00."},
+        {"from": "raw-files", "to": "fine-print", "why": "The first photo is 3:27. Clause 3 wanted her there before it began."},
+        {"from": "raw-files", "to": "report", "why": "Her own camera says when she started work."},
+        {"from": "cousin", "to": "meet-jolene", "why": "The cousin's phone caught all of it, and no photographer."},
+        {"from": "cousin", "to": "raw-files", "why": "She comes in the side door on the video, and her first frame is the register table."},
+        {"from": "commissioner", "to": "cousin", "why": "He saw the bride looking for a photographer. The video shows why."},
+        {"from": "coordinator", "to": "meet-jolene", "why": "The hotel logged it: the best man asked for more, not the bride."},
+        {"from": "coordinator", "to": "fine-print", "why": "Spoken, at midnight, by someone who isn't the client. Clause 9 wants her request in writing."},
+        {"from": "reviews", "to": "raw-files", "why": "Late here, and late before. But those were other weddings."}
+      ]
+    }
   },
   "motions": [
     {

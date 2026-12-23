@@ -10,43 +10,74 @@ const sharp = require('sharp');
 const fs = require('node:fs');
 
 const URL = process.env.URL || 'http://localhost:8124/';
-// top: how far down the 440-pixel-high picture the crop starts.
-const PEOPLE = {
-  dupuis: { wall: '#8d9299', top: 14 },
-  reyes: { wall: '#5d6b7c', top: 14 },
-  becker: { wall: '#9a8f76', top: 48 },
-};
+const PEOPLE = `
+  abbey abernathy ambrose anjali arcand bachand beaulac becker bekkers bhullar brandvold cheung dacosta
+  desjarlais dhaliwal dupuis fairbairn fediuk fenn finn haugen hiebert hrynchuk kostiuk kovacs lachance lam
+  lindell mapplebeck marangoni martel moss natarajan nordstrom oduya pankratz pelchat pelletier petrenko
+  pettigrew pruden purcell pyne quast redekop reyes rourke sadeghi sandvik sawchyn strathy strom sutter
+  thibodeau trudel vantassel varden varga whitecalf wierzba
+`.trim().split(/\s+/);
+// The backdrops, dealt out by name so a face keeps its own when others are added.
+const WALLS = ['#8d9299', '#9a8f76', '#5d6b7c', '#7f8a80', '#a08a7c'];
+const wallFor = (name) => WALLS[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % WALLS.length];
 const casting = JSON.parse(fs.readFileSync('art/people/casting.json', 'utf8')).characters;
 
+/** Head and shoulders, whoever's height and hat: the crop hangs from the top of the
+ *  head, which is the first row that isn't backdrop. */
+async function crop(png) {
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const off = (x, y) => [0, 1, 2].some((c) => Math.abs(data[(y * width + x) * channels + c] - data[c]) > 14);
+  let top = 0;
+  while (top < height && Array.from({ length: width }, (_, x) => off(x, top)).filter(Boolean).length < 6) top++;
+  // the middle of the head, a little way down
+  const row = Array.from({ length: width }, (_, x) => x).filter((x) => off(x, Math.min(height - 1, top + 45)));
+  const middle = (row[0] + row[row.length - 1]) / 2;
+  const w = 216;
+  const h = 230;
+  const box = { left: Math.round(Math.max(0, Math.min(width - w, middle - w / 2))), top: Math.max(0, Math.min(height - h, top - 22)), width: w, height: h };
+  return sharp(png).extract(box).resize(300, 320);
+}
+
+async function shoot(browser, name) {
+  const page = await browser.newPage({ viewport: { width: 480, height: 440 }, deviceScaleFactor: 1 });
+  // Someone with their own 3D person plays themselves; everyone else is dressed on their pool body.
+  const pool = casting[name];
+  await page.goto(`${URL}?lookshot=${pool ? pool.body : name}&debug3d=1`);
+  await page.waitForSelector('.look-preview[data-ready]', { timeout: 90000 });
+  await page.evaluate(
+    async ({ pool, name, wall }) => {
+      const view = window.otrLook;
+      view.scene.background.set(wall);
+      if (pool) await view.show(pool.body, { ...pool, face: name });
+      // Catch them with their head level: watch a while, then stop at the next moment as good as the best.
+      const p = view.person;
+      const head = p.bones.head;
+      const axes = [0, 1, 2].map((i) => head.position.clone().setFromMatrixColumn(head.matrixWorld, i).normalize().y);
+      const up = axes.map(Math.abs).indexOf(Math.max(...axes.map(Math.abs)));
+      const level = () => {
+        p.update(1 / 15);
+        p.body.updateMatrixWorld(true);
+        return Math.abs(head.position.clone().setFromMatrixColumn(head.matrixWorld, up).normalize().y);
+      };
+      const best = Math.max(...Array.from({ length: 300 }, level));
+      for (let i = 0; i < 900 && level() < best - 0.004; i++);
+      p.update = () => {};
+    },
+    { pool, name, wall: wallFor(name) },
+  );
+  await page.waitForTimeout(300);
+  await (await crop(await page.screenshot())).webp({ quality: 76 }).toFile(`public/board/${name}.webp`);
+  console.log(`public/board/${name}.webp`);
+  await page.close();
+}
+
 (async () => {
-  const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(PEOPLE);
+  const names = process.argv.slice(2).length ? process.argv.slice(2) : PEOPLE;
   // Software WebGL so it runs on machines with no GPU.
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  await Promise.all(
-    names.map(async (name) => {
-      const { wall, top } = PEOPLE[name];
-      const page = await browser.newPage({ viewport: { width: 480, height: 440 }, deviceScaleFactor: 1 });
-      // Someone with their own 3D person plays themselves; everyone else is dressed on their pool body.
-      const pool = casting[name];
-      await page.goto(`${URL}?lookshot=${pool ? pool.body : name}&debug3d=1`);
-      await page.waitForSelector('.look-preview[data-ready]', { timeout: 90000 });
-      await page.evaluate(
-        async ({ pool, name, wall }) => {
-          const view = window.otrLook;
-          view.scene.background.set(wall);
-          if (pool) await view.show(pool.body, { top: pool.top, bottom: pool.bottom, hair: pool.hair, face: name });
-        },
-        { pool, name, wall },
-      );
-      // let the breathing settle into a neutral pose
-      await page.waitForTimeout(1500);
-      await sharp(await page.screenshot())
-        .extract({ left: 120, top, width: 240, height: 256 })
-        .resize(300, 320)
-        .webp({ quality: 76 })
-        .toFile(`public/board/${name}.webp`);
-      console.log(`public/board/${name}.webp`);
-    }),
-  );
+  // a few at a time: each one is a whole 3D page
+  const next = names[Symbol.iterator]();
+  await Promise.all([0, 1, 2].map(async () => { for (const name of next) await shoot(browser, name); }));
   await browser.close();
 })();
