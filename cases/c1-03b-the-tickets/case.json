@@ -13,6 +13,7 @@
     "summary": "The Halyards sold out the Ironbridge rink in two minutes. Grady Strathy, 28, listed six tickets on Swapline the same night and sold them for $1,140 by e-transfer. On the night of the show, six buyers were turned away at the gates: their barcodes had already been scanned. Grady says he bought the tickets from another seller in good faith and was cheated too.",
     "client": "strathy",
     "prepDays": 3,
+    "inOffice": true,
     "lines": [
       "c1-03b.intake.crake.01",
       "c1-03b.intake.crake.02",
@@ -174,7 +175,7 @@
     "leads": [
       {
         "id": "meet-shauna",
-        "label": "Meet Shauna Mapplebeck, who bought two",
+        "label": "Sit down with Shauna Mapplebeck, who bought two",
         "kind": "interview",
         "days": 1,
         "teaser": "She took her sister for her birthday. They got as far as the turnstile.",
@@ -189,6 +190,7 @@
           ],
           "note": "Ms. Mapplebeck's messages, including Grady's offer two days later to refund half her money."
         },
+        "inOffice": true,
         "lines": [
           "c1-03b.lead.mapplebeck.01",
           "c1-03b.lead.mapplebeck.02",
@@ -268,6 +270,7 @@
           ],
           "note": "Devin Quast's statement, including the threat he posted about Grady on Swapline and his suspension."
         },
+        "inOffice": true,
         "lines": [
           "c1-03b.lead.quast.01",
           "c1-03b.lead.quast.02",
@@ -1487,7 +1490,8 @@
       "id": "c1-03b.lead.quast.03",
       "speaker": "quast",
       "text": "I might have said some things about him online after. They took my account down. Worth it.",
-      "emotion": "smug"
+      "emotion": "smug",
+      "tell": true
     },
     {
       "id": "c1-03b.lead.player.04",

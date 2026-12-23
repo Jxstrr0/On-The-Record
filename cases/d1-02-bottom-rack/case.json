@@ -13,6 +13,7 @@
     "summary": "On a Saturday morning at Ashdown Hardware in Calder Heights, Doreen Pelletier, 58, paid $46.17 at a self-checkout and was stopped at the doors with a $214 space heater and extension cord on the bottom rack of her cart. The store says she hid them. She says she scanned them.",
     "client": "pelletier",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "d1-02.intake.amadi.01",
       "d1-02.intake.amadi.02",
@@ -166,16 +167,17 @@
     "leads": [
       {
         "id": "meet-doreen",
-        "label": "Meet Doreen at her kitchen table",
+        "label": "Sit down with Doreen",
         "kind": "interview",
         "days": 1,
-        "teaser": "She has an hour between her morning and afternoon runs. She will make tea.",
+        "teaser": "She has an hour between her morning and afternoon runs. She has brought you baking.",
         "summary": "Doreen scanned the heater with the handheld scanner because it was too heavy to lift. The machine froze; a young attendant pressed some things and said \"you're good\". In the back office she signed a form so she could make her afternoon route.",
         "reveals": [
           "fact:handheld",
           "fact:attendant",
           "fact:backroom"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02.lead.pelletier.01",
           "d1-02.lead.player.01",
@@ -224,6 +226,7 @@
         "reveals": [
           "fact:journal"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02.lead.dacosta.01",
           "d1-02.lead.dacosta.02"
@@ -257,6 +260,7 @@
         "reveals": [
           "fact:copied-notes"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02.lead.natarajan.01",
           "d1-02.lead.natarajan.02",
@@ -274,6 +278,7 @@
           "fact:quota",
           "fact:sign-and-go"
         ],
+        "inOffice": true,
         "lines": [
           "d1-02.lead.rourke.01",
           "d1-02.lead.rourke.02"
@@ -1531,7 +1536,8 @@
     {
       "id": "d1-02.lead.natarajan.01",
       "speaker": "natarajan",
-      "text": "I wrote it up Monday. It was a busy weekend. I had the store report in front of me to keep the times straight."
+      "text": "I wrote it up Monday. It was a busy weekend. I had the store report in front of me to keep the times straight.",
+      "tell": true
     },
     {
       "id": "d1-02.lead.natarajan.02",

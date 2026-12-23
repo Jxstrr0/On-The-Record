@@ -1164,7 +1164,8 @@
       "id": "sc1-01.lead.ruud.01",
       "speaker": "ruud",
       "text": "Tom came through with that little dog and said, \"Lost something?\" Ask him. And my car's silver too, you know. That pillar's had it in for me for years.",
-      "emotion": "upset"
+      "emotion": "upset",
+      "tell": true
     },
     {
       "id": "sc1-01.lead.ashworth.01",
@@ -1483,6 +1484,7 @@
         "summary": "Overnight in October, someone keyed Grant Dufresne's new silver pickup from headlight to tailgate in the Quarter Street Lofts parkade. His neighbour Denise Ruud, 52, had been trading angry windshield notes with him for weeks, and her fob opened the parkade door at 2:13 a.m. She says she went down for her reading glasses.",
         "client": "ruud",
         "prepDays": 4,
+        "inOffice": true,
         "lines": [
           "sc1-01.intake.amadi.01",
           "sc1-01.intake.amadi.02"
@@ -1552,7 +1554,7 @@
         "leads": [
           {
             "id": "meet-denise",
-            "label": "Meet Denise Ruud",
+            "label": "Sit down with Denise Ruud",
             "kind": "interview",
             "days": 1,
             "teaser": "Retired, mortified, and furious.",
@@ -1561,6 +1563,7 @@
               "fact:her-car",
               "fact:mentions-tom"
             ],
+            "inOffice": true,
             "lines": [
               "sc1-01.lead.ruud.01"
             ]
@@ -1579,6 +1582,7 @@
               "fact:ashworth-saw",
               "fact:ashworth-fob"
             ],
+            "inOffice": true,
             "lines": [
               "sc1-01.lead.ashworth.01"
             ]
@@ -1812,6 +1816,7 @@
         "summary": "Overnight in October, someone keyed Grant Dufresne's new silver pickup from headlight to tailgate in the Quarter Street Lofts parkade. His neighbour Denise Ruud, 52, had been trading angry windshield notes with him for weeks, and her fob opened the parkade door at 2:13 a.m. She says she went down for her reading glasses.",
         "client": "ruud",
         "prepDays": 4,
+        "inOffice": true,
         "lines": [
           "sc1-01.intake.crake.01",
           "sc1-01.intake.crake.02"
@@ -1882,7 +1887,7 @@
         "leads": [
           {
             "id": "dufresne",
-            "label": "Meet Grant Dufresne",
+            "label": "Sit down with Grant Dufresne",
             "kind": "interview",
             "days": 1,
             "teaser": "The complainant, and very sure.",
@@ -1891,6 +1896,7 @@
               "ev:notes",
               "fact:has-dashcam"
             ],
+            "inOffice": true,
             "lines": [
               "sc1-01.lead.dufresne.01"
             ]

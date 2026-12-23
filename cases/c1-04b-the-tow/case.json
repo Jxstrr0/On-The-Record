@@ -13,6 +13,7 @@
     "summary": "In the lot behind the Tamblyn Road strip in Calder Heights, tow driver Troy Sawchyn was hooking up Dani Kovacs's car for parking past the two-hour limit when she came out of the pharmacy. They argued over the fee and her son's car seat. She sprayed him in the face with bear spray. He spent the night in emergency with burns to both eyes. Dani, 41, says he blocked her door and she was afraid of him.",
     "client": "kovacs",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c1-04b.intake.crake.01",
       "c1-04b.intake.crake.02",
@@ -198,6 +199,7 @@
         "reveals": [
           "fact:had-it-coming"
         ],
+        "inOffice": true,
         "lines": [
           "c1-04b.lead.whitecalf.01",
           "c1-04b.lead.whitecalf.02"
@@ -219,6 +221,7 @@
           ],
           "note": "Hamid Sadeghi's video: Mr. Sawchyn says \"Touch that car again and see what happens\" four seconds before the spray."
         },
+        "inOffice": true,
         "lines": [
           "c1-04b.lead.sadeghi.01",
           "c1-04b.lead.sadeghi.02"
@@ -226,10 +229,10 @@
       },
       {
         "id": "meet-sawchyn",
-        "label": "Meet Troy Sawchyn",
+        "label": "Sit down with Troy Sawchyn",
         "kind": "interview",
         "days": 1,
-        "teaser": "He has a patch over one eye and opinions about the other.",
+        "teaser": "His eyes still sting, and he has opinions about whose fault that is.",
         "summary": "Troy says Dani came at him screaming and reached into his truck's tow controls, not her car. He admits he asked for cash and \"might've said something\". He has had one complaint from a driver he towed, last year, who said Troy grabbed his arm. No charge was laid.",
         "reveals": [
           "fact:cash"
@@ -240,6 +243,7 @@
           ],
           "note": "A 2025 complaint against Mr. Sawchyn by another driver, who said Troy grabbed his arm during a tow. No charge was laid."
         },
+        "inOffice": true,
         "lines": [
           "c1-04b.lead.sawchyn.01",
           "c1-04b.lead.player.02",
@@ -1348,7 +1352,8 @@
       "id": "c1-04b.lead.sawchyn.02",
       "speaker": "sawchyn",
       "text": "Machine's broken. I might've said something about cash. I might've said something else. It's a tow, people yell, I yell.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-04b.lead.player.03",

@@ -13,6 +13,7 @@
     "summary": "On Bluffside Crescent in Calder Heights, after a winter of snow blown onto his driveway, Leonard Haugen, 63, shouted at his neighbour Curtis Bellamy from the end of his drive. Bellamy says the words were \"I'll burn your garage down\". Haugen says \"bury\", as in snow. A doorbell camera caught it, and so did the wind.",
     "client": "haugen",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c1-04.intake.crake.01",
       "c1-04.intake.crake.02",
@@ -207,6 +208,7 @@
           ],
           "note": "Dr. Varnum's report, which rates \"burn\" as probable, not certain."
         },
+        "inOffice": true,
         "lines": [
           "c1-04.lead.varnum.01"
         ]
@@ -250,6 +252,7 @@
           ],
           "note": "Natarajan wrote her notes up the next morning, from Bellamy's complaint."
         },
+        "inOffice": true,
         "lines": [
           "c1-04.lead.natarajan.01",
           "c1-04.lead.natarajan.02"
@@ -1320,7 +1323,8 @@
       "id": "c1-04.lead.natarajan.02",
       "speaker": "natarajan",
       "text": "I wrote it up the next morning from the complaint. That's how I was taught. Write it up once it's settled.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-04.lead.player.02",

@@ -13,6 +13,7 @@
     "summary": "At his son's game at the Ironbridge rink, Wade Kostiuk, 44, came through the bench gate onto the ice and put the referee, Mateo Oduya, 16, on his back. He says he slipped on a wet mat and grabbed the boy to stay up, and that the referee was jabbing a finger in his face.",
     "client": "kostiuk",
     "prepDays": 4,
+    "inOffice": true,
     "lines": [
       "c1-02.intake.crake.01",
       "c1-02.intake.crake.02",
@@ -164,10 +165,10 @@
     "leads": [
       {
         "id": "meet-mateo",
-        "label": "Meet the referee, Mateo Oduya",
+        "label": "Sit down with the referee, Mateo Oduya",
         "kind": "interview",
         "days": 1,
-        "teaser": "Sixteen. His mother will be there. He hasn't refereed since.",
+        "teaser": "Sixteen. His mother is in the waiting room. He hasn't refereed since.",
         "summary": "Mateo had told Kostiuk to leave the bench area for swearing at him. Kostiuk unlatched the gate and came onto the ice instead. That night, shaken, Mateo told his referee supervisor \"he bumped me\"; he says now it was a two-handed shove. That goes to the defence.",
         "reveals": [
           "fact:ejected"
@@ -178,6 +179,7 @@
           ],
           "note": "Mateo's statement: that night he first told his supervisor \"he bumped me\"."
         },
+        "inOffice": true,
         "lines": [
           "c1-02.lead.oduya.01",
           "c1-02.lead.oduya.02"
@@ -194,6 +196,7 @@
           "fact:sort-him-out",
           "fact:letters"
         ],
+        "inOffice": true,
         "lines": [
           "c1-02.lead.dhaliwal.01",
           "c1-02.lead.dhaliwal.02"
@@ -243,6 +246,7 @@
         "reveals": [
           "fact:dry-mat"
         ],
+        "inOffice": true,
         "lines": [
           "c1-02.lead.brandvold.01"
         ]
@@ -1228,7 +1232,8 @@
       "id": "c1-02.lead.oduya.02",
       "speaker": "oduya",
       "text": "That night I told my supervisor he bumped me. I didn't want it to be a big thing. It was a shove. Two hands.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-02.lead.dhaliwal.01",
@@ -1239,7 +1244,8 @@
       "id": "c1-02.lead.dhaliwal.02",
       "speaker": "dhaliwal",
       "text": "I've got to coach his boy all season, you understand? And he's been going round the stands getting letters signed.",
-      "emotion": "worried"
+      "emotion": "worried",
+      "tell": true
     },
     {
       "id": "c1-02.lead.player.01",

@@ -804,9 +804,10 @@ function dressHairCards(m: THREE.MeshStandardMaterial, avg: number, hex: string)
  *  whole, keeping its folds or strands (lookShade). Brows follow the hair, a
  *  shade darker. */
 function dressParts(root: THREE.Object3D, parts: NonNullable<LooksManifest['parts']>, lum: LooksManifest['lum'], look: Look): void {
-  const jobs: { names: string[] | undefined; hex: string | undefined; avg: number | undefined; k: string; gain: number }[] = [
-    { names: parts.top, hex: look.top, avg: lum.top, k: CLOTH_K, gain: 1 },
-    { names: parts.bottom, hex: look.bottom, avg: lum.bottom, k: CLOTH_K, gain: 1 },
+  const waist = waistLift(root, parts);
+  const jobs: { names: string[] | undefined; hex: string | undefined; avg: number | undefined; k: string; gain: number; lift?: number }[] = [
+    { names: parts.top, hex: look.top, avg: lum.top, k: CLOTH_K, gain: 1, lift: waist?.top },
+    { names: parts.bottom, hex: look.bottom, avg: lum.bottom, k: CLOTH_K, gain: 1, lift: waist?.bottom },
     { names: parts.hair, hex: look.hair, avg: lum.hair, k: HAIR_K, gain: HAIR_GAIN },
     { names: parts.brows, hex: look.hair, avg: lum.brows, k: HAIR_K, gain: HAIR_GAIN * 0.85 },
   ];
@@ -814,20 +815,76 @@ function dressParts(root: THREE.Object3D, parts: NonNullable<LooksManifest['part
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const m = mesh.material as THREE.MeshStandardMaterial;
+    if (m.name === 'skin' && look.top && (waist || !parts.bottom)) dressUnder(mesh as THREE.SkinnedMesh, m, look.top, look.bottom ?? look.top, !!parts.bottom);
     const job = jobs.find((j) => j.names?.includes(m.name));
-    if (job?.hex && job.avg) dressWhole(m, job.avg, job.hex, job.k, job.gain);
+    if (job?.hex && job.avg) dressWhole(m, job.avg, job.hex, job.k, job.gain, job.lift);
   });
 }
 
-function dressWhole(m: THREE.MeshStandardMaterial, avg: number, hex: string, k: string, gain: number): void {
-  const uniforms = { lookColour: { value: new THREE.Color(hex).multiplyScalar(gain) }, lookAvg: { value: avg } };
+/** The skin under the clothes takes their colour: a seated waist opens gaps
+ *  between a shirt and trousers, and cloth shows there instead of a bare
+ *  stomach. Which skin is covered comes from the bones that move it (the
+ *  chest and arms stay skin, for necklines and short sleeves; under a dress
+ *  so do the thighs). */
+function dressUnder(mesh: THREE.SkinnedMesh, m: THREE.MeshStandardMaterial, top: string, bottom: string, trousers: boolean): void {
+  if (!mesh.isSkinnedMesh) return;
+  const { skinIndex, skinWeight } = mesh.geometry.attributes;
+  if (!skinIndex || !skinWeight) return;
+  const kinds = mesh.skeleton.bones.map((b) => (/^spine_0[12]/.test(b.name) ? 1 : /^pelvis/.test(b.name) || (trousers && /^thigh/.test(b.name)) ? 2 : 0));
+  const under = new Float32Array(skinIndex.count * 2);
+  for (let i = 0; i < skinIndex.count; i++)
+    for (let k = 0; k < 4; k++) {
+      const kind = kinds[skinIndex.getComponent(i, k)];
+      if (kind) under[i * 2 + kind - 1]! += skinWeight.getComponent(i, k);
+    }
+  mesh.geometry.setAttribute('under', new THREE.BufferAttribute(under, 2));
+  const uniforms = { underTop: { value: new THREE.Color(top) }, underBottom: { value: new THREE.Color(bottom) } };
+  m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec2 under;\nvarying vec2 vUnder;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvUnder = under;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 underTop, underBottom;\nvarying vec2 vUnder;')
+      .replace('#include <map_fragment>', '#include <map_fragment>\nif (vUnder.x + vUnder.y > 0.5) diffuseColor.rgb = vUnder.x > vUnder.y ? underTop : underBottom;');
+  };
+  m.customProgramCacheKey = () => 'look-under';
+  m.needsUpdate = true;
+}
+
+/** How far each garment is drawn towards the camera at the waist (metres).
+ *  A sweater hangs over the trousers; a tee or a polo is tucked in (a seated
+ *  polo's own hem comes out ragged).
+ *  Sitting down folds the waist and what's underneath pokes through, so the
+ *  outer one is drawn over the inner one, and both over the skin. Null for
+ *  suits and dresses (nothing pokes) and under a lab coat or overalls. */
+function waistLift(root: THREE.Object3D, parts: NonNullable<LooksManifest['parts']>): { top: number; bottom: number } | null {
+  let covered = false;
+  root.traverse((o) => (covered ||= /^(labcoat|overalls)/.test(((o as THREE.Mesh).material as THREE.Material | undefined)?.name ?? '')));
+  if (covered) return null;
+  const top = parts.top?.[0] ?? '';
+  if (/^(sweater|turtleneck)/.test(top)) return { top: 0.025, bottom: 0.012 };
+  if (/^(tee_tucked|polo)/.test(top)) return { top: 0.012, bottom: 0.05 };
+  return null;
+}
+
+function dressWhole(m: THREE.MeshStandardMaterial, avg: number, hex: string, k: string, gain: number, lift = 0): void {
+  const uniforms = { lookColour: { value: new THREE.Color(hex).multiplyScalar(gain) }, lookAvg: { value: avg }, lookLift: { value: lift } };
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\nuniform vec3 lookColour;\nuniform float lookAvg;\n${SHADE}`)
       .replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb = lookColour * lookShade(diffuseColor.rgb, lookAvg, ${k});`);
+    // only the depth moves, so it wins over what's under it without changing shape
+    if (lift)
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform float lookLift;').replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
+vec4 nearer = projectionMatrix * vec4(mvPosition.xyz * (1.0 - lookLift / length(mvPosition.xyz)), 1.0);
+gl_Position.z = nearer.z / nearer.w * gl_Position.w;`,
+      );
   };
-  m.customProgramCacheKey = () => `look-whole-${k}`;
+  m.customProgramCacheKey = () => `look-whole-${k}${lift ? '-lift' : ''}`;
   m.needsUpdate = true;
 }
 

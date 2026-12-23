@@ -13,6 +13,7 @@
     "summary": "Over six weeks last fall, $1,940 went missing from the till at the Gantry, a bar in Old Market, through drinks rung in and then voided after the customer paid cash. Thirty-one of the thirty-eight voids were made under bartender Brynn Varden's login. Brynn, 31, says four people use that till, the codes are no secret, and her cash deposits are tips.",
     "client": "varden",
     "prepDays": 3,
+    "inOffice": true,
     "lines": [
       "c1-02b.intake.crake.01",
       "c1-02b.intake.crake.02",
@@ -175,7 +176,7 @@
     "leads": [
       {
         "id": "meet-bachand",
-        "label": "Meet the owner, Declan Bachand, at the bar before opening",
+        "label": "Sit down with the owner, Declan Bachand",
         "kind": "interview",
         "days": 1,
         "teaser": "He will have a spreadsheet and opinions. Mostly opinions.",
@@ -190,6 +191,7 @@
           ],
           "note": "Mr. Bachand's statement: every bartender logs in with their birthday, and the staff know each other's codes."
         },
+        "inOffice": true,
         "lines": [
           "c1-02b.lead.bachand.01",
           "c1-02b.lead.player.01",
@@ -263,6 +265,7 @@
           ],
           "note": "Aimee Trudel's statement, including that she and Brynn have fought over the Saturday shifts since September."
         },
+        "inOffice": true,
         "lines": [
           "c1-02b.lead.trudel.01",
           "c1-02b.lead.player.05",
@@ -283,6 +286,7 @@
           "fact:fournier-explains",
           "ev:shift-book"
         ],
+        "inOffice": true,
         "lines": [
           "c1-02b.lead.fournier.01",
           "c1-02b.lead.fournier.02"
@@ -1321,7 +1325,8 @@
     {
       "id": "c1-02b.lead.bachand.03",
       "speaker": "bachand",
-      "text": "And before somebody else tells you: my last place went under in twenty nineteen. That's got nothing to do with this, but Haldane will find it."
+      "text": "And before somebody else tells you: my last place went under in twenty nineteen. That's got nothing to do with this, but Haldane will find it.",
+      "tell": true
     },
     {
       "id": "c1-02b.lead.player.02",

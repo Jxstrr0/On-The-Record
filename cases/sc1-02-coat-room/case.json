@@ -1231,7 +1231,8 @@
     {
       "id": "sc1-02.lead.oakes.01",
       "speaker": "oakes",
-      "text": "He had it up like a spear. I told the constable \"I think\" because my hands were shaking. I'm sure."
+      "text": "He had it up like a spear. I told the constable \"I think\" because my hands were shaking. I'm sure.",
+      "tell": true
     },
     {
       "id": "sc1-02.lead.mendes.01",
@@ -1554,6 +1555,7 @@
         "summary": "After the final of the Carrow Granite Club's fall bonspiel, Barry Mawhinney, 61, called the other skip a cheat in front of the bar. Minutes later he came out of the coat room with his scalp split open. Walter Kuzyk, 58, a retired power lineman, says Mawhinney came at him with a broom and he pushed it away. His own text that night says \"I lost it.\"",
         "client": "kuzyk",
         "prepDays": 3,
+        "inOffice": true,
         "lines": [
           "sc1-02.intake.amadi.01",
           "sc1-02.intake.amadi.02"
@@ -1622,7 +1624,7 @@
         "leads": [
           {
             "id": "meet-walt",
-            "label": "Meet Walter Kuzyk",
+            "label": "Sit down with Walter Kuzyk",
             "kind": "interview",
             "days": 1,
             "teaser": "Forty years at the club, and charged.",
@@ -1632,6 +1634,7 @@
               "fact:full-text",
               "fact:mentions-trish"
             ],
+            "inOffice": true,
             "lines": [
               "sc1-02.lead.kuzyk.01"
             ]
@@ -1649,6 +1652,7 @@
             "reveals": [
               "fact:oakes-saw"
             ],
+            "inOffice": true,
             "lines": [
               "sc1-02.lead.oakes.01"
             ]
@@ -1882,6 +1886,7 @@
         "summary": "After the final of the Carrow Granite Club's fall bonspiel, Barry Mawhinney, 61, called the other skip a cheat in front of the bar. Minutes later he came out of the coat room with his scalp split open. Walter Kuzyk, 58, a retired power lineman, says Mawhinney came at him with a broom and he pushed it away. His own text that night says \"I lost it.\"",
         "client": "kuzyk",
         "prepDays": 3,
+        "inOffice": true,
         "lines": [
           "sc1-02.intake.crake.01",
           "sc1-02.intake.crake.02"
@@ -2001,7 +2006,7 @@
           },
           {
             "id": "meet-barry",
-            "label": "Meet Barry Mawhinney",
+            "label": "Sit down with Barry Mawhinney",
             "kind": "interview",
             "days": 1,
             "teaser": "Four stitches and very sure.",
@@ -2009,6 +2014,7 @@
             "reveals": [
               "fact:barry-sure"
             ],
+            "inOffice": true,
             "lines": [
               "sc1-02.lead.mawhinney.01"
             ]
