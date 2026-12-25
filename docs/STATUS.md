@@ -54,6 +54,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **25 December 2026, 1.16.2.0. Court says what a move costs you.** From the
+  studio playtest. Calling a witness with no actions left says you can't ask
+  them anything but the other side can (a newcomer lost 14 points that way);
+  closing your case with nobody called asks first, like resting; and a
+  cross-examination says how many more witnesses your actions must cover.
+  Words and one question: no rules, balance or saves changed.
+
 - **23 December 2026, 1.16.1.0. Faces that suit the names.** The case boards
   put a face beside every name, and some didn't go together, so Kelbo asked
   for a recast. 32 people from the stage 1 and 2 boards have another body from

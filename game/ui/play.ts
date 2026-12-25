@@ -1753,10 +1753,19 @@ export class PlayScreen {
         requestAnimationFrame(() => next.focus());
         break;
       }
-      case 'call':
+      case 'call': {
+        // Closing with nobody called asks first, like resting (studio playtest, 25 December 2026).
+        const lost = this.resting ? t.restGivesUp() : null;
+        if (lost) {
+          head = 'Close your case without calling anyone?';
+          note = `You give up ${lost.witnesses === 1 ? 'your only witness' : lost.witnesses === 2 ? 'both your witnesses' : `all ${lost.witnesses} of your witnesses`}. You can't undo this.`;
+          parts.push(this.restAsk(t, 'Close it'));
+          break;
+        }
         head = 'Your case: call a witness, or close your case';
         for (const c of choices) parts.push(this.choiceMove(c));
         break;
+      }
       case 'direct':
       case 'cross': {
         // Resting can't be undone, so it asks first, but only while there is something to give up.
@@ -1764,15 +1773,7 @@ export class PlayScreen {
         if (lost) {
           head = 'Rest for this part of the trial?';
           note = this.restWarning(lost, prompt, stand);
-          const back = el('button', { class: 'btn btn--primary moves__next', type: 'button' }, 'Keep going');
-          back.addEventListener('click', () => {
-            this.resting = false;
-            this.drawMoves(t);
-          });
-          const rest = el('button', { class: 'btn', type: 'button' }, 'Rest');
-          rest.addEventListener('click', () => this.act({ type: 'rest' }));
-          parts.push(el('div', { class: 'moves__fold' }, back, rest));
-          requestAnimationFrame(() => back.focus());
+          parts.push(this.restAsk(t, 'Rest'));
           break;
         }
         head = `${prompt === 'direct' ? 'Direct examination' : 'Cross-examine'}: ${stand}`;
@@ -1873,7 +1874,10 @@ export class PlayScreen {
     const stand = t.state.stand;
     if (!stand) return '';
     const ws = t.ws(stand);
-    return `Composure ${Math.round(ws.composure)} · credibility ${Math.round(ws.credibility)}`;
+    const state = `Composure ${Math.round(ws.composure)} · credibility ${Math.round(ws.credibility)}`;
+    // On cross, the actions have to last for the witnesses still to come (studio playtest, 25 December 2026).
+    const more = t.prompt === 'cross' && t.caller && !t.state.rested[t.caller] ? t.callable(t.caller).length : 0;
+    return more ? `${state} · ${plural(more, 'more witness', 'more witnesses')} to come` : state;
   }
 
   /** One move button: a tag chip (Press, Impeach...), the label, the cost. `on` makes it a toggle. */
@@ -1891,8 +1895,23 @@ export class PlayScreen {
     return b;
   }
 
+  /** The two buttons that settle a rest: keep going, or do it. */
+  private restAsk(t: Trial, word: string): HTMLElement {
+    const back = el('button', { class: 'btn btn--primary moves__next', type: 'button' }, 'Keep going');
+    back.addEventListener('click', () => {
+      this.resting = false;
+      this.drawMoves(t);
+    });
+    const rest = el('button', { class: 'btn', type: 'button' }, word);
+    rest.addEventListener('click', () => this.act({ type: 'rest' }));
+    requestAnimationFrame(() => back.focus());
+    return el('div', { class: 'moves__fold' }, back, rest);
+  }
+
   private choiceMove(c: Choice): HTMLButtonElement {
-    const quiet = c.action.type === 'finish' || c.action.type === 'rest' || c.action.type === 'allow';
+    // With no actions left, closing your case is the move to make, so it stops looking switched off.
+    const spent = this.run.trial.prompt === 'call' && this.run.trial.state.ap[this.run.trial.player] < TUNING.cost.question;
+    const quiet = c.action.type === 'finish' || (c.action.type === 'rest' && !spent) || c.action.type === 'allow';
     if (quiet) {
       const b = el('button', { class: 'move move--quiet', type: 'button' }, c.label);
       b.addEventListener('click', () => {
@@ -1927,7 +1946,15 @@ export class PlayScreen {
   /** The line under a move's label, or '' for none. */
   private moveWords(c: Choice): string {
     const t = this.run.trial;
-    if (c.action.type === 'call') return roleOf(this.c, c.action.witness);
+    if (c.action.type === 'call') {
+      const role = roleOf(this.c, c.action.witness);
+      const s = t.state;
+      if (s.ap[t.player] >= TUNING.cost.question) return role;
+      // With nothing left to ask with, calling them only hands them over (studio playtest, 25 December 2026).
+      const theirs = !s.rested[t.opponent] && s.ap[t.opponent] >= TUNING.cost.question;
+      const who = t.partyName(t.opponent).replace(/^The/, 'the');
+      return `${role ? `${role} · ` : ''}No actions left: you can't ask them anything${theirs ? `, but ${who} can` : ''}`;
+    }
     if (c.tag === 'press' && t.state.stand) {
       const stand = t.state.stand;
       const ws = t.ws(stand);
