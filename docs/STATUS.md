@@ -54,6 +54,11 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **25 December 2026, 1.16.3.1. A lost case of the day always counts.** From
+  the studio playtest. Leaving a lost case of the day by the ‹ at the top, or
+  closing the tab on the verdict, dropped the day: no streak, no points. Both
+  now count the verdict as it stands, as the buttons at the bottom already did.
+
 - **25 December 2026, 1.16.3.0. What wins, and why you won.** From the studio
   playtest. The verdict page says in a sentence why the case ended as it did
   (`whyWords`; judge-alone trials). The defence's goal reads "finish with any

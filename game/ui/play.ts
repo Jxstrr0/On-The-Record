@@ -127,6 +127,8 @@ export class PlayScreen {
   private daily: DailyPlay | null;
   /** What the day's log said once this case was finished, for the verdict page. */
   private dailyNote: DailyNote | null = null;
+  /** Counts the day's verdict as it stands; set once there is one (leaving with an appeal still open). */
+  private endDay: (() => void) | null = null;
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -446,6 +448,7 @@ export class PlayScreen {
       this.stage?.close();
       this.stage = null;
       this.hush();
+      this.endDay?.();
       this.onQuit();
     });
     return el(
@@ -2218,6 +2221,9 @@ export class PlayScreen {
     const closeDay = () => {
       if (this.daily && !this.dailyNote) this.dailyNote = this.daily.finish(r.outcome, r.points);
     };
+    // The same from the ‹ at the top, or when the tab is closed on the verdict (studio playtest, 25 December 2026).
+    if (this.daily && !this.endDay) window.addEventListener('pagehide', () => this.endDay?.());
+    this.endDay = closeDay;
     const leave = (go: () => void) => {
       closeDay();
       this.stage?.close();
