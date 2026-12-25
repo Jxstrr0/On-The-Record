@@ -7,7 +7,7 @@
 // and never clears anything else. Every read and write is wrapped: private
 // windows and full storage must never crash the game.
 
-import { joinCloudCopy, newCareer, tally, tidyCareer, type Career, type CareerPath, type SavedRun } from '../rules/career.ts';
+import { joinCloudCopy, newCareer, tally, tidyCareer, tidyRun, type Career, type CareerPath, type SavedRun } from '../rules/career.ts';
 import { Cloud } from './cloud.ts';
 import { ON_ITCH } from './on-itch.ts';
 import { syncPassport } from './passport.ts';
@@ -180,6 +180,39 @@ export function clearRun(): void {
   const career = loadCareer();
   career.run = null;
   saveCareer(career);
+}
+
+// ---- A quick case or the case of the day, part-way (Kelbo, 25 December 2026) ----
+// Both play outside any career, so their place is kept under a key of its own.
+// Not a save key: never in a save code, a backup file or the cloud copy.
+
+const QUICK_KEY = 'otr.quick';
+export type QuickSlot = 'quick' | 'daily';
+
+function readQuick(): Record<QuickSlot, SavedRun | null> {
+  try {
+    const x = JSON.parse(localStorage.getItem(QUICK_KEY) ?? 'null') as Partial<Record<QuickSlot, unknown>> | null;
+    return { quick: tidyRun(x?.quick), daily: tidyRun(x?.daily) };
+  } catch {
+    return { quick: null, daily: null };
+  }
+}
+
+/** The case left part-way in a slot; null when there is none, or it's another case (or, with `seed`, another day's). */
+export function loadQuick(slot: QuickSlot, caseId: string, seed?: string): SavedRun | null {
+  const run = readQuick()[slot];
+  return run && run.caseId === caseId && (seed === undefined || run.seed === seed) ? run : null;
+}
+
+/** Keep a slot's place, or forget it (null). */
+export function keepQuick(slot: QuickSlot, run: SavedRun | null): void {
+  const both = { ...readQuick(), [slot]: run };
+  try {
+    if (both.quick || both.daily) localStorage.setItem(QUICK_KEY, JSON.stringify(both));
+    else localStorage.removeItem(QUICK_KEY);
+  } catch {
+    // Storage full or blocked: the case still plays, it just isn't kept.
+  }
 }
 
 /** What the game says after a career loads: "Career loaded: Defence, 3 finished cases." */

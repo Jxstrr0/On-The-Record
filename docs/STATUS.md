@@ -54,6 +54,13 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **25 December 2026, 1.17.0.0. A quick case keeps its place.** Kelbo's pick
+  from the studio playtest. A quick case or the case of the day left part-way
+  (a reload, a closed tab, the ‹ at the top) picks up where it was, and the
+  start screen says so; "Restart quick case" starts it over. Kept under
+  `otr.quick` on this phone only, read through `tidyRun`, never in a save
+  code, a backup or the cloud copy. A new day drops yesterday's place.
+
 - **25 December 2026, 1.16.3.1. A lost case of the day always counts.** From
   the studio playtest. Leaving a lost case of the day by the ‹ at the top, or
   closing the tab on the verdict, dropped the day: no streak, no points. Both

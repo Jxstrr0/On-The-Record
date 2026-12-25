@@ -21,7 +21,7 @@ import { outcomeWord } from './rules/daily.ts';
 import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { clearRun, clearSlot, loadCareer, loadRun, loadSlot, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
+import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadRun, loadSlot, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
 import { loadSeconds, startAnalytics, track } from './ui/analytics.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
@@ -181,11 +181,12 @@ function startScreen(first?: 'path'): void {
     },
     onLoaded: home,
     packs: CATALOG.packs,
-    quick: CATALOG.get(QUICK.caseId, 'defence') ? { title: CATALOG.get(QUICK.caseId, 'defence')!.title, minutes: QUICK.minutes, onPlay: quickCase } : null,
+    quick: CATALOG.get(QUICK.caseId, 'defence') ? { title: CATALOG.get(QUICK.caseId, 'defence')!.title, minutes: QUICK.minutes, onPlay: () => quickCase(), ...(loadQuick('quick', QUICK.caseId) ? { onRestart: () => quickCase(true) } : {}) } : null,
     daily: today
       ? {
           title: today.card.title,
           chair: today.card.kind === 'civil' ? (today.card.playerParty === 'defence' ? 'for the defendant' : 'for the plaintiff') : today.pick.path === 'crown' ? 'for the Crown' : 'for the defence',
+          saved: loadQuick('daily', today.pick.id, today.seed) !== null,
           done: today.done ? outcomeWord(today.done.outcome) : null,
           streak: today.streak,
           rank: today.rank,
@@ -197,20 +198,32 @@ function startScreen(first?: 'path'): void {
 
 /**
  * The quick case (Kelbo, 9 December 2026, for itch.io visitors): the first
- * Defence case, played from the start screen with no career. It starts fresh
- * every time, saves nothing and goes on no record (PlayScreen's `quick`), so
- * a career in either chair is never touched.
+ * Defence case, played from the start screen with no career. Left part-way it
+ * picks up where it was (`otr.quick`, game/ui/save.ts), and it goes on no
+ * record (PlayScreen's `quick`), so a career in either chair is never touched.
  */
 const QUICK = { caseId: 'd1-01-porch-light', minutes: 15 } as const;
 
-function quickCase(): void {
+/** Open a case where it was left; if the kept place can't be opened, forget it and start over. */
+function resume(slot: 'quick' | 'daily', show: (fresh: boolean) => void): void {
+  try {
+    show(false);
+  } catch {
+    keepQuick(slot, null);
+    show(true);
+  }
+}
+
+function quickCase(fresh = false): void {
   if (!app || !CATALOG.get(QUICK.caseId, 'defence')) return;
   track('game_started', { how: 'quick', first: !slotSummaries().some((s) => s.started) });
   changeScreen('case');
   const root = app;
   opening(
     () => loadCase(QUICK.caseId, 'defence'),
-    (c) => new PlayScreen(root, c, home, true, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true, career: intoCareer() }),
+    (c) => {
+      resume('quick', (over) => void new PlayScreen(root, c, home, fresh || over, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true, career: intoCareer() }));
+    },
     () => {},
   );
 }
@@ -230,7 +243,7 @@ function dailyCase(): void {
   const { pick } = today;
   opening(
     () => loadCase(pick.id, pick.path),
-    (c) => new PlayScreen(root, c, home, true, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], career: intoCareer(), daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } }),
+    (c) => resume('daily', (over) => void new PlayScreen(root, c, home, over, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], career: intoCareer(), daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } })),
     () => {},
   );
 }
