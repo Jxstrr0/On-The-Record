@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { playTrial } from '../game/rules/bots.ts';
 import { Trial } from '../game/rules/trial.ts';
-import { budgetWords, movedIn, patienceAt, proofAt, signed } from '../game/ui/scores.ts';
+import { budgetWords, movedIn, patienceAt, proofAt, signed, whyWords } from '../game/ui/scores.ts';
+import { verdictFromFindings } from '../game/rules/verdict.ts';
 import { FULL_PREP, MINI } from './fixtures/mini-case.ts';
 
 const round = (r: Record<string, number>) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v * 10) / 10]));
@@ -36,5 +37,24 @@ describe('the trial numbers on screen', () => {
     expect(budgetWords({ base: 3, witnesses: 0, perWitness: 0, patience: 0, junior: 0, total: 3 }, true, false)).toBe(
       "You get 3 fresh actions for closing. Actions left from before don't carry over.",
     );
+  });
+});
+
+describe('why the case ended as it did', () => {
+  const ids = MINI.issues.map((i) => i.id);
+  const why = (side: 'claim' | 'defence', proved: boolean) => {
+    const c = { ...MINI, playerParty: side };
+    const v = verdictFromFindings(c, Object.fromEntries(ids.map((id) => [id, proved])));
+    return whyWords(c, v, Object.fromEntries(ids.map((id) => [id, proved ? 80 : 39.6])));
+  };
+  it('says who won and which issue decided it, from either chair', () => {
+    expect(why('claim', true)).toMatch(/^You won: every issue reached 75\.$/);
+    expect(why('defence', true)).toMatch(/^You lost: every issue reached 75\./);
+    expect(why('claim', false)).toMatch(/^You lost: “.*” ended at 39.*\. The Crown needs every issue at 75\.$/);
+    expect(why('defence', false)).toMatch(/^You won: “.*” ended at 39.*, below 75\. One doubt is enough\.$/);
+  });
+  it('leaves a jury and the Court of Appeal to their own vote pages', () => {
+    const v = verdictFromFindings(MINI, Object.fromEntries(ids.map((id) => [id, true])));
+    expect(whyWords(MINI, { ...v, jury: { votes: {}, hung: false } }, {})).toBeNull();
   });
 });
