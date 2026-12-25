@@ -55,4 +55,19 @@ describe('what resting gives up', () => {
     for (const x of c.witnesses) t.ws(x.id).called = true;
     expect(t.restGivesUp()).toBeNull();
   });
+
+  it('closing your case: warns while nobody has been called, never after', () => {
+    const t = new Trial(c, { found, theory: theory.id, granted: [] }, 'rest-1');
+    t.act({ type: 'themes', ids: t.theory.themes.slice(0, t.themeCount).map((x) => x.id) });
+    for (let i = 0; i < 200 && t.prompt !== 'call'; i++) t.act(t.prompt === 'objection' ? { type: 'allow' } : { type: 'finish' });
+    expect(t.prompt).toBe('call');
+    const mine = t.callable(t.player).length;
+    expect(t.restGivesUp()).toEqual({ moves: 0, witnesses: mine, objections: false });
+    const left = t.state.ap[t.player];
+    t.state.ap[t.player] = 0;
+    expect(t.restGivesUp()).toBeNull();
+    t.state.ap[t.player] = left;
+    t.ws(t.callable(t.player)[0]!.id).called = true;
+    expect(t.restGivesUp()).toBeNull();
+  });
 });

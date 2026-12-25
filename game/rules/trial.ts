@@ -712,11 +712,17 @@ export class Trial {
    * What the player would give up by resting in the middle of an examination:
    * the moves still open with this witness, the other witnesses still to come
    * in this part, and the chance to object while opposing counsel asks.
+   * Closing your case counts too, while you have called nobody at all.
    * Null when there is nothing left to lose, so resting needs no warning.
    */
   restGivesUp(): { moves: number; witnesses: number; objections: boolean } | null {
     const s = this.state;
     const p = this.player;
+    if (this.prompt === 'call') {
+      const mine = this.callable(p).length;
+      const calledOne = this.c.witnesses.some((w) => w.calledBy === p && this.ws(w.id).called);
+      return mine && !calledOne && s.ap[p] >= TUNING.cost.question ? { moves: 0, witnesses: mine, objections: false } : null;
+    }
     if (this.prompt !== 'direct' && this.prompt !== 'cross') return null;
     const moves = this.choices().filter((c) => !['finish', 'rest', 'recess'].includes(c.action.type)).length;
     const witnesses = this.callable(this.caller as Party).length;
