@@ -54,6 +54,14 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **25 December 2026, 1.16.3.0. What wins, and why you won.** From the studio
+  playtest. The verdict page says in a sentence why the case ended as it did
+  (`whyWords`; judge-alone trials). The defence's goal reads "finish with any
+  one issue below 75", and when every issue starts over the line it says to
+  pull one down. Opening themes say "Helps you on", not "Strengthens", since
+  the defence wants its issues low. The Theory tab says what a theory does.
+  Words only.
+
 - **25 December 2026, 1.16.2.0. Court says what a move costs you.** From the
   studio playtest. Calling a witness with no actions left says you can't ask
   them anything but the other side can (a newcomer lost 14 points that way);

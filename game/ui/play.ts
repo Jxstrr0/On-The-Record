@@ -22,7 +22,7 @@ import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/
 import { TUNING as T } from '../rules/tuning.ts';
 import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
-import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, type Moved } from './scores.ts';
+import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, whyWords, type Moved } from './scores.ts';
 import { boardAt, boardShown, isSeated, officeTalk, setScene, type Gap, type SceneRequest } from './scene.ts';
 import { boardPlaces, pinsUp, stringsUp } from '../rules/board.ts';
 import { hushOffice, primeOffice, sayInOffice } from './guest.ts';
@@ -891,6 +891,7 @@ export class PlayScreen {
       content = el(
         'div',
         { class: 'note-list', role: 'radiogroup', 'aria-label': appeal ? 'Your lead argument' : 'Theory of the case' },
+        appeal ? null : el('p', { class: 'board__intro' }, 'The story you tell in court. It sets your opening themes, so pick the one your notes back best.'),
         ...this.run.availableTheories().map((t) => {
           const on = s.theory === t.id;
           const b = el(
@@ -1388,7 +1389,7 @@ export class PlayScreen {
     const claim = t.player === 'claim';
     if (t.panel) return claim ? `Two of the three justices must accept any one ground at ${bar}.` : `Keep every ground below ${bar} for at least two of the three justices.`;
     if (t.state.jury) return claim ? `Every juror must find every issue at ${bar} or more.` : `Every juror must find every issue at ${bar} to convict. Keep one issue below ${bar} in any juror's mind.`;
-    return claim ? `To win, bring every issue to ${bar} or more.` : `To win, keep any one issue below ${bar}.`;
+    return claim ? `To win, bring every issue to ${bar} or more.` : `To win, finish with any one issue below ${bar}.`;
   }
 
   /**
@@ -1404,6 +1405,8 @@ export class PlayScreen {
     const list = over.length > 1 ? `${over.slice(0, -1).join(', ')} and ${over[over.length - 1]}` : over[0];
     const head = `${this.goalWords(t)} The meters start where the file already stands.`;
     if (!list) return head;
+    // Every issue over the line: the defence isn't beaten yet, it has one to pull down (studio playtest, 25 December 2026).
+    if (t.player !== 'claim' && over.length === this.c.issues.length) return `${head} ${over.length > 1 ? 'They all start' : 'It starts'} at ${bar} or more, so you have to pull one down.`;
     const them = over.length > 1 ? 'them' : 'it';
     const keep = t.player === 'claim' ? ` Keep ${them} there.` : '';
     return `${head} ${list} ${over.length > 1 ? 'start' : 'starts'} over the line: as good as admitted.${keep}`;
@@ -1683,8 +1686,9 @@ export class PlayScreen {
             else if (this.picks.size < need) this.picks.add(th.id);
             this.drawMoves(t);
           }, on);
-          // Each theme names the issues it strengthens (player experience suggestion 4).
-          b.querySelector('.move__label')?.append(el('span', { class: 'move__status' }, `Strengthens: ${this.issueNames(th.issues)}`));
+          // Each theme names the issues it helps you on (player experience suggestion 4). Not
+          // "strengthens": the defence wants its issues low (studio playtest, 25 December 2026).
+          b.querySelector('.move__label')?.append(el('span', { class: 'move__status' }, `Helps you on: ${this.issueNames(th.issues)}`));
           parts.push(b);
         }
         foot = this.button(`Make the opening (${this.picks.size} of ${need})`, () => this.act({ type: 'themes', ids: [...this.picks] }), 'btn btn--primary', { disabled: this.picks.size !== need });
@@ -2119,6 +2123,7 @@ export class PlayScreen {
     const kicker =
       r.via === 'deal' ? 'The deal' : r.via === 'withdrawn' ? 'Withdrawn' : r.via === 'appeal' ? 'Court of Appeal · appeal allowed' : appeal ? `Court of Appeal · ${this.name(this.c.judge.id)} presiding` : verdict?.jury ? 'Verdict · the jury' : `Verdict · ${this.name(this.c.judge.id)}`;
     const recordNote = this.daily ? DAILY_NOTE : this.quick ? QUICK_NOTE : this.counted ? 'Added to your record. Stage totals decide promotions.' : `Practice run: your record keeps your first result (${(kept?.label ?? 'earlier').replace(/[.!]$/, '')}).`;
+    const why = r.via === 'trial' && verdict && s.trial ? whyWords(this.c, verdict, s.trial.proof) : null;
     const first = el(
       'div',
       { class: 'verdict__page verdict__page--0' },
@@ -2131,6 +2136,7 @@ export class PlayScreen {
         : r.withdrawal === 'provable'
           ? el('p', { class: 'verdict__note' }, 'What you found could have proved it, so withdrawing counts for a quarter of a partial result. Withdrawing pays in full when the evidence can’t carry the charge.')
           : null,
+      why ? el('p', { class: 'verdict__note verdict__why' }, why) : null,
       el('p', { class: 'verdict__note' }, recordNote),
       ...this.dailyLines(),
       this.appealCard(),
@@ -2399,7 +2405,7 @@ export class PlayScreen {
       { class: 'card' },
       el('p', { class: 'kicker' }, 'Appeal'),
       el('h3', {}, 'Take it to the Court of Appeal?'),
-      el('p', {}, errors ? `The trial judge may have made a mistake that hurt ${isCrown(this.c) ? 'the Crown’s case' : 'your client'}. ` : 'You can appeal, though nothing obvious went wrong at trial. '),
+      el('p', {}, errors ? `The trial judge may have made a mistake that hurt ${isCrown(this.c) ? 'the Crown’s case' : 'your client'}. ` : 'You can appeal, though the judge made no clear mistake. '),
       el('p', { class: 'muted' }, `A win on appeal is worth ${Math.round(T.outcomeWeight.appealWin * 100)}% of a trial win. Each case can be appealed once.`),
       this.button('Consider an appeal', () => this.renderAppeal(), 'btn btn--primary'),
       this.button('Accept the verdict', () => {

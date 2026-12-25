@@ -15,7 +15,8 @@
 // Record points come only from the verdict, and add up on your career.
 
 import type { ApBudget, Trial, TrialEvent } from '../rules/trial.ts';
-import type { Party } from '../rules/types.ts';
+import type { CaseFile, Party } from '../rules/types.ts';
+import { threshold, type Verdict } from '../rules/verdict.ts';
 
 /** The issue meters as they stood once the first `upTo` log entries had played. */
 export function proofAt(t: Trial, upTo: number): Record<string, number> {
@@ -100,4 +101,30 @@ export function budgetWords(b: ApBudget, closing: boolean, bench: boolean): stri
   const sum = parts.length > 1 ? `: ${parts.join(', ')}` : '';
   const what = closing ? (bench ? 'your submissions' : 'closing') : 'this part';
   return `You get ${plural(b.total, 'fresh action', 'fresh actions')} for ${what}${sum}. Actions left from before don't carry over.`;
+}
+
+/** Names in a row: "Identity", "Identity and Intent", "Identity, The act and Intent". */
+function inWords(names: string[]): string {
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
+}
+
+/**
+ * Why the case ended as it did, in a sentence or two, for the verdict page
+ * (studio playtest, 25 December 2026). Only for a judge deciding alone: a
+ * jury's blocs and the Court of Appeal's justices each see the meters their
+ * own way, and their votes have a page of their own.
+ */
+export function whyWords(c: CaseFile, v: Verdict, proof: Record<string, number>): string | null {
+  if (v.jury || v.panel) return null;
+  const bar = threshold(c);
+  const met = c.issues.filter((i) => v.proved[i.id]).map((i) => i.name);
+  const short = c.issues.filter((i) => !v.proved[i.id]);
+  // In quotes: an issue can be named after a person ("Isaac Okoro").
+  const ended = inWords(short.map((i, n) => `“${i.name}”${n ? '' : ' ended'} at ${Math.floor(proof[i.id] ?? 0)}`));
+  const mine = c.playerParty === 'claim';
+  if (v.outcome === 'partial') return c.kind === 'criminal' ? `${ended}, below ${bar}, so only the lesser offence was proved.` : `${inWords(met.map((n) => `“${n}”`))} reached ${bar}, but ${ended}.`;
+  const you = v.outcome === 'win' ? 'You won' : 'You lost';
+  if (!short.length) return mine ? `${you}: every issue reached ${bar}.` : `${you}: every issue reached ${bar}. One below it would have been enough.`;
+  if (c.kind !== 'criminal') return `${you}: no issue reached ${bar}.`;
+  return mine ? `${you}: ${ended}. The Crown needs every issue at ${bar}.` : `${you}: ${ended}, below ${bar}. One doubt is enough.`;
 }

@@ -1941,6 +1941,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .stamp--loss { color: #c9ccd1; }
 .verdict__outcome { margin: 0; font-size: 1.05rem; font-weight: 600; }
 .verdict__note { margin: 0; font-size: 0.86rem; color: var(--set-muted); }
+.verdict__why { color: var(--parchment); font-size: 0.95rem; }
 .verdict .card { margin: 0.4rem 0 0; width: 100%; text-align: left; background: rgb(28 36 48 / 0.92); border: 1px solid var(--glass-edge); border-radius: 6px; color: var(--set-text); padding: 0.75rem 0.85rem; display: grid; gap: 0.35rem; }
 .verdict .card h3, .verdict .card p { margin: 0; }
 .verdict .card .muted { color: var(--set-muted); font-size: 0.85rem; }
