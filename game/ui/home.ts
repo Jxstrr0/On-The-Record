@@ -70,9 +70,9 @@ export interface HomeOptions {
   /** Every case pack the game ships with. */
   packs: PackManifest[];
   /** One case to try with no career (the quick case); null when it isn't in this build. */
-  quick?: { title: string; minutes: number; onPlay: () => void } | null;
+  quick?: { title: string; minutes: number; onPlay: () => void; /** Only while one is part-way: play it from the top. */ onRestart?: (() => void) | undefined } | null;
   /** The case of the day (game/ui/daily.ts); null when the day has none. `done` is today's result in a word, once it's in. */
-  daily?: { title: string; chair: string; done: string | null; streak: number; rank: string; onPlay: () => void } | null;
+  daily?: { title: string; chair: string; done: string | null; /** Left part-way. */ saved: boolean; streak: number; rank: string; onPlay: () => void } | null;
 }
 
 const PATHS: Record<CareerPath, { name: string; role: string; line: string }> = {
@@ -170,9 +170,9 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   hero.addEventListener('click', c.started ? leave(opts.onContinue) : () => open('path'));
 
   const items: HTMLElement[] = [];
-  // The quick case: one case, no career, nothing saved (this game's own door, under the big button).
+  // The quick case: one case, no career, nothing on a record (this game's own door, under the big button).
   // First thing under it on a first visit; after a career's own doors once one has begun.
-  const quick = opts.quick ? menuButton('Quick case', [`${opts.quick.title}: one case, about ${opts.quick.minutes} minutes.`, 'No career, nothing goes on your record.'], 'menu__quick') : null;
+  const quick = opts.quick ? menuButton('Quick case', opts.quick.onRestart ? [`In progress: ${opts.quick.title}.`, 'Pick up where you left off.'] : [`${opts.quick.title}: one case, about ${opts.quick.minutes} minutes.`, 'No career, nothing goes on your record.'], 'menu__quick') : null;
   if (quick && opts.quick) quick.addEventListener('click', leave(opts.quick.onPlay));
   // The case of the day: one case a day, the same for everyone, with a day streak and a rank (this game's own door too).
   const d = opts.daily;
@@ -180,7 +180,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     ? menuButton(
         'Case of the day',
         [
-          d.done ? `Today: ${d.done}. Play it again for practice; a new case comes tomorrow.` : `${d.title}, ${d.chair}: the same case for everyone today.`,
+          d.saved ? `In progress: ${d.title}, ${d.chair}. Pick up where you left off.` : d.done ? `Today: ${d.done}. Play it again for practice; a new case comes tomorrow.` : `${d.title}, ${d.chair}: the same case for everyone today.`,
           d.streak > 0 ? `Day streak ${d.streak} · ${d.rank}` : 'Finish it to start a day streak.',
         ],
         'menu__quick menu__daily',
@@ -218,9 +218,12 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   // The Feedback form opens over the home screen (game/ui/feedback.ts).
   const feedbackButton = el('button', { class: 'menu__small', type: 'button' }, 'Feedback');
   feedbackButton.addEventListener('click', () => openFeedback('Home'));
+  const restart = opts.quick?.onRestart ? el('button', { class: 'menu__small', type: 'button' }, 'Restart quick case') : null;
+  if (restart && opts.quick?.onRestart) restart.addEventListener('click', leave(opts.quick.onRestart));
   const more = el(
     'div',
     { class: 'menu__more' },
+    restart,
     c.started ? small('New career', 'path') : null,
     small('Credits', 'credits'),
     small('Case packs', 'packs'),

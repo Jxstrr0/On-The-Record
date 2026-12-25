@@ -303,7 +303,7 @@ function runShapeOk(s: Record<string, unknown>): boolean {
 }
 
 /** A case in progress is only kept when it names a case and has a state to resume. */
-function tidyRun(x: unknown): SavedRun | null {
+export function tidyRun(x: unknown): SavedRun | null {
   if (!isObj(x) || !isObj(x.state)) return null;
   const caseId = text(x.caseId, 60);
   const seed = text(x.seed, 100);

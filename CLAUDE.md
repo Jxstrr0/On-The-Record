@@ -72,7 +72,10 @@ own read of the diff is the real check.
   under `otr.career.defence` / `otr.career.crown`, `otr.slot` the one in
   play), IndexedDB `otr`, caches `otr-`, save code `OTR1:`, backup file
   `on-the-record-backup-YYYY-MM-DD.txt`.
-  Never clear anything outside the `otr` prefix.
+  Never clear anything outside the `otr` prefix. A quick case or case of
+  the day left part-way is under `otr.quick` (1.17.0.0, Kelbo 25 December
+  2026; `loadQuick`, `keepQuick` in `game/ui/save.ts`): this phone only, not
+  a save key, never in a save code, a backup or the cloud copy.
 - **Case of the day** (1.9.0.0, Kelbo 11 December 2026): one stage 1 or 2
   case a day from the start screen, the same for everyone and with the same
   rolls, played outside any career like the quick case (`PlayScreen`'s

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { CaseRun } from '../game/rules/caserun.ts';
 import { newCareer, type Career } from '../game/rules/career.ts';
 import { MINI } from './fixtures/mini-case.ts';
-import { activePath, clearSlot, loadCareer, loadSlot, saveCareer, slotSummaries, useSlot } from '../game/ui/save.ts';
+import { activePath, clearSlot, cloudCopy, keepQuick, loadCareer, loadQuick, loadSlot, saveCareer, slotSummaries, useSlot } from '../game/ui/save.ts';
 
 /** A plain in-memory stand-in for the browser's localStorage. */
 class MemoryStorage {
@@ -109,5 +109,41 @@ describe('save slots', () => {
     expect(store.getItem('someone.else')).toBe('keep');
     expect(store.getItem('otr.career.crown')).toBeNull();
     expect(store.keys().every((k) => k.startsWith('otr.') || k === 'someone.else')).toBe(true);
+  });
+});
+
+describe('a quick case or the case of the day, part-way', () => {
+  const at = (seed: string) => {
+    const run = new CaseRun(MINI, seed);
+    run.begin();
+    return { caseId: MINI.id, seed, state: run.state };
+  };
+
+  it('keeps both places apart, and forgets each on its own', () => {
+    keepQuick('quick', at('q'));
+    keepQuick('daily', at('day-1'));
+    expect(loadQuick('quick', MINI.id)?.state.stage).toBe('investigation');
+    expect(loadQuick('daily', MINI.id, 'day-1')?.seed).toBe('day-1');
+    keepQuick('quick', null);
+    expect(loadQuick('quick', MINI.id)).toBeNull();
+    expect(loadQuick('daily', MINI.id, 'day-1')).not.toBeNull();
+    keepQuick('daily', null);
+    expect(store.getItem('otr.quick')).toBeNull();
+  });
+
+  it("never hands over another day's case, another case, or a broken one", () => {
+    keepQuick('daily', at('day-1'));
+    expect(loadQuick('daily', MINI.id, 'day-2')).toBeNull();
+    expect(loadQuick('daily', 'other-case', 'day-1')).toBeNull();
+    for (const bad of ['{', 'null', '7', '{"quick":{"caseId":"x"}}', JSON.stringify({ quick: { ...at('q'), state: { caseId: MINI.id, stage: 'trial', trial: null } } })]) {
+      store.setItem('otr.quick', bad);
+      expect(loadQuick('quick', MINI.id)).toBeNull();
+    }
+  });
+
+  it('never touches a career or the cloud copy', () => {
+    keepQuick('quick', at('q'));
+    expect(loadCareer().run).toBeNull();
+    expect(cloudCopy()).toBeNull();
   });
 });

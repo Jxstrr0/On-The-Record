@@ -20,7 +20,7 @@ import { CourtStage, primeCourtOpening } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
-import { clearRun, loadCareer, loadRun, saveCareer, saveRun } from './save.ts';
+import { clearRun, keepQuick, loadCareer, loadQuick, loadRun, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
 import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, whyWords, type Moved } from './scores.ts';
 import { boardAt, boardShown, isSeated, officeTalk, setScene, type Gap, type SceneRequest } from './scene.ts';
@@ -118,9 +118,9 @@ export class PlayScreen {
   /** The career's chair and stage: which office the case's set uses. */
   /** The career around this case. `makeOrBreak`: the stage's last case, which decides the promotion (or the career's last scene). */
   private seat: { path: CareerPath; stage: number; firm?: string | null; staff?: string[]; makeOrBreak?: boolean; career?: CareerDoor };
-  /** A quick case from the start screen: one case outside any career. Nothing
-   *  is saved, nothing goes on a record, and a real career's case in progress
-   *  is never touched. */
+  /** A quick case from the start screen: one case outside any career. Its place
+   *  is kept on its own (`otr.quick`), nothing goes on a record, and a real
+   *  career's case in progress is never touched. */
   private quick: boolean;
   /** The case of the day (game/ui/daily.ts): a quick case with the day's own
    *  seed, whose first finish goes in the day's log. Null in any other case. */
@@ -154,9 +154,9 @@ export class PlayScreen {
     const { quick, daily, ...place } = seat ?? { path: c.path === 'crown' ? 'crown' : 'defence', stage: c.stage };
     this.seat = place;
     this.daily = daily ?? null;
-    // The case of the day plays the way a quick case does: nothing saved, nothing on a record.
+    // The case of the day plays the way a quick case does: nothing on a record, its place kept apart.
     this.quick = quick === true || !!daily;
-    const saved = fresh || this.quick ? null : loadRun(c.id);
+    const saved = fresh ? null : daily ? loadQuick('daily', c.id, daily.seed) : this.quick ? loadQuick('quick', c.id) : loadRun(c.id);
     // The day's seed is the same for everyone, so the same moves get the same rolls.
     const seed = saved?.seed ?? daily?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state, memory);
@@ -175,7 +175,14 @@ export class PlayScreen {
   }
 
   private save(): void {
-    if (this.quick) return;
+    if (this.quick) {
+      // Nothing to keep before the file is opened, or once the verdict page is up
+      // (a reload while the judge still speaks comes back to the verdict).
+      const { stage } = this.run.state;
+      const none = stage === 'intake' || (stage === 'done' && !this.holdTrial);
+      keepQuick(this.daily ? 'daily' : 'quick', none ? null : { caseId: this.c.id, seed: this.run.state.seed, state: this.run.state });
+      return;
+    }
     // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
     if (this.run.state.stage === 'done' && !this.run.canAppeal()) clearRun();
     else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
