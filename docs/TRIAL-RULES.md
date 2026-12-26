@@ -144,7 +144,8 @@ was against your client". Pick up to three.
 
 The panel asks one question: without the mistake, would the verdict have
 been different? The engine takes the tainted evidence's effects back out of
-the final proof and decides the case again:
+the final proof, puts back what a wrongly refused motion kept out (evidence
+the player had, and the motion's own shift), and decides the case again:
 
 | Strength | Means | Chance the appeal is allowed |
 | --- | --- | --- |

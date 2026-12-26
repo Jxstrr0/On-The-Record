@@ -24,7 +24,7 @@
 //
 // Everything is seeded from the sitting's seed, so a sitting replays exactly.
 
-import { excludedItems, itemEffects, type Strength } from './appeal.ts';
+import { admittedItems, excludedItems, itemEffects, shiftMove, type Move, type Strength } from './appeal.ts';
 import { chargeJury, corrected, instructions, modelCharge, needed, WRONG, type Instruction, type InstructionId } from './charge.ts';
 import { CaseRun } from './caserun.ts';
 import { hearing } from './jury.ts';
@@ -881,8 +881,8 @@ function chargeTitle(c: CaseFile, e: ChargeError): string {
 }
 
 /** What each error changes: effects to take back out (-1) or put back in (+1). */
-export function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Prep): { effects: Effects; sign: 1 | -1 }[] {
-  const out: { effects: Effects; sign: 1 | -1 }[] = [];
+export function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Prep): Move[] {
+  const out: Move[] = [];
   const add = (id: string, sign: 1 | -1): void => {
     const item = itemEffects(c, id);
     if (item) out.push({ effects: item.effects, sign });
@@ -896,9 +896,14 @@ export function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Pre
       break;
     case 'motion-denied-with-basis':
       for (const id of excludedItems(c, e.motion, trial)) add(id, -1);
+      for (const id of stayedOut(c, e, prep)) add(id, 1);
+      out.push(...shiftMove(c, e.motion, 1));
       break;
     case 'motion-granted-without-basis':
       for (const id of keptOut(c, e.motion, prep)) add(id, 1);
+      // What only came in because of the ruling goes back out.
+      for (const id of admittedItems(c, e.motion, other(e.against), () => true)) if (heardAt(trial, id)) add(id, -1);
+      out.push(...shiftMove(c, e.motion, -1));
       break;
     case 'cut-off':
       if (e.item) add(e.item, 1); // the question would have been asked
@@ -909,6 +914,15 @@ export function changes(c: CaseFile, trial: TrialState, e: BenchError, prep: Pre
       break;
   }
   return out;
+}
+
+/** Did this answer, line or exhibit come in at trial? */
+const heardAt = (trial: TrialState, id: string): boolean => trial.entered.includes(id) || trial.record.includes(`said:${id}`) || trial.record.includes(`impeached:${id}`);
+
+/** What a wrongly refused motion kept out that the side bringing it could have used. */
+function stayedOut(c: CaseFile, e: MotionError, prep: Prep): string[] {
+  const known = knowsFor(c, prep, e.against);
+  return admittedItems(c, e.motion, e.against, (needs) => needs.every((n) => known.has(n)));
 }
 
 /** What a motion kept out that the side it hurt could have put in (it had what each item needs). */
@@ -942,7 +956,7 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
   const proof = { ...trial.proof };
   const jury = trial.jury ? (JSON.parse(JSON.stringify(trial.jury)) as typeof trial.jury) : undefined;
   const moved = new Set<string>();
-  for (const { effects, sign } of moves) {
+  for (const { effects, sign, opening } of moves) {
     for (const [issue, raw] of Object.entries(effects)) {
       if (!(issue in proof)) continue;
       const d = raw * sign;
@@ -950,7 +964,7 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
       if (Math.abs(d) >= TUNING.appeal.material) moved.add(issue);
       for (const b of c.jury?.blocs ?? []) {
         const s = jury?.[b.id];
-        if (s && issue in s.proof) s.proof[issue] = Math.max(0, Math.min(100, (s.proof[issue] as number) + d * hearing(b, s, issue)));
+        if (s && issue in s.proof) s.proof[issue] = Math.max(0, Math.min(100, (s.proof[issue] as number) + d * (opening ? 1 : hearing(b, s, issue))));
       }
     }
   }
@@ -964,7 +978,7 @@ function weigh(c: CaseFile, trial: TrialState, appellant: Party, errs: BenchErro
   // let in that no finding rests on made no real difference. (A jury gives
   // no reasons, so with a jury nobody can tell.) Evidence wrongly kept out
   // the judge never weighed at all, so it still counts.
-  const material = near && (!findings || errs.some((e) => e.kind !== 'good-objection-overruled' && e.kind !== 'motion-denied-with-basis') || relied(c, trial, errs, findings));
+  const material = near && (!findings || errs.some((e) => e.kind !== 'good-objection-overruled' && (e.kind !== 'motion-denied-with-basis' || stayedOut(c, e, prep).length > 0)) || relied(c, trial, errs, findings));
   let again: Verdict;
   let flipped = false;
   let far = false;

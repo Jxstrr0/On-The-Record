@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AGREED, BURDEN, BenchSitting, asksReason, backed, benchable, benchPrep, chargeErrors, fairnessCount, hearAppeal, pendingRuling, precharge, sitCase, soundSubmission, stepInErrors, type Finding } from '../game/rules/bench.ts';
+import { AGREED, BURDEN, BenchSitting, asksReason, backed, benchable, benchPrep, changes, chargeErrors, fairnessCount, hearAppeal, pendingRuling, precharge, sitCase, soundSubmission, stepInErrors, type Finding } from '../game/rules/bench.ts';
 import { accusedTestified, chargeJury, instructions, modelCharge, needed, WRONG, type InstructionId } from '../game/rules/charge.ts';
 import { juryVerdict } from '../game/rules/jury.ts';
 import { botAction, playTrial } from '../game/rules/bots.ts';
@@ -1129,5 +1129,20 @@ describe('the seat on the Court of Appeal (bench mode step 6)', () => {
       wrong++;
     }
     expect(wrong).toBeGreaterThan(5);
+  });
+});
+
+describe('a motion that lets evidence in, ruled on wrongly', () => {
+  const c = load('c2-03-new-name');
+  const prep = { found: ['ev:scripts'], theory: c.theories[0]!.id, granted: [] };
+
+  it('counts what a wrong refusal kept out, and what a wrong grant let in', () => {
+    const answer = c.witnesses.flatMap((w) => w.direct).find((t) => t.id === 'var-bathroom')!.effects;
+    const heard = { entered: [], record: ['said:var-bathroom'] } as unknown as Trial['state'];
+    const quiet = { entered: [], record: [] } as unknown as Trial['state'];
+    const refused = changes(c, quiet, { kind: 'motion-denied-with-basis', motion: 'similar-fact', against: 'claim' }, prep);
+    expect(refused).toContainEqual({ effects: answer, sign: 1 });
+    const granted = changes(c, heard, { kind: 'motion-granted-without-basis', motion: 'similar-fact', against: 'defence' }, prep);
+    expect(granted).toContainEqual({ effects: answer, sign: -1 });
   });
 });

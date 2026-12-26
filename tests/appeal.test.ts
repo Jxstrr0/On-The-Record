@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appealChance, appealGrounds, decideAppeal } from '../game/rules/appeal.ts';
 import type { TrialError, TrialState } from '../game/rules/trial.ts';
+import type { CaseFile } from '../game/rules/types.ts';
 import { MINI } from './fixtures/mini-case.ts';
 
 // Just the parts of a finished trial the appeal reads.
@@ -27,6 +28,30 @@ describe('appeal grounds', () => {
     expect(appealGrounds(MINI, trial({ identity: 77, intent: 80 }, [], ['photo']), [denied])[0]?.strength).toBe('decisive');
     expect(appealGrounds(MINI, trial({ identity: 90, intent: 80 }, [], ['photo']), [denied])[0]?.strength).toBe('slight');
     expect(appealGrounds(MINI, trial({ identity: 90, intent: 80 }), [denied])[0]?.strength).toBe('none');
+  });
+
+  // Some motions let evidence in rather than keep it out (bug swarm, 1.4).
+  const letIn: CaseFile = {
+    ...MINI,
+    motions: [{ id: 'admit-tape', label: 'Let the bar tape in', argument: 'It is what it says it is.', party: 'defence', requires: ['ev:statement'] }],
+    evidence: [...MINI.evidence, { id: 'tape', name: 'the bar tape', description: 'He is on it.', side: 'defence', through: ['pal'], effects: { identity: -9 }, requires: ['granted:admit-tape', 'ev:tape'] }],
+  };
+  const refused = { kind: 'motion-wrongly-denied' as const, motion: 'admit-tape' };
+
+  it('weighs a wrongly denied motion by the evidence it would have let in', () => {
+    const g = appealGrounds(letIn, trial({ identity: 77, intent: 80 }), [refused], ['ev:tape'])[0];
+    expect(g?.strength).toBe('decisive');
+    expect(g?.detail).toContain('that evidence you could have used stayed out');
+    expect(appealGrounds(letIn, trial({ identity: 95, intent: 80 }), [refused], ['ev:tape'])[0]?.strength).toBe('material');
+    // Never found the tape: the ruling kept nothing out.
+    expect(appealGrounds(letIn, trial({ identity: 77, intent: 80 }), [refused])[0]?.strength).toBe('none');
+  });
+
+  it('counts where a wrongly denied motion would have started the meters', () => {
+    const shifted: CaseFile = { ...MINI, motions: MINI.motions.map((m) => ({ ...m, shift: { identity: -5 } })) };
+    const g = appealGrounds(shifted, trial({ identity: 77, intent: 80 }), [{ kind: 'motion-wrongly-denied', motion: 'exclude-photo' }])[0];
+    expect(g?.strength).toBe('decisive');
+    expect(g?.detail).toContain('still counted against you');
   });
 
   it('ignores errors that hurt the other side', () => {
