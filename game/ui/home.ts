@@ -194,25 +194,24 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
       )
     : null;
   if (daily && d) daily.addEventListener('click', leave(d.onPlay));
+  // Each chair keeps its own career: offer the other one when it has begun, even
+  // while this one hasn't (a look at the other docket used to hide it).
+  const other = otherSlot();
+  const sw = other ? menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')], 'menu__switch') : null;
+  if (sw && other) sw.addEventListener('click', leave(() => opts.onSwitch(other.path)));
   if (c.started) {
     const desk = menuButton('Your desk', ['The office, your record wall and mementos']);
     desk.addEventListener('click', leave(opts.onDesk));
     const career = menuButton('Your record', [c.record ? `${c.record} · saves and backups` : 'Your verdicts, who remembers you, saves and backups']);
     career.addEventListener('click', leave(opts.onCareer));
     items.push(desk, career);
-    // Each chair keeps its own career: offer the other one when it has begun.
-    const other = otherSlot();
-    if (other) {
-      const sw = menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')], 'menu__switch');
-      sw.addEventListener('click', leave(() => opts.onSwitch(other.path)));
-      items.push(sw);
-    }
+    if (sw) items.push(sw);
     if (c.bench && opts.onBench) {
       const bench = menuButton('The bench', [c.bench]);
       bench.addEventListener('click', leave(opts.onBench));
       items.unshift(bench);
     }
-  }
+  } else if (sw) items.push(sw);
 
   if (quick) items.push(quick);
   if (daily) items.push(daily);
