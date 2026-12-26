@@ -75,6 +75,9 @@ export async function shareWords(text: string): Promise<'shared' | 'copied' | 'f
   }
 }
 
+/** How long new moves ignore a tap, in milliseconds. */
+const MOVES_SETTLE = 350;
+
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
   records: 'Records',
@@ -1157,6 +1160,15 @@ export class PlayScreen {
     ui.page.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' && this.drawer) this.openDrawer(null);
     });
+    // Tapping quickly through the talk must not play the move that lands under the finger.
+    // (`detail` is 0 for a keyboard press, which has its own focus.)
+    ui.moves.addEventListener(
+      'click',
+      (ev) => {
+        if (ev.detail > 0 && performance.now() - this.movesAt < MOVES_SETTLE) ev.stopPropagation();
+      },
+      true,
+    );
     this.trialUi = ui;
     this.root.replaceChildren(ui.page);
     this.drawSay();
@@ -1653,6 +1665,9 @@ export class PlayScreen {
     }
   }
 
+  /** The moves that just appeared, and when: a tap meant for the Next that stood there isn't a move. */
+  private movesAt = 0;
+
   private act(a: Action): void {
     this.objecting = false;
     this.resting = false;
@@ -1679,6 +1694,7 @@ export class PlayScreen {
     // The gap the room shows through changes size with the moves: re-aim.
     if (was !== busy) requestAnimationFrame(() => this.stage?.refit());
     if (busy) return;
+    if (was) this.movesAt = performance.now();
     const prompt = t.prompt;
     const choices = t.choices();
     const s = t.state;
