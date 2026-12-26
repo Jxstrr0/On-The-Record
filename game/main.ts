@@ -18,10 +18,10 @@ import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
 import { dailyToday, finishDaily } from './ui/daily.ts';
 import { outcomeWord } from './rules/daily.ts';
-import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
+import { canChoosePath, choosePath, newCareer, onRecord, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadRun, loadSlot, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
+import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadSlot, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
 import { loadSeconds, startAnalytics, track } from './ui/analytics.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
@@ -105,11 +105,14 @@ function staffIds(career: ReturnType<typeof loadCareer>): string[] {
 /** The case in progress on this career, if any. `appeal`: the verdict is in
  *  (and on the record), and only the appeal is left to decide. */
 function savedCase(path: CareerPath): { caseId: string; title: string; appeal: boolean } | null {
-  for (const c of all(path)) {
-    const run = loadRun(c.id);
-    if (run) return { caseId: c.id, title: c.title, appeal: run.state.stage === 'done' && run.counted === true };
-  }
-  return null;
+  const career = loadSlot(path);
+  const run = career.run;
+  const c = run && all(path).find((x) => x.id === run.caseId);
+  if (!run || !c) return null;
+  const done = run.state.stage === 'done';
+  // A finished practice run (older versions kept them): nothing is left to do in it.
+  if (done && !run.counted && onRecord(career, c.id)) return null;
+  return { caseId: c.id, title: c.title, appeal: done && run.counted === true };
 }
 
 /** The career screens (the record wall); `back` is the screen they were opened from. */

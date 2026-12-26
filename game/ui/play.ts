@@ -109,6 +109,8 @@ export class PlayScreen {
   private holdTrial = false;
   /** Set when this playthrough put the case on the career record. */
   private counted = false;
+  /** Just put there: the result page stamps it, once. */
+  private stamp = false;
   /** The 3D courtroom over the trial text (null outside the trial). */
   private stage: CourtStage | null = null;
 
@@ -184,7 +186,8 @@ export class PlayScreen {
       return;
     }
     // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
-    if (this.run.state.stage === 'done' && !this.run.canAppeal()) clearRun();
+    // A finished practice run doesn't: its result is already settled, so nothing is left in progress.
+    if (this.run.state.stage === 'done' && (!this.run.canAppeal() || !this.counted)) clearRun();
     else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
   }
 
@@ -1658,7 +1661,10 @@ export class PlayScreen {
     this.run.update();
     this.picks.clear();
     // The verdict plays in the courtroom before the result page.
-    if (this.run.state.stage !== 'trial') this.holdTrial = true;
+    if (this.run.state.stage !== 'trial') {
+      this.holdTrial = true;
+      this.putOnRecord();
+    }
     this.render();
   }
 
@@ -2086,16 +2092,25 @@ export class PlayScreen {
     );
   }
 
+  /** The first finish of a case goes on the career record; replays are practice. At a trial's
+   *  end that is as the verdict comes in, so leaving before the result page changes nothing. */
+  private putOnRecord(): void {
+    if (this.quick || !this.run.state.result) return;
+    const career = loadCareer();
+    if (onRecord(career, this.c.id)) return;
+    addToRecord(career, this.recordEntry());
+    saveCareer(career);
+    this.counted = this.stamp = true;
+  }
+
   private renderResult(): void {
     const s = this.run.state;
     const r = s.result;
     if (!r) return;
-    // The first finish of a case goes on the career record; replays are practice.
+    this.putOnRecord();
     const career = loadCareer();
-    if (!this.quick && !onRecord(career, this.c.id)) {
-      addToRecord(career, this.recordEntry());
-      saveCareer(career);
-      this.counted = true;
+    if (this.stamp) {
+      this.stamp = false;
       this.save();
       // Stamped on the file as it goes on the record.
       sfx('shot.stamp', { delay: 1.6 });
