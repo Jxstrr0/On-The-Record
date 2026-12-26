@@ -262,6 +262,24 @@ describe('withdrawing a charge pays only when it’s fair (finding 27a)', () => 
     expect(run.state.result!.points).toBe(how === 'fair' ? recordPoints(c.difficulty, 'partial') : recordPoints(c.difficulty, 'withdrawnProvable'));
   });
 
+  it('asks the same question whichever theory is picked', () => {
+    // Picking the weakest theory used to make a provable charge look fair to drop.
+    const run = new CaseRun(load('c3-10b-the-sergeant'), 'r2-theory');
+    run.begin();
+    while (run.state.stage === 'investigation') {
+      const next = run.availableLeads()[0];
+      if (next) run.follow(next.id);
+      else run.endInvestigation();
+    }
+    const best = run.prospect();
+    const theories = run.availableTheories();
+    expect(theories.length).toBeGreaterThan(1);
+    for (const t of theories) {
+      run.chooseTheory(t.id);
+      expect(run.prospect()).toBe(best);
+    }
+  });
+
   it('leaves the mentor’s last word out after a withdrawal that wasn’t fair', () => {
     const lines = c.outcomes?.withdrawn ?? [];
     expect(lines.length).toBeGreaterThan(1);

@@ -294,9 +294,9 @@ export class CaseRun {
   /** How often careful play would win this trial on what the Crown found, with its best theory (0 to 1). */
   prospect(): number {
     const W = TUNING.withdraw;
-    const theories = this.state.theory ? this.availableTheories().filter((t) => t.id === this.state.theory) : this.availableTheories();
     let best = 0;
-    for (const t of theories) {
+    // Every theory open to the player, not just the one picked: it can still be changed before court.
+    for (const t of this.availableTheories()) {
       const prep = { ...this.prep(), theory: t.id };
       let wins = 0;
       for (let i = 0; i < W.trials; i++) if (playTrial(this.c, prep, `${this.state.seed}::prospect::${t.id}::${i}`, 'expert').state.verdict?.outcome === 'win') wins++;
@@ -369,7 +369,7 @@ export class CaseRun {
 
   appealGrounds(): AppealGround[] {
     if (!this.state.trial) return [];
-    return appealGrounds(this.c, this.state.trial, this.errors());
+    return appealGrounds(this.c, this.state.trial, this.errors(), [...this.state.found, ...(this.state.memory?.ids ?? [])]);
   }
 
   appeal(picked: string[]): AppealResult {
