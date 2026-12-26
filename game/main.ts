@@ -389,8 +389,12 @@ function play(caseId: string, fresh: boolean): void {
       const plans = CATALOG.plans(career);
       // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
       const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
+      // Was this case's result put on the record, or changed on appeal, while it was open?
+      const onFile = () => JSON.stringify(onRecord(loadSlot(career.path), caseId) ?? null);
+      const before = onFile();
+      const done = () => (onFile() === before ? docket() : afterCase(caseId));
       try {
-        new PlayScreen(root, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+        new PlayScreen(root, c, done, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
       } catch (e) {
         // A saved case that can't be drawn (a bent save code or cloud copy) is dropped, so the
         // docket opens instead of Continue stopping on an error (red-team round, 9 Dec 2026).
@@ -406,7 +410,8 @@ function play(caseId: string, fresh: boolean): void {
 /**
  * After a case: a stage review or the career's ending plays as a scene
  * (player experience suggestion 3), then the docket opens on it, written out
- * as before. Any other case goes straight back to the docket.
+ * as before. Any other case goes straight back to the docket, and so does a
+ * practice run, which brings nothing on (`play`).
  */
 function afterCase(caseId: string): void {
   const stage = reviewAfter(caseId);
