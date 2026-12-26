@@ -70,7 +70,8 @@ own read of the diff is the real check.
   `VERSION` on `main` publishes a GitHub Release (`release.yml`).
 - **Storage names (reserved):** localStorage `otr.*` (each chair's career
   under `otr.career.defence` / `otr.career.crown`, `otr.slot` the one in
-  play), IndexedDB `otr`, caches `otr-`, save code `OTR1:`, backup file
+  play, `otr.career.<chair>.unread` a career that couldn't be read, put
+  aside before a new one replaced it), IndexedDB `otr`, caches `otr-`, save code `OTR1:`, backup file
   `on-the-record-backup-YYYY-MM-DD.txt`.
   Never clear anything outside the `otr` prefix. A quick case or case of
   the day left part-way is under `otr.quick` (1.17.0.0, Kelbo 25 December
@@ -92,7 +93,9 @@ own read of the diff is the real check.
   chairs' `OTR1:` codes, joined by `$`, go to Longlight's shared cloud saves
   Worker at `https://saves.longlight.games/v1/ontherecord/` (source and
   tests in `Jxstrr0/Kelbo.Website` `.github/worker/saves.js`), and Restore
-  from cloud reads each part through `decodeSave`. The cloud code lives
+  from cloud reads each part through `decodeSave`. It looks at the copy
+  before it replaces it (1.17.1.0): if another device sent a different one
+  it pauses, and the player picks which to keep. The cloud code lives
   under `otr.cloud` on this phone only: never in a save, a backup code, or a
   request body. The itch.io copy keeps no cloud code (1.7.0.1, `restoreOnly`,
   `docs/ITCH.md`): every itch game shares one storage area, so there the key
