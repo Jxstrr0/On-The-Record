@@ -683,7 +683,8 @@ export class OfficeView {
         this.visitor.update(dt);
         this.dirty = true;
       }
-      if (this.idle && !this.dirty) return;
+      // Nothing moved: the picture up is already right. (Staff and visitors set `dirty` themselves.)
+      if (!this.dirty) return;
       this.dirty = false;
       this.renderer.render(this.scene, this.camera);
     });
