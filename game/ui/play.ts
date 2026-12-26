@@ -1171,6 +1171,7 @@ export class PlayScreen {
     );
     this.trialUi = ui;
     this.root.replaceChildren(ui.page);
+    new ResizeObserver(() => this.fitMoves()).observe(ui.page);
     this.drawSay();
   }
 
@@ -1885,7 +1886,31 @@ export class PlayScreen {
       scroller,
       foot ? el('div', { class: 'moves__foot' }, foot) : '',
     );
+    this.fitMoves();
     requestAnimationFrame(hint);
+  }
+
+  /**
+   * The moves shrink to fit under the rest of the page, but never so far that
+   * the button under the list goes off the screen: past that the page scrolls,
+   * and starts at the moves (a small phone, or larger text).
+   */
+  private fitMoves(): void {
+    const ui = this.trialUi;
+    const list = ui?.moves.querySelector<HTMLElement>('.moves__scroll');
+    if (!ui || !list || ui.moves.hidden) return;
+    const { page, moves } = ui;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const rest = [...moves.children].reduce((sum, x) => sum + (x === list ? 0 : x.getBoundingClientRect().height), 0);
+    const style = getComputedStyle(moves);
+    const frame = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.rowGap) * (moves.childElementCount - 1) + 2;
+    const showing = (rems: number): void => {
+      moves.style.minHeight = `${Math.ceil(rest + frame + Math.min(list.scrollHeight, rems * rem))}px`;
+    };
+    showing(3.2);
+    if (page.scrollHeight <= page.clientHeight + 1) return;
+    showing(7); // scrolling anyway: room for a couple of rows
+    page.scrollTop = page.scrollHeight;
   }
 
   /** The player's actions this part, as dots: filled ones are left, hollow ones spent. Tap for how they work. */
@@ -2269,7 +2294,8 @@ export class PlayScreen {
       this.resultPage = page;
       sfx('shot.page');
       draw();
-      (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus();
+      (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus({ preventScroll: true });
+      panel.scrollTop = 0;
     };
     // Leaving with an appeal still open closes the day on the verdict as it stands.
     const closeDay = () => {

@@ -1649,6 +1649,9 @@ html.has-set #app { position: relative; z-index: 1; }
   --surface: transparent;
   display: flex;
   flex-direction: column;
+  /* The last resort on a small phone with larger text: scroll, so no button is ever out of reach (fitMoves, game/ui/play.ts). */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .trial > :not(.stage):not(.drawer) { position: relative; z-index: 1; }
 .stage--set {
@@ -1934,7 +1937,8 @@ html.has-set #app { position: relative; z-index: 1; }
   flex-direction: column;
 }
 .result-screen > :not(.stage) { position: relative; z-index: 1; }
-.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: calc(70svh + (var(--text-scale, 1) - 1) * 40svh); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.verdict { flex: 0 1 auto; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: calc(70svh + (var(--text-scale, 1) - 1) * 40svh); min-height: 0; grid-template-rows: minmax(9rem, 1fr) auto; overflow-y: auto; overscroll-behavior: contain; }
+/* The words always keep some room: with larger text the panel scrolls down to the last buttons. */
 .verdict__pages { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .verdict__more { grid-column: 1 / -1; }
 .verdict__page { display: none; align-content: start; gap: 0.5rem; }
