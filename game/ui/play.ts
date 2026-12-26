@@ -254,14 +254,12 @@ export class PlayScreen {
     const s = this.run.state;
     const landing = this.scene?.pin;
     const pins = pinsUp(board, s.followed.filter((id) => !(landing?.at === 'due' && landing.id === id)));
-    // The prep days the case began with, a career's extra ones included.
-    const days = this.c.investigation.leads.reduce((n, l) => n + (s.followed.includes(l.id) ? l.days : 0), s.daysLeft);
     return {
       board: {
         caseId: this.c.id,
         pins,
         strings: stringsUp(board, pins),
-        places: boardPlaces(this.c, days),
+        places: boardPlaces(this.c, this.run.prepDays),
         focus: !this.scene ? this.pickedPin : landing?.at === 'close' ? landing.id : null,
         gap: () => this.boardGap(),
         // The room can finish loading after the page is up: the Notes tab changes to match.
@@ -488,7 +486,7 @@ export class PlayScreen {
   /** Prep days as diamonds, for the pill. */
   private daysPill(): HTMLElement {
     const s = this.run.state;
-    const total = this.c.intake.prepDays;
+    const total = this.run.prepDays;
     return el(
       'span',
       { class: 'days-pill', 'aria-label': `${s.daysLeft} of ${total} prep days left` },
@@ -516,7 +514,7 @@ export class PlayScreen {
         el('dt', {}, this.otherSide()),
         el('dd', {}, this.name(c.counsel.opponent)),
         el('dt', {}, 'Prep'),
-        el('dd', {}, `${c.intake.prepDays} days · difficulty ${c.difficulty} of 5`),
+        el('dd', {}, `${this.run.prepDays} days · difficulty ${c.difficulty} of 5`),
       ),
     );
   }

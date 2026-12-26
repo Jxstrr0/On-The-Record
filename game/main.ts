@@ -14,6 +14,7 @@ import type { CaseMeta } from './rules/meta.ts';
 import { opening } from './ui/opening.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
+import { extraPrepDays } from './rules/caserun.ts';
 import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
 import { dailyToday, finishDaily } from './ui/daily.ts';
@@ -309,7 +310,9 @@ function docket(showReview?: number): void {
     saved: savedCase(career.path),
     brief: (id) => {
       const c = ALL.find((x) => x.id === id);
-      return c ? briefOf(c) : null;
+      if (!c) return null;
+      const b = briefOf(c);
+      return { ...b, prepDays: b.prepDays + extraPrepDays(CATALOG.firmMemory(career, c).perks) };
     },
     onPlay: play,
     onDesk: desk,

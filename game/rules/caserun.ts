@@ -9,7 +9,7 @@ import { Trial, type TrialError, type TrialState } from './trial.ts';
 import { recordPoints, type Outcome } from './verdict.ts';
 import type { CourtNote } from './memory.ts';
 import { TUNING } from './tuning.ts';
-import type { CaseFile, Lead, Memory, Motion, Offer, Prep, Recall, Theory } from './types.ts';
+import type { CaseFile, Lead, Memory, Motion, Offer, Perk, Prep, Recall, Theory } from './types.ts';
 
 export type Stage = 'intake' | 'investigation' | 'pretrial' | 'trial' | 'done';
 
@@ -85,6 +85,9 @@ export interface RunState {
   memory?: Memory;
 }
 
+/** Prep days the people around a career add to a case (the mentored junior, the staff). */
+export const extraPrepDays = (perks: Perk[] = []): number => Math.min(TUNING.practice.maxPrepDays, perks.filter((p) => p === 'prep-day').length);
+
 export class CaseRun {
   readonly c: CaseFile;
   state: RunState;
@@ -107,7 +110,7 @@ export class CaseRun {
       stage: 'intake',
       // A mentored junior who digs, the firm's investigator, a file in the firm's
       // focus: a prep day each, up to TUNING.practice.maxPrepDays (game/rules/firm.ts, practice.ts).
-      daysLeft: c.intake.prepDays + Math.min(TUNING.practice.maxPrepDays, (memory?.perks ?? []).filter((p) => p === 'prep-day').length),
+      daysLeft: c.intake.prepDays + extraPrepDays(memory?.perks),
       found: [...c.investigation.start],
       followed: [],
       notes: [],
@@ -194,6 +197,12 @@ export class CaseRun {
     s.notes.push({ text: lead.summary, ...(lead.lines ? { lines: lead.lines } : {}), ...(lead.disclose ? { disclosed: lead.disclose.note } : {}) });
     if (s.daysLeft <= 0 || this.availableLeads().length === 0) this.toPretrial();
     return lead;
+  }
+
+  /** The prep days the case began with, a career's extra ones included. */
+  get prepDays(): number {
+    const s = this.state;
+    return this.c.investigation.leads.reduce((n, l) => n + (s.followed.includes(l.id) ? l.days : 0), s.daysLeft);
   }
 
   /** Stop investigating early (or when the days run out). */
