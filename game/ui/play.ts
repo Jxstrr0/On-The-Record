@@ -2254,6 +2254,8 @@ export class PlayScreen {
     };
     const quit = () => leave(this.onQuit);
     const again = () => {
+      // The appeal is still open: starting again accepts the verdict, so ask, as the docket does.
+      if (this.counted && this.run.canAppeal() && !window.confirm(`You haven't decided whether to appeal ${this.c.title}. Play it again and accept that verdict?`)) return;
       closeDay();
       this.stage?.close();
       this.stage = null;
