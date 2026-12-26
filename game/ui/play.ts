@@ -20,7 +20,7 @@ import { CourtStage, primeCourtOpening } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
-import { clearRun, keepQuick, loadCareer, loadQuick, loadRun, saveCareer, saveRun } from './save.ts';
+import { clearRun, keepQuick, loadQuick, loadRun, loadSlot, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
 import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, whyWords, type Moved } from './scores.ts';
 import { boardAt, boardShown, isSeated, officeTalk, setScene, type Gap, type SceneRequest } from './scene.ts';
@@ -163,7 +163,7 @@ export class PlayScreen {
     this.daily = daily ?? null;
     // The case of the day plays the way a quick case does: nothing on a record, its place kept apart.
     this.quick = quick === true || !!daily;
-    const saved = fresh ? null : daily ? loadQuick('daily', c.id, daily.seed) : this.quick ? loadQuick('quick', c.id) : loadRun(c.id);
+    const saved = fresh ? null : daily ? loadQuick('daily', c.id, daily.seed) : this.quick ? loadQuick('quick', c.id) : loadRun(this.seat.path, c.id);
     // The day's seed is the same for everyone, so the same moves get the same rolls.
     const seed = saved?.seed ?? daily?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state, memory);
@@ -192,8 +192,8 @@ export class PlayScreen {
     }
     // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
     // A finished practice run doesn't: its result is already settled, so nothing is left in progress.
-    if (this.run.state.stage === 'done' && (!this.run.canAppeal() || !this.counted)) clearRun();
-    else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
+    if (this.run.state.stage === 'done' && (!this.run.canAppeal() || !this.counted)) clearRun(this.seat.path);
+    else saveRun(this.seat.path, { caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
   }
 
   private name(id: string): string {
@@ -1084,7 +1084,7 @@ export class PlayScreen {
   /** True when this playthrough would go on the record (the case isn't on it yet). */
   private firstPlay(): boolean {
     if (this.quick) return false;
-    return !onRecord(loadCareer(), this.c.id);
+    return !onRecord(loadSlot(this.seat.path), this.c.id);
   }
 
   /** A line saying this is the make-or-break case, for the offer and the pretrial sheet. */
@@ -2121,10 +2121,10 @@ export class PlayScreen {
    *  end that is as the verdict comes in, so leaving before the result page changes nothing. */
   private putOnRecord(): void {
     if (this.quick || !this.run.state.result) return;
-    const career = loadCareer();
+    const career = loadSlot(this.seat.path);
     if (onRecord(career, this.c.id)) return;
     addToRecord(career, this.recordEntry());
-    saveCareer(career);
+    saveCareer(career, false);
     this.counted = this.stamp = true;
   }
 
@@ -2140,7 +2140,7 @@ export class PlayScreen {
     const r = s.result;
     if (!r) return;
     this.putOnRecord();
-    const career = loadCareer();
+    const career = loadSlot(this.seat.path);
     if (this.stamp) {
       this.stamp = false;
       this.save();
@@ -2294,7 +2294,7 @@ export class PlayScreen {
       this.closeDay();
       this.stage?.close();
       this.stage = null;
-      if (!this.quick) clearRun();
+      if (!this.quick) clearRun(this.seat.path);
       const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, { ...this.seat, quick: this.quick, ...(this.daily ? { daily: this.daily } : {}) });
       void fresh;
     };
@@ -2493,9 +2493,9 @@ export class PlayScreen {
     const file = this.button('File the appeal', () => {
       this.run.appeal([...picked]);
       if (this.counted) {
-        const career = loadCareer();
+        const career = loadSlot(this.seat.path);
         updateRecord(career, this.recordEntry());
-        saveCareer(career);
+        saveCareer(career, false);
       }
       this.save();
       this.render();

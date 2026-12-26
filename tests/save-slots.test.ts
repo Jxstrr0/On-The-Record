@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { CaseRun } from '../game/rules/caserun.ts';
 import { newCareer, type Career } from '../game/rules/career.ts';
 import { MINI } from './fixtures/mini-case.ts';
-import { activePath, clearSlot, cloudCopy, keepQuick, loadCareer, loadQuick, loadSlot, saveCareer, slotSummaries, useSlot } from '../game/ui/save.ts';
+import { activePath, clearRun, clearSlot, cloudCopy, keepQuick, loadCareer, loadQuick, loadRun, loadSlot, saveCareer, saveRun, slotSummaries, useSlot } from '../game/ui/save.ts';
 
 /** A plain in-memory stand-in for the browser's localStorage. */
 class MemoryStorage {
@@ -99,6 +99,23 @@ describe('save slots', () => {
     expect(loadSlot('crown').path).toBe('crown');
     store.setItem('otr.career.defence', '{not json');
     expect(loadSlot('defence').record).toHaveLength(0);
+  });
+
+  it('keeps a case in its own chair while another tab has the other one in play', () => {
+    const run = new CaseRun(MINI, 's');
+    const open = { caseId: MINI.id, seed: 's', state: run.state };
+    saveCareer({ ...played('crown', 1), run: { ...open, caseId: 'theirs', state: { ...run.state, caseId: 'theirs' } } });
+    saveCareer(played('defence', 1));
+    useSlot('crown'); // the other tab
+    saveRun('defence', open);
+    expect(loadRun('defence', MINI.id)?.seed).toBe('s');
+    expect(loadSlot('crown').run?.caseId).toBe('theirs');
+    saveCareer(played('defence', 2), false);
+    clearRun('defence');
+    expect(loadSlot('defence').run).toBeNull();
+    expect(loadSlot('crown').run?.caseId).toBe('theirs');
+    expect(loadSlot('crown').record).toHaveLength(1);
+    expect(activePath()).toBe('crown');
   });
 
   it('clears only its own key and touches nothing outside otr.', () => {

@@ -39,10 +39,10 @@ function readSlot(path: CareerPath): Career | null {
   }
 }
 
-function writeSlot(career: Career): void {
+function writeSlot(career: Career, inPlay = true): void {
   try {
     localStorage.setItem(PATH_KEYS[career.path], JSON.stringify(career));
-    localStorage.setItem(SLOT_KEY, career.path);
+    if (inPlay) localStorage.setItem(SLOT_KEY, career.path);
   } catch {
     // Storage full or blocked: the game keeps going without a save.
   }
@@ -95,9 +95,9 @@ export function loadSlot(path: CareerPath): Career {
   return readSlot(path) ?? newCareer(path);
 }
 
-/** Save a career into its path's slot and put that path in play. */
-export function saveCareer(career: Career): void {
-  writeSlot(career);
+/** Save a career into its path's slot and put that path in play (unless it's a case saving to its own chair). */
+export function saveCareer(career: Career, inPlay = true): void {
+  writeSlot(career, inPlay);
   // The Longlight Passport stamp (never a save itself) shows the further
   // career of the two, so switching chairs doesn't swap the stamp back and forth.
   const other = readSlot(career.path === 'crown' ? 'defence' : 'crown');
@@ -165,21 +165,27 @@ export function slotSummaries(): SlotSummary[] {
   });
 }
 
-export function loadRun(caseId: string): SavedRun | null {
-  const run = loadCareer().run;
+// A case under way belongs to its own chair, never to whichever is in play:
+// another tab can switch chairs while the case is open here.
+
+export function loadRun(path: CareerPath, caseId: string): SavedRun | null {
+  const run = loadSlot(path).run;
   return run && run.caseId === caseId ? run : null;
 }
 
-export function saveRun(run: SavedRun): void {
-  const career = loadCareer();
-  career.run = run;
-  saveCareer(career);
+export function saveRun(path: CareerPath, run: SavedRun): void {
+  saveCareer({ ...loadSlot(path), run }, false);
 }
 
-export function clearRun(): void {
-  const career = loadCareer();
-  career.run = null;
-  saveCareer(career);
+export function clearRun(path: CareerPath): void {
+  saveCareer({ ...loadSlot(path), run: null }, false);
+}
+
+/** Tell a screen when another tab changes a career, or which one is in play, so it isn't left showing (and saving) an old one. */
+export function onOtherTab(changed: () => void): void {
+  window.addEventListener('storage', (e) => {
+    if (e.key === null || e.key === SLOT_KEY || e.key === PATH_KEYS.defence || e.key === PATH_KEYS.crown) changed();
+  });
 }
 
 // ---- A quick case or the case of the day, part-way (Kelbo, 25 December 2026) ----

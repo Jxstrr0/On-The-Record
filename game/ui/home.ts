@@ -117,7 +117,11 @@ function stopBackdrop(): void {
   backdrop = null;
 }
 
+/** Lets go of the start screen on show (its 3D room and its keys). */
+let letGo: () => void = () => {};
+
 export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path'): void {
+  letGo(); // drawn again in place (a new day, another tab)
   const base = import.meta.env.BASE_URL;
   const c = opts.career;
   // The empty Provincial Court behind the title, and the main theme.
@@ -126,9 +130,12 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   setMusic('music.theme');
 
   // Leaving home stops the 3D room (each screen loads its own).
-  const leave = (go: () => void) => () => {
+  letGo = () => {
     stopBackdrop();
     document.removeEventListener('keydown', onKey);
+  };
+  const leave = (go: () => void) => () => {
+    letGo();
     go();
   };
 
