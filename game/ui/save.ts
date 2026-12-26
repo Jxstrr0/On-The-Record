@@ -30,8 +30,8 @@ const ASIDE = '.unread';
 const unkept = new Map<string, string>();
 /** Careers in storage that couldn't be read, as they were found. */
 const unread = new Map<CareerPath, string>();
-/** `unkept`: progress isn't being saved. `unread`: a career here couldn't be read. */
-export type SaveTrouble = 'unkept' | 'unread';
+/** `unkept`: progress isn't being saved. `unread`: a career here couldn't be read. `newer`: another device's cloud copy is in the way. */
+export type SaveTrouble = 'unkept' | 'unread' | 'newer';
 const troubles = new Set<SaveTrouble>();
 let onTrouble: ((what: SaveTrouble) => void) | null = null;
 
@@ -178,6 +178,9 @@ export const cloud = new Cloud({
   url: 'https://saves.longlight.games/v1/ontherecord/',
   key: 'otr.cloud',
   backup: cloudCopy,
+  changed: () => {
+    if (cloud.error === 'newer') trouble('newer');
+  },
   // The itch.io copy keeps no cloud code: every itch game shares one storage area (game/ui/cloud.ts).
   restoreOnly: ON_ITCH,
 });

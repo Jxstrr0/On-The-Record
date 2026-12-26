@@ -22,7 +22,7 @@ import { outcomeWord } from './rules/daily.ts';
 import { canChoosePath, choosePath, newCareer, onRecord, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadSlot, onOtherTab, onSaveTrouble, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
+import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadSlot, onOtherTab, onSaveTrouble, saveCareer, slotSummaries, started, useSlot, type SaveTrouble } from './ui/save.ts';
 import { loadSeconds, startAnalytics, track } from './ui/analytics.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
@@ -42,13 +42,12 @@ import { changeScreen, screenNow } from './sound/screen.ts';
 import { preloadMusic } from './sound/engine.ts';
 
 // Saves that can't be kept or read are said out loud, wherever the player is.
-onSaveTrouble((what) =>
-  notice(
-    what === 'unkept'
-      ? "Your progress isn't being saved: this browser's storage is full or blocked. You can play on, but copy a backup code from Saves before you close the game."
-      : "A career saved on this phone can't be read. If you have its backup code or cloud code, load it from Saves. The damaged save is put aside if you start again.",
-  ),
-);
+const TROUBLE: Record<SaveTrouble, string> = {
+  unkept: "Your progress isn't being saved: this browser's storage is full or blocked. You can play on, but copy a backup code from Saves before you close the game.",
+  unread: "A career saved on this phone can't be read. If you have its backup code or cloud code, load it from Saves. The damaged save is put aside if you start again.",
+  newer: 'Cloud backup is paused: another device sent a different career to your cloud code. Choose which one to keep in Saves.',
+};
+onSaveTrouble((what) => notice(TROUBLE[what]));
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
