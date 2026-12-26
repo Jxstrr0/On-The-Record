@@ -25,7 +25,7 @@ import { courtLoops } from '../sound/mix.ts';
 import { openFeedback } from './feedback.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
-import { cloud, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
+import { cloud, kept, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
 import { openOnSaves } from './career.ts';
 import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
 import { supporterLine } from './supporter-line.ts';
@@ -640,8 +640,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     return el(
       'section',
       { class: 'msaves', 'aria-label': 'Saves' },
-      el('div', { class: 'msaves__head' }, el('h3', { class: 'setting-group__title' }, 'Saves'), el('span', { class: `mbadge${places > 1 ? ' mbadge--ok' : ''}` }, places > 1 ? `Safe in ${places} places` : 'Only on this phone')),
-      row('On this phone', slots.length ? `${slots.length === 2 ? 'Both chairs' : 'Your career'} · saved as you play` : 'No career yet'),
+      el('div', { class: 'msaves__head' }, el('h3', { class: 'setting-group__title' }, 'Saves'), el('span', { class: `mbadge${places > 1 && kept() ? ' mbadge--ok' : ''}` }, !kept() ? 'Not being saved' : places > 1 ? `Safe in ${places} places` : 'Only on this phone')),
+      row('On this phone', !kept() ? 'Not being kept: storage is full or blocked' : slots.length ? `${slots.length === 2 ? 'Both chairs' : 'Your career'} · saved as you play` : 'No career yet', !kept()),
       row('Backup code', c.started ? 'Copy it, or save it as a file' : 'Paste one in to load a career'),
       row('Cloud backup', cloud.restoreOnly ? 'Restore only on itch.io' : st.on ? cloud.status() : 'Off · keeps a free copy online', !cloudOk && !cloud.restoreOnly),
     );
