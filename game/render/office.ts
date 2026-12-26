@@ -85,6 +85,24 @@ const SIGN_BACK_MAX = 1.8;
 
 const OUTCOME_TEXT = { win: 'WON', partial: 'PARTIAL', loss: 'LOST' } as const;
 
+/**
+ * How the framed results share the record wall's board (metres): four across
+ * at full size while they fit, then more across and smaller, so every case of
+ * a career stays on the board.
+ */
+export function wallGrid(count: number, width: number, height: number): { cols: number; rows: number; fw: number; fh: number; gapX: number; gapY: number } {
+  const [w, h, gap] = [0.46, 0.35, 0.04];
+  let best = { cols: 4, rows: 1, size: 0 };
+  for (let cols = 4; cols <= Math.max(4, count); cols++) {
+    const rows = Math.max(1, Math.ceil(count / cols));
+    const size = Math.min(1, width / (cols * w + (cols + 1) * gap), height / (rows * h + (rows + 1) * gap));
+    if (size > best.size) best = { cols, rows, size };
+  }
+  const { cols, rows, size } = best;
+  const [fw, fh] = [w * size, h * size];
+  return { cols, rows, fw, fh, gapX: (width - cols * fw) / (cols + 1), gapY: (height - rows * fh) / (rows + 1) };
+}
+
 export class OfficeView {
   readonly el: HTMLElement;
   readonly objects: OfficeObject[];
@@ -334,12 +352,7 @@ export class OfficeView {
     this.frames.clear();
     const rec = this.manifest.record;
     if (!rec) return;
-    const cols = 4;
-    const fw = 0.46;
-    const fh = 0.35;
-    const gapX = (rec.width - cols * fw) / (cols + 1);
-    const rows = Math.max(1, Math.ceil(frames.length / cols));
-    const gapY = Math.max(0.08, (rec.height - rows * fh) / (rows + 1));
+    const { cols, fw, fh, gapX, gapY } = wallGrid(frames.length, rec.width, rec.height);
     // Frames lie flat on the wall, facing out along its normal.
     const normal = new THREE.Vector3(...rec.normal);
     // Left to right as you face the wall, whichever wall it is.
