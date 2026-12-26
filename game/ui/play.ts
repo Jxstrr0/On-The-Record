@@ -1683,6 +1683,15 @@ export class PlayScreen {
     this.render();
   }
 
+  /** After a tick: the list is drawn again, and stays scrolled where the finger left it. */
+  private redrawPicks(t: Trial): void {
+    const list = () => this.trialUi?.moves.querySelector('.moves__scroll');
+    const at = list()?.scrollTop ?? 0;
+    this.drawMoves(t);
+    const now = list();
+    if (now) now.scrollTop = at;
+  }
+
   /** The player's move: a prompt line, then up to a handful of buttons. Hidden while lines play. */
   private drawMoves(t: Trial): void {
     const node = this.trialUi?.moves;
@@ -1716,7 +1725,7 @@ export class PlayScreen {
           const b = this.move(null, th.label, '', () => {
             if (on) this.picks.delete(th.id);
             else if (this.picks.size < need) this.picks.add(th.id);
-            this.drawMoves(t);
+            this.redrawPicks(t);
           }, on);
           // Each theme names the issues it helps you on (player experience suggestion 4). Not
           // "strengthens": the defence wants its issues low (studio playtest, 25 December 2026).
@@ -1837,7 +1846,7 @@ export class PlayScreen {
           const b = this.move(on && t.panel ? String(order) : null, c.label, '', () => {
             if (on) this.picks.delete(id);
             else if (this.picks.size < ap) this.picks.add(id);
-            this.drawMoves(t);
+            this.redrawPicks(t);
           }, on);
           // Each argument says whether it's on the record, and what's missing if
           // not (playtest round 1, finding 1): the rule stays, the surprise goes.
