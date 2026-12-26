@@ -1,11 +1,11 @@
 # On the Record
 
-A courtroom career game by Longlight Interactive. Work hand-written cases
+A courtroom career game by Longlight Interactive. Work cases
 from intake to verdict in the province of Northmark. Every verdict goes on
 your record, and your record is your career: junior lawyer, to your own
 firm, to the bench.
 
-**Version 1.0, released 6 December 2026**: 118 hand-written cases across
+**Version 1.0, released 6 December 2026**: 118 cases across
 four stages, both chairs (defence and Crown), and Bench mode after the
 career. Listed on https://longlight.games/ since 4 December 2026.
 

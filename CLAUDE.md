@@ -1,6 +1,6 @@
 # Notes for Claude
 
-**On the Record** is Longlight Interactive's courtroom career game: hand-written
+**On the Record** is Longlight Interactive's courtroom career game: 118
 cases from intake to verdict in a realistic 3D office and courtroom, set in the
 fictional province of Northmark (capital Carrow). Your win/loss record is your
 career. Owner: Kelbo (GitHub `Jxstrr0`).

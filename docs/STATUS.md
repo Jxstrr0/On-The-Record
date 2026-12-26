@@ -6,7 +6,7 @@ build stages are its section 11.
 ## Current stage: 1.0, released 6 December 2026
 
 Every build stage in the handoff (section 11) is done, Bench mode included:
-118 hand-written cases, four career stages on both paths, three endings, the
+118 cases, four career stages on both paths, three endings, the
 judge's career after it, voice on every key moment, sound and music, 3D
 rooms and people throughout, and lighter downloads on phones. The table
 below is how it got here, step by step. What's still open is the handoff's
