@@ -104,7 +104,7 @@ function staffIds(career: ReturnType<typeof loadCareer>): string[] {
 
 /** The case in progress on this career, if any. `appeal`: the verdict is in
  *  (and on the record), and only the appeal is left to decide. */
-function savedCase(path: CareerPath): { caseId: string; title: string; appeal: boolean } | null {
+function savedCase(path: CareerPath): { caseId: string; title: string; appeal: boolean; begun: boolean } | null {
   const career = loadSlot(path);
   const run = career.run;
   const c = run && all(path).find((x) => x.id === run.caseId);
@@ -112,7 +112,7 @@ function savedCase(path: CareerPath): { caseId: string; title: string; appeal: b
   const done = run.state.stage === 'done';
   // A finished practice run (older versions kept them): nothing is left to do in it.
   if (done && !run.counted && onRecord(career, c.id)) return null;
-  return { caseId: c.id, title: c.title, appeal: done && run.counted === true };
+  return { caseId: c.id, title: c.title, appeal: done && run.counted === true, begun: run.state.stage !== 'intake' };
 }
 
 /** The career screens (the record wall); `back` is the screen they were opened from. */

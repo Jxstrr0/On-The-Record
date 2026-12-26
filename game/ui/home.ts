@@ -219,7 +219,13 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   const feedbackButton = el('button', { class: 'menu__small', type: 'button' }, 'Feedback');
   feedbackButton.addEventListener('click', () => openFeedback('Home'));
   const restart = opts.quick?.onRestart ? el('button', { class: 'menu__small', type: 'button' }, 'Restart quick case') : null;
-  if (restart && opts.quick?.onRestart) restart.addEventListener('click', leave(opts.quick.onRestart));
+  if (restart && opts.quick?.onRestart) {
+    const over = leave(opts.quick.onRestart);
+    const title = opts.quick.title;
+    restart.addEventListener('click', () => {
+      if (window.confirm(`Your unfinished quick case, ${title}, will be lost. Start it over?`)) over();
+    });
+  }
   const more = el(
     'div',
     { class: 'menu__more' },
