@@ -168,6 +168,9 @@ export class OfficeView {
     this.resize = new ResizeObserver(() => this.fit());
     this.resize.observe(el);
     canvas.addEventListener('click', (e) => this.tap(e));
+    // A phone can take the graphics away in the background and hand them back
+    // empty. three.js sets itself up again first, then the room is drawn.
+    canvas.addEventListener('webglcontextrestored', () => (this.dirty = true));
   }
 
   /**
