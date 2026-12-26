@@ -37,7 +37,7 @@ export interface DocketOptions {
   /** The review's scene; `after` adds the one after the second-chance files (promoted late, or the late mark cleared). */
   reviewScene: (review: Review, after?: 'late' | 'cleared') => { speaker: string; text: string }[];
   /** The case in progress, if any. */
-  saved: { caseId: string; title: string; appeal?: boolean } | null;
+  saved: { caseId: string; title: string; appeal?: boolean; /** Past the intake: there is work in it to lose. */ begun?: boolean } | null;
   /** Finished cases so far, e.g. "1 won · 0 partial · 0 lost · 100 points"; empty for a new career. */
   recordLine: string;
   /** What the front of the folder says about a case (charge, judge, prep). */
@@ -295,6 +295,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           { class: 'folder__actions' },
           button(`Continue ${c.title}`, () => play(c), 'btn btn--primary'),
           button('Start over', () => {
+            if (saved?.begun && !window.confirm(`Your unfinished case, ${c.title}, will be lost. Start it over?`)) return;
             remembered = null;
             opts.onPlay(c.id, true);
           }, 'btn btn--quiet'),

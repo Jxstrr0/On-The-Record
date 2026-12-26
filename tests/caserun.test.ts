@@ -17,6 +17,14 @@ describe('investigation', () => {
     expect(run.state.found).toContain('ev:receipt');
   });
 
+  it('knows the prep days it began with, a career’s extra one included', () => {
+    const run = new CaseRun(MINI, 's', undefined, { patience: 0, rivalWins: 0, ids: [], perks: ['prep-day'] });
+    expect(run.prepDays).toBe(4);
+    run.begin();
+    run.follow('pal');
+    expect([run.state.daysLeft, run.prepDays]).toEqual([3, 4]);
+  });
+
   it('moves to pretrial when the days run out', () => {
     const run = new CaseRun(MINI, 's');
     run.begin();

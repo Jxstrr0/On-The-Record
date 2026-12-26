@@ -81,6 +81,33 @@ export function weightedValue(t: Trial, party: Party, effects: Effects, scale = 
   return v;
 }
 
+/**
+ * Sort a short list with a comparison that rolls dice. The browser's own sort
+ * won't do: each engine compares in its own order, so Safari and Chrome rolled
+ * different dice for the same seed (the case of the day promises the same
+ * rolls). This makes the comparisons Chrome's sort makes: the run at the
+ * front, then each item after it placed by halving.
+ */
+export function rolledSort<T>(list: T[], compare: (a: T, b: T) => number): void {
+  const n = list.length;
+  if (n < 2) return;
+  const at = (i: number): T => list[i] as T;
+  const falling = compare(at(1), at(0)) < 0;
+  let run = 2;
+  while (run < n && compare(at(run), at(run - 1)) < 0 === falling) run++;
+  if (falling) list.splice(0, run, ...list.slice(0, run).reverse());
+  for (let i = run; i < n; i++) {
+    let lo = 0;
+    let hi = i;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (compare(at(i), at(mid)) < 0) hi = mid;
+      else lo = mid + 1;
+    }
+    list.splice(lo, 0, ...list.splice(i, 1));
+  }
+}
+
 export function chooseOpponentThemes(t: Trial, rng: Rng, me: Party = t.opponent): string[] {
   const pool = [...(me === t.opponent ? t.c.opponent.themes : t.theory.themes)];
   // Prefer themes on the issues the opponent most needs to move.
@@ -89,7 +116,7 @@ export function chooseOpponentThemes(t: Trial, rng: Rng, me: Party = t.opponent)
       const p = t.state?.proof?.[id] ?? t.c.issues.find((i) => i.id === id)?.start ?? 50;
       return sum + (me === 'claim' ? 100 - p : p);
     }, 0);
-  pool.sort((a, b) => need(b.issues) - need(a.issues) + (rng.next() - 0.5) * 10);
+  rolledSort(pool, (a, b) => need(b.issues) - need(a.issues) + (rng.next() - 0.5) * 10);
   return pool.slice(0, Math.min(2, pool.length)).map((x) => x.id);
 }
 

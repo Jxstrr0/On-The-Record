@@ -180,7 +180,12 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
     const done = !!entry?.result;
     const label = sitting === id ? 'Back to court' : done ? 'Sit it again (practice)' : id.startsWith('ca-') ? 'Hear the appeal' : 'Take the bench';
     const go = el('button', { class: 'btn btn--primary', type: 'button', disabled: entry?.status === 'locked' && !done }, label);
-    go.addEventListener('click', () => opts.onSit(id, done));
+    go.addEventListener('click', () => {
+      const here = sitting === id;
+      // One sitting at a time: another one sets it aside, so ask first (an appeal hearing keeps its own place).
+      if (sitting && !here && !id.startsWith('ca-') && !window.confirm(`Your sitting in ${opts.brief(sitting)?.title ?? 'another case'} isn't finished and will be lost. Open ${b?.title ?? 'this one'}?`)) return;
+      opts.onSit(id, done && !here);
+    });
     return el(
       'div',
       { class: 'casefile chambers__file' },

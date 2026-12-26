@@ -54,6 +54,39 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **26 December 2026, 1.17.1.0. A round of bug fixes.** 26 bugs from the
+  studio's bug hunt, the ones that cost progress first.
+  - **Your record.** A verdict goes on the record as it comes in, so leaving
+    before the result page neither loses a win nor drops a loss. "Play again"
+    with an appeal still open, "Start over" and "Restart quick case" ask
+    first. A finished practice run no longer shows as a case in progress, and
+    leaving one doesn't play the promotion again.
+  - **Small phones and larger text.** The trial's buttons can always be
+    reached (the page scrolls when it must), and the result pages keep room
+    for the words.
+  - **Saves.** A case saves to its own chair whatever another tab is doing,
+    and a screen left open is drawn again. When the browser won't keep a save
+    the game says so and plays on from memory. A career that can't be read is
+    copied to `otr.career.<chair>.unread` before a new one replaces it. Cloud
+    backup looks before it sends: if another device sent a different career to
+    the same code it pauses and asks which to keep. The other chair's career
+    is offered on the start screen even before this one starts.
+  - **Appeals.** A motion wrongly refused is weighed by everything it would
+    have done: evidence it would have let in, impeachments it covers, and its
+    own shift. The bench weighs them the same way (`game/rules/appeal.ts`,
+    `game/rules/bench.ts`). Withdrawing a charge is judged on its best theory,
+    not the one picked.
+  - **The same dice everywhere.** Safari sorts in a different order from
+    Chrome, so the other side's themes, and every roll after them, came out
+    differently there (`rolledSort`, `game/rules/opponent.ts`). Chrome's dice
+    are unchanged; new trials in Safari now match them.
+  - **The bench.** "Back to court" goes back, and a sitting isn't replaced
+    without asking.
+  - **Smaller things.** A quick second tap on Next can't play a move, a tick
+    keeps the list where it was, the start screen changes over at midnight,
+    the prep counter knows the extra day, the record wall fits every case,
+    your desk rests while nothing moves, and room tones and finished daily
+    pages give their memory back.
 - **25 December 2026, 1.17.0.0. A quick case keeps its place.** Kelbo's pick
   from the studio playtest. A quick case or the case of the day left part-way
   (a reload, a closed tab, the ‹ at the top) picks up where it was, and the

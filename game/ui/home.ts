@@ -25,7 +25,7 @@ import { courtLoops } from '../sound/mix.ts';
 import { openFeedback } from './feedback.ts';
 import { el } from './dom.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
-import { cloud, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
+import { cloud, kept, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
 import { openOnSaves } from './career.ts';
 import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
 import { supporterLine } from './supporter-line.ts';
@@ -117,7 +117,11 @@ function stopBackdrop(): void {
   backdrop = null;
 }
 
+/** Lets go of the start screen on show (its 3D room and its keys). */
+let letGo: () => void = () => {};
+
 export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path'): void {
+  letGo(); // drawn again in place (a new day, another tab)
   const base = import.meta.env.BASE_URL;
   const c = opts.career;
   // The empty Provincial Court behind the title, and the main theme.
@@ -126,9 +130,12 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   setMusic('music.theme');
 
   // Leaving home stops the 3D room (each screen loads its own).
-  const leave = (go: () => void) => () => {
+  letGo = () => {
     stopBackdrop();
     document.removeEventListener('keydown', onKey);
+  };
+  const leave = (go: () => void) => () => {
+    letGo();
     go();
   };
 
@@ -187,25 +194,24 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
       )
     : null;
   if (daily && d) daily.addEventListener('click', leave(d.onPlay));
+  // Each chair keeps its own career: offer the other one when it has begun, even
+  // while this one hasn't (a look at the other docket used to hide it).
+  const other = otherSlot();
+  const sw = other ? menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')], 'menu__switch') : null;
+  if (sw && other) sw.addEventListener('click', leave(() => opts.onSwitch(other.path)));
   if (c.started) {
     const desk = menuButton('Your desk', ['The office, your record wall and mementos']);
     desk.addEventListener('click', leave(opts.onDesk));
     const career = menuButton('Your record', [c.record ? `${c.record} · saves and backups` : 'Your verdicts, who remembers you, saves and backups']);
     career.addEventListener('click', leave(opts.onCareer));
     items.push(desk, career);
-    // Each chair keeps its own career: offer the other one when it has begun.
-    const other = otherSlot();
-    if (other) {
-      const sw = menuButton(`Switch to your ${PATHS[other.path].name} career`, [slotLine(other).replace(/^s/, 'S')], 'menu__switch');
-      sw.addEventListener('click', leave(() => opts.onSwitch(other.path)));
-      items.push(sw);
-    }
+    if (sw) items.push(sw);
     if (c.bench && opts.onBench) {
       const bench = menuButton('The bench', [c.bench]);
       bench.addEventListener('click', leave(opts.onBench));
       items.unshift(bench);
     }
-  }
+  } else if (sw) items.push(sw);
 
   if (quick) items.push(quick);
   if (daily) items.push(daily);
@@ -219,7 +225,13 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   const feedbackButton = el('button', { class: 'menu__small', type: 'button' }, 'Feedback');
   feedbackButton.addEventListener('click', () => openFeedback('Home'));
   const restart = opts.quick?.onRestart ? el('button', { class: 'menu__small', type: 'button' }, 'Restart quick case') : null;
-  if (restart && opts.quick?.onRestart) restart.addEventListener('click', leave(opts.quick.onRestart));
+  if (restart && opts.quick?.onRestart) {
+    const over = leave(opts.quick.onRestart);
+    const title = opts.quick.title;
+    restart.addEventListener('click', () => {
+      if (window.confirm(`Your unfinished quick case, ${title}, will be lost. Start it over?`)) over();
+    });
+  }
   const more = el(
     'div',
     { class: 'menu__more' },
@@ -628,8 +640,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     return el(
       'section',
       { class: 'msaves', 'aria-label': 'Saves' },
-      el('div', { class: 'msaves__head' }, el('h3', { class: 'setting-group__title' }, 'Saves'), el('span', { class: `mbadge${places > 1 ? ' mbadge--ok' : ''}` }, places > 1 ? `Safe in ${places} places` : 'Only on this phone')),
-      row('On this phone', slots.length ? `${slots.length === 2 ? 'Both chairs' : 'Your career'} · saved as you play` : 'No career yet'),
+      el('div', { class: 'msaves__head' }, el('h3', { class: 'setting-group__title' }, 'Saves'), el('span', { class: `mbadge${places > 1 && kept() ? ' mbadge--ok' : ''}` }, !kept() ? 'Not being saved' : places > 1 ? `Safe in ${places} places` : 'Only on this phone')),
+      row('On this phone', !kept() ? 'Not being kept: storage is full or blocked' : slots.length ? `${slots.length === 2 ? 'Both chairs' : 'Your career'} · saved as you play` : 'No career yet', !kept()),
       row('Backup code', c.started ? 'Copy it, or save it as a file' : 'Paste one in to load a career'),
       row('Cloud backup', cloud.restoreOnly ? 'Restore only on itch.io' : st.on ? cloud.status() : 'Off · keeps a free copy online', !cloudOk && !cloud.restoreOnly),
     );

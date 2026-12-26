@@ -89,6 +89,8 @@ function retire(t: Track, secs: number): void {
   fading.set(t.id, t);
   t.stop(secs, () => {
     if (fading.get(t.id) === t) fading.delete(t.id);
+    // A room tone nobody is using gives its memory back (about 9 MB each, unpacked).
+    if (!loops.has(t.id) && !fading.has(t.id)) buffers.delete(t.id);
   });
 }
 

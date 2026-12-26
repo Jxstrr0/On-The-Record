@@ -6,11 +6,11 @@
 import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
 import { ON_ITCH } from './on-itch.ts';
 import { showCloudCode } from './cloud.ts';
-import { cloudRestoreBlock } from './cloud-restore.ts';
+import { cloudRestoreBlock, copyWords } from './cloud-restore.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { el } from './dom.ts';
 import { lookPanel } from './look-picker.ts';
-import { cloud, loadCareer, loadedWords, loadSlot, saveCareer, slotSummaries, started } from './save.ts';
+import { cloud, cloudCopy, loadCareer, loadedWords, loadSlot, saveCareer, slotSummaries, started } from './save.ts';
 import { setScene } from './scene.ts';
 
 type CareerCase = CaseFacts & { cast?: { id: string; name: string }[]; memento?: { id: string } };
@@ -202,7 +202,25 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
       });
       parts.push(el('div', { class: 'saves__cloudcode' }, el('span', {}, 'Your cloud code'), el('b', { class: 'saves__code', 'aria-label': `Cloud code ${shown}` }, shown), copyCode), copyNote2);
     }
-    if (c.on) {
+    const other = cloud.there;
+    if (c.on && other && c.code) {
+      // Another device sent a different game under the same code: the player says which one stays.
+      const code = c.code;
+      const mine = cloudCopy();
+      const get = el('button', { class: 'btn', type: 'button' }, 'Get that one');
+      get.addEventListener('click', () => {
+        (cloudFind as HTMLInputElement).value = showCloudCode(code);
+        cloudRestore!.click();
+      });
+      const keep = el('button', { class: 'btn', type: 'button' }, 'Keep this one');
+      keep.addEventListener('click', () => {
+        if (window.confirm('Put this device’s careers in the cloud? They replace the copy there.')) cloud.keepMine();
+      });
+      parts.push(
+        el('p', { class: 'saves__text' }, `In the cloud: ${copyWords(other.backup)}. On this device: ${mine ? copyWords(mine) : 'nothing yet'}.`),
+        el('div', { class: 'saves__row' }, get, keep),
+      );
+    } else if (c.on) {
       const now = el('button', { class: 'btn', type: 'button' }, 'Back up now');
       now.addEventListener('click', () => {
         now.disabled = true;

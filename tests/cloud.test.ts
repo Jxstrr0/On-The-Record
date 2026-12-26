@@ -126,7 +126,86 @@ describe('cloud backup in the itch.io copy (restore only)', () => {
     expect(cloud.state.code).toBe('K7QF2MXP9WCDHT4R');
     cloud.now();
     await new Promise((r) => setTimeout(r, 0));
-    expect(sent).toEqual(['PUT https://saves.longlight.games/v1/ontherecord/K7QF2MXP9WCDHT4R']);
+    expect(sent).toEqual(['GET https://saves.longlight.games/v1/ontherecord/K7QF2MXP9WCDHT4R', 'PUT https://saves.longlight.games/v1/ontherecord/K7QF2MXP9WCDHT4R']);
     expect(JSON.parse(store.get('otr.cloud') ?? '{}').last).toBeGreaterThan(5);
+  });
+});
+
+// Two devices on one cloud code (bug swarm, 1.5): the one behind used to replace the newer copy unasked.
+describe('two devices on one cloud code', () => {
+  let up: { savedAt: number; code: string } | null;
+  let puts: string[];
+  let n = 0;
+  const store = new Map<string, string>();
+  const device = (game: { is: string }, state: object): Cloud => {
+    // One storage for both, a key each: the same as two devices.
+    const key = `otr.cloud.${++n}`;
+    store.set(key, JSON.stringify(state));
+    const mine = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+    vi.stubGlobal('localStorage', mine);
+    return new Cloud({ url: 'https://saves.longlight.games/v1/ontherecord/', key, backup: () => game.is, wait: 100000 });
+  };
+  const server = (): void => {
+    up = null;
+    puts = [];
+    vi.stubGlobal('fetch', (_url: string, init?: { method?: string; body?: string }) => {
+      if (init?.method === 'PUT') {
+        up = JSON.parse(init.body ?? '');
+        puts.push(up!.code);
+        return Promise.resolve({ ok: true, status: 200 });
+      }
+      return Promise.resolve(up ? { ok: true, status: 200, json: () => Promise.resolve(up) } : { ok: false, status: 404, json: () => Promise.resolve(null) });
+    });
+  };
+  afterEach(() => vi.unstubAllGlobals());
+  const CODE = 'K7QF2MXP9WCDHT4R';
+  const send = async (c: Cloud, leaving = false): Promise<void> => {
+    c.soon();
+    await c.send(leaving);
+  };
+
+  it('pauses instead of replacing a copy it never saw, then does what the player says', async () => {
+    server();
+    const phone = { is: 'phone 2' };
+    const a = device(phone, { on: true, code: CODE });
+    await send(a);
+    const pc = { is: 'phone 2' };
+    const b = device(pc, {});
+    b.adopt(CODE, up!.savedAt, up!.code);
+    pc.is = 'pc 5';
+    await send(b);
+    expect(up!.code).toBe('pc 5');
+    phone.is = 'phone 3';
+    await send(a);
+    expect(up!.code).toBe('pc 5');
+    expect(a.error).toBe('newer');
+    expect(a.status()).toBe('Paused');
+    expect(a.there?.backup).toBe('pc 5');
+    await send(a, true);
+    expect(up!.code).toBe('pc 5');
+    a.keepMine();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(up!.code).toBe('phone 3');
+    expect(a.error).toBe('');
+    // Its own copy is still its own: no question the next time.
+    phone.is = 'phone 4';
+    await send(a);
+    expect(up!.code).toBe('phone 4');
+  });
+
+  it('never sends as the page closes without having looked', async () => {
+    server();
+    up = { savedAt: Date.now(), code: 'pc 5' };
+    const a = device({ is: 'phone 3' }, { on: true, code: CODE, last: 5, fp: 'ab' });
+    await send(a, true);
+    expect(puts).toEqual([]);
+  });
+
+  it('settings from before the change still know their own copy by its time', async () => {
+    server();
+    up = { savedAt: 1000, code: 'mine, as it was' };
+    const a = device({ is: 'phone 3' }, { on: true, code: CODE, last: 1200, fp: 'ab' });
+    await send(a);
+    expect(up!.code).toBe('phone 3');
   });
 });

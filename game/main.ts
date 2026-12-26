@@ -14,14 +14,15 @@ import type { CaseMeta } from './rules/meta.ts';
 import { opening } from './ui/opening.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
+import { extraPrepDays } from './rules/caserun.ts';
 import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
-import { dailyToday, finishDaily } from './ui/daily.ts';
+import { dailyToday, finishDaily, todayKey } from './ui/daily.ts';
 import { outcomeWord } from './rules/daily.ts';
-import { canChoosePath, choosePath, newCareer, tally, type CareerPath } from './rules/career.ts';
+import { canChoosePath, choosePath, newCareer, onRecord, tally, type CareerPath } from './rules/career.ts';
 import { renderCareer } from './ui/career.ts';
 import { memoryFor } from './rules/memory.ts';
-import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadRun, loadSlot, saveCareer, slotSummaries, started, useSlot } from './ui/save.ts';
+import { clearRun, clearSlot, keepQuick, loadCareer, loadQuick, loadSlot, onOtherTab, onSaveTrouble, saveCareer, slotSummaries, started, useSlot, type SaveTrouble } from './ui/save.ts';
 import { loadSeconds, startAnalytics, track } from './ui/analytics.ts';
 import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
@@ -33,11 +34,20 @@ import { benchMoments, benchOpen, benchPlans, benchProgress, benchTally, courtOf
 import { renderChambers, type BenchBrief } from './ui/chambers.ts';
 import { BenchScreen } from './ui/bench-screen.ts';
 import { renderReview } from './ui/review-screen.ts';
+import { notice } from './ui/notice.ts';
 import { playMoment, type MomentLine, type MomentStep } from './ui/moment.ts';
 import type { Frame } from './render/office.ts';
 import { stageMusic, type MusicId } from './sound/mix.ts';
 import { changeScreen, screenNow } from './sound/screen.ts';
 import { preloadMusic } from './sound/engine.ts';
+
+// Saves that can't be kept or read are said out loud, wherever the player is.
+const TROUBLE: Record<SaveTrouble, string> = {
+  unkept: "Your progress isn't being saved: this browser's storage is full or blocked. You can play on, but copy a backup code from Saves before you close the game.",
+  unread: "A career saved on this phone can't be read. If you have its backup code or cloud code, load it from Saves. The damaged save is put aside if you start again.",
+  newer: 'Cloud backup is paused: another device sent a different career to your cloud code. Choose which one to keep in Saves.',
+};
+onSaveTrouble((what) => notice(TROUBLE[what]));
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
@@ -104,17 +114,50 @@ function staffIds(career: ReturnType<typeof loadCareer>): string[] {
 
 /** The case in progress on this career, if any. `appeal`: the verdict is in
  *  (and on the record), and only the appeal is left to decide. */
-function savedCase(path: CareerPath): { caseId: string; title: string; appeal: boolean } | null {
-  for (const c of all(path)) {
-    const run = loadRun(c.id);
-    if (run) return { caseId: c.id, title: c.title, appeal: run.state.stage === 'done' && run.counted === true };
-  }
-  return null;
+function savedCase(path: CareerPath): { caseId: string; title: string; appeal: boolean; begun: boolean } | null {
+  const career = loadSlot(path);
+  const run = career.run;
+  const c = run && all(path).find((x) => x.id === run.caseId);
+  if (!run || !c) return null;
+  const done = run.state.stage === 'done';
+  // A finished practice run (older versions kept them): nothing is left to do in it.
+  if (done && !run.counted && onRecord(career, c.id)) return null;
+  return { caseId: c.id, title: c.title, appeal: done && run.counted === true, begun: run.state.stage !== 'intake' };
 }
+
+// ---- A screen left open while something else moved on ----
+// Another tab saved a career, or the day changed overnight: draw it again, so
+// it never shows (or saves) an old one. Not in the middle of a case.
+let careerBack: () => void = () => home();
+const REDRAW: Record<string, () => void> = {
+  home: () => home(),
+  docket: () => docket(),
+  desk: () => desk(),
+  chambers: () => bench(),
+  career: () => showCareer(careerBack, all(loadCareer().path)),
+};
+/** The day the start screen last named its case of the day for. */
+let dayShown = '';
+let stale = false;
+let settle = 0;
+function redraw(): void {
+  // Out of sight: once is enough, when the player comes back.
+  stale = document.hidden;
+  if (!stale) REDRAW[screenNow()]?.();
+}
+onOtherTab(() => {
+  stale = true;
+  window.clearTimeout(settle);
+  settle = window.setTimeout(redraw, 300);
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && (stale || (screenNow() === 'home' && todayKey() !== dayShown))) redraw();
+});
 
 /** The career screens (the record wall); `back` is the screen they were opened from. */
 function showCareer(back: () => void, cases: CaseMeta[]): void {
   if (!app) return;
+  careerBack = back;
   changeScreen('career');
   renderCareer(app, back, cases);
 }
@@ -145,6 +188,7 @@ function startScreen(first?: 'path'): void {
   if (career.record.length || saved) window.setTimeout(() => screenNow() === 'home' && preloadMusic([stageMusic(prog.stage)]), 4000);
   // Today's case of the day, and where the day streak stands.
   const today = dailyToday();
+  dayShown = todayKey();
   renderHome(app, {
     version: __GAME_VERSION__,
     career: {
@@ -235,6 +279,8 @@ function quickCase(fresh = false): void {
  * in the day's own log (a streak and a rank); no career is touched.
  */
 function dailyCase(): void {
+  // Left open overnight, the button still names yesterday's case: show today's first.
+  if (todayKey() !== dayShown) return home();
   const today = dailyToday();
   if (!app || !today) return;
   track('game_started', { how: 'daily', first: !slotSummaries().some((s) => s.started) });
@@ -306,7 +352,9 @@ function docket(showReview?: number): void {
     saved: savedCase(career.path),
     brief: (id) => {
       const c = ALL.find((x) => x.id === id);
-      return c ? briefOf(c) : null;
+      if (!c) return null;
+      const b = briefOf(c);
+      return { ...b, prepDays: b.prepDays + extraPrepDays(CATALOG.firmMemory(career, c).perks) };
     },
     onPlay: play,
     onDesk: desk,
@@ -383,13 +431,21 @@ function play(caseId: string, fresh: boolean): void {
       const plans = CATALOG.plans(career);
       // The stage's last case decides the promotion (or, in the last stage, the career's last scene).
       const makeOrBreak = plans.some((p) => p.cases.length === p.planned && p.cases[p.cases.length - 1]?.id === caseId);
+      // Was this case's result put on the record, or changed on appeal, while it was open?
+      const onFile = () => JSON.stringify(onRecord(loadSlot(career.path), caseId) ?? null);
+      const before = onFile();
+      const done = () => {
+        useSlot(career.path); // back to this case's own docket, whatever another tab switched to
+        if (onFile() === before) docket();
+        else afterCase(caseId);
+      };
       try {
-        new PlayScreen(root, c, () => afterCase(caseId), fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
+        new PlayScreen(root, c, done, fresh, memory(career, c, ALL), { path: career.path, stage: progress(career, plans).stage, firm: firmName(career) ?? null, staff: staffIds(career), makeOrBreak });
       } catch (e) {
         // A saved case that can't be drawn (a bent save code or cloud copy) is dropped, so the
         // docket opens instead of Continue stopping on an error (red-team round, 9 Dec 2026).
         console.error('[play] case could not open', e);
-        if (!fresh) clearRun();
+        if (!fresh) clearRun(career.path);
         docket();
       }
     },
@@ -400,7 +456,8 @@ function play(caseId: string, fresh: boolean): void {
 /**
  * After a case: a stage review or the career's ending plays as a scene
  * (player experience suggestion 3), then the docket opens on it, written out
- * as before. Any other case goes straight back to the docket.
+ * as before. Any other case goes straight back to the docket, and so does a
+ * practice run, which brings nothing on (`play`).
  */
 function afterCase(caseId: string): void {
   const stage = reviewAfter(caseId);

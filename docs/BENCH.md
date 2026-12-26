@@ -203,7 +203,7 @@ mode adds the judge's own errors to the kinds it weighs:
 | --- | --- |
 | A good objection overruled | Taking that answer's effects back out (as today) |
 | A bad objection sustained | Putting the struck answer's effects back in |
-| A motion granted without a basis, or denied with one | Putting back, or taking out, the evidence it touched (as today) |
+| A motion granted without a basis, or denied with one | Putting back, or taking out, the evidence it touched: what it kept out, what it let in, and where it moved the meters |
 | A missing or wrong instruction in the charge | Running the jury's vote again with the right charge |
 | An unreasonable finding (judge alone) | How far the finding sits from the board |
 | A reason that relies on something that isn't evidence | Whether the finding still stands without it |

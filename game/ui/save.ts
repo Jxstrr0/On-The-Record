@@ -21,31 +21,93 @@ const OLD_KEY = 'otr.career.v1';
 /** The text prototype's first save (a single case in progress). */
 const OLD_RUN_KEY = 'otr.run.v1';
 
-/** A career on the device has begun: a finished case, or one in progress. */
-export const started = (c: Career): boolean => c.record.length > 0 || c.run !== null;
+/** Where a save that can't be read is put aside before a new one replaces it: `otr.career.defence.unread`. */
+const ASIDE = '.unread';
 
-/** Read and tidy one path's career; null when there isn't one (or it's unreadable). */
-function readSlot(path: CareerPath): Career | null {
+// ---- When the browser won't keep a save, or hands back a broken one ----
+
+/** What this visit couldn't write (storage full or blocked), by key. The game reads it back from here, so it still plays on. */
+const unkept = new Map<string, string>();
+/** Careers in storage that couldn't be read, as they were found. */
+const unread = new Map<CareerPath, string>();
+/** `unkept`: progress isn't being saved. `unread`: a career here couldn't be read. `newer`: another device's cloud copy is in the way. */
+export type SaveTrouble = 'unkept' | 'unread' | 'newer';
+const troubles = new Set<SaveTrouble>();
+let onTrouble: ((what: SaveTrouble) => void) | null = null;
+
+function trouble(what: SaveTrouble): void {
+  if (troubles.has(what)) return;
+  troubles.add(what);
+  onTrouble?.(what);
+}
+
+/** Be told, once a visit for each, when saves run into trouble (what has already happened too). */
+export function onSaveTrouble(tell: (what: SaveTrouble) => void): void {
+  onTrouble = tell;
+  for (const what of troubles) tell(what);
+}
+
+/** Is everything saved on this device? */
+export const kept = (): boolean => unkept.size === 0;
+
+function read(key: string): string | null {
+  const mine = unkept.get(key);
+  if (mine !== undefined) return mine;
   try {
-    const raw = localStorage.getItem(PATH_KEYS[path]);
-    if (!raw) return null;
-    // Rebuilt field by field (game/rules/career.ts tidyCareer): a hand-edited
-    // save can't carry anything the game doesn't know into the screens.
-    const career = tidyCareer(JSON.parse(raw));
-    // A career filed under the other path's key is someone's hand edit: skip it.
-    return career && career.path === path ? career : null;
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function writeSlot(career: Career): void {
+function write(key: string, text: string): void {
   try {
-    localStorage.setItem(PATH_KEYS[career.path], JSON.stringify(career));
-    localStorage.setItem(SLOT_KEY, career.path);
+    localStorage.setItem(key, text);
+    unkept.delete(key);
   } catch {
-    // Storage full or blocked: the game keeps going without a save.
+    // Storage full or blocked: keep it for this visit, and say so.
+    unkept.set(key, text);
+    trouble('unkept');
   }
+}
+
+/** Keep a copy of an unreadable career before something replaces it. */
+function putAside(path: CareerPath): void {
+  const raw = unread.get(path);
+  if (raw === undefined) return;
+  unread.delete(path);
+  try {
+    localStorage.setItem(PATH_KEYS[path] + ASIDE, raw);
+  } catch {
+    // No room for a copy.
+  }
+}
+
+/** A career on the device has begun: a finished case, or one in progress. */
+export const started = (c: Career): boolean => c.record.length > 0 || c.run !== null;
+
+/** Read and tidy one path's career; null when there isn't one (or it's unreadable). */
+function readSlot(path: CareerPath): Career | null {
+  const raw = read(PATH_KEYS[path]);
+  if (!raw) return null;
+  try {
+    // Rebuilt field by field (game/rules/career.ts tidyCareer): a hand-edited
+    // save can't carry anything the game doesn't know into the screens.
+    const career = tidyCareer(JSON.parse(raw));
+    // A career filed under the other path's key is someone's hand edit: skip it.
+    if (career && career.path === path) return career;
+  } catch {
+    // Cut short or scrambled.
+  }
+  unread.set(path, raw);
+  trouble('unread');
+  return null;
+}
+
+function writeSlot(career: Career, inPlay = true): void {
+  putAside(career.path);
+  write(PATH_KEYS[career.path], JSON.stringify(career));
+  if (inPlay) write(SLOT_KEY, career.path);
 }
 
 /** Move the saves of older builds into the slots, once. */
@@ -76,11 +138,7 @@ function migrate(): void {
 /** The path in play on this device (Defence until one is chosen). */
 export function activePath(): CareerPath {
   migrate();
-  try {
-    return localStorage.getItem(SLOT_KEY) === 'crown' ? 'crown' : 'defence';
-  } catch {
-    return 'defence';
-  }
+  return read(SLOT_KEY) === 'crown' ? 'crown' : 'defence';
 }
 
 /** The career in play. */
@@ -95,9 +153,9 @@ export function loadSlot(path: CareerPath): Career {
   return readSlot(path) ?? newCareer(path);
 }
 
-/** Save a career into its path's slot and put that path in play. */
-export function saveCareer(career: Career): void {
-  writeSlot(career);
+/** Save a career into its path's slot and put that path in play (unless it's a case saving to its own chair). */
+export function saveCareer(career: Career, inPlay = true): void {
+  writeSlot(career, inPlay);
   // The Longlight Passport stamp (never a save itself) shows the further
   // career of the two, so switching chairs doesn't swap the stamp back and forth.
   const other = readSlot(career.path === 'crown' ? 'defence' : 'crown');
@@ -120,6 +178,9 @@ export const cloud = new Cloud({
   url: 'https://saves.longlight.games/v1/ontherecord/',
   key: 'otr.cloud',
   backup: cloudCopy,
+  changed: () => {
+    if (cloud.error === 'newer') trouble('newer');
+  },
   // The itch.io copy keeps no cloud code: every itch game shares one storage area (game/ui/cloud.ts).
   restoreOnly: ON_ITCH,
 });
@@ -133,15 +194,13 @@ function ahead(a: Career, b: Career): boolean {
 /** Put a path in play without changing either career. */
 export function useSlot(path: CareerPath): void {
   migrate();
-  try {
-    localStorage.setItem(SLOT_KEY, path);
-  } catch {
-    // Blocked storage: nothing to switch.
-  }
+  write(SLOT_KEY, path);
 }
 
 /** Forget one path's career (only that slot's own key). */
 export function clearSlot(path: CareerPath): void {
+  putAside(path);
+  unkept.delete(PATH_KEYS[path]);
   try {
     localStorage.removeItem(PATH_KEYS[path]);
   } catch {
@@ -165,21 +224,27 @@ export function slotSummaries(): SlotSummary[] {
   });
 }
 
-export function loadRun(caseId: string): SavedRun | null {
-  const run = loadCareer().run;
+// A case under way belongs to its own chair, never to whichever is in play:
+// another tab can switch chairs while the case is open here.
+
+export function loadRun(path: CareerPath, caseId: string): SavedRun | null {
+  const run = loadSlot(path).run;
   return run && run.caseId === caseId ? run : null;
 }
 
-export function saveRun(run: SavedRun): void {
-  const career = loadCareer();
-  career.run = run;
-  saveCareer(career);
+export function saveRun(path: CareerPath, run: SavedRun): void {
+  saveCareer({ ...loadSlot(path), run }, false);
 }
 
-export function clearRun(): void {
-  const career = loadCareer();
-  career.run = null;
-  saveCareer(career);
+export function clearRun(path: CareerPath): void {
+  saveCareer({ ...loadSlot(path), run: null }, false);
+}
+
+/** Tell a screen when another tab changes a career, or which one is in play, so it isn't left showing (and saving) an old one. */
+export function onOtherTab(changed: () => void): void {
+  window.addEventListener('storage', (e) => {
+    if (e.key === null || e.key === SLOT_KEY || e.key === PATH_KEYS.defence || e.key === PATH_KEYS.crown) changed();
+  });
 }
 
 // ---- A quick case or the case of the day, part-way (Kelbo, 25 December 2026) ----
@@ -191,7 +256,7 @@ export type QuickSlot = 'quick' | 'daily';
 
 function readQuick(): Record<QuickSlot, SavedRun | null> {
   try {
-    const x = JSON.parse(localStorage.getItem(QUICK_KEY) ?? 'null') as Partial<Record<QuickSlot, unknown>> | null;
+    const x = JSON.parse(read(QUICK_KEY) ?? 'null') as Partial<Record<QuickSlot, unknown>> | null;
     return { quick: tidyRun(x?.quick), daily: tidyRun(x?.daily) };
   } catch {
     return { quick: null, daily: null };
@@ -207,11 +272,12 @@ export function loadQuick(slot: QuickSlot, caseId: string, seed?: string): Saved
 /** Keep a slot's place, or forget it (null). */
 export function keepQuick(slot: QuickSlot, run: SavedRun | null): void {
   const both = { ...readQuick(), [slot]: run };
+  if (both.quick || both.daily) return write(QUICK_KEY, JSON.stringify(both));
+  unkept.delete(QUICK_KEY);
   try {
-    if (both.quick || both.daily) localStorage.setItem(QUICK_KEY, JSON.stringify(both));
-    else localStorage.removeItem(QUICK_KEY);
+    localStorage.removeItem(QUICK_KEY);
   } catch {
-    // Storage full or blocked: the case still plays, it just isn't kept.
+    // Blocked storage: nothing to clear.
   }
 }
 

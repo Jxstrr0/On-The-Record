@@ -26,6 +26,7 @@
 
 const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // no 0, 1, I, L or O to misread
 const KEEPALIVE_MAX = 60_000; // a keepalive request may carry about 64 KB at most
+const LOOKED_FOR = 5 * 60_000; // how long a look at the copy up there is trusted, as the page closes
 const MAX_TIME = 8.64e15;
 
 export interface CloudState {
@@ -33,6 +34,9 @@ export interface CloudState {
   on: boolean;
   last: number;
   fp: string;
+  /** The copy up there as this device last sent or restored it (a fingerprint), and one whose answer never came. */
+  seen?: string;
+  tried?: string;
 }
 
 export interface CloudOptions {
@@ -106,11 +110,14 @@ export function readCloudState(raw: string | null): CloudState {
     o = null;
   }
   const r = (o && typeof o === 'object' && !Array.isArray(o) ? o : {}) as Record<string, unknown>;
+  const print = (v: unknown): string => (typeof v === 'string' ? v.replace(/[^0-9a-f]/g, '').slice(0, 32) : '');
   return {
     code: cleanCloudCode(r.code),
     on: r.on === true,
     last: num(r.last) ? r.last : 0,
-    fp: typeof r.fp === 'string' ? r.fp.replace(/[^0-9a-f]/g, '').slice(0, 32) : '',
+    fp: print(r.fp),
+    ...(print(r.seen) ? { seen: print(r.seen) } : {}),
+    ...(print(r.tried) ? { tried: print(r.tried) } : {}),
   };
 }
 
@@ -129,8 +136,12 @@ export class Cloud {
   private sending = false;
   private dirty = false;
   private force = false;
-  /** '', 'offline', 'failed' or 'big' */
+  /** When the copy up there was last known to be this device's own. */
+  private lookedAt = 0;
+  /** '', 'offline', 'failed', 'big', or 'newer': another device sent a different game, so nothing goes up until the player chooses. */
   error = '';
+  /** With 'newer': the copy up there. Someone else's data until the game's own restore has checked it. */
+  there: { backup: string; savedAt: number } | null = null;
   /** An open screen that shows the cloud's state sets this to redraw itself. */
   onChange: (() => void) | null = null;
 
@@ -157,20 +168,15 @@ export class Cloud {
   get state(): CloudState {
     // Restore only: whatever sits under the key (another itch game could have put it there) is never read.
     if (this.restoreOnly) return { code: null, on: false, last: 0, fp: '' };
-    if (!this.s) {
-      let raw: string | null;
-      try {
-        raw = localStorage.getItem(this.o.key);
-      } catch {
-        raw = null;
-      }
-      try {
-        this.s = readCloudState(raw);
-      } catch {
-        this.s = { code: null, on: false, last: 0, fp: '' };
-      }
+    return (this.s ??= this.stored());
+  }
+
+  private stored(): CloudState {
+    try {
+      return readCloudState(localStorage.getItem(this.o.key));
+    } catch {
+      return { code: null, on: false, last: 0, fp: '' };
     }
-    return this.s;
   }
 
   private store(): void {
@@ -199,7 +205,7 @@ export class Cloud {
 
   /** The game just saved: a copy goes up once things go quiet. */
   soon(): void {
-    if (this.restoreOnly || !this.state.on) return;
+    if (this.restoreOnly || !this.state.on || this.error === 'newer') return;
     this.dirty = true;
     if (this.timer === undefined) this.timer = setTimeout(() => void this.send(false), this.o.wait ?? 15000);
   }
@@ -208,6 +214,7 @@ export class Cloud {
     if (this.restoreOnly) return;
     this.state.on = on;
     this.error = '';
+    this.there = null;
     this.store();
     if (on) {
       this.dirty = true;
@@ -224,11 +231,44 @@ export class Cloud {
     void this.send(false);
   }
 
+  /** The player keeps this device's game: it replaces the other device's copy. */
+  keepMine(): void {
+    if (!this.there) return;
+    this.state.seen = fingerprint(this.there.backup);
+    this.there = null;
+    this.error = '';
+    this.store();
+    this.now();
+    this.tell();
+  }
+
+  /** Is the copy up there still the one this device sent or restored (or is there none)? If not, it's kept in `there`. */
+  private async look(code: string, sending: string): Promise<boolean> {
+    const r = await fetch(this.o.url + code, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (r.status !== 404) {
+      if (!r.ok) throw new Error(`cloud ${r.status}`);
+      const d = ((await r.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+      const c = this.state;
+      const savedAt = num(d.savedAt) ? d.savedAt : 0;
+      if (typeof d.code === 'string' && d.code && d.code !== sending) {
+        const print = fingerprint(d.code);
+        // Another tab here may have sent it. Before 1.17.1.0 only the time of the last copy was kept.
+        const mine = c.seen ? print === c.seen || print === c.tried || print === this.stored().seen : print === c.fp || savedAt <= c.last;
+        if (!mine) {
+          this.there = { backup: d.code, savedAt };
+          return false;
+        }
+      }
+    }
+    this.lookedAt = Date.now();
+    return true;
+  }
+
   async send(leaving: boolean): Promise<void> {
     clearTimeout(this.timer);
     this.timer = undefined;
     const c = this.state;
-    if (this.restoreOnly || !c.on || (!this.dirty && !this.force)) return;
+    if (this.restoreOnly || !c.on || (!this.dirty && !this.force) || this.error === 'newer') return;
     const busy = this.o.busy?.() ?? false;
     if (!leaving && (this.sending || busy)) {
       this.timer = setTimeout(() => void this.send(false), this.o.wait ?? 15000);
@@ -252,7 +292,9 @@ export class Cloud {
       this.dirty = false;
       return;
     }
-    if (leaving && code.length > KEEPALIVE_MAX) return; // too big to go as the page closes: it goes next time
+    // Too big to go as the page closes, or no telling whose copy is up there: it goes next time.
+    if (leaving && (code.length > KEEPALIVE_MAX || (c.code && Date.now() - this.lookedAt > LOOKED_FOR))) return;
+    const first = !c.code;
     if (!c.code) {
       c.code = newCloudCode();
       this.store();
@@ -262,6 +304,13 @@ export class Cloud {
     const was = this.force;
     this.force = false;
     try {
+      // Two devices can share a code: never replace a copy this one hasn't seen.
+      if (!leaving && !first && !(await this.look(c.code, code))) {
+        this.error = 'newer';
+        return;
+      }
+      c.tried = fingerprint(code);
+      this.store();
       const r = await fetch(this.o.url + c.code, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -276,6 +325,9 @@ export class Cloud {
       else {
         c.last = Date.now();
         c.fp = fp;
+        c.seen = c.tried;
+        delete c.tried;
+        this.lookedAt = Date.now();
         this.error = '';
         this.store();
       }
@@ -312,7 +364,7 @@ export class Cloud {
   }
 
   /** After a cloud copy has been checked and restored: this phone backs up to that code from now on. */
-  adopt(text: string, savedAt: number): void {
+  adopt(text: string, savedAt: number, backup = ''): void {
     const code = cleanCloudCode(text);
     if (!code || this.restoreOnly) return; // the itch copy forgets the code: nothing to keep in shared storage
     let fp = '';
@@ -323,9 +375,10 @@ export class Cloud {
       fp = '';
     }
     // The game on this phone is now the copy in the cloud: nothing to send until it changes.
-    this.s = { code, on: true, last: savedAt, fp };
+    this.s = { code, on: true, last: savedAt, fp, ...(backup ? { seen: fingerprint(backup) } : {}) };
     this.dirty = false;
     this.error = '';
+    this.there = null;
     this.store();
     this.tell();
   }
@@ -336,6 +389,7 @@ export class Cloud {
     if (this.restoreOnly) return 'Restore only';
     if (!c.on) return 'Off';
     if (this.error === 'offline') return 'Offline';
+    if (this.error === 'newer') return 'Paused';
     if (this.error) return 'Not sent';
     return c.last ? `Backed up ${ago(c.last)}` : 'On';
   }
@@ -350,6 +404,7 @@ export class Cloud {
         ? 'Off. Your cloud code below still holds the last copy that went up.'
         : 'Keeps a copy of your backup code online, so it survives a lost phone. Only the game is sent, under a private cloud code, with nothing about you.';
     if (this.error === 'offline') return 'Offline. It backs up once you’re connected again.';
+    if (this.error === 'newer') return 'Paused, because another device sent a different game to this cloud code. Choose which one to keep.';
     if (this.error === 'big') return 'This game is too big for cloud backup. Use a backup file instead.';
     if (this.error) return 'The last copy didn’t go through. It tries again by itself.';
     if (c.code) return 'Keep your cloud code somewhere safe, like a note or a screenshot. It’s the only way to bring this game back on a new phone.';

@@ -9,6 +9,13 @@ import { el } from './dom.ts';
 import { activePath, cloud, loadedWords, loadSlot, saveCareer, started } from './save.ts';
 
 const chair = (c: Career): string => (c.path === 'crown' ? 'Crown' : 'Defence');
+const count = (c: Career): string => `${chair(c)} (${c.record.length} finished case${c.record.length === 1 ? '' : 's'})`;
+
+/** What a cloud copy holds, in words: "Defence (5 finished cases) and Crown (2 finished cases)". */
+export function copyWords(backup: string): string {
+  const read = readCloudCopy(backup);
+  return read.ok ? read.careers.map(count).join(' and ') : 'a copy this game can’t read';
+}
 
 /** The code box, the button and its note. `done` gets the words to show once the careers are in. */
 export function cloudRestoreBlock(done: (words: string) => void, note = ''): HTMLElement[] {
@@ -38,8 +45,7 @@ export function cloudRestoreBlock(done: (words: string) => void, note = ''): HTM
       return;
     }
     const replaced = read.careers.filter((c) => started(loadSlot(c.path)));
-    const words = (c: Career) => `${chair(c)} (${c.record.length} finished case${c.record.length === 1 ? '' : 's'})`;
-    if (replaced.length && !window.confirm(`Replace your ${replaced.map(chair).join(' and ')} career on this device with the cloud copy: ${read.careers.map(words).join(' and ')}? This can’t be undone.`)) {
+    if (replaced.length && !window.confirm(`Replace your ${replaced.map(chair).join(' and ')} career on this device with the cloud copy: ${read.careers.map(count).join(' and ')}? This can’t be undone.`)) {
       status.textContent = '';
       return;
     }
@@ -47,7 +53,7 @@ export function cloudRestoreBlock(done: (words: string) => void, note = ''): HTM
     // because saving a career puts its chair in play.
     const now = activePath();
     for (const c of [...read.careers.filter((x) => x.path !== now), ...read.careers.filter((x) => x.path === now)]) saveCareer(c);
-    cloud.adopt(input.value, found.savedAt);
+    cloud.adopt(input.value, found.savedAt, found.backup);
     // The itch copy keeps no cloud code (adopt does nothing there), so it makes no promise to back up.
     done(cloud.restoreOnly ? read.careers.map(loadedWords).join(' ') : `${read.careers.map(loadedWords).join(' ')} This phone now backs up to the same cloud code.`);
   });

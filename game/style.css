@@ -152,6 +152,27 @@ html, body {
 
 /* Opening a case file (game/ui/opening.ts): a small card over the screen
    while the file downloads, or when it didn't. */
+/* A bar the player has to see, on any screen (game/ui/notice.ts). */
+.notice {
+  position: fixed;
+  z-index: 90;
+  inset: max(0.6rem, env(safe-area-inset-top)) 0.6rem auto;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--brass);
+  border-radius: 5px;
+  background: var(--parchment);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.notice p { margin: 0; }
+.notice .btn { flex: none; width: auto; min-height: 2.75rem; margin: 0; background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+
 .opening {
   position: fixed;
   left: 50%;
@@ -1628,6 +1649,9 @@ html.has-set #app { position: relative; z-index: 1; }
   --surface: transparent;
   display: flex;
   flex-direction: column;
+  /* The last resort on a small phone with larger text: scroll, so no button is ever out of reach (fitMoves, game/ui/play.ts). */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .trial > :not(.stage):not(.drawer) { position: relative; z-index: 1; }
 .stage--set {
@@ -1913,7 +1937,8 @@ html.has-set #app { position: relative; z-index: 1; }
   flex-direction: column;
 }
 .result-screen > :not(.stage) { position: relative; z-index: 1; }
-.verdict { flex: none; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: calc(70svh + (var(--text-scale, 1) - 1) * 40svh); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; }
+.verdict { flex: 0 1 auto; display: grid; gap: 0.6rem; padding: 0.9rem 0.9rem 0.75rem; max-height: calc(70svh + (var(--text-scale, 1) - 1) * 40svh); min-height: 0; grid-template-rows: minmax(9rem, 1fr) auto; overflow-y: auto; overscroll-behavior: contain; }
+/* The words always keep some room: with larger text the panel scrolls down to the last buttons. */
 .verdict__pages { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .verdict__more { grid-column: 1 / -1; }
 .verdict__page { display: none; align-content: start; gap: 0.5rem; }

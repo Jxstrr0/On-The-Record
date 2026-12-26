@@ -20,7 +20,7 @@ import { CourtStage, primeCourtOpening } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
 import { addToRecord, onRecord, updateRecord, type RecordEntry } from '../rules/career.ts';
 import { TUNING as T } from '../rules/tuning.ts';
-import { clearRun, keepQuick, loadCareer, loadQuick, loadRun, saveCareer, saveRun } from './save.ts';
+import { clearRun, keepQuick, loadQuick, loadRun, loadSlot, saveCareer, saveRun } from './save.ts';
 import { voiceButton } from '../voice/player.ts';
 import { budgetNow, budgetWords, helps, movedIn, patienceAt, plural, proofAt, signed, whyWords, type Moved } from './scores.ts';
 import { boardAt, boardShown, isSeated, officeTalk, setScene, type Gap, type SceneRequest } from './scene.ts';
@@ -75,6 +75,9 @@ export async function shareWords(text: string): Promise<'shared' | 'copied' | 'f
   }
 }
 
+/** How long new moves ignore a tap, in milliseconds. */
+const MOVES_SETTLE = 350;
+
 const KIND_LABEL: Record<Lead['kind'], string> = {
   interview: 'Interview',
   records: 'Records',
@@ -109,6 +112,8 @@ export class PlayScreen {
   private holdTrial = false;
   /** Set when this playthrough put the case on the career record. */
   private counted = false;
+  /** Just put there: the result page stamps it, once. */
+  private stamp = false;
   /** The 3D courtroom over the trial text (null outside the trial). */
   private stage: CourtStage | null = null;
 
@@ -129,6 +134,8 @@ export class PlayScreen {
   private dailyNote: DailyNote | null = null;
   /** Counts the day's verdict as it stands; set once there is one (leaving with an appeal still open). */
   private endDay: (() => void) | null = null;
+  /** Listening for the tab closing on the day's verdict (taken off again as the case is left). */
+  private atClose: (() => void) | null = null;
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -156,7 +163,7 @@ export class PlayScreen {
     this.daily = daily ?? null;
     // The case of the day plays the way a quick case does: nothing on a record, its place kept apart.
     this.quick = quick === true || !!daily;
-    const saved = fresh ? null : daily ? loadQuick('daily', c.id, daily.seed) : this.quick ? loadQuick('quick', c.id) : loadRun(c.id);
+    const saved = fresh ? null : daily ? loadQuick('daily', c.id, daily.seed) : this.quick ? loadQuick('quick', c.id) : loadRun(this.seat.path, c.id);
     // The day's seed is the same for everyone, so the same moves get the same rolls.
     const seed = saved?.seed ?? daily?.seed ?? `${c.id}-${Date.now().toString(36)}`;
     this.run = new CaseRun(c, seed, saved?.state, memory);
@@ -184,8 +191,9 @@ export class PlayScreen {
       return;
     }
     // A lost trial stays saved until it's appealed (or not), so the player can come back to it.
-    if (this.run.state.stage === 'done' && !this.run.canAppeal()) clearRun();
-    else saveRun({ caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
+    // A finished practice run doesn't: its result is already settled, so nothing is left in progress.
+    if (this.run.state.stage === 'done' && (!this.run.canAppeal() || !this.counted)) clearRun(this.seat.path);
+    else saveRun(this.seat.path, { caseId: this.c.id, seed: this.run.state.seed, state: this.run.state, counted: this.counted });
   }
 
   private name(id: string): string {
@@ -249,14 +257,12 @@ export class PlayScreen {
     const s = this.run.state;
     const landing = this.scene?.pin;
     const pins = pinsUp(board, s.followed.filter((id) => !(landing?.at === 'due' && landing.id === id)));
-    // The prep days the case began with, a career's extra ones included.
-    const days = this.c.investigation.leads.reduce((n, l) => n + (s.followed.includes(l.id) ? l.days : 0), s.daysLeft);
     return {
       board: {
         caseId: this.c.id,
         pins,
         strings: stringsUp(board, pins),
-        places: boardPlaces(this.c, days),
+        places: boardPlaces(this.c, this.run.prepDays),
         focus: !this.scene ? this.pickedPin : landing?.at === 'close' ? landing.id : null,
         gap: () => this.boardGap(),
         // The room can finish loading after the page is up: the Notes tab changes to match.
@@ -455,7 +461,7 @@ export class PlayScreen {
       this.stage?.close();
       this.stage = null;
       this.hush();
-      this.endDay?.();
+      this.closeDay();
       this.onQuit();
     });
     return el(
@@ -483,7 +489,7 @@ export class PlayScreen {
   /** Prep days as diamonds, for the pill. */
   private daysPill(): HTMLElement {
     const s = this.run.state;
-    const total = this.c.intake.prepDays;
+    const total = this.run.prepDays;
     return el(
       'span',
       { class: 'days-pill', 'aria-label': `${s.daysLeft} of ${total} prep days left` },
@@ -511,7 +517,7 @@ export class PlayScreen {
         el('dt', {}, this.otherSide()),
         el('dd', {}, this.name(c.counsel.opponent)),
         el('dt', {}, 'Prep'),
-        el('dd', {}, `${c.intake.prepDays} days · difficulty ${c.difficulty} of 5`),
+        el('dd', {}, `${this.run.prepDays} days · difficulty ${c.difficulty} of 5`),
       ),
     );
   }
@@ -1078,7 +1084,7 @@ export class PlayScreen {
   /** True when this playthrough would go on the record (the case isn't on it yet). */
   private firstPlay(): boolean {
     if (this.quick) return false;
-    return !onRecord(loadCareer(), this.c.id);
+    return !onRecord(loadSlot(this.seat.path), this.c.id);
   }
 
   /** A line saying this is the make-or-break case, for the offer and the pretrial sheet. */
@@ -1154,8 +1160,18 @@ export class PlayScreen {
     ui.page.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' && this.drawer) this.openDrawer(null);
     });
+    // Tapping quickly through the talk must not play the move that lands under the finger.
+    // (`detail` is 0 for a keyboard press, which has its own focus.)
+    ui.moves.addEventListener(
+      'click',
+      (ev) => {
+        if (ev.detail > 0 && performance.now() - this.movesAt < MOVES_SETTLE) ev.stopPropagation();
+      },
+      true,
+    );
     this.trialUi = ui;
     this.root.replaceChildren(ui.page);
+    new ResizeObserver(() => this.fitMoves()).observe(ui.page);
     this.drawSay();
   }
 
@@ -1650,6 +1666,9 @@ export class PlayScreen {
     }
   }
 
+  /** The moves that just appeared, and when: a tap meant for the Next that stood there isn't a move. */
+  private movesAt = 0;
+
   private act(a: Action): void {
     this.objecting = false;
     this.resting = false;
@@ -1658,8 +1677,20 @@ export class PlayScreen {
     this.run.update();
     this.picks.clear();
     // The verdict plays in the courtroom before the result page.
-    if (this.run.state.stage !== 'trial') this.holdTrial = true;
+    if (this.run.state.stage !== 'trial') {
+      this.holdTrial = true;
+      this.putOnRecord();
+    }
     this.render();
+  }
+
+  /** After a tick: the list is drawn again, and stays scrolled where the finger left it. */
+  private redrawPicks(t: Trial): void {
+    const list = () => this.trialUi?.moves.querySelector('.moves__scroll');
+    const at = list()?.scrollTop ?? 0;
+    this.drawMoves(t);
+    const now = list();
+    if (now) now.scrollTop = at;
   }
 
   /** The player's move: a prompt line, then up to a handful of buttons. Hidden while lines play. */
@@ -1673,6 +1704,7 @@ export class PlayScreen {
     // The gap the room shows through changes size with the moves: re-aim.
     if (was !== busy) requestAnimationFrame(() => this.stage?.refit());
     if (busy) return;
+    if (was) this.movesAt = performance.now();
     const prompt = t.prompt;
     const choices = t.choices();
     const s = t.state;
@@ -1694,7 +1726,7 @@ export class PlayScreen {
           const b = this.move(null, th.label, '', () => {
             if (on) this.picks.delete(th.id);
             else if (this.picks.size < need) this.picks.add(th.id);
-            this.drawMoves(t);
+            this.redrawPicks(t);
           }, on);
           // Each theme names the issues it helps you on (player experience suggestion 4). Not
           // "strengthens": the defence wants its issues low (studio playtest, 25 December 2026).
@@ -1815,7 +1847,7 @@ export class PlayScreen {
           const b = this.move(on && t.panel ? String(order) : null, c.label, '', () => {
             if (on) this.picks.delete(id);
             else if (this.picks.size < ap) this.picks.add(id);
-            this.drawMoves(t);
+            this.redrawPicks(t);
           }, on);
           // Each argument says whether it's on the record, and what's missing if
           // not (playtest round 1, finding 1): the rule stays, the surprise goes.
@@ -1854,7 +1886,31 @@ export class PlayScreen {
       scroller,
       foot ? el('div', { class: 'moves__foot' }, foot) : '',
     );
+    this.fitMoves();
     requestAnimationFrame(hint);
+  }
+
+  /**
+   * The moves shrink to fit under the rest of the page, but never so far that
+   * the button under the list goes off the screen: past that the page scrolls,
+   * and starts at the moves (a small phone, or larger text).
+   */
+  private fitMoves(): void {
+    const ui = this.trialUi;
+    const list = ui?.moves.querySelector<HTMLElement>('.moves__scroll');
+    if (!ui || !list || ui.moves.hidden) return;
+    const { page, moves } = ui;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const rest = [...moves.children].reduce((sum, x) => sum + (x === list ? 0 : x.getBoundingClientRect().height), 0);
+    const style = getComputedStyle(moves);
+    const frame = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) + parseFloat(style.rowGap) * (moves.childElementCount - 1) + 2;
+    const showing = (rems: number): void => {
+      moves.style.minHeight = `${Math.ceil(rest + frame + Math.min(list.scrollHeight, rems * rem))}px`;
+    };
+    showing(3.2);
+    if (page.scrollHeight <= page.clientHeight + 1) return;
+    showing(7); // scrolling anyway: room for a couple of rows
+    page.scrollTop = page.scrollHeight;
   }
 
   /** The player's actions this part, as dots: filled ones are left, hollow ones spent. Tap for how they work. */
@@ -2086,16 +2142,32 @@ export class PlayScreen {
     );
   }
 
+  /** The first finish of a case goes on the career record; replays are practice. At a trial's
+   *  end that is as the verdict comes in, so leaving before the result page changes nothing. */
+  private putOnRecord(): void {
+    if (this.quick || !this.run.state.result) return;
+    const career = loadSlot(this.seat.path);
+    if (onRecord(career, this.c.id)) return;
+    addToRecord(career, this.recordEntry());
+    saveCareer(career, false);
+    this.counted = this.stamp = true;
+  }
+
+  /** Leaving the case: count the day's verdict if there is one, and stop listening for the tab closing. */
+  private closeDay(): void {
+    this.endDay?.();
+    if (this.atClose) window.removeEventListener('pagehide', this.atClose);
+    this.atClose = null;
+  }
+
   private renderResult(): void {
     const s = this.run.state;
     const r = s.result;
     if (!r) return;
-    // The first finish of a case goes on the career record; replays are practice.
-    const career = loadCareer();
-    if (!this.quick && !onRecord(career, this.c.id)) {
-      addToRecord(career, this.recordEntry());
-      saveCareer(career);
-      this.counted = true;
+    this.putOnRecord();
+    const career = loadSlot(this.seat.path);
+    if (this.stamp) {
+      this.stamp = false;
       this.save();
       // Stamped on the file as it goes on the record.
       sfx('shot.stamp', { delay: 1.6 });
@@ -2222,27 +2294,33 @@ export class PlayScreen {
       this.resultPage = page;
       sfx('shot.page');
       draw();
-      (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus();
+      (panel.querySelector('.verdict__nav button') as HTMLElement | null)?.focus({ preventScroll: true });
+      panel.scrollTop = 0;
     };
     // Leaving with an appeal still open closes the day on the verdict as it stands.
     const closeDay = () => {
       if (this.daily && !this.dailyNote) this.dailyNote = this.daily.finish(r.outcome, r.points);
     };
     // The same from the ‹ at the top, or when the tab is closed on the verdict (studio playtest, 25 December 2026).
-    if (this.daily && !this.endDay) window.addEventListener('pagehide', () => this.endDay?.());
+    if (this.daily && !this.atClose) {
+      this.atClose = () => this.endDay?.();
+      window.addEventListener('pagehide', this.atClose);
+    }
     this.endDay = closeDay;
     const leave = (go: () => void) => {
-      closeDay();
+      this.closeDay();
       this.stage?.close();
       this.stage = null;
       go();
     };
     const quit = () => leave(this.onQuit);
     const again = () => {
-      closeDay();
+      // The appeal is still open: starting again accepts the verdict, so ask, as the docket does.
+      if (this.counted && this.run.canAppeal() && !window.confirm(`You haven't decided whether to appeal ${this.c.title}. Play it again and accept that verdict?`)) return;
+      this.closeDay();
       this.stage?.close();
       this.stage = null;
-      if (!this.quick) clearRun();
+      if (!this.quick) clearRun(this.seat.path);
       const fresh = new PlayScreen(this.root, this.c, this.onQuit, true, this.memory ?? this.run.state.memory, { ...this.seat, quick: this.quick, ...(this.daily ? { daily: this.daily } : {}) });
       void fresh;
     };
@@ -2441,9 +2519,9 @@ export class PlayScreen {
     const file = this.button('File the appeal', () => {
       this.run.appeal([...picked]);
       if (this.counted) {
-        const career = loadCareer();
+        const career = loadSlot(this.seat.path);
         updateRecord(career, this.recordEntry());
-        saveCareer(career);
+        saveCareer(career, false);
       }
       this.save();
       this.render();

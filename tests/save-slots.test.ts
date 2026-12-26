@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { CaseRun } from '../game/rules/caserun.ts';
 import { newCareer, type Career } from '../game/rules/career.ts';
 import { MINI } from './fixtures/mini-case.ts';
-import { activePath, clearSlot, cloudCopy, keepQuick, loadCareer, loadQuick, loadSlot, saveCareer, slotSummaries, useSlot } from '../game/ui/save.ts';
+import { activePath, clearRun, clearSlot, cloudCopy, keepQuick, kept, loadCareer, loadQuick, loadRun, loadSlot, onSaveTrouble, saveCareer, saveRun, slotSummaries, useSlot } from '../game/ui/save.ts';
 
 /** A plain in-memory stand-in for the browser's localStorage. */
 class MemoryStorage {
@@ -101,6 +101,23 @@ describe('save slots', () => {
     expect(loadSlot('defence').record).toHaveLength(0);
   });
 
+  it('keeps a case in its own chair while another tab has the other one in play', () => {
+    const run = new CaseRun(MINI, 's');
+    const open = { caseId: MINI.id, seed: 's', state: run.state };
+    saveCareer({ ...played('crown', 1), run: { ...open, caseId: 'theirs', state: { ...run.state, caseId: 'theirs' } } });
+    saveCareer(played('defence', 1));
+    useSlot('crown'); // the other tab
+    saveRun('defence', open);
+    expect(loadRun('defence', MINI.id)?.seed).toBe('s');
+    expect(loadSlot('crown').run?.caseId).toBe('theirs');
+    saveCareer(played('defence', 2), false);
+    clearRun('defence');
+    expect(loadSlot('defence').run).toBeNull();
+    expect(loadSlot('crown').run?.caseId).toBe('theirs');
+    expect(loadSlot('crown').record).toHaveLength(1);
+    expect(activePath()).toBe('crown');
+  });
+
   it('clears only its own key and touches nothing outside otr.', () => {
     store.setItem('someone.else', 'keep');
     saveCareer(played('defence', 1));
@@ -109,6 +126,40 @@ describe('save slots', () => {
     expect(store.getItem('someone.else')).toBe('keep');
     expect(store.getItem('otr.career.crown')).toBeNull();
     expect(store.keys().every((k) => k.startsWith('otr.') || k === 'someone.else')).toBe(true);
+  });
+});
+
+describe('storage that says no, or hands back a broken save', () => {
+  it('plays on from memory and says so when nothing can be written', () => {
+    const said: string[] = [];
+    const write = store.setItem.bind(store);
+    store.setItem = () => {
+      throw new Error('full');
+    };
+    saveCareer(played('crown', 2));
+    expect(activePath()).toBe('crown');
+    expect(loadCareer().record).toHaveLength(2);
+    expect(kept()).toBe(false);
+    onSaveTrouble((what) => said.push(what));
+    expect(said).toContain('unkept');
+    // Room again: the next save goes to the phone and memory steps aside.
+    store.setItem = write;
+    saveCareer(played('crown', 3));
+    expect(kept()).toBe(true);
+    expect(JSON.parse(store.getItem('otr.career.crown') ?? '{}').record).toHaveLength(3);
+  });
+
+  it('puts a save it can’t read aside before a new one replaces it', () => {
+    const cut = '{"v":1,"path":"defence","stage":3,"record":[{"caseId":"d1-01';
+    const said: string[] = [];
+    store.setItem('otr.career.defence', cut);
+    expect(loadCareer().record).toHaveLength(0);
+    onSaveTrouble((what) => said.push(what));
+    expect(said).toContain('unread');
+    saveCareer(newCareer('defence'));
+    saveCareer(played('defence', 1));
+    expect(store.getItem('otr.career.defence.unread')).toBe(cut);
+    expect(loadCareer().record).toHaveLength(1);
   });
 });
 
