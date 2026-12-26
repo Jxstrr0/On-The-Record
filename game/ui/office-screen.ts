@@ -43,13 +43,20 @@ const CALLER: Record<CareerPath, { name: string; line: string }> = {
   crown: { name: 'Fiona Crake', line: 'Disclosure first, then the witnesses. Your next file is on the desk.' },
 };
 
+/** Lets go of the desk drawn last. Another tab's save draws the desk again
+ *  (REDRAW in main.ts) without a button being tapped, and each 3D room holds
+ *  about 20 MB of pictures until it's let go. */
+let closeLast = (): void => {};
+
 export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
+  closeLast();
   officeSound(opts.path, opts.stage);
   let view: View | null = null;
   const close = () => {
     view?.dispose();
     view = null;
   };
+  closeLast = close;
   const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the home screen' }, '‹');
   back.addEventListener('click', () => {
     close();
