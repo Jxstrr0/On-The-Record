@@ -131,6 +131,8 @@ export class PlayScreen {
   private dailyNote: DailyNote | null = null;
   /** Counts the day's verdict as it stands; set once there is one (leaving with an appeal still open). */
   private endDay: (() => void) | null = null;
+  /** Listening for the tab closing on the day's verdict (taken off again as the case is left). */
+  private atClose: (() => void) | null = null;
   /** The case board: the tab showing and the lead picked to read. */
   private boardTab: 'leads' | 'notes' | 'file' = 'leads';
   private pickedLead: string | null = null;
@@ -458,7 +460,7 @@ export class PlayScreen {
       this.stage?.close();
       this.stage = null;
       this.hush();
-      this.endDay?.();
+      this.closeDay();
       this.onQuit();
     });
     return el(
@@ -2103,6 +2105,13 @@ export class PlayScreen {
     this.counted = this.stamp = true;
   }
 
+  /** Leaving the case: count the day's verdict if there is one, and stop listening for the tab closing. */
+  private closeDay(): void {
+    this.endDay?.();
+    if (this.atClose) window.removeEventListener('pagehide', this.atClose);
+    this.atClose = null;
+  }
+
   private renderResult(): void {
     const s = this.run.state;
     const r = s.result;
@@ -2244,10 +2253,13 @@ export class PlayScreen {
       if (this.daily && !this.dailyNote) this.dailyNote = this.daily.finish(r.outcome, r.points);
     };
     // The same from the ‹ at the top, or when the tab is closed on the verdict (studio playtest, 25 December 2026).
-    if (this.daily && !this.endDay) window.addEventListener('pagehide', () => this.endDay?.());
+    if (this.daily && !this.atClose) {
+      this.atClose = () => this.endDay?.();
+      window.addEventListener('pagehide', this.atClose);
+    }
     this.endDay = closeDay;
     const leave = (go: () => void) => {
-      closeDay();
+      this.closeDay();
       this.stage?.close();
       this.stage = null;
       go();
@@ -2256,7 +2268,7 @@ export class PlayScreen {
     const again = () => {
       // The appeal is still open: starting again accepts the verdict, so ask, as the docket does.
       if (this.counted && this.run.canAppeal() && !window.confirm(`You haven't decided whether to appeal ${this.c.title}. Play it again and accept that verdict?`)) return;
-      closeDay();
+      this.closeDay();
       this.stage?.close();
       this.stage = null;
       if (!this.quick) clearRun();
