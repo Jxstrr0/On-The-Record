@@ -95,7 +95,9 @@ own read of the diff is the real check.
   tests in `Jxstrr0/Kelbo.Website` `.github/worker/saves.js`), and Restore
   from cloud reads each part through `decodeSave`. It looks at the copy
   before it replaces it (1.17.1.0): if another device sent a different one
-  it pauses, and the player picks which to keep. The cloud code lives
+  it pauses, and the player picks which to keep. Every send says which copy
+  it means to replace (`over`, 1.17.2.0, Kelbo 26 December 2026), and a 409
+  means look again: never send without `over` to get through. The cloud code lives
   under `otr.cloud` on this phone only: never in a save, a backup code, or a
   request body. The itch.io copy keeps no cloud code (1.7.0.1, `restoreOnly`,
   `docs/ITCH.md`): every itch game shares one storage area, so there the key
