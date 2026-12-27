@@ -54,6 +54,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **27 December 2026, 1.17.2.0. Cloud backup: two phones saving in the same
+  moment** (Kelbo picked it for every game, 26 December 2026). Every copy
+  sent now says which one it means to replace (`over`), so the saves service
+  refuses it when another phone's landed in between. The game then looks
+  again and asks which to keep, as before. A lost answer, a second tab or a
+  quick close and reopen never asks. A copy that couldn't go as the page was
+  put away goes once you're back, without waiting for the next save. Nothing
+  on screen changed.
+  `tests/cloud-over.test.ts`.
+
 - **26 December 2026, 1.17.1.0. A round of bug fixes.** 26 bugs from the
   studio's bug hunt, the ones that cost progress first.
   - **Your record.** A verdict goes on the record as it comes in, so leaving

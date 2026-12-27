@@ -152,7 +152,7 @@ describe('two devices on one cloud code', () => {
       if (init?.method === 'PUT') {
         up = JSON.parse(init.body ?? '');
         puts.push(up!.code);
-        return Promise.resolve({ ok: true, status: 200 });
+        return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ ok: true }) });
       }
       return Promise.resolve(up ? { ok: true, status: 200, json: () => Promise.resolve(up) } : { ok: false, status: 404, json: () => Promise.resolve(null) });
     });

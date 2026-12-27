@@ -8,7 +8,10 @@
 // PUT /v1/<game>/<cloud code> with { savedAt, code }; GET the same address
 // brings it back. The Worker only checks the copy looks like this game's
 // code: the game runs it through its own restore, with every save check,
-// before using it.
+// before using it. A PUT also says which copy it means to replace (`over`, the
+// service's own `receivedAt` from the look before it, 0 for none), so two phones
+// saving in the same moment can't replace each other: the later one gets a 409,
+// looks again, and the usual rules decide (1.17.2.0).
 //
 // The cloud code: 16 letters and numbers made on this phone (about 79 bits,
 // so nobody can guess one). It is the only key to the copy, so it lives in
@@ -99,6 +102,12 @@ export function fingerprint(str: string): string {
   return [h1, h2, h3, h4].map((h) => (h >>> 0).toString(16).padStart(8, '0')).join('');
 }
 
+/** The service's own time for a copy, or undefined from an answer without one: then a send says nothing about what it replaces. */
+const receipt = (d: unknown): number | undefined => {
+  const t = (d as { receivedAt?: unknown } | null)?.receivedAt;
+  return num(t) && Number.isSafeInteger(t) ? t : undefined;
+};
+
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= MAX_TIME;
 
 /** This phone's cloud settings from storage text; anything odd reads as "off, no code". */
@@ -138,6 +147,10 @@ export class Cloud {
   private force = false;
   /** When the copy up there was last known to be this device's own. */
   private lookedAt = 0;
+  /** That copy's `receivedAt`, sent as `over`: 0 when there was none, undefined when the service didn't say. */
+  private over: number | undefined;
+  /** This device's settings as another tab may have left them, just before a send here wrote over them. */
+  private beside: CloudState | null = null;
   /** '', 'offline', 'failed', 'big', or 'newer': another device sent a different game, so nothing goes up until the player chooses. */
   error = '';
   /** With 'newer': the copy up there. Someone else's data until the game's own restore has checked it. */
@@ -245,23 +258,45 @@ export class Cloud {
   /** Is the copy up there still the one this device sent or restored (or is there none)? If not, it's kept in `there`. */
   private async look(code: string, sending: string): Promise<boolean> {
     const r = await fetch(this.o.url + code, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    let over: number | undefined = 0;
     if (r.status !== 404) {
       if (!r.ok) throw new Error(`cloud ${r.status}`);
-      const d = ((await r.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+      const d = ((await r.json()) ?? {}) as Record<string, unknown>;
+      over = receipt(d);
       const c = this.state;
       const savedAt = num(d.savedAt) ? d.savedAt : 0;
-      if (typeof d.code === 'string' && d.code && d.code !== sending) {
+      if (typeof d.code === 'string' && d.code) {
         const print = fingerprint(d.code);
         // Another tab here may have sent it. Before 1.17.1.0 only the time of the last copy was kept.
-        const mine = c.seen ? print === c.seen || print === c.tried || print === this.stored().seen : print === c.fp || savedAt <= c.last;
+        const mine =
+          d.code === sending ||
+          [c, this.stored(), this.beside].some((s) => s && (print === s.seen || print === s.tried)) ||
+          (!c.seen && (print === c.fp || savedAt <= c.last));
         if (!mine) {
           this.there = { backup: d.code, savedAt };
           return false;
         }
+        c.seen = print; // so it stays this device's own if the next answer is lost too
       }
     }
+    this.over = over;
     this.lookedAt = Date.now();
     return true;
+  }
+
+  private put(c: CloudState, code: string, leaving: boolean): Promise<Response> {
+    this.beside = this.stored();
+    c.tried = fingerprint(code);
+    this.store();
+    return fetch(this.o.url + c.code, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ savedAt: Date.now(), code, over: this.over }), // an undefined `over` is left out
+      keepalive: leaving,
+      cache: 'no-store',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
   }
 
   async send(leaving: boolean): Promise<void> {
@@ -270,11 +305,9 @@ export class Cloud {
     const c = this.state;
     if (this.restoreOnly || !c.on || (!this.dirty && !this.force) || this.error === 'newer') return;
     const busy = this.o.busy?.() ?? false;
-    if (!leaving && (this.sending || busy)) {
-      this.timer = setTimeout(() => void this.send(false), this.o.wait ?? 15000);
-      return;
-    }
-    if (leaving && busy) return;
+    // The page may only be hidden, not closing: whatever waits here still goes once the player is back.
+    const later = (): void => void (this.timer = setTimeout(() => void this.send(false), this.o.wait ?? 15000));
+    if (this.sending || busy) return later();
     let code: string | null;
     let fpOf: string | null = null;
     try {
@@ -293,10 +326,16 @@ export class Cloud {
       return;
     }
     // Too big to go as the page closes, or no telling whose copy is up there: it goes next time.
-    if (leaving && (code.length > KEEPALIVE_MAX || (c.code && Date.now() - this.lookedAt > LOOKED_FOR))) return;
+    if (leaving && (code.length > KEEPALIVE_MAX || (c.code && Date.now() - this.lookedAt > LOOKED_FOR))) return later();
+    if (leaving && c.code) {
+      // Another tab here has sent one since this tab looked: the service would turn this one away.
+      const s = this.stored();
+      if (s.code === c.code && (s.seen !== c.seen || s.tried !== c.tried)) return later();
+    }
     const first = !c.code;
     if (!c.code) {
       c.code = newCloudCode();
+      this.over = 0;
       this.store();
     }
     this.dirty = false;
@@ -309,33 +348,35 @@ export class Cloud {
         this.error = 'newer';
         return;
       }
-      c.tried = fingerprint(code);
-      this.store();
-      const r = await fetch(this.o.url + c.code, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ savedAt: Date.now(), code }),
-        keepalive: leaving,
-        cache: 'no-store',
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-      });
+      let r = await this.put(c, code, leaving);
+      if (r.status === 409) {
+        // Another copy landed in between, and nothing was written. This device's own (a second tab, a send whose
+        // answer got lost) is replaced, once; anyone else's is the player's to choose.
+        if (!(await this.look(c.code, code))) {
+          this.error = 'newer';
+          return;
+        }
+        r = await this.put(c, code, leaving);
+      }
       if (r.status === 413) this.error = 'big';
       else if (!r.ok) throw new Error(`cloud ${r.status}`);
       else {
+        const d: unknown = await r.json().catch(() => null);
+        this.over = receipt(d);
+        this.lookedAt = d ? Date.now() : 0;
         c.last = Date.now();
         c.fp = fp;
         c.seen = c.tried;
         delete c.tried;
-        this.lookedAt = Date.now();
         this.error = '';
         this.store();
       }
     } catch {
       this.dirty = true;
       this.force = was;
+      this.lookedAt = 0; // it may have landed: a closing send waits for a fresh look
       this.error = typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'failed';
-      if (!leaving) this.timer = setTimeout(() => void this.send(false), 60000);
+      this.timer = setTimeout(() => void this.send(false), 60000);
     } finally {
       this.sending = false;
       this.tell();
@@ -379,6 +420,7 @@ export class Cloud {
     this.dirty = false;
     this.error = '';
     this.there = null;
+    this.lookedAt = 0; // that look may have been at another code
     this.store();
     this.tell();
   }
