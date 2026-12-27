@@ -305,11 +305,9 @@ export class Cloud {
     const c = this.state;
     if (this.restoreOnly || !c.on || (!this.dirty && !this.force) || this.error === 'newer') return;
     const busy = this.o.busy?.() ?? false;
-    if (this.sending || (!leaving && busy)) {
-      this.timer = setTimeout(() => void this.send(false), this.o.wait ?? 15000);
-      return;
-    }
-    if (leaving && busy) return;
+    // The page may only be hidden, not closing: whatever waits here still goes once the player is back.
+    const later = (): void => void (this.timer = setTimeout(() => void this.send(false), this.o.wait ?? 15000));
+    if (this.sending || busy) return later();
     let code: string | null;
     let fpOf: string | null = null;
     try {
@@ -328,11 +326,11 @@ export class Cloud {
       return;
     }
     // Too big to go as the page closes, or no telling whose copy is up there: it goes next time.
-    if (leaving && (code.length > KEEPALIVE_MAX || (c.code && Date.now() - this.lookedAt > LOOKED_FOR))) return;
+    if (leaving && (code.length > KEEPALIVE_MAX || (c.code && Date.now() - this.lookedAt > LOOKED_FOR))) return later();
     if (leaving && c.code) {
       // Another tab here has sent one since this tab looked: the service would turn this one away.
       const s = this.stored();
-      if (s.code === c.code && (s.seen !== c.seen || s.tried !== c.tried)) return;
+      if (s.code === c.code && (s.seen !== c.seen || s.tried !== c.tried)) return later();
     }
     const first = !c.code;
     if (!c.code) {
@@ -376,8 +374,9 @@ export class Cloud {
     } catch {
       this.dirty = true;
       this.force = was;
+      this.lookedAt = 0; // it may have landed: a closing send waits for a fresh look
       this.error = typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'failed';
-      if (!leaving) this.timer = setTimeout(() => void this.send(false), 60000);
+      this.timer = setTimeout(() => void this.send(false), 60000);
     } finally {
       this.sending = false;
       this.tell();

@@ -162,6 +162,19 @@ describe('this device’s own copies never ask', () => {
     expect(await upThere()).toBe('a2');
   });
 
+  it('an answer lost, one more save, and the page closed before the retry', async () => {
+    const { a, ga } = await twoPhones();
+    lose = 'answer';
+    await save(a, ga, 'a2');
+    log = [];
+    await save(a, ga, 'a3', true);
+    expect(log).toEqual([]); // it would be refused, and a2 forgotten
+    const again = page('a', ga);
+    await save(again, ga, 'a4');
+    expect(again.error).toBe('');
+    expect(await upThere()).toBe('a4');
+  });
+
   it('an answer lost, then a send that never got there', async () => {
     const { a, ga } = await twoPhones();
     lose = 'answer';
@@ -235,6 +248,49 @@ describe('this device’s own copies never ask', () => {
     await a.send(false);
     expect(a.error).toBe('');
     expect(await upThere()).toBe('a3');
+  });
+});
+
+describe('only switching apps: what a closing send left waiting still goes, with no new save', () => {
+  beforeEach(() => void vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }));
+  afterEach(() => void vi.useRealTimers());
+  const back = async (is: string): Promise<void> => {
+    await vi.advanceTimersByTimeAsync(2e6);
+    await vi.waitFor(async () => expect(await upThere()).toBe(is));
+    await vi.waitFor(() => expect(vi.getTimerCount()).toBe(0)); // and then it's quiet
+  };
+
+  it('on a page that hasn’t looked yet', async () => {
+    const { ga } = await twoPhones();
+    await save(page('a', ga), ga, 'a2', true);
+    expect(await upThere()).toBe('start');
+    await back('a2');
+  });
+
+  it('after a send that failed', async () => {
+    const { a, ga } = await twoPhones();
+    lose = 'request';
+    await save(a, ga, 'a2');
+    await a.send(true);
+    expect(await upThere()).toBe('start');
+    await back('a2');
+  });
+
+  it('after a closing send that failed', async () => {
+    const { a, ga } = await twoPhones();
+    lose = 'request';
+    await save(a, ga, 'a2', true);
+    await back('a2');
+  });
+
+  it('when another tab has sent since', async () => {
+    const { a, ga } = await twoPhones();
+    const tab = page('a', ga);
+    await save(tab, ga, 'a2');
+    await save(a, ga, 'a3');
+    await save(tab, ga, 'a4', true);
+    expect(await upThere()).toBe('a3');
+    await back('a4');
   });
 });
 
