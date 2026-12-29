@@ -33,7 +33,7 @@ npm run build
 node scripts/itch-zip.mjs
 ```
 
-It lands in `itch/` (ignored by git). At 1.6.1.0 it is **988 files and about 376 MB**. itch's limits are 1,000 files, 500 MB unpacked and 200 MB a file, and the script stops if the game passes one. Nearly all of it is `proof/` (the courtrooms and people). Before adding more scenes or people, plan to move `proof/` to the asset host, or pack it into fewer files.
+It lands in `itch/` (ignored by git). At 1.17.2.1 it is **983 files and about 387 MB**. itch's limits are 1,000 files, 500 MB unpacked and 200 MB a file, and the script stops if the game passes one. The build itself has 1,168 files, so the script packs the people's 186 manifests into one, `proof/people/all.json`, and the itch copy reads that (`readManifest`, `game/render/person.ts`). Nearly all the size is `proof/` (the courtrooms and people). There is room for about 17 more files: before adding more cases or people, pack something else the same way (`voice/words/` is 124 files) or move `proof/` to the asset host.
 
 ## Upload settings (the game's itch edit page)
 

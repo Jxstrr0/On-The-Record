@@ -23,7 +23,14 @@ const walk = (rel) => {
   if (fs.statSync(abs).isFile()) return SKIP.has(rel) ? [] : [rel];
   return fs.readdirSync(abs).sort().flatMap((n) => (n.startsWith('.') ? [] : walk(rel ? `${rel}/${n}` : n)));
 };
-const list = walk('');
+// Each 3D person has a small manifest of their own. Itch counts files, so they go in as one,
+// people/all.json, which the game reads there instead (readManifest in game/render/person.ts).
+const PEOPLE = 'proof/people';
+const readPeople = (file) => JSON.parse(fs.readFileSync(path.join(DIST, PEOPLE, `${file}.json`), 'utf8'));
+const ids = readPeople('cast').people.map((p) => p.id);
+const packed = new Map([[`${PEOPLE}/all.json`, Buffer.from(JSON.stringify(Object.fromEntries(ids.map((id) => [id, readPeople(id)]))))]]);
+const inPack = new Set(ids.map((id) => `${PEOPLE}/${id}.json`));
+const list = [...walk('').filter((rel) => !inPack.has(rel)), ...packed.keys()];
 
 const CRC = new Uint32Array(256).map((_, n) => {
   let c = n;
@@ -42,7 +49,7 @@ let offset = 0;
 let total = 0;
 const STORE = /\.(mp3|ogg|jpg|jpeg|png|webp|glb|ktx2|woff2?)$/i; // already squeezed
 for (const rel of list) {
-  const data = fs.readFileSync(path.join(DIST, rel));
+  const data = packed.get(rel) ?? fs.readFileSync(path.join(DIST, rel));
   total += data.length;
   if (data.length > LIMIT.one) throw new Error(`${rel} is over itch's 200 MB a file`);
   const deflate = !STORE.test(rel);
