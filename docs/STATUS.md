@@ -54,6 +54,11 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **29 December 2026, 1.17.2.1. The itch.io copy fits again.** The game had
+  grown to 1,168 files and itch takes 1,000, so `scripts/itch-zip.mjs` now
+  packs the 186 people manifests into one file (983 files). Only the itch
+  copy reads it; nothing changed on ontherecord.longlight.games.
+
 - **27 December 2026, 1.17.2.0. Cloud backup: two phones saving in the same
   moment** (Kelbo picked it for every game, 26 December 2026). Every copy
   sent now says which one it means to replace (`over`), so the saves service

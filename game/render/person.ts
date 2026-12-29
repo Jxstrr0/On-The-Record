@@ -13,6 +13,7 @@ import { Hands, planGestures } from './gestures.ts';
 import type { Emotion } from '../rules/types.ts';
 import { lighterFiles, voiceVolume } from '../settings.ts';
 import { stopLine, watchVoice } from '../sound/engine.ts';
+import { ON_ITCH } from '../ui/on-itch.ts';
 
 export interface PersonManifest {
   glb: string;
@@ -282,10 +283,7 @@ export class Person {
    *  look is always dressed (its scalp is painted in the game), in the
    *  player's own hair colour, skin tone and beard if given. */
   static async load(loader: GLTFLoader, dir: string, id: string, look?: Look): Promise<Person> {
-    const manifest = (await fetch(`${dir}people/${id}.json`).then((r) => {
-      if (!r.ok) throw new Error(`No 3D person "${id}"`);
-      return r.json();
-    })) as PersonManifest;
+    const manifest = await readManifest(dir, id);
     // Phones take the copy with half-size textures. A player look has none
     // (tools/pack-lib.mjs hasSmall): the look picker shows it up close.
     const file = (lighterFiles() && manifest.small) || manifest.glb;
@@ -687,6 +685,27 @@ export class Person {
 // colour is swapped for the new one, scaled by how much lighter or darker
 // that texel is than the region's average, so folds, seams and stitching
 // stay. Skin, shoes, belts, stripes and the like keep their colour.
+
+let packed: Promise<Record<string, PersonManifest>> | null = null;
+
+/** A person's manifest: a file each, except in the itch.io copy, where
+ *  scripts/itch-zip.mjs packs them all into people/all.json (itch takes at
+ *  most 1,000 files). */
+async function readManifest(dir: string, id: string): Promise<PersonManifest> {
+  const read = async <T>(file: string): Promise<T> => {
+    const r = await fetch(`${dir}people/${file}.json`);
+    if (!r.ok) throw new Error(`No 3D person "${id}"`);
+    return (await r.json()) as T;
+  };
+  if (!ON_ITCH) return read<PersonManifest>(id);
+  packed ??= read<Record<string, PersonManifest>>('all').catch((e: unknown) => {
+    packed = null; // offline just now: ask again next time
+    throw e;
+  });
+  const manifest = (await packed)[id];
+  if (!manifest) throw new Error(`No 3D person "${id}"`);
+  return manifest;
+}
 
 /** Dress a loaded person (its glTF scene) as a character: loads the mask
  *  and recolours the materials. Returns the mask, for dispose(); null when
