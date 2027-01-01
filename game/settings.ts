@@ -10,6 +10,7 @@
 //   otr.music     music, 0 to 100 (default 50)
 //   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
 //   otr.alllines  "on" shows a scene's lines as one list ("All lines") until switched back
+//   otr.pace      "wait": in court each line waits for Next; unset plays on
 //   otr.detail    "sharp" or "light": the 3D files to download (lighterFiles); unset is Auto
 //   otr.menu      "lilac" turns the menus lilac, for a Longlight Supporter (applyMenuTheme)
 
@@ -22,6 +23,7 @@ const SFX_KEY = 'otr.sfx';
 const MUSIC_KEY = 'otr.music';
 const TEXT_KEY = 'otr.textsize';
 const ALL_LINES_KEY = 'otr.alllines';
+const PACE_KEY = 'otr.pace';
 const DETAIL_KEY = 'otr.detail';
 const MENU_KEY = 'otr.menu';
 
@@ -50,10 +52,17 @@ function level(key: string, fallback: number): number {
 
 /** The text sizes on offer, as a scale of the normal size. */
 export const TEXT_SIZES = [
-  { scale: 1, label: 'Standard' },
-  { scale: 1.125, label: 'Large' },
-  { scale: 1.25, label: 'Larger' },
+  { value: 1, label: 'Standard' },
+  { value: 1.125, label: 'Large' },
+  { value: 1.25, label: 'Larger' },
 ] as const;
+
+/** How lines move on in court with the 3D room showing: by themselves, or only when the player says. */
+export const PACES = [
+  { value: 'play', label: 'Play on' },
+  { value: 'wait', label: 'Wait for me' },
+] as const;
+export type Pace = (typeof PACES)[number]['value'];
 
 /** Which 3D files to download. "auto" takes the light ones on a phone-sized
  *  screen or when the browser asks to save data (lighterFiles). */
@@ -116,6 +125,13 @@ export const settings = {
   set allLines(on: boolean) {
     write(ALL_LINES_KEY, on ? 'on' : 'off');
   },
+  /** The court's pace, one of PACES. */
+  get pace(): Pace {
+    return read(PACE_KEY) === 'wait' ? 'wait' : 'play';
+  },
+  set pace(v: Pace) {
+    write(PACE_KEY, v);
+  },
   /** 3D detail, one of DETAILS. */
   get detail(): Detail {
     const v = read(DETAIL_KEY);
@@ -135,7 +151,7 @@ export const settings = {
   /** The text scale, one of TEXT_SIZES. */
   get textScale(): number {
     const n = Number(read(TEXT_KEY) ?? 1);
-    return TEXT_SIZES.some((s) => s.scale === n) ? n : 1;
+    return TEXT_SIZES.some((s) => s.value === n) ? n : 1;
   },
   set textScale(n: number) {
     write(TEXT_KEY, String(n));

@@ -7,14 +7,15 @@
 // A moment is a list of steps. Each step puts the office set where it wants
 // it (scene.ts) and shows one glass box at the bottom: a line of talk, a
 // title card, or the credits. Lines move on by themselves after a reading
-// pause, and Next moves on at once; Skip leaves for the docket, where the
+// pause (unless Settings says to wait for the player), and Next moves on at once; Skip leaves for the docket, where the
 // review or ending stays written out as before. With 3D off the same steps
 // play over the plain backdrop. A line with a recording (its `voice` key,
 // see game/voice/extras.ts) is spoken, and moves on a beat after the voice
 // ends instead of after the reading pause.
 
-import { el, whenSeen } from './dom.ts';
+import { el, fadeIn, whenSeen } from './dom.ts';
 import { setScene, type SceneRequest } from './scene.ts';
+import { settings } from '../settings.ts';
 import { cancelShots, preload, preloadMusic, setMusic, sfx, sting, stopSting } from '../sound/engine.ts';
 import type { MusicId, ShotId } from '../sound/mix.ts';
 import { playTake, primeVoice, stopVoice } from '../voice/player.ts';
@@ -147,6 +148,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     box.className = 'moment__box glass moment__box--talk';
     const text = el('p', { class: 'say__text' }, l.text);
     text.addEventListener('click', advance);
+    fadeIn(text);
     box.replaceChildren(
       el('span', { class: 'say__name' }, l.speaker),
       text,
@@ -159,14 +161,17 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     // The line after this one (or the next step's first), fetched while this one plays.
     const after = s.lines[line + 1] ?? nextTalk(step + 1);
     primeVoice([l.voice, after?.voice]);
+    /** Move on by itself after this long, unless lines wait for the player. */
+    const ease = (ms: number): void => {
+      if (settings.pace === 'play') later(ms, advance);
+    };
     const spoken =
       !!l.voice &&
       playTake(l.voice, (played) => {
         if (done || at.step !== step || at.line !== line) return;
-        later(played ? 900 : readingMs(l.text), advance);
+        ease(played ? 900 : readingMs(l.text));
       });
-    if (spoken) later(readingMs(l.text) + 20000, advance);
-    else later(readingMs(l.text), advance);
+    ease(readingMs(l.text) + (spoken ? 20000 : 0));
   };
 
   const drawCard = (s: Extract<MomentStep, { kind: 'card' }>): void => {

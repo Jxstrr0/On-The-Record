@@ -34,6 +34,7 @@ import { benchMoments, benchOpen, benchPlans, benchProgress, benchTally, courtOf
 import { renderChambers, type BenchBrief } from './ui/chambers.ts';
 import { BenchScreen } from './ui/bench-screen.ts';
 import { renderReview } from './ui/review-screen.ts';
+import { startKeys } from './ui/keys.ts';
 import { notice } from './ui/notice.ts';
 import { playMoment, type MomentLine, type MomentStep } from './ui/moment.ts';
 import type { Frame } from './render/office.ts';
@@ -48,6 +49,9 @@ const TROUBLE: Record<SaveTrouble, string> = {
   newer: 'Cloud backup is paused: another device sent a different career to your cloud code. Choose which one to keep in Saves.',
 };
 onSaveTrouble((what) => notice(TROUBLE[what]));
+
+// A keyboard plays the whole game (PCs, and tablets with one).
+startKeys();
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();

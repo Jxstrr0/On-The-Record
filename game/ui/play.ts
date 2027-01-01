@@ -14,7 +14,10 @@ import { isCrown } from '../rules/appeal.ts';
 import { attentionWord, leanWord } from '../rules/jury.ts';
 import { pressChance, type Action, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
-import { el } from './dom.ts';
+import { ask } from './dialog.ts';
+import { gameMenuButton } from './game-menu.ts';
+import { numbered } from './keys.ts';
+import { arrive, el, fadeIn } from './dom.ts';
 import { openFeedback } from './feedback.ts';
 import { CourtStage, primeCourtOpening } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
@@ -171,6 +174,12 @@ export class PlayScreen {
     this.render();
   }
 
+  /** The screen over the courtroom: the trial, or its result. */
+  private get page(): HTMLElement | null {
+    const trial = this.trialUi?.page;
+    return trial?.isConnected ? trial : this.root.querySelector<HTMLElement>('.result-screen');
+  }
+
   private get c(): CaseFile {
     return this.run.c;
   }
@@ -207,7 +216,7 @@ export class PlayScreen {
   }
 
 
-  private button(label: string, onClick: () => void, cls = 'btn', extra: Record<string, string | boolean | undefined> = {}): HTMLButtonElement {
+  private button(label: string, onClick: () => unknown, cls = 'btn', extra: Record<string, string | boolean | undefined> = {}): HTMLButtonElement {
     const b = el('button', { class: cls, type: 'button', ...extra }, label);
     b.addEventListener('click', onClick);
     return b;
@@ -243,6 +252,8 @@ export class PlayScreen {
     else if (stage === 'pretrial') this.renderPretrial();
     else if (stage === 'trial') this.renderTrial();
     else this.renderResult();
+    numbered(this.root.querySelectorAll('button.lead-card, .pick-card'));
+    arrive(this.root.firstElementChild, `case ${this.scene ? 'scene' : stage}`);
     // After the page is laid out: a pinned board is framed in the gap it leaves.
     if (onSet) this.showOffice(shot);
     this.save();
@@ -457,12 +468,25 @@ export class PlayScreen {
   /** The top bar on the set: back to the docket, the case, the step, and a pill. */
   private hud(step: string, pill: Node | string | null): HTMLElement {
     const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': this.quick ? 'Back to the start' : 'Back to your docket' }, '‹');
-    back.addEventListener('click', () => {
+    const leave = () => {
       this.stage?.close();
       this.stage = null;
       this.hush();
       this.closeDay();
       this.onQuit();
+    };
+    back.addEventListener('click', leave);
+    const menu = gameMenuButton({
+      where: () => [this.c.title, this.root.querySelector('.hud__sub')?.textContent || step].filter(Boolean).join(' · '),
+      help: this.helpLines(),
+      leave: { label: this.quick ? 'Back to the start' : 'Back to your docket', note: 'Your place is kept as you play.', go: leave },
+      on3d: (on) => {
+        if (!this.stage) return false;
+        this.stage.setLive(on);
+        this.drawSay();
+        return true;
+      },
+      onOpen: (open) => this.stage?.pause(open),
     });
     return el(
       'header',
@@ -470,7 +494,21 @@ export class PlayScreen {
       back,
       el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, this.c.title), el('span', { class: 'hud__sub' }, step)),
       pill ? el('span', { class: 'hud__pill' }, pill) : null,
+      menu,
     );
+  }
+
+  /** How this part of the case is played, for the game menu. */
+  private helpLines(): string[] {
+    const { stage } = this.run.state;
+    if (stage === 'investigation')
+      return ['Pick a lead to read it, then follow it. Each costs prep days, and there are more leads than days.', 'What you learn is pinned to Notes. In court you can only use what you found.', 'When you have what you need, go to pretrial.'];
+    if (stage === 'pretrial')
+      return ['Pick the story you will tell: the one your notes back best.', 'You can bring one motion, or none. It works when your notes support it.', 'Then go to court.'];
+    if (stage === 'trial' || this.holdTrial)
+      return [this.goalWords(this.run.trial), 'Every move costs actions. What a witness says goes on the record, and a closing argument lands only if the record backs it.', 'A bad objection or an argument with nothing behind it costs patience.', 'Board explains the numbers; Log has every line so far.'];
+    if (stage === 'done') return ['The result goes on your record. A lost trial can be appealed once.', 'What you missed shows the leads and arguments you left behind.'];
+    return ['Hear the file out, then open the case board.', 'You investigate first, settle your approach at pretrial, then argue it in court.'];
   }
 
   /** A scene's lines for the subtitles. Each person's first line in the scene
@@ -891,8 +929,8 @@ export class PlayScreen {
         el(
           'div',
           { class: 'sheet__row' },
-          this.button('Take the deal', () => {
-            if (!window.confirm(`Take the deal? ${offer.label}. The case ends here as a partial result.${this.seat.makeOrBreak && this.firstPlay() ? ' This is your make-or-break case: only a win earns the promotion.' : ''}`)) return;
+          this.button('Take the deal', async () => {
+            if (!(await ask({ title: 'Take the deal?', text: `${offer.label}. The case ends here as a partial result.${this.seat.makeOrBreak && this.firstPlay() ? ' This is your make-or-break case: only a win earns the promotion.' : ''}`, yes: 'Take the deal', no: 'Not yet' }))) return;
             this.run.acceptOffer();
             this.render();
           }, 'btn btn--primary'),
@@ -1025,11 +1063,11 @@ export class PlayScreen {
       // Withdrawing pays a partial result only when it's fair: the file looked
       // into, and still short of the proof (Kelbo's choice, playtest round 2, finding 27).
       const withdraw = this.run.canWithdraw()
-        ? this.button('Withdraw the charge instead', () => {
+        ? this.button('Withdraw the charge instead', async () => {
             const partial = recordPoints(this.c.difficulty, 'partial');
             const quarter = recordPoints(this.c.difficulty, 'withdrawnProvable');
             const mob = this.seat.makeOrBreak && this.firstPlay() ? ' This is your make-or-break case: only a win earns the promotion.' : '';
-            if (!window.confirm(`Withdraw the charge? The case ends here. If the file you built truly can't prove it, that's a partial result: ${partial} record points. Dropping a charge you could have proved, or one you never looked into, earns ${quarter}.${mob}`)) return;
+            if (!(await ask({ title: 'Withdraw the charge?', text: `The case ends here. If the file you built truly can't prove it, that's a partial result: ${partial} record points. Dropping a charge you could have proved, or one you never looked into, earns ${quarter}.${mob}`, yes: 'Withdraw it', no: 'Keep the charge' }))) return;
             this.run.withdraw();
             this.render();
           }, 'folder__link sheet__withdraw')
@@ -1148,7 +1186,7 @@ export class PlayScreen {
     const ui = {
       page: el('div', { class: 'screen screen--set trial' }),
       sub: hud.querySelector('.hud__sub') as HTMLElement,
-      pill: (hud.querySelector('.hud__pill') ?? hud.appendChild(el('span', { class: 'hud__pill' }))) as HTMLElement,
+      pill: (hud.querySelector('.hud__pill') ?? hud.insertBefore(el('span', { class: 'hud__pill' }), hud.querySelector('.hud__menu'))) as HTMLElement,
       strip: el('section', { class: 'strip glass', 'aria-label': t.panel ? 'Grounds of appeal' : 'Issues' }),
       tools: el('div', { class: 'trial__tools' }),
       say: el('section', { class: 'say say--live glass', 'aria-label': 'In court' }),
@@ -1158,7 +1196,9 @@ export class PlayScreen {
     ui.page.append(stage.el, hud, el('div', { class: 'trial__top' }, ui.strip, ui.tools), el('div', { class: 'set__window', 'aria-hidden': 'true' }), ui.say, ui.moves, ui.drawer);
     // Escape closes a drawer.
     ui.page.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && this.drawer) this.openDrawer(null);
+      if (ev.key !== 'Escape' || !this.drawer) return;
+      ev.preventDefault(); // or it would open the game menu too (keys.ts)
+      this.openDrawer(null);
     });
     // Tapping quickly through the talk must not play the move that lands under the finger.
     // (`detail` is 0 for a keyboard press, which has its own focus.)
@@ -1198,7 +1238,7 @@ export class PlayScreen {
       },
       // On a phone the panels cover the top and bottom: aim the speaker at the gap between them.
       lift: () => gapLift(this.trialUi?.page, 0.5),
-      gap: () => trialGap(this.trialUi?.page),
+      gap: () => trialGap(this.page),
     });
     return this.stage;
   }
@@ -1276,7 +1316,7 @@ export class PlayScreen {
 
   private drawTools(node: HTMLElement, t: Trial): void {
     const tool = (id: 'record' | 'board' | 'log', label: string) => {
-      const b = el('button', { class: `tool glass${this.drawer === id ? ' tool--on' : ''}`, type: 'button', 'aria-expanded': this.drawer === id ? 'true' : 'false' }, label);
+      const b = el('button', { class: `tool glass${this.drawer === id ? ' tool--on' : ''}`, type: 'button', 'aria-expanded': this.drawer === id ? 'true' : 'false', 'data-hotkey': id[0] }, label);
       b.addEventListener('click', () => this.openDrawer(this.drawer === id ? null : id));
       return b;
     };
@@ -1334,6 +1374,9 @@ export class PlayScreen {
     node.replaceChildren(el('div', { class: 'drawer__head' }, el('h2', { class: 'drawer__title' }, title), close), body);
   }
 
+  /** The line that last faded in, so drawing the box again doesn't repeat it. */
+  private faded: TrialEvent | null = null;
+
   /** The subtitle box: the event playing now, and Next while more are waiting. */
   private drawSay(): void {
     const node = this.trialUi?.say;
@@ -1350,6 +1393,8 @@ export class PlayScreen {
     const plate =
       e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'ruling' ? (t => (t.panel ? 'The court' : this.name(this.c.judge.id)))(this.run.trial) : e.kind === 'jury' ? (this.c.verdictBy === 'panel' ? 'The bench' : 'The jury') : '';
     const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
+    if (e !== this.faded) fadeIn(text);
+    this.faded = e;
     // A new part of the trial: how many actions it brings, and why.
     const t = this.run.trial;
     const budget = e.kind === 'phase' ? e.budget?.[t.player] : undefined;
@@ -1785,7 +1830,7 @@ export class PlayScreen {
         if (allow) next.addEventListener('click', () => this.act(allow.action));
         const row = el('div', { class: 'moves__fold' }, next);
         if (grounds.length) {
-          const object = el('button', { class: 'btn moves__object', type: 'button', 'aria-label': 'Object to the question' }, 'Object!');
+          const object = el('button', { class: 'btn moves__object', type: 'button', 'aria-label': 'Object to the question', 'data-hotkey': 'o' }, 'Object!');
           object.addEventListener('click', () => {
             this.objecting = true;
             this.drawMoves(t);
@@ -1854,8 +1899,8 @@ export class PlayScreen {
           b.querySelector('.move__label')?.append(this.closingStatus(t, this.c.closing.find((pt) => pt.id === id)?.needs, true));
           parts.push(b);
         }
-        foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, () => {
-          if (!this.picks.size && !window.confirm(t.panel ? 'Sit down without making a submission?' : 'Close without making an argument? This is your last word before the verdict.')) return;
+        foot = this.button(t.panel ? 'Make your submissions' : `Close (${plural(this.picks.size, 'argument', 'arguments')})`, async () => {
+          if (!this.picks.size && !(await ask({ title: t.panel ? 'Sit down without making a submission?' : 'Close without making an argument?', text: 'This is your last word before the verdict.', yes: t.panel ? 'Sit down' : 'Close', no: 'Go back' }))) return;
           this.act({ type: 'close', ids: [...this.picks] });
         }, this.picks.size ? 'btn btn--primary' : 'btn btn--set');
         break;
@@ -1886,6 +1931,7 @@ export class PlayScreen {
       scroller,
       foot ? el('div', { class: 'moves__foot' }, foot) : '',
     );
+    numbered(list.querySelectorAll('.move'));
     this.fitMoves();
     requestAnimationFrame(hint);
   }
@@ -2190,7 +2236,7 @@ export class PlayScreen {
     let backdrop: HTMLElement | null = null;
     if (r.via === 'trial' && s.trial) {
       if (!this.stage) {
-        this.stage = new CourtStage(this.c, { onShow: () => {}, onIdle: () => {}, lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.45 : 0) });
+        this.stage = new CourtStage(this.c, { onShow: () => {}, onIdle: () => {}, lift: () => (window.innerHeight > window.innerWidth * 1.1 ? 0.45 : 0), gap: () => trialGap(this.page) });
       }
       this.stage.hold(appeal ? 'panel' : 'judge', this.run.trial);
       backdrop = this.stage.el;
@@ -2314,9 +2360,9 @@ export class PlayScreen {
       go();
     };
     const quit = () => leave(this.onQuit);
-    const again = () => {
+    const again = async () => {
       // The appeal is still open: starting again accepts the verdict, so ask, as the docket does.
-      if (this.counted && this.run.canAppeal() && !window.confirm(`You haven't decided whether to appeal ${this.c.title}. Play it again and accept that verdict?`)) return;
+      if (this.counted && this.run.canAppeal() && !(await ask({ title: 'Accept this verdict?', text: `You haven't decided whether to appeal ${this.c.title}. Playing it again accepts the verdict.`, yes: 'Play again' }))) return;
       this.closeDay();
       this.stage?.close();
       this.stage = null;
@@ -2586,7 +2632,7 @@ export function trialGap(page: HTMLElement | undefined | null): { top: number; b
   const shown = (sel: string) =>
     [...page.querySelectorAll<HTMLElement>(sel)].filter((e) => !e.hidden).map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0 && r.width > 0);
   const tops = shown(':scope > .hud, :scope > .trial__top');
-  const bottoms = shown(':scope > .say, :scope > .moves, :scope > .drawer');
+  const bottoms = shown(':scope > .say, :scope > .moves, :scope > .drawer, :scope > .verdict');
   const top = Math.max(0, ...tops.map((r) => r.bottom));
   const bottom = Math.min(window.innerHeight, ...bottoms.map((r) => r.top));
   return bottom > top ? { top, bottom } : null;

@@ -16,7 +16,9 @@ import { threshold } from '../rules/verdict.ts';
 import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Party } from '../rules/types.ts';
 import type { Strength } from '../rules/appeal.ts';
-import { el } from './dom.ts';
+import { arrive, el, fadeIn } from './dom.ts';
+import { gameMenuButton } from './game-menu.ts';
+import { numbered } from './keys.ts';
 import { roleOf } from './roles.ts';
 import { CourtStage } from './court-stage.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
@@ -72,6 +74,8 @@ export class BenchScreen {
   private stage: CourtStage | null = null;
   private ui: { page: HTMLElement; sub: HTMLElement; say: HTMLElement; moves: HTMLElement; drawer: HTMLElement; tools: HTMLElement } | null = null;
   private shown: TrialEvent | null = null;
+  /** The line that last eased in (drawing it again doesn't). */
+  private faded: TrialEvent | null = null;
   private drawer: 'book' | 'log' | null = null;
   /** The verdict phase's page is open (findings, charge or vote), and what's ticked so far. */
   private deciding = false;
@@ -126,12 +130,25 @@ export class BenchScreen {
   private hud(sub: string): HTMLElement {
     const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back to chambers' }, '‹');
     back.addEventListener('click', () => this.quit());
+    const menu = gameMenuButton({
+      where: () => [this.c.title, this.root.querySelector('.hud__sub')?.textContent || sub].filter(Boolean).join(' · '),
+      help: ['Counsel argue and you rule. When they stop, pick your call.', 'Bench book lists what is in evidence, by issue; Log has every line so far.', 'At the end you decide each issue and give your reasons. The Court of Appeal reads them.'],
+      leave: { label: 'Back to chambers', note: 'Your place is kept as you play.', go: () => this.quit() },
+      on3d: (on) => {
+        if (!this.stage) return false;
+        this.stage.setLive(on);
+        this.drawSay();
+        return true;
+      },
+      onOpen: (open) => this.stage?.pause(open),
+    });
     return el(
       'header',
       { class: 'hud glass' },
       back,
       el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, this.c.title), el('span', { class: 'hud__sub' }, sub)),
       el('span', { class: 'hud__pill' }, this.opts.court),
+      menu,
     );
   }
 
@@ -141,12 +158,12 @@ export class BenchScreen {
       if (!this.finished) this.opts.onFinish(this.s);
       this.finished = true;
     } else this.opts.onSave(this.s);
-    if (st.stage === 'motions') return this.renderMotions();
-    if (st.stage === 'trial' || this.holdTrial) {
-      if (this.deciding) return this.renderDecision();
-      return this.renderTrial();
-    }
-    this.renderResult();
+    const trial = st.stage === 'trial' || this.holdTrial;
+    if (st.stage === 'motions') this.renderMotions();
+    else if (trial && this.deciding) this.renderDecision();
+    else if (trial) this.renderTrial();
+    else this.renderResult();
+    arrive(this.root.firstElementChild, `bench:${st.stage}:${this.deciding}`);
   }
 
   // ---- Motions ------------------------------------------------------------------
@@ -278,7 +295,9 @@ export class BenchScreen {
     };
     ui.page.append(this.stage!.el, hud, el('div', { class: 'trial__top' }, ui.tools), el('div', { class: 'set__window', 'aria-hidden': 'true' }), ui.say, ui.moves, ui.drawer);
     ui.page.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape' && this.drawer) this.openDrawer(null);
+      if (ev.key !== 'Escape' || !this.drawer) return;
+      ev.preventDefault(); // or it would open the game menu too (keys.ts)
+      this.openDrawer(null);
     });
     this.ui = ui;
     this.root.replaceChildren(ui.page);
@@ -294,7 +313,7 @@ export class BenchScreen {
     const node = this.ui?.tools;
     if (!node) return;
     const tool = (id: 'book' | 'log', label: string) => {
-      const b = el('button', { class: `tool glass${this.drawer === id ? ' tool--on' : ''}`, type: 'button', 'aria-expanded': this.drawer === id ? 'true' : 'false' }, label);
+      const b = el('button', { class: `tool glass${this.drawer === id ? ' tool--on' : ''}`, type: 'button', 'aria-expanded': this.drawer === id ? 'true' : 'false', 'data-hotkey': label[0]!.toLowerCase() }, label);
       b.addEventListener('click', () => this.openDrawer(this.drawer === id ? null : id));
       return b;
     };
@@ -379,6 +398,8 @@ export class BenchScreen {
     const me = e.speaker === BENCH_SPEAKER;
     const plate = e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'jury' ? (this.c.verdictBy === 'panel' ? 'The bench' : 'The jury') : '';
     const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
+    if (e !== this.faded) fadeIn(text);
+    this.faded = e;
     text.addEventListener('click', () => this.stage?.skip());
     const next = this.button('Next ›', () => this.stage?.skip(), 'say__next');
     const skip = this.button(this.s.trial.state.verdict ? 'Skip to the verdict' : 'Skip to my call', () => this.stage?.skipAll(), 'say__tool');
@@ -504,6 +525,7 @@ export class BenchScreen {
       note.length ? el('p', { class: 'moves__note' }, ...note) : '',
       el('div', { class: 'moves__scroll' }, el('div', { class: 'moves__list bench-calls' }, ...buttons)),
     );
+    numbered(buttons);
     (buttons[0] as HTMLElement | undefined)?.focus({ preventScroll: true });
   }
 

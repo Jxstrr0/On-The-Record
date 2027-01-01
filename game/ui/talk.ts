@@ -6,7 +6,7 @@
 //
 // Used by the case screens on the set (game/ui/play.ts).
 
-import { el } from './dom.ts';
+import { el, fadeIn } from './dom.ts';
 import { voiceButton } from '../voice/player.ts';
 import { settings } from '../settings.ts';
 
@@ -47,9 +47,14 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
   const plate = el('span', { class: 'say__name' });
   const role = el('p', { class: 'say__role' });
   const text = el('p', { class: 'say__text', 'aria-live': 'polite' });
+  // Every line lies under the one showing, unseen, so the box is as tall as
+  // the longest from the start and Next never moves under a thumb.
+  const room = lines.map((l) => el('div', { class: 'say__line say__line--room', 'aria-hidden': 'true' }, el('p', { class: 'say__role' }, l.role ?? ''), el('p', { class: 'say__text' }, l.text)));
+  const stack = el('div', { class: 'say__stack' }, ...room, el('div', { class: 'say__line' }, role, text));
   const voice = el('span', { class: 'say__voice' });
   const count = el('span', { class: 'say__count' });
   const list = el('ol', { class: 'say__all' });
+  const before = el('button', { class: 'say__back', type: 'button', 'aria-label': 'Back a line' }, '‹');
   const next = el('button', { class: 'say__next', type: 'button' }, 'Next ›');
   const toggle = el('button', { class: 'say__tool', type: 'button', 'aria-pressed': 'false' }, 'All lines');
   const actions = el('div', { class: 'say__actions' });
@@ -57,10 +62,10 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     'section',
     { class: 'say glass', 'aria-label': 'Conversation' },
     plate,
-    role,
-    text,
+    count,
+    stack,
     list,
-    el('div', { class: 'say__bar' }, voice, toggle, count, actions),
+    el('div', { class: 'say__bar' }, voice, toggle, actions),
   );
 
   const draw = () => {
@@ -68,6 +73,8 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     box.classList.toggle('say--all', all);
     toggle.setAttribute('aria-pressed', all ? 'true' : 'false');
     toggle.textContent = all ? 'One at a time' : 'All lines';
+    // The scene's last button needs the row to itself on a phone.
+    toggle.hidden = last && !all;
     if (all) {
       plate.textContent = '';
       role.textContent = '';
@@ -92,20 +99,23 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     const v = l ? voiceButton(l.lineId, l.who, opts.playerId, opts.replay) : null;
     voice.replaceChildren(...(v ? [v] : []));
     count.textContent = lines.length > 1 ? `${at + 1} / ${lines.length}` : '';
-    actions.replaceChildren(last ? opts.done : next);
+    actions.replaceChildren(...(at > 0 ? [before] : []), last ? opts.done : next);
     opts.onLine?.(at);
   };
 
-  const advance = () => {
-    if (at < lines.length - 1) {
-      at++;
+  const turn = (by: 1 | -1) => {
+    if (lines[at + by]) {
+      at += by;
       draw();
+      fadeIn(text);
       // Keep the keyboard on Next (it was replaced when the last line came up).
       if (document.activeElement === document.body || !box.contains(document.activeElement)) return;
       (at < lines.length - 1 ? next : opts.done).focus();
     }
   };
+  const advance = () => turn(1);
   next.addEventListener('click', advance);
+  before.addEventListener('click', () => turn(-1));
   // Tapping the line itself moves on too, like turning a page.
   text.addEventListener('click', advance);
   toggle.addEventListener('click', () => {

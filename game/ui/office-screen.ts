@@ -1,5 +1,5 @@
-// "Your desk": the 3D office as a screen. The view on top, a row of buttons
-// for the tappable objects underneath (the same choices as tapping in the
+// "Your desk": the 3D office as a screen. The room fills it, with a row of
+// buttons for the tappable objects over it (the same choices as tapping in the
 // room, for anyone who'd rather not hunt), and a sheet that shows what the
 // picked object holds: the docket on the case file, the record on the wall
 // and shelf, the career on the laptop.
@@ -8,7 +8,8 @@
 
 import type { CareerPath, RecordEntry } from '../rules/career.ts';
 import { entryName, type DocketEntry } from '../rules/docket.ts';
-import { el } from './dom.ts';
+import { arrive, el } from './dom.ts';
+import { gameMenuButton } from './game-menu.ts';
 import { settings } from '../settings.ts';
 import { setLoops, setMusic } from '../sound/engine.ts';
 import { officeChatter } from '../sound/chatter.ts';
@@ -52,30 +53,45 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   closeLast();
   officeSound(opts.path, opts.stage);
   let view: View | null = null;
+  // Keep what's tapped clear of the panels: above them on a phone, left of them on a PC.
+  const lift = () => (window.innerHeight > window.innerWidth * 1.1 ? view?.setLift(0.17) : view?.setLift(0, 0.32));
   const close = () => {
+    window.removeEventListener('resize', lift);
     view?.dispose();
     view = null;
   };
   closeLast = close;
-  const back = el('button', { class: 'bar__back', type: 'button', 'aria-label': 'Back to the home screen' }, '‹');
-  back.addEventListener('click', () => {
+  const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back to the home screen' }, '‹');
+  const leave = () => {
     close();
     opts.onBack();
+  };
+  back.addEventListener('click', leave);
+  const menu = gameMenuButton({
+    where: () => 'Your desk',
+    help: ['Tap things in the room, or use the buttons: the case file opens your next case, the laptop holds your record and saves.', 'Keepsakes and verdicts collect here as your career goes on.'],
+    leave: { label: 'Back to the start screen', note: 'Your career is saved as you play.', go: leave },
+    on3d: () => {
+      renderOffice(root, opts);
+      return true;
+    },
   });
   const stage = el('section', { class: 'office__stage office__stage--loading', 'aria-label': 'Your desk' });
   const buttons = el('nav', { class: 'office__objects', 'aria-label': 'On your desk' });
-  const sheet = el('section', { class: 'office__sheet', 'aria-live': 'polite' });
+  const sheet = el('section', { class: 'office__sheet glass', 'aria-live': 'polite' });
 
   root.replaceChildren(
     el(
       'div',
-      { class: 'screen screen--office' },
-      el('header', { class: 'bar' }, back, el('div', { class: 'bar__title' }, el('span', { class: 'bar__case' }, 'Your desk'), el('span', { class: 'bar__step' }, `${opts.stage >= 4 ? opts.firm || 'Your firm' : opts.path === 'crown' ? 'Crown office' : 'Ostrander Bell LLP'}, stage ${opts.stage}`))),
+      { class: 'screen screen--set screen--office' },
       stage,
+      el('header', { class: 'hud glass' }, back, el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your desk'), el('span', { class: 'hud__sub' }, `${opts.stage >= 4 ? opts.firm || 'Your firm' : opts.path === 'crown' ? 'Crown office' : 'Ostrander Bell LLP'}, stage ${opts.stage}`)), menu),
+      el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       buttons,
       sheet,
     ),
   );
+  arrive(root.firstElementChild, 'desk');
 
   const show = (name: string) => {
     sheet.replaceChildren(...contentFor(name, opts, close));
@@ -85,7 +101,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   const addButtons = (objects: Pick<OfficeObject, 'name' | 'label'>[]) => {
     buttons.replaceChildren(
       ...objects.map((o) => {
-        const b = el('button', { class: 'chip', type: 'button', 'data-name': o.name, 'aria-pressed': 'false' }, o.label);
+        const b = el('button', { class: 'chip glass', type: 'button', 'data-name': o.name, 'aria-pressed': 'false' }, o.label);
         b.addEventListener('click', () => {
           if (view) view.pick(o.name);
           else show(o.name);
@@ -114,6 +130,8 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
       }
       view = v;
       stage.append(v.el);
+      lift();
+      window.addEventListener('resize', lift);
       v.setRecord(
         opts.record.map((e) => ({ title: e.title, outcome: e.outcome, label: e.label.replace(/[.!]$/, ''), memento: e.memento })),
       );

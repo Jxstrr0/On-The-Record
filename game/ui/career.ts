@@ -8,7 +8,9 @@ import { ON_ITCH } from './on-itch.ts';
 import { showCloudCode } from './cloud.ts';
 import { cloudRestoreBlock, copyWords } from './cloud-restore.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
-import { el } from './dom.ts';
+import { ask } from './dialog.ts';
+import { arrive, el } from './dom.ts';
+import { gameMenuButton } from './game-menu.ts';
 import { lookPanel } from './look-picker.ts';
 import { cloud, cloudCopy, loadCareer, loadedWords, loadSlot, saveCareer, slotSummaries, started } from './save.ts';
 import { setScene } from './scene.ts';
@@ -64,6 +66,11 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
 
   const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back' }, '‹');
   back.addEventListener('click', onBack);
+  const menu = gameMenuButton({
+    where: () => 'Your career',
+    help: ['Every verdict goes on your record, and record points decide promotions.', 'Your save codes are here too: copy one now and then, or switch on cloud backup.'],
+    leave: { label: 'Back', note: 'Your career is saved as you play.', go: onBack },
+  });
 
   const record = career.record.length
     ? el(
@@ -129,7 +136,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     const f = file.files?.[0];
     if (f) paste.value = (await f.text()).trim();
   });
-  load.addEventListener('click', () => {
+  load.addEventListener('click', async () => {
     const result = decodeSave(paste.value);
     if (!result.ok) {
       importNote.textContent = result.reason;
@@ -141,7 +148,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     const chair = result.career.path === 'crown' ? 'Crown' : 'Defence';
     const ok =
       !started(there) ||
-      window.confirm(`Replace your ${chair} career on this device (${there.record.length} finished case${there.record.length === 1 ? '' : 's'}) with the one in the code (${n} finished case${n === 1 ? '' : 's'})? Your other career is kept. This can’t be undone.`);
+      (await ask({ title: `Replace your ${chair} career?`, text: `The one on this device (${there.record.length} finished case${there.record.length === 1 ? '' : 's'}) is replaced by the one in the code (${n} finished case${n === 1 ? '' : 's'}). Your other career is kept. This can’t be undone.`, yes: 'Replace it', no: 'Keep mine' }));
     if (!ok) return;
     saveCareer(result.career);
     justLoaded = loadedWords(result.career);
@@ -151,8 +158,8 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   // ---- start over ----
   const chairName = career.path === 'crown' ? 'Crown' : 'Defence';
   const restart = el('button', { class: 'btn btn--quiet', type: 'button' }, `Start the ${chairName} career over`);
-  restart.addEventListener('click', () => {
-    const ok = window.confirm(`Start your ${chairName} career over? Its record on this device is replaced; the other chair’s career is kept. Copy your backup code first if you want to keep this one.`);
+  restart.addEventListener('click', async () => {
+    const ok = await ask({ title: `Start your ${chairName} career over?`, text: 'Its record on this device is replaced; the other chair’s career is kept. Copy your backup code first if you want to keep this one.', yes: 'Start over', no: 'Keep my career' });
     if (!ok) return;
     saveCareer(newCareer(career.path));
     shown = 'record';
@@ -213,8 +220,8 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
         cloudRestore!.click();
       });
       const keep = el('button', { class: 'btn', type: 'button' }, 'Keep this one');
-      keep.addEventListener('click', () => {
-        if (window.confirm('Put this device’s careers in the cloud? They replace the copy there.')) cloud.keepMine();
+      keep.addEventListener('click', async () => {
+        if (await ask({ title: 'Put this device’s careers in the cloud?', text: 'They replace the copy there.', yes: 'Replace the copy' })) cloud.keepMine();
       });
       parts.push(
         el('p', { class: 'saves__text' }, `In the cloud: ${copyWords(other.backup)}. On this device: ${mine ? copyWords(mine) : 'nothing yet'}.`),
@@ -302,6 +309,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
         back,
         el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your career'), el('span', { class: 'hud__sub' }, `${career.path === 'crown' ? 'Crown' : 'Defence'} · stage ${career.stage}`)),
         el('span', { class: 'hud__pill' }, `${t.points} points`),
+        menu,
       ),
       el(
         'div',

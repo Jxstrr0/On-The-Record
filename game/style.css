@@ -5,7 +5,8 @@
    links; Source Serif 4 for titles (court papers), Public Sans for the rest.
    The Longlight colours and Space Grotesk stay on studio pieces only (the
    logo, the studio line, the Supporter badge). Every colour is a CSS
-   variable so light and dark stay in step. */
+   variable. Always dark, whatever the phone's theme (1.18.0.0): every
+   screen sits over a room, and the few that didn't looked like another game. */
 
 @font-face {
   font-family: "Space Grotesk";
@@ -99,21 +100,6 @@
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: var(--parchment);
-    --surface: #ebe4d4;
-    --card: #fbf8f1;
-    --line: #d6ccb7;
-    --text: #18202b;
-    --muted: #554e42;
-    --accent: #7a5716; /* brass, darkened for text contrast on parchment */
-    --accent-2: var(--steel-deep);
-    --focus: var(--steel-deep);
-    color-scheme: light;
-  }
-}
-
 /* Lilac menus: a thank-you for Longlight Supporters (Settings › Display,
    game/settings.ts applyMenuTheme). Brass turns lilac, so the two chairs
    (lilac Defence, steel Crown) stay told apart; the logo files and the 3D
@@ -123,11 +109,6 @@
   --brass-rgb: 180 140 232;
   --accent: #b48ce8;
 }
-@media (prefers-color-scheme: light) {
-  :root[data-menu="lilac"] { --accent: #6a33ad; /* purple, dark enough for text on parchment */ }
-  :root[data-menu="lilac"] .btn--primary:not(.home .btn--primary, .screen--set .btn--primary) { color: var(--parchment); }
-}
-
 * { box-sizing: border-box; }
 
 html, body {
@@ -431,23 +412,45 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 }
 
 /* ---- The 3D office (game/ui/office-screen.ts) ---- */
-.screen--office { min-height: 100svh; }
-.office__stage { position: relative; height: 52svh; min-height: 14rem; background: #b9c6d6; overflow: hidden; }
-.office__stage--failed, .office__stage--off { display: none; }
+.office__stage { position: fixed; inset: 0; overflow: hidden; background: #121922; }
+.office__stage::before { /* the scrim: keeps the top bar and the sheet readable over a daylit room */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(15 20 27 / 0.5) 0%, rgb(15 20 27 / 0) 18%, rgb(15 20 27 / 0) 50%, rgb(15 20 27 / 0.55) 100%);
+}
 .office__stage--loading::after {
   content: 'Opening the office…';
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  color: #141413;
+  color: var(--set-muted);
 }
 .office__view, .office__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .office__canvas { cursor: pointer; touch-action: manipulation; }
-.office__objects { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 1rem; border-bottom: 1px solid var(--line); }
-.office__sheet { padding: 0.6rem 1rem 1.2rem; display: grid; gap: 0.5rem; }
-.office__h { margin: 0.2rem 0 0; font-size: 1.05rem; }
+/* taps between the panels reach the room */
+.screen--office { pointer-events: none; }
+.screen--office > * { pointer-events: auto; }
+.screen--office > :not(.office__stage) { position: relative; z-index: 1; }
+.screen--office > .set__window { pointer-events: none; }
+.office__objects { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: none; }
+.office__objects .chip { min-height: 44px; background: var(--glass); border-color: var(--glass-edge); border-radius: 5px; color: var(--set-text); }
+.office__objects .chip[aria-pressed="true"] { border-color: var(--brass); outline: 0; box-shadow: inset 0 0 0 1px var(--brass); }
+.office__sheet { padding: 0.8rem 0.95rem 0.95rem; display: grid; gap: 0.6rem; align-content: start; flex: 0 1 auto; min-height: 9.5rem; max-height: 42svh; overflow-y: auto; overscroll-behavior: contain; }
+.office__h { margin: 0; font-size: 1.15rem; }
 .office__sheet p { margin: 0; }
+.office__sheet .muted { color: var(--set-muted); }
+.office__sheet .record { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; font-size: 0.92rem; }
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  .screen--office { display: grid; grid-template-columns: 1fr minmax(22rem, 28rem); grid-template-rows: auto auto minmax(0, max-content) 1fr; }
+  .screen--office .hud { grid-column: 1 / -1; }
+  .screen--office .set__window { display: none; }
+  .office__objects { grid-column: 2; }
+  .office__sheet { grid-column: 2; max-height: none; }
+}
 
 /* ---- 3D pipeline test (?proof=1) ---- */
 .title__extra { margin: 0.25rem 0 0; font-size: 0.9rem; }
@@ -1426,7 +1429,7 @@ html.has-set #app { position: relative; z-index: 1; }
   font-weight: 700;
   cursor: pointer;
 }
-.say .btn--primary.say__done { width: auto; padding-inline: 1.1rem; }
+.say .btn--primary.say__done { width: auto; min-height: 44px; padding: 0.4rem 1.1rem; line-height: 1.3; }
 .say > .btn--primary { margin: 0; }
 
 /* the case board */
@@ -1641,7 +1644,7 @@ html.has-set #app { position: relative; z-index: 1; }
 /* ---- The trial over the courtroom (game/ui/play.ts, court-stage.ts) ---- */
 .trial {
   /* the meters and log read the page's colours: give them the set's */
-  --accent: var(--steel);
+  --accent: var(--brass);
   --accent-2: #ddbd7d;
   --line: rgb(242 236 223 / 0.18);
   --muted: var(--set-muted);
@@ -1697,7 +1700,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .strip__q { grid-column: 1 / -1; margin: -0.15rem 0 0.15rem; font-size: 0.74rem; font-style: italic; color: var(--set-muted); line-height: 1.25; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
   .strip { flex: 1 1 18rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 0.9rem; }
-  .strip__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.25rem 0.35rem; min-width: 0; }
+  .strip__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; align-content: start; gap: 0.25rem 0.35rem; min-width: 0; }
   .strip__item .meter { grid-column: 1 / -1; grid-row: 2; }
   .strip__delta:empty { display: none; }
   .strip__q { grid-row: 3; margin: 0; }
@@ -1761,7 +1764,7 @@ html.has-set #app { position: relative; z-index: 1; }
   font-variant-numeric: tabular-nums;
   animation: delta-in 0.35s ease-out;
 }
-.delta--good { background: rgb(180 140 232 / 0.25); color: var(--steel); }
+.delta--good { background: rgb(143 179 217 / 0.22); color: var(--steel); }
 .delta--bad { background: rgb(232 147 111 / 0.22); color: #f0a988; }
 .hud__pill .delta { margin: 0 0 0 0.35rem; }
 .strip__item--moved .meter__fill { box-shadow: 0 0 0 2px rgb(242 236 223 / 0.35); }
@@ -1779,7 +1782,7 @@ html.has-set #app { position: relative; z-index: 1; }
   animation: delta-in 0.35s ease-out;
 }
 .score b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.score--good { border-color: rgb(180 140 232 / 0.6); }
+.score--good { border-color: rgb(143 179 217 / 0.6); }
 .score--good b { color: var(--steel); }
 .score--bad { border-color: rgb(232 147 111 / 0.6); }
 .score--bad b { color: #f0a988; }
@@ -1856,13 +1859,13 @@ html.has-set #app { position: relative; z-index: 1; }
   padding: 0.15rem 0.4rem;
   border-radius: 6px;
   background: rgb(143 179 217 / 0.4);
-  color: #ead9ff;
+  color: #d5e4f4;
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.move__tag--impeach, .move__tag--object, .move__tag--proof { background: rgb(var(--brass-rgb) / 0.32); color: #f8d3c4; }
+.move__tag--impeach, .move__tag--object, .move__tag--proof { background: rgb(var(--brass-rgb) / 0.32); color: #f0dcb0; }
 /* Pin: ask the other side's witness the question they were never asked, so an impeachment can follow */
 .move__tag--pin { background: rgb(242 236 223 / 0.16); color: var(--parchment); }
 .move__label { flex: 1; min-width: 0; }
@@ -1928,7 +1931,7 @@ html.has-set #app { position: relative; z-index: 1; }
 
 /* ---- The result over the courtroom or the desk (game/ui/play.ts) ---- */
 .result-screen {
-  --accent: var(--steel);
+  --accent: var(--brass);
   --accent-2: #ddbd7d;
   --line: rgb(242 236 223 / 0.18);
   --muted: var(--set-muted);
@@ -2505,3 +2508,106 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
 .hud__back::after { inset: -4px; }
 .voice-btn::after { inset: -7px; }
 .actions::after { inset: -11px 0 -8px; }
+
+/* ---- The game menu and the game's own questions (game/ui/game-menu.ts, dialog.ts) ---- */
+.hud__menu {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 5px;
+  background: rgb(242 236 223 / 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+.hud__menu::after { content: ''; position: absolute; inset: -4px; }
+.hud__menu i { display: block; width: 1.05rem; height: 2px; background: currentColor; }
+.hud__menu:hover { border-color: var(--steel); }
+.hud__title { flex: 1 1 auto; }
+.gdialog {
+  /* the folds come from the start screen's settings: give them its colours */
+  --home-text: var(--parchment);
+  --home-muted: #c4bcac;
+  --home-line: rgb(242 236 223 / 0.16);
+  width: min(26rem, calc(100vw - 1.5rem));
+  max-height: calc(100svh - 1.5rem);
+  padding: 0;
+  border: 1px solid rgb(242 236 223 / 0.22);
+  border-radius: 8px;
+  background: #18202b;
+  color: var(--parchment);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.gdialog::backdrop { background: rgb(8 11 16 / 0.62); }
+.gdialog__in { display: grid; gap: 0.75rem; padding: 1.1rem 1.1rem 1.15rem; }
+.gdialog__title { margin: 0; font-size: 1.3rem; line-height: 1.25; }
+.gdialog__text { margin: 0; color: var(--home-muted); line-height: 1.45; }
+.gdialog__row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
+.gdialog .btn { margin: 0; text-align: center; }
+.gdialog .btn:not(.btn--primary) { background: rgb(242 236 223 / 0.08); border-color: var(--home-line); color: var(--home-text); }
+.gdialog__row .btn { flex: 1 1 8rem; width: auto; }
+.gmenu .gdialog__text { font-size: 0.9rem; margin-top: -0.5rem; }
+.gmenu .gmenu__note { margin-top: 0; }
+.gmenu__help { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: 0.94rem; }
+.gmenu__keys { display: none; margin: 0; font-size: 0.88rem; color: var(--home-muted); }
+.gmenu__keys div { display: flex; gap: 0.8rem; padding: 0.15rem 0; }
+.gmenu__keys dt { flex: 0 0 6.5rem; color: var(--home-text); font-weight: 600; }
+.gmenu__keys dd { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gdialog[open] { animation: gdialog-in 0.18s ease-out; }
+  .gdialog[open]::backdrop { animation: fade-in 0.18s ease-out; }
+  /* a new screen's panels ease in over the room; opacity only, so nothing measured moves */
+  .arrive > :not(.hud):not(.stage):not(.office__stage):not(.chambers__backdrop):not(.set__window) { animation: fade-in 0.28s ease-out; }
+}
+@keyframes gdialog-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* a choice's number on a computer (game/ui/keys.ts) */
+@media (hover: hover) and (pointer: fine) {
+  .gmenu__keys { display: block; }
+  [data-key] { position: relative; }
+  [data-key]::after {
+    content: attr(data-key);
+    position: absolute;
+    top: 0.35rem;
+    right: 0.4rem;
+    min-width: 1.15rem;
+    padding: 0 0.2rem;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.05rem;
+    text-align: center;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+/* the talk box keeps one height for the whole scene (game/ui/talk.ts) */
+.say__stack { display: grid; }
+.say__line { grid-area: 1 / 1; display: grid; gap: 0.35rem; align-content: start; min-width: 0; }
+.say__line--room { visibility: hidden; pointer-events: none; }
+.say--all .say__stack { display: none; }
+.say:has(> .say__count) { padding-top: 1.4rem; }
+.say > .say__count { position: absolute; top: 0.3rem; right: 0.95rem; }
+.say__back {
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: 0.4rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 5px;
+  background: rgb(242 236 223 / 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.sheet .btn { text-align: center; }

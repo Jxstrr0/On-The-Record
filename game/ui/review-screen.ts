@@ -6,7 +6,8 @@
 
 import type { Strength } from '../rules/appeal.ts';
 import { JUSTICES, PLAYER, type Review } from '../rules/review.ts';
-import { el } from './dom.ts';
+import { arrive, el } from './dom.ts';
+import { gameMenuButton } from './game-menu.ts';
 import { backdrop, STANDING_WORD } from './chambers.ts';
 import { setScene } from './scene.ts';
 import { playInTurn } from '../voice/player.ts';
@@ -38,6 +39,11 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
 
   const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back to chambers' }, '‹');
   back.addEventListener('click', opts.onQuit);
+  const menu = gameMenuButton({
+    where: () => `${c.title} (appeal)`,
+    help: ['Read what happened at the trial below, then say which grounds of appeal you accept.', 'You are one of three judges: the majority decides.'],
+    leave: { label: 'Back to chambers', note: 'You can start this appeal again later.', go: opts.onQuit },
+  });
   const sub = el('span', { class: 'hud__sub' }, 'Appeal from a trial below');
   const body = el('div', { class: 'board__content' });
   const foot = el('div', { class: 'moves__foot' });
@@ -126,9 +132,10 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
       'div',
       { class: 'screen screen--set play bench' },
       backdrop(),
-      el('header', { class: 'hud glass' }, back, el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, `${c.title} (appeal)`), sub), el('span', { class: 'hud__pill' }, 'Court of Appeal')),
+      el('header', { class: 'hud glass' }, back, el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, `${c.title} (appeal)`), sub), el('span', { class: 'hud__pill' }, 'Court of Appeal'), menu),
       el('section', { class: 'glass set__panel board-panel bench__panel', 'aria-label': 'The appeal' }, body, foot),
     ),
   );
+  arrive(root.firstElementChild, `review:${c.id}`);
   window.scrollTo(0, 0);
 }

@@ -19,7 +19,9 @@ import type { Junior } from '../rules/firm.ts';
 import type { Area, Health, Staff } from '../rules/practice.ts';
 import type { Progress, Review, Section } from '../rules/promotion.ts';
 import type { CaseMeta } from '../rules/meta.ts';
-import { el } from './dom.ts';
+import { ask } from './dialog.ts';
+import { arrive, el } from './dom.ts';
+import { gameMenuButton } from './game-menu.ts';
 import { openFeedback } from './feedback.ts';
 import { setScene } from './scene.ts';
 import { takeButton } from '../voice/player.ts';
@@ -203,14 +205,18 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     b.addEventListener('click', onClick);
     return b;
   };
-  const play = (c: DocketEntry | { id: string; title: string }) => {
+  const play = async (c: DocketEntry | { id: string; title: string }) => {
     // One case in progress at a time: starting another sets the current one aside.
     // A case whose verdict is in is already on the record: only the appeal is
     // left, and opening another file accepts the verdict (playtest round 2).
-    const ask = saved?.appeal
-      ? `You haven't decided whether to appeal ${saved.title}. Open ${c.title} and accept that verdict?`
-      : `Your unfinished case, ${saved?.title ?? ''}, will be lost. Start ${c.title}?`;
-    if (saved && saved.caseId !== c.id && !window.confirm(ask)) return;
+    if (saved && saved.caseId !== c.id) {
+      const sure = await ask(
+        saved.appeal
+          ? { title: 'Accept the last verdict?', text: `You haven't decided whether to appeal ${saved.title}. Opening ${c.title} accepts that verdict.`, yes: `Open ${c.title}` }
+          : { title: `Start ${c.title}?`, text: `Your unfinished case, ${saved.title}, will be lost.`, yes: 'Start it', no: 'Keep my case' },
+      );
+      if (!sure) return;
+    }
     remembered = null;
     opts.onPlay(c.id, saved?.caseId === c.id ? false : true);
   };
@@ -294,8 +300,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           'div',
           { class: 'folder__actions' },
           button(`Continue ${c.title}`, () => play(c), 'btn btn--primary'),
-          button('Start over', () => {
-            if (saved?.begun && !window.confirm(`Your unfinished case, ${c.title}, will be lost. Start it over?`)) return;
+          button('Start over', async () => {
+            if (saved?.begun && !(await ask({ title: `Start ${c.title} over?`, text: 'What you have done in it so far will be lost.', yes: 'Start over', no: 'Keep my place' }))) return;
             remembered = null;
             opts.onPlay(c.id, true);
           }, 'btn btn--quiet'),
@@ -348,11 +354,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
       : own
         ? 'Take one. The other client goes to the firm, and you can’t swap back.'
         : `Take one. ${opts.path === 'defence' ? 'A colleague' : 'Another Crown'} takes the other, and you can’t swap back.`;
-    const ask = conflict
-      ? (title: string) => `Take ${title}? The other client goes outside the firm, and you can't swap back.`
-      : own
-        ? (title: string) => `Take ${title}? The other client goes to the firm, and you can't swap back.`
-        : (title: string) => `Take ${title}? The other file goes to a colleague, and you can't swap back.`;
+    const other = conflict ? 'The other client goes outside the firm' : own ? 'The other client goes to the firm' : 'The other file goes to a colleague';
     return [
       el('p', { class: 'kicker' }, kicker),
       el('p', { class: 'folder__sub' }, c.status === 'locked' ? `Opens when case ${c.number - 1} is finished.` : waiting && c.status === 'open' ? waiting : rule),
@@ -370,8 +372,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
               el(
                 'div',
                 { class: 'folder__actions' },
-                button(own ? 'Take this client' : 'Take this file', () => {
-                  if (window.confirm(ask(o.title))) {
+                button(own ? 'Take this client' : 'Take this file', async () => {
+                  if (await ask({ title: `Take ${o.title}?`, text: `${other}, and you can't swap back.`, yes: own ? 'Take this client' : 'Take this file' })) {
                     detail = null;
                     opts.onPickFile(slot.id, o.id);
                   }
@@ -429,8 +431,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           el(
             'div',
             { class: 'folder__actions' },
-            button(`Mentor ${j.name}`, () => {
-              if (window.confirm(`Mentor ${j.name}? You can't change your mind later.`)) {
+            button(`Mentor ${j.name}`, async () => {
+              if (await ask({ title: `Mentor ${j.name}?`, text: "You can't change your mind later.", yes: `Mentor ${j.name}` })) {
                 detail = null;
                 opts.onChooseMentor(j.id);
               }
@@ -475,8 +477,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
           { class: 'folder__pair folder__pair--three' },
           ...f.focusChoices.map((c) => {
             const b = el('button', { class: 'folder__option', type: 'button' }, el('span', { class: 'folder__opt-title' }, c.label), el('span', { class: 'folder__opt-sum folder__opt-sum--full' }, c.pitch));
-            b.addEventListener('click', () => {
-              if (window.confirm(`Make your firm known for ${c.label.toLowerCase()}? You can't change it later.`)) f.onChooseFocus(c.area);
+            b.addEventListener('click', async () => {
+              if (await ask({ title: `Make your firm known for ${c.label.toLowerCase()}?`, text: "You can't change it later.", yes: `Choose ${c.label.toLowerCase()}` })) f.onChooseFocus(c.area);
             });
             return b;
           }),
@@ -504,8 +506,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
               el(
                 'div',
                 { class: 'folder__actions' },
-                button(`Hire ${s.name}`, () => {
-                  if (window.confirm(`Hire ${s.name}?`)) {
+                button(`Hire ${s.name}`, async () => {
+                  if (await ask({ title: `Hire ${s.name}?`, text: 'Whoever you hire stays, and helps on every file after this one.', yes: `Hire ${s.name}` })) {
                     detail = null;
                     f.onHire(hiring.slotId, s.id);
                   }
@@ -515,8 +517,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
             ]);
           }),
         ),
-        button('Nobody this time', () => {
-          if (window.confirm('Hire nobody this time? The chance may come again after your next file.')) f.onHire(hiring.slotId, null);
+        button('Nobody this time', async () => {
+          if (await ask({ title: 'Hire nobody this time?', text: 'The chance may come again after your next file.', yes: 'Hire nobody' })) f.onHire(hiring.slotId, null);
         }, 'btn btn--quiet'),
       ];
     }
@@ -724,10 +726,17 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
 
   // ---- the screen ----
   const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back to the home screen' }, '‹');
-  back.addEventListener('click', () => {
+  const leave = () => {
     remembered = null;
     setScene(null);
     opts.onHome();
+  };
+  back.addEventListener('click', leave);
+  const sub = docketSub(opts.path, opts.stageTitle(opts.progress.stage));
+  const menu = gameMenuButton({
+    where: () => `Your docket · ${sub}`,
+    help: ['The front page shows the file that needs you now. The numbered tabs below are the rest of this stage.', 'Every verdict earns record points. Reach the stage’s mark and win the make-or-break case to be promoted.', 'Your desk and Your record are at the bottom.'],
+    leave: { label: 'Back to the start screen', note: 'Your career is saved as you play.', go: leave },
   });
   const record = opts.recordLine.replace(/ · \d+ points$/, '');
   const dockButton = (icon: string, label: string, onClick: () => void) => {
@@ -746,6 +755,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         back,
         el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your docket'), el('span', { class: 'hud__sub' }, docketSub(opts.path, opts.stageTitle(opts.progress.stage)))),
         el('span', { class: 'hud__pill', title: opts.recordLine || undefined }, record || 'No verdicts yet'),
+        menu,
       ),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       el('section', { class: 'folder glass', 'aria-label': 'Case folder' }, tabsNav, front, files),
@@ -766,6 +776,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     ),
   );
   draw();
+  arrive(root.firstElementChild, 'docket');
 }
 
 /** Under "Your docket": the path and the title, without saying "Crown" twice
