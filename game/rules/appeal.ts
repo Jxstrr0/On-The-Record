@@ -40,14 +40,29 @@ export interface AppealResult {
 
 type CaseError = TrialError | RunError;
 
-/** Effects of a testimony, cross line or exhibit, by id. */
+/**
+ * A question's topic inside a sentence, in quotes as the buttons name it:
+ * the objection to “He had no idea”. Topics are short titles, often half a
+ * sentence or a name, so lower-casing them read as broken English.
+ */
+export function quoted(topic: string): string {
+  const bare = /^["“][^"”]*["”]$/.test(topic) ? topic.slice(1, -1) : topic.replace(/["“]([^"”]*)["”]/g, '‘$1’');
+  return `“${bare}”`;
+}
+
+/** A name with its own article, mid-sentence: "The door log" reads "the door log". */
+export function midSentence(name: string): string {
+  return name.replace(/^(The|A|An) /, (m) => m.toLowerCase());
+}
+
+/** Effects of a testimony, cross line or exhibit, by id, and its name mid-sentence. */
 export function itemEffects(c: CaseFile, id: string): { effects: Effects; label: string } | null {
   for (const w of c.witnesses) {
-    for (const t of w.direct) if (t.id === id) return { effects: t.effects, label: t.topic.toLowerCase() };
-    for (const x of w.cross) if (x.id === id) return { effects: x.effects, label: x.topic.toLowerCase() };
+    for (const t of w.direct) if (t.id === id) return { effects: t.effects, label: quoted(t.topic) };
+    for (const x of w.cross) if (x.id === id) return { effects: x.effects, label: quoted(x.topic) };
   }
   const ev = c.evidence.find((e) => e.id === id);
-  return ev ? { effects: ev.effects, label: ev.name } : null;
+  return ev ? { effects: ev.effects, label: midSentence(ev.name) } : null;
 }
 
 /** Items a motion would have kept out, that actually came in at trial. */

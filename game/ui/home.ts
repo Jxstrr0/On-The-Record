@@ -47,7 +47,7 @@ export interface HomeCareer {
   /** Finished cases on the record. */
   finished: number;
   saved: { caseId: string; title: string; appeal?: boolean } | null;
-  next: { number: number; title: string; second?: boolean } | null;
+  next: { number: number; title: string; second?: boolean; /** A slot with two files to choose from. */ choice?: boolean } | null;
   /** Bench mode, once the career is over: the court reached and the judgments so far ("Judge of the Provincial Court · 3 judgments"). */
   bench?: string | null;
 }
@@ -167,7 +167,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
         'Continue',
         [
           `${pathName} · ${c.stageTitle}`,
-          c.saved ? `${c.saved.appeal ? 'Appeal to decide' : 'In progress'}: ${c.saved.title}` : c.next ? `Next: ${entryName(c.next).toLowerCase()}, ${c.next.title}` : 'Your docket is clear for now.',
+          c.saved ? `${c.saved.appeal ? 'Appeal to decide' : 'In progress'}: ${c.saved.title}` : c.next ? `Next: ${entryName(c.next).toLowerCase()}, ${c.next.choice ? 'two files to choose from' : c.next.title}` : c.bench ? 'Your career is complete. Any case can be played again.' : 'Your docket is clear for now.',
         ],
         'menu__hero',
       )
@@ -205,7 +205,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     items.push(desk, career);
     if (sw) items.push(sw);
     if (c.bench && opts.onBench) {
-      const bench = menuButton('The bench', [c.bench]);
+      const bench = menuButton('The bench', [c.bench], 'menu__quick');
       bench.addEventListener('click', leave(opts.onBench));
       items.unshift(bench);
     }

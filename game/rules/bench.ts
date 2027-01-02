@@ -24,7 +24,7 @@
 //
 // Everything is seeded from the sitting's seed, so a sitting replays exactly.
 
-import { admittedItems, excludedItems, itemEffects, shiftMove, type Move, type Strength } from './appeal.ts';
+import { admittedItems, excludedItems, itemEffects, midSentence, quoted, shiftMove, type Move, type Strength } from './appeal.ts';
 import { chargeJury, corrected, instructions, modelCharge, needed, WRONG, type Instruction, type InstructionId } from './charge.ts';
 import { CaseRun } from './caserun.ts';
 import { hearing } from './jury.ts';
@@ -617,7 +617,9 @@ function reasonWords(c: CaseFile, trial: TrialState, id: string): string {
   }
   const item = recordItem(c, id);
   if (!item) return 'something that is not evidence';
-  return trial.record.includes(id) ? `${item.who}: ${item.label.toLowerCase()}` : `${item.who}'s answer on ${item.label.toLowerCase()}, which was struck`;
+  // An exhibit goes by its name; an answer by the question's topic, in quotes.
+  const what = (lead: string): string => (id.startsWith('exhibit:') ? midSentence(item.label) : id.startsWith('broken:') ? item.label : `${lead}${quoted(item.label)}`);
+  return trial.record.includes(id) ? what(`${item.who}'s answer on `) : `${what(`${item.who}'s answer on `)}, which was struck`;
 }
 
 /**
@@ -754,7 +756,7 @@ function submissionText(c: CaseFile, s: Omit<Submission, 'text'>): string {
       case 'not-evidence':
         return `${side} asks you to remind the jury that closing addresses are not evidence. Parts of ${theirs} closing went further than any witness did.`;
       case 'prior':
-        return `${side} asks for a limiting instruction on the earlier statement put to our witness. It goes to whether to believe the witness, not to what happened.`;
+        return `${side} asks for a limiting instruction on the earlier statement put to the witness. It goes to whether to believe the witness, not to what happened.`;
       case 'silence':
         return `${side} asks you to tell the jury the accused had every right not to testify, and that it can't count against them.`;
       case 'account':
@@ -1038,7 +1040,7 @@ function title(c: CaseFile, e: BenchError, trial: TrialState): string {
   if (isChargeError(e)) return chargeTitle(c, e);
   if (isStepInError(e)) return stepInTitle(c, e);
   if (isFindingError(e)) {
-    const name = (c.issues.find((i) => i.id === e.issue)?.name ?? e.issue).toLowerCase();
+    const name = quoted(c.issues.find((i) => i.id === e.issue)?.name ?? e.issue);
     if (e.kind === 'unreasonable-finding') return `The finding on ${name} can't be supported by the evidence`;
     return `The reasons on ${name} rely on ${reasonWords(c, trial, e.reason ?? '')}, which is not evidence`;
   }

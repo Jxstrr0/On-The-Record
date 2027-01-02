@@ -533,3 +533,22 @@ Kelbo's call (5 December 2026): finish Bench mode with the writing pass
   before the judge's last word. It's real courtroom practice and would
   lift a careful judge further (cut-offs are now its biggest miss), but
   it lifts a random judge too, and 90% is the target.
+
+## 16. Screens polish (1.18.1.0)
+
+No rule or score changed. What the screens do now:
+
+- **Chambers.** A court's tab shows its points as a bar with the promotion
+  mark, the next four cases with their charges ("Show all" for the rest), then
+  the judgments given, newest first. "Watch it again" replays a court review,
+  the end of the term and (Record tab) the appointment. A replay saves nothing.
+- **The judgment page.** The appeal first, then "Your sitting" (the numbers in
+  one list), the board as bars against their marks, and every ruling with
+  Right or Wrong in words and a mark. The same ground twice reads once with
+  "(twice)". Three votes sit side by side (`votesView`, `chambers.ts`), on the
+  Court of Appeal's own pages too.
+- **The pre-charge conference.** Each thing counsel ask for can be put in or
+  taken out right there.
+- **Wording.** A question's topic is a title, not a phrase, so it is always
+  quoted (`quoted`, `game/rules/appeal.ts`) and never lower-cased into a
+  sentence. An exhibit's name mid-sentence goes through `midSentence`.

@@ -32,7 +32,7 @@ import { hushOffice, primeOffice, sayInOffice } from './guest.ts';
 import { visitorIn } from '../casting.ts';
 import { settings } from '../settings.ts';
 import { subtitles, type TalkLine, type TalkOptions } from './talk.ts';
-import { roleOf, whosWho } from './roles.ts';
+import { accusedOf, roleOf, whosWho } from './roles.ts';
 import type { CareerPath } from '../rules/career.ts';
 import { SUPPORT_URL, takeWinLine, whySupport } from './support-lines.ts';
 import { track } from './analytics.ts';
@@ -548,8 +548,7 @@ export class PlayScreen {
       el(
         'dl',
         { class: 'casefile__facts' },
-        el('dt', {}, c.playerParty === 'claim' && c.kind === 'criminal' ? 'Accused' : 'Client'),
-        el('dd', {}, this.name(c.intake.client)),
+        ...this.clientRows(),
         el('dt', {}, 'Judge'),
         el('dd', {}, this.name(c.judge.id)),
         el('dt', {}, this.otherSide()),
@@ -560,10 +559,20 @@ export class PlayScreen {
     );
   }
 
+  /** Whose file it is. The Crown has no client: its file names the accused, and
+   *  whoever came in about it (from stage 3, the complainant or a family member). */
+  private clientRows(): HTMLElement[] {
+    const c = this.c;
+    const row = (label: string, id: string, role = ''): HTMLElement[] => [el('dt', {}, label), el('dd', {}, this.name(id), role ? el('span', { class: 'casefile__role' }, role) : null)];
+    if (c.kind !== 'criminal' || c.playerParty !== 'claim') return row('Client', c.intake.client);
+    const accused = accusedOf(c);
+    return [...row('Accused', accused), ...(accused === c.intake.client ? [] : row('Came in', c.intake.client, roleOf(c, c.intake.client)))];
+  }
+
   /** Everyone the player has met before the trial: the file's people, and
    *  anyone who has spoken in the intake or in a lead followed. */
   private metSoFar(): string[] {
-    const ids = [this.c.intake.client, this.c.judge.id, this.c.counsel.opponent];
+    const ids = [accusedOf(this.c), this.c.intake.client, this.c.judge.id, this.c.counsel.opponent];
     const heard = [...(this.c.intake.lines ?? []), ...this.run.state.notes.flatMap((n) => n.lines ?? [])];
     for (const id of heard) {
       const who = this.c.lines.find((l) => l.id === id)?.speaker;
@@ -1547,7 +1556,7 @@ export class PlayScreen {
   /** Everyone the player has met or will meet in this trial: the bench, counsel,
    *  the accused or client, the witnesses they can call, and anyone who has spoken. */
   private metInTrial(t: Trial): string[] {
-    const ids = [this.c.judge.id, this.c.counsel.opponent, this.c.intake.client];
+    const ids = [this.c.judge.id, this.c.counsel.opponent, accusedOf(this.c), this.c.intake.client];
     for (const w of t.callable(t.player)) ids.push(w.id);
     for (const e of t.state.log.slice(0, Math.max(this.revealed, 1))) if (e.kind === 'line' && e.speaker) ids.push(e.speaker);
     return ids;
@@ -2099,6 +2108,8 @@ export class PlayScreen {
     if (kind === 'exhibit') return `Exhibit · ${this.c.evidence.find((e) => e.id === ref)?.name ?? ref}`;
     if (kind === 'broken') return `${this.name(ref)} breaking down`;
     if (kind === 'granted') return 'The motion granted';
+    // At the Court of Appeal a point rests on what the prep turned up: name the lead that holds it.
+    if (kind === 'fact') return this.c.investigation.leads.find((l) => l.reveals.includes(id))?.label ?? 'something you didn’t find';
     return id;
   }
 
@@ -2111,6 +2122,7 @@ export class PlayScreen {
     const missing = (needs ?? []).filter((n) => !t.state.record.includes(n));
     if (!missing.length) return el('span', { class: 'move__status move__status--on' }, '✓ On the record');
     const what = missing.map((n) => this.needName(n)).join('; ');
+    if (missing.every((n) => n.startsWith('fact:'))) return el('span', { class: 'move__status move__status--off' }, `You didn’t find this in the record, so it would backfire. It was in: ${what}`);
     return el('span', { class: 'move__status move__status--off' }, final ? `Not on the record, so it would backfire. Needs ${what}` : `Not yet. Needs ${what}`);
   }
 

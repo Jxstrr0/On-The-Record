@@ -7,7 +7,7 @@
 // Opened from the home screen and the docket.
 
 import type { CareerPath, RecordEntry } from '../rules/career.ts';
-import { entryName, type DocketEntry } from '../rules/docket.ts';
+import { entryName, isChoice, type DocketEntry } from '../rules/docket.ts';
 import { arrive, el } from './dom.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { settings } from '../settings.ts';
@@ -200,11 +200,11 @@ function contentFor(name: string, opts: OfficeOptions, close: () => void): (Node
       if (next) {
         return [
           el('h2', { class: 'office__h' }, 'The file on your desk'),
-          el('p', {}, `${entryName(next)}: ${next.title}`),
-          button(`Open case ${next.number}: ${next.title}`, () => play(next.id, true), 'btn btn--primary'),
+          el('p', {}, isChoice(next) ? `${entryName(next)}: two files to choose from` : `${entryName(next)}: ${next.title}`),
+          button(isChoice(next) ? 'Choose your next file' : `Open ${entryName(next).toLowerCase()}: ${next.title}`, () => play(next.id, true), 'btn btn--primary'),
         ];
       }
-      return [el('h2', { class: 'office__h' }, 'The file on your desk'), el('p', { class: 'muted' }, 'Your desk is clear: every case written so far is done. More are being written.')];
+      return [el('h2', { class: 'office__h' }, 'The file on your desk'), el('p', { class: 'muted' }, 'Your desk is clear. Every case of this career is on the record wall, and any of them can be played again from your docket.')];
     }
     case 'laptop':
       return [

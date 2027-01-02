@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appealChance, appealGrounds, decideAppeal } from '../game/rules/appeal.ts';
+import { appealChance, appealGrounds, decideAppeal, midSentence, quoted } from '../game/rules/appeal.ts';
 import type { TrialError, TrialState } from '../game/rules/trial.ts';
 import type { CaseFile } from '../game/rules/types.ts';
 import { MINI } from './fixtures/mini-case.ts';
@@ -15,7 +15,7 @@ describe('appeal grounds', () => {
     // identity 76 is proved (bar 75); without the hearsay (+8) it is 68.
     const g = appealGrounds(MINI, trial({ identity: 76, intent: 80 }), [overruled]);
     expect(g[0]?.strength).toBe('decisive');
-    expect(g[0]?.title).toContain('what her son told her');
+    expect(g[0]?.title).toContain('“What her son told her”');
   });
 
   it('is material when the error mattered but the verdict holds', () => {
@@ -87,5 +87,18 @@ describe('deciding an appeal', () => {
     for (let i = 0; i < 200; i++) if (decideAppeal(MINI, `s${i}`, grounds, ['error-0']).allowed) won++;
     expect(won).toBeGreaterThan(140);
     for (let i = 0; i < 50; i++) expect(decideAppeal(MINI, `s${i}`, grounds, ['judge-unfair']).allowed).toBe(false);
+  });
+});
+
+describe('names inside a sentence', () => {
+  it('puts a topic in quotation marks, with any quotes inside it turned single', () => {
+    expect(quoted('He had no idea')).toBe('“He had no idea”');
+    expect(quoted('The “deal”')).toBe('“The ‘deal’”');
+  });
+
+  it('lowers only a leading article', () => {
+    expect(midSentence('The door log')).toBe('the door log');
+    expect(midSentence('Dhillon’s report')).toBe('Dhillon’s report');
+    expect(midSentence('Theo’s phone')).toBe('Theo’s phone');
   });
 });

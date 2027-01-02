@@ -60,6 +60,9 @@ export interface DocketOptions {
   firm: FirmView | null;
   /** The career's ending, once the last stage is over (game/rules/ending.ts); null before. */
   ending: EndingView | null;
+  /** Bench mode, once the career is over (docs/BENCH.md): take the bench, or go back to chambers. */
+  onBench?: () => void;
+  benchBegun?: boolean;
   /** Extra files from packs (DLC). */
   packs: PackSection[];
   /** Back to the home screen. */
@@ -542,8 +545,14 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     ),
     el('p', { class: 'folder__sub' }, e.epilogue),
     el('div', { class: 'folder__talk' }, ...e.lines.map((l) => el('p', {}, el('b', {}, `${l.speaker}: `), l.text))),
-    replayButton(r.stage),
-    el('p', { class: 'folder__note' }, 'Your record stays as it is. Replay any case for practice, or start a new career from Your record.'),
+    el('p', { class: 'folder__note' }, 'Your record stays as it is. Replay any case for practice, or start a new career from the start screen.'),
+    opts.onBench && !opts.benchBegun ? el('p', { class: 'folder__note' }, el('b', {}, 'The phone rings. '), 'There is a seat open on the Provincial Court, and your name is on the list.') : null,
+    el(
+      'div',
+      { class: 'folder__actions' },
+      opts.onBench ? button(opts.benchBegun ? 'Go to chambers' : 'Take the bench', opts.onBench, 'btn btn--primary') : null,
+      opts.onReplay ? button('▶ Watch it again', () => opts.onReplay?.(r.stage), 'btn') : null,
+    ),
   ];
 
   // ---- the parts that redraw when a tab or file is tapped ----
@@ -754,7 +763,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         { class: 'hud glass' },
         back,
         el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your docket'), el('span', { class: 'hud__sub' }, sub)),
-        el('span', { class: 'hud__pill', title: opts.recordLine || undefined }, record || 'No verdicts yet'),
+        el('span', { class: 'hud__pill', title: opts.recordLine || undefined }, ...(record || 'No verdicts yet').split(' · ').flatMap((part, i, all) => [el('span', {}, i < all.length - 1 ? `${part} ·` : part), ' '])),
         menu,
       ),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),

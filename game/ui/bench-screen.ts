@@ -21,7 +21,8 @@ import { gameMenuButton } from './game-menu.ts';
 import { numbered } from './keys.ts';
 import { roleOf } from './roles.ts';
 import { CourtStage } from './court-stage.ts';
-import { backdrop, STANDING_WORD } from './chambers.ts';
+import { backdrop, proofRow, STANDING_WORD, times, votesView } from './chambers.ts';
+import { quoted } from '../rules/appeal.ts';
 import { gapLift, trialGap } from './play.ts';
 import { setScene } from './scene.ts';
 import { playInTurn, playTake } from '../voice/player.ts';
@@ -235,6 +236,9 @@ export class BenchScreen {
       motions.length ? el('p', { class: 'board__intro' }, 'Grant a motion when counsel can show what it needs; deny it when they can’t. A wrong call either way can be appealed.') : el('p', { class: 'board__intro' }, 'Neither side brings a motion. The trial can open.'),
       ...cards,
     );
+    numbered(body.querySelectorAll('.bench-motion__calls .btn'));
+    // Ruling on one motion redraws the page: stay where the player was reading.
+    const at = this.root.querySelector('.bench .board__content')?.scrollTop ?? 0;
     this.root.replaceChildren(
       el(
         'div',
@@ -244,6 +248,7 @@ export class BenchScreen {
         el('section', { class: 'glass set__panel board-panel bench__panel', 'aria-label': 'Pretrial' }, body, el('div', { class: 'moves__foot' }, open)),
       ),
     );
+    body.scrollTop = at;
     window.scrollTo(0, 0);
   }
 
@@ -447,6 +452,7 @@ export class BenchScreen {
         const g = p.ground as Ground;
         const w = t.state.stand ? this.name(t.state.stand) : 'the witness';
         const item = this.questionTopic(t, p.item);
+        const asker = counselName(c, p.asker, this.panel);
         const objector = counselName(c, p.asker === 'claim' ? 'defence' : 'claim', this.panel);
         const help = el('span', { class: 'moves__help' }, `${GROUND_LABEL[g]}: ${GROUND_HELP[g]}`);
         const sustain = this.ruleCall;
@@ -462,7 +468,7 @@ export class BenchScreen {
           break;
         }
         head = `Objection: ${GROUND_LABEL[g]}`;
-        note = [`${counselName(c, p.asker, this.panel)} asks ${w} about ${item.toLowerCase()} (${t.state.exam === 'cross' ? 'cross-examination' : 'direct examination'}). ${objector} objects.`, help];
+        note = [`${asker} asks ${w}: ${quoted(item)} (${t.state.exam === 'cross' ? 'cross-examination' : 'direct examination'}). ${objector} objects.`, help];
         // From the middle of the career the judge gives the reason too; before that the ground gives it.
         buttons = asksReason(c)
           ? t.choices().map((ch) =>
@@ -478,7 +484,7 @@ export class BenchScreen {
         const step = t.state.bench!.step!;
         if (step.kind === 'move-on') {
           head = 'Step in?';
-          note = [`${counselName(c, step.asker, this.panel)} is about to ask ${t.state.stand ? this.name(t.state.stand) : 'the witness'} about ${this.questionTopic(t, step.id).toLowerCase()}. Cut it off if it’s going nowhere, or the witness has had enough.`];
+          note = [`${counselName(c, step.asker, this.panel)} has a question ready for ${t.state.stand ? this.name(t.state.stand) : 'the witness'}: ${quoted(this.questionTopic(t, step.id))}. Cut it off if it’s going nowhere, or the witness has had enough.`];
         } else if (step.kind === 'recess') {
           head = 'A recess?';
           note = [`${counselName(c, step.party, this.panel)} asks for a short recess for the witness. Each side gets one when a witness is rattled.`];
@@ -534,7 +540,7 @@ export class BenchScreen {
       const line = w.direct.find((x) => x.id === id) ?? w.cross.find((x) => x.id === id);
       if (line) return line.topic;
     }
-    return 'it';
+    return 'A question';
   }
 
   // ---- The verdict phase: findings, the charge, the vote --------------------------
@@ -625,6 +631,7 @@ export class BenchScreen {
           );
         }),
       );
+      numbered(body.querySelectorAll('.bench-issue__calls .move'));
     };
     draw();
     return submit;
@@ -662,13 +669,20 @@ export class BenchScreen {
       this.render();
     }, 'btn btn--primary');
     const label = (id: InstructionId): string => list.find((i) => i.id === id)?.label ?? id;
+    /** Put an instruction in the draft, or take it out. */
+    const flip = (id: InstructionId): void => {
+      if (!this.charge.delete(id)) this.charge.add(id);
+      const at = body.scrollTop;
+      draw();
+      body.scrollTop = at;
+    };
     const draw = (): void => {
       const held = this.s.state.conference;
       submit.textContent = `Charge the jury (${this.charge.size} ${this.charge.size === 1 ? 'instruction' : 'instructions'})`;
       foot.replaceChildren(held ? submit : hear);
       body.replaceChildren(
         held
-          ? this.submissions(held.submissions, label)
+          ? this.submissions(held.submissions, label, flip)
           : el('p', { class: 'board__intro' }, 'The model charge is ticked to start: what every jury hears. Add what this trial needs, and nothing that misstates the law. Counsel see your draft before the jury does. A missing or wrong instruction can change the verdict, and be appealed.'),
         this.bookToggle(),
         ...list.map((ins) => {
@@ -680,9 +694,7 @@ export class BenchScreen {
             el('span', { class: 'move__label' }, el('b', {}, ins.label), el('span', { class: 'bench-instruction__text' }, ins.text)),
           );
           b.addEventListener('click', () => {
-            if (on) this.charge.delete(ins.id);
-            else this.charge.add(ins.id);
-            draw();
+            flip(ins.id);
           });
           return b;
         }),
@@ -693,7 +705,7 @@ export class BenchScreen {
   }
 
   /** What counsel said about the draft. Counsel are usually right, not always: the charge is the judge's. */
-  private submissions(subs: Submission[], label: (id: InstructionId) => string): HTMLElement {
+  private submissions(subs: Submission[], label: (id: InstructionId) => string, toggle: (id: InstructionId) => void): HTMLElement {
     const c = this.c;
     return el(
       'section',
@@ -709,6 +721,13 @@ export class BenchScreen {
                 {},
                 el('b', {}, `${counselName(c, x.party)}: ${x.ask === 'add' ? 'add' : 'take out'} “${label(x.instruction)}”`),
                 el('span', { class: 'bench-list__why' }, x.text),
+                // Act on it here, rather than hunt for the instruction in the list below.
+                el(
+                  'span',
+                  { class: 'bench-conference__act' },
+                  el('span', {}, this.charge.has(x.instruction) ? '✓ In your charge' : 'Not in your charge'),
+                  this.button(this.charge.has(x.instruction) ? 'Take it out' : 'Put it in', () => toggle(x.instruction), 'btn btn--small', { 'aria-label': `${this.charge.has(x.instruction) ? 'Take out' : 'Put in'}: ${label(x.instruction)}` }),
+                ),
               ),
             ),
           )
@@ -747,7 +766,7 @@ export class BenchScreen {
         { class: 'bench-result__head' },
         el('span', { class: `stamp bench-stamp bench-stamp--${sc.standing}` }, STANDING_WORD[sc.standing] ?? sc.standing),
         el('p', { class: 'bench-result__verdict' }, v?.label ?? ''),
-        el('p', { class: 'chambers__sub' }, `${sc.points} points`),
+        el('p', { class: 'chambers__sub' }, `${sc.points} of ${c.difficulty * TUNING.pointsPerDifficulty} points`),
       ),
     );
     if (!this.resultSaid) {
@@ -761,13 +780,13 @@ export class BenchScreen {
       const votes = v?.panel?.votes ?? {};
       parts.push(
         el('h3', { class: 'drawer__h' }, 'The court’s vote'),
-        el('ul', { class: 'bench-list' }, ...Object.entries(votes).map(([j, x]) => el('li', {}, `${j === c.judge.id ? 'You' : this.name(j)}: ${x === 'allow' ? 'allow' : 'dismiss'}${v?.panel?.dissent === j ? ' (dissenting)' : ''}`))),
+        votesView(votes, (j) => (j === c.judge.id ? 'You' : this.name(j)), v?.panel?.dissent),
         el('p', { class: 'board__intro' }, sc.standing === 'overturned' ? 'The hearing pointed the other way: your vote got the result wrong.' : sc.standing === 'harmless' ? 'The right result, with a slip on one of the grounds or reasons.' : 'The right result, on every ground.'),
       );
     } else if (appeal) {
       parts.push(
         el('h3', { class: 'drawer__h' }, `${this.sideWord(appeal.appellant).replace(/^the /, 'The ')} appealed`),
-        el('ul', { class: 'bench-list' }, ...appeal.grounds.map((g) => el('li', {}, el('b', {}, g.title), el('span', { class: 'bench-list__why' }, STRENGTH_WORD[g.strength])))),
+        el('ul', { class: 'bench-list' }, ...sameGrounds(appeal.grounds).map((g) => el('li', {}, el('b', {}, g.n > 1 ? `${g.title} (${times(g.n)})` : g.title), el('span', { class: 'bench-list__why' }, STRENGTH_WORD[g.strength])))),
         el('p', { class: 'bench-result__reasons' }, appeal.reasons),
         // The justice who wrote for the court, on the lead ground.
         ...[quote(sceneLine((benchScenes.appeal as Record<string, string>)[errors[appeal.grounds[0]?.error ?? -1]?.kind ?? '']), ', for the court')].filter((x): x is HTMLElement => !!x),
@@ -781,16 +800,36 @@ export class BenchScreen {
       const word = quote(sceneLine((benchScenes.overturned as Record<string, string>)[String(court)]), ', afterwards');
       if (word) parts.push(word);
     }
+    // How the sitting went in numbers, before the detail.
+    const ledger: [string, string, string?][] = [];
+    if (sc.rulings + sc.motions) ledger.push(['Rulings', `${sc.right + sc.motionsRight} of ${sc.rulings + sc.motions} right`]);
+    if (sc.rulingReasons) {
+      const off = sc.rulingReasons - sc.rulingReasonsRight;
+      ledger.push(['Reasons for them', `${sc.rulingReasonsRight} of ${sc.rulingReasons} right`, off ? `Each wrong one took ${Math.round(TUNING.bench.wrongReason * 100)}% off the points.` : '']);
+    }
+    if (sc.stepIns) ledger.push(['Stepping in', `${sc.stepInsRight} of ${sc.stepIns} right`, `Against ${this.sideWord('claim')}: ${sc.fairness.claim}. Against ${this.sideWord('defence')}: ${sc.fairness.defence}.`]);
+    if (sc.charge) {
+      const wrong = (st.charge ?? []).filter((id) => WRONG.includes(id)).length;
+      ledger.push(['The charge', `${sc.chargeGiven} of ${sc.charge} needed`, wrong ? `And ${wrong} that ${wrong === 1 ? 'misstates' : 'misstate'} the law.` : '']);
+    }
+    if (sc.findings) ledger.push([this.panel ? 'Votes' : 'Findings', `${sc.findingsRight} of ${sc.findings} borne out`], ['Reasons given', `${sc.reasonsSound} of ${sc.reasons} on the record`]);
+    if (ledger.length) {
+      parts.push(
+        el('h3', { class: 'drawer__h' }, 'Your sitting'),
+        el('dl', { class: 'ledger' }, ...ledger.map(([name, score, note]) => el('div', { class: 'ledger__row' }, el('dt', {}, name), el('dd', {}, score), note ? el('dd', { class: 'ledger__note' }, note) : null))),
+      );
+    }
     // The board, revealed with the appeal: how close each issue was.
     parts.push(
       el('h3', { class: 'drawer__h' }, this.panel ? 'How far each ground was made out' : 'The board, revealed'),
       el(
         'ul',
-        { class: 'bench-list' },
+        { class: 'proof-list' },
         ...c.issues.map((i) => {
           const p = Math.round(t.state.proof[i.id] ?? 0);
           const f = st.findings?.find((x) => x.issue === i.id);
-          return el('li', {}, el('b', {}, `${i.name}: ${p} of the ${bar} needed`), f ? el('span', { class: 'bench-list__why' }, `You found it ${f.proved ? (this.panel ? 'made out' : 'proved') : this.panel ? 'not made out' : 'not proved'}`) : null);
+          const met = this.panel ? 'made out' : 'proved';
+          return proofRow(i.name, p, bar, f ? `You found it ${f.proved ? met : `not ${met}`}` : p >= bar ? 'Proved' : 'Not proved');
         }),
       ),
     );
@@ -798,33 +837,23 @@ export class BenchScreen {
     const rulings = this.s.rulings();
     if (rulings.length || st.motions.length) {
       parts.push(
-        el('h3', { class: 'drawer__h' }, `Your rulings: ${sc.right + sc.motionsRight} of ${sc.rulings + sc.motions} right`),
+        el('h3', { class: 'drawer__h' }, 'Your rulings, one by one'),
         el(
           'ul',
-          { class: 'bench-list' },
-          ...st.motions.map((m) => el('li', {}, el('b', {}, `${m.granted ? '✓' : '✗'} ${m.label}`), el('span', { class: 'bench-list__why' }, `${m.granted ? 'Granted' : 'Denied'}. ${(m.missing.length === 0) === !!m.granted ? 'Right' : 'Wrong'}: ${m.missing.length === 0 ? 'counsel showed what it needs' : 'counsel couldn’t show what it needs'}.`))),
+          { class: 'call-list' },
+          ...st.motions.map((m) => callRow((m.missing.length === 0) === !!m.granted, m.label, 'Motion', `You ${m.granted ? 'granted' : 'denied'} it: ${m.missing.length === 0 ? 'counsel showed what it needs' : 'counsel couldn’t show what it needs'}.`)),
           ...rulings.map((r) =>
-            el(
-              'li',
-              {},
-              el('b', {}, `${r.right ? 'Right' : 'Wrong'} · ${GROUND_LABEL[r.ground]} · ${this.questionTopic(t, r.item)}`),
-              el('span', { class: 'bench-list__why' }, `You ${r.sustained ? 'sustained' : 'overruled'} it. ${r.right ? '' : `It should have been ${r.sustained ? 'overruled' : 'sustained'}.`}`),
+            callRow(
+              r.right,
+              this.questionTopic(t, r.item),
+              GROUND_LABEL[r.ground],
+              `You ${r.sustained ? 'sustained' : 'overruled'} it.${r.right ? '' : ` It should have been ${r.sustained ? 'overruled' : 'sustained'}.`}`,
               ...(r.reason ? [el('span', { class: 'bench-list__why' }, `Your reason: “${rulingReasonText(r.reason) ?? ''}”${r.right && !r.reasonRight ? ` The right reason: “${rulingReasonText(rightRulingReason(r.kind, r.ground, r.sustained)) ?? ''}”` : ''}`)] : []),
             ),
           ),
         ),
       );
     }
-    if (sc.rulingReasons) {
-      const off = sc.rulingReasons - sc.rulingReasonsRight;
-      parts.push(el('p', { class: 'board__intro' }, `Reasons: ${sc.rulingReasonsRight} of your ${sc.rulingReasons} right calls had the right one${off ? `; each wrong one took ${Math.round(TUNING.bench.wrongReason * 100)}% off the points` : ''}.`));
-    }
-    if (sc.stepIns) parts.push(el('p', { class: 'board__intro' }, `Stepping in: ${sc.stepInsRight} of ${sc.stepIns} calls right. Against the ${this.sideWord('claim').replace(/^the /, '')}: ${sc.fairness.claim}; against the ${this.sideWord('defence').replace(/^the /, '')}: ${sc.fairness.defence}.`));
-    if (sc.charge) {
-      const wrong = (st.charge ?? []).filter((id) => WRONG.includes(id)).length;
-      parts.push(el('p', { class: 'board__intro' }, `The charge: ${sc.chargeGiven} of the ${sc.charge} instructions this trial needed${wrong ? `, and ${wrong} that ${wrong === 1 ? 'misstates' : 'misstate'} the law` : ''}.`));
-    }
-    if (sc.findings) parts.push(el('p', { class: 'board__intro' }, `${this.panel ? 'Votes' : 'Findings'} the record bears out: ${sc.findingsRight} of ${sc.findings}. Reasons that rest on the evidence: ${sc.reasonsSound} of ${sc.reasons}.`));
     if (errors.length && !appeal && !this.panel && !v?.jury?.hung) {
       // No appeal: either nothing went against the side that lost, or what did was too slight to be worth one.
       const lost: Party[] = v?.result === 'partial' ? ['claim', 'defence'] : v?.result === 'claim' ? ['defence'] : ['claim'];
@@ -853,6 +882,27 @@ export class BenchScreen {
       ),
     );
   }
+}
+
+/** One call in the result's list: right or wrong first (a word and a mark, never colour alone), then what it was. */
+function callRow(right: boolean, what: string, kind: string, note: string, ...more: HTMLElement[]): HTMLElement {
+  return el(
+    'li',
+    { class: `call call--${right ? 'right' : 'wrong'}` },
+    el('span', { class: 'call__mark' }, right ? '✓ Right' : '✗ Wrong'),
+    el('div', { class: 'call__body' }, el('b', {}, what), el('span', { class: 'call__kind' }, kind), el('span', { class: 'bench-list__why' }, note), ...more),
+  );
+}
+
+/** The same ground twice (two warnings without cause, say) reads once, with how often. */
+function sameGrounds<G extends { title: string; strength: Strength }>(grounds: G[]): (G & { n: number })[] {
+  const out: (G & { n: number })[] = [];
+  for (const g of grounds) {
+    const same = out.find((x) => x.title === g.title && x.strength === g.strength);
+    if (same) same.n++;
+    else out.push({ ...g, n: 1 });
+  }
+  return out;
 }
 
 /**

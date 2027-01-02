@@ -51,7 +51,7 @@ export type MomentStep =
       /** How long the card holds before moving on by itself. */
       secs: number;
     })
-  | (StepBase & { kind: 'credits'; lead: string[] })
+  | (StepBase & { kind: 'credits'; lead: string[]; /** The player's own cases, rolled before the game's credits. */ roll?: { title: string; rows: { name: string; by: string }[] }[] })
   /** Just the room: the camera moves and the box steps aside for `secs`. */
   | (StepBase & { kind: 'look'; kicker: string; secs: number });
 
@@ -189,13 +189,16 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
       plate.classList.remove('moment__plate--in');
       window.setTimeout(() => plate.classList.add('moment__plate--in'), reduced() ? 0 : 1400);
     }
-    // The last card waits for the player.
-    if (step < opts.steps.length - 1) later(s.secs * 1000, advance);
+    // The last card waits for the player, and every card does when the pace is "Wait for me".
+    if (step < opts.steps.length - 1 && settings.pace === 'play') later(s.secs * 1000, advance);
   };
 
   const drawCredits = (s: Extract<MomentStep, { kind: 'credits' }>): void => {
     box.className = 'moment__box glass moment__box--credits';
     const roll = el('div', { class: 'moment__roll' }, ...s.lead.map((t, i) => el(i === 0 ? 'p' : 'p', { class: i === 0 ? 'credits__game' : 'moment__text' }, t)));
+    for (const sec of s.roll ?? []) {
+      roll.append(el('section', { class: 'credits__section' }, el('h3', { class: 'credits__title' }, sec.title), el('ul', { class: 'credits__list credits__list--cases' }, ...sec.rows.map((r) => el('li', {}, el('span', { class: 'credits__name' }, r.name), el('span', { class: 'credits__by' }, r.by))))));
+    }
     const scroller = el('div', { class: 'moment__scroll', tabindex: '0', 'aria-label': 'Credits' }, roll);
     box.replaceChildren(scroller, el('div', { class: 'say__bar' }, el('span', {}), el('span', { class: 'say__actions' }, nextButton('Done ›', finish))));
     void Promise.all([import('../../CREDITS.md?raw'), import('./credits-data.ts')]).then(([md, data]) => {

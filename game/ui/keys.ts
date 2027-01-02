@@ -30,7 +30,7 @@ export function numbered(buttons: Iterable<Element>): void {
 /** What Space and → press: the talk's Next, or what ends it. */
 const NEXT = '.say__next, .say__actions button:not(.say__back), .say > .btn--primary';
 /** What Enter presses after those: the button that confirms. An "are you sure" sheet needs its own button. */
-const CONFIRM = '.moves__foot .btn--primary, .moves__list > .btn--primary, .sheet:not([role="alertdialog"]) .btn--primary';
+const CONFIRM = '.moves__foot .btn--primary, .moves__list > .btn--primary, .chambers__now .btn--primary, .sheet:not([role="alertdialog"]) .btn--primary';
 
 function press(selector: string): boolean {
   const b = [...document.querySelectorAll<HTMLButtonElement>(selector)].find((x) => !x.disabled && x.getClientRects().length > 0);

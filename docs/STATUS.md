@@ -54,6 +54,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **2 January 2027, 1.18.1.0. The later career and Bench mode, finished to
+  the opening's standard.** Kelbo: bring the game's interface to itch quality.
+  Later career: a Crown file names the accused, with whoever came in on a line
+  of its own; the docket's buttons are readable again; the top bar keeps the
+  case's name whole on a phone; the Court of Appeal says where a missing point
+  was instead of showing its code name; a mixed ruling is announced once; Your
+  career splits the record by job; the ending offers the bench and its credits
+  roll the player's own cases. Bench mode: chambers shows the points against
+  the promotion mark, what's coming with its charge and the judgments given,
+  and plays its scenes again; the judgment page has the sitting in numbers,
+  each issue as a bar against its mark and every ruling marked right or wrong;
+  the charge conference can change the draft on the spot; questions are
+  quoted, not folded into the sentence. No rule, score or voice line changed.
 - **1 January 2027, 1.18.0.0. Polish on every screen.** Kelbo asked for the
   game, interface and quality of life to match the best itch.io games. A menu
   button on every screen past the start screen (how to play, sound, text size,

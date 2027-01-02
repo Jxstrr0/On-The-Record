@@ -15,6 +15,7 @@ import { opening } from './ui/opening.ts';
 import { canChooseMentor, chooseMentor, mentorOf, pick } from './rules/firm.ts';
 import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, hire, hired, hireable, nameFirm } from './rules/practice.ts';
 import { extraPrepDays } from './rules/caserun.ts';
+import { isChoice } from './rules/docket.ts';
 import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
 import { PlayScreen } from './ui/play.ts';
 import { dailyToday, finishDaily, todayKey } from './ui/daily.ts';
@@ -163,7 +164,7 @@ function showCareer(back: () => void, cases: CaseMeta[]): void {
   if (!app) return;
   careerBack = back;
   changeScreen('career');
-  renderCareer(app, back, cases);
+  renderCareer(app, back, cases, (career) => careerChapters(career, progress(career, CATALOG.plans(career))));
 }
 
 /** The home screen: title, live courtroom, and the menu. */
@@ -202,7 +203,7 @@ function startScreen(first?: 'path'): void {
       record: career.record.length ? `${t.wins} won · ${t.partials} partial · ${t.losses} lost` : '',
       finished: career.record.length,
       saved,
-      next: prog.next ? { number: prog.next.number, title: prog.next.title, ...(prog.next.second ? { second: true } : {}) } : null,
+      next: prog.next ? { number: prog.next.number, title: prog.next.title, ...(prog.next.second ? { second: true } : {}), ...(isChoice(prog.next) ? { choice: true } : {}) } : null,
       bench: benchOpen(prog) ? benchLine(career) : null,
     },
     onBench: () => {
@@ -378,6 +379,7 @@ function docket(showReview?: number): void {
     },
     firm: firmView(career, prog.stage, prog.finished === true),
     ending: endingView(career, prog),
+    ...(benchOpen(prog) ? { onBench: bench, benchBegun: !!career.bench?.seen?.length } : {}),
     packs: CATALOG.packSections(career, prog.stage).filter((p) => p.cases.length),
     onHome: home,
     ...(showReview !== undefined ? { showReview } : {}),
@@ -511,7 +513,7 @@ function momentFor(stage: number): { label: string; steps: MomentStep[] } | null
           scene: office(stage, 'record'),
           sfx: [{ id: 'shot.frame', delay: 1.2 }],
         },
-        { kind: 'credits', lead: ['On the Record', 'A Longlight Interactive game by Kelbo.', 'Thank you for playing.'], scene: office(stage, 'window'), music: 'music.credits' },
+        { kind: 'credits', lead: ['On the Record', 'A Longlight Interactive game by Kelbo.', 'Thank you for playing.'], roll: careerRoll(career, prog), scene: office(stage, 'window'), music: 'music.credits' },
       ],
     };
   }
@@ -580,6 +582,23 @@ function momentFor(stage: number): { label: string; steps: MomentStep[] } | null
       },
     ],
   };
+}
+
+/** The player's finished cases by stage, oldest first, each stage under its job title. Second-chance files sit with their stage. */
+function careerChapters(career: ReturnType<typeof loadCareer>, prog: Progress): { title: string; entries: typeof career.record }[] {
+  const title = stageTitle(career.path);
+  return prog.sections.flatMap((s) => {
+    if (s.kind !== 'stage') return [];
+    const ids = new Set([...s.entries, ...prog.sections.flatMap((x) => (x.kind === 'second-chance' && x.stage === s.stage ? x.entries : []))].map((e) => e.id));
+    const entries = career.record.filter((e) => ids.has(e.caseId));
+    return entries.length ? [{ title: title(s.stage), entries }] : [];
+  });
+}
+
+/** The same chapters as the ending's credits roll them. */
+function careerRoll(career: ReturnType<typeof loadCareer>, prog: Progress): { title: string; rows: { name: string; by: string }[] }[] {
+  const word = { win: 'Won', partial: 'Partial result', loss: 'Lost' } as const;
+  return careerChapters(career, prog).map((c) => ({ title: `Your cases · ${c.title}`, rows: c.entries.map((e) => ({ name: e.title, by: word[e.outcome] })) }));
 }
 
 /** A seed for the colleagues' results: made once per career, when the first file is picked. */
@@ -735,6 +754,23 @@ function benchMomentSteps(moments: BenchMoment[], path: CareerPath, b: BenchCare
   return steps;
 }
 
+type BenchScene = (court: number, shot: string) => MomentStep['scene'];
+
+/** Play the bench's scenes, then back to chambers. */
+function playBench(moments: BenchMoment[], path: CareerPath, b: BenchCareer, prog: Progress, scene: BenchScene): void {
+  if (!app) return;
+  const first = moments[0]?.kind;
+  const label = first === 'appointed' ? 'Your appointment to the bench' : first === 'complete' ? 'The end of the bench career' : 'Your review';
+  playMoment(app, { label, steps: benchMomentSteps(moments, path, b, prog, scene), onDone: bench });
+}
+
+/** "Watch it again" in chambers: the appointment (court 0), a court's review as it stands now, or the end of the term (the last court). */
+function replayBench(court: number, path: CareerPath, b: BenchCareer, prog: Progress, scene: BenchScene): void {
+  const all = benchMoments({ ...b, seen: [] }, prog);
+  const which = all.filter((m) => (court === 0 ? m.kind === 'appointed' : m.kind !== 'appointed' && m.court === court));
+  if (which.length) playBench(which, path, b, prog, scene);
+}
+
 /** Chambers: the bench career's home. Only open once the lawyer's career is over. */
 function bench(): void {
   if (!app) return;
@@ -748,19 +784,19 @@ function bench(): void {
   // Scenes first: the appointment, a court's review, the end of the bench career. Each plays once.
   const prog = benchProgress(b, BENCH_PLANS);
   const due = benchMoments(b, prog);
+  const scene = (court: number, shot: string): MomentStep['scene'] => ({ room: 'chambers', shot, path: career.path, stage: court, sound: false, tallFocus: 0.2, wideFocus: 0.3, mementos, judgments });
   if (due.length) {
     sawMoments(b, due);
     saveCareer(career);
-    const scene = (court: number, shot: string): MomentStep['scene'] => ({ room: 'chambers', shot, path: career.path, stage: court, sound: false, tallFocus: 0.2, wideFocus: 0.3, mementos, judgments });
-    const label = due[0]?.kind === 'appointed' ? 'Your appointment to the bench' : due[0]?.kind === 'complete' ? 'The end of the bench career' : 'Your review';
-    playMoment(app, { label, steps: benchMomentSteps(due, career.path, b, prog, scene), onDone: bench });
+    playBench(due, career.path, b, prog, scene);
     return;
   }
   renderChambers(app, {
     bench: b,
-    progress: benchProgress(b, BENCH_PLANS),
+    progress: prog,
     brief: benchBrief,
     onSit: sit,
+    onReplay: (court) => replayBench(court, career.path, b, prog, scene),
     onBack: home,
     path: career.path,
     // the lawyer's mementos come along to chambers, on their own shelf

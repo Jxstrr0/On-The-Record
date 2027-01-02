@@ -6,9 +6,11 @@
 
 import type { Strength } from '../rules/appeal.ts';
 import { JUSTICES, PLAYER, type Review } from '../rules/review.ts';
+import { TUNING } from '../rules/tuning.ts';
 import { arrive, el } from './dom.ts';
 import { gameMenuButton } from './game-menu.ts';
-import { backdrop, STANDING_WORD } from './chambers.ts';
+import { numbered } from './keys.ts';
+import { backdrop, proofRow, STANDING_WORD, votesView } from './chambers.ts';
 import { setScene } from './scene.ts';
 import { playInTurn } from '../voice/player.ts';
 import { voteKeys } from '../voice/extras.ts';
@@ -58,7 +60,7 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
       el('p', { class: 'casefile__summary' }, c.intake.summary),
       el('p', { class: 'casefile__summary' }, el('b', {}, `At trial: ${below?.label ?? ''}`), ` ${r.appellant === 'claim' ? (c.kind === 'criminal' ? 'The Crown' : 'The plaintiff') : c.kind === 'criminal' ? 'The accused' : 'The defendant'} appeals. With you: ${r.panel.map(justice).join(' and ')}.`),
       el('h3', { class: 'drawer__h' }, 'The record: how far each issue was proved'),
-      el('ul', { class: 'bench-list' }, ...r.record().map((i) => el('li', {}, el('b', {}, `${i.name}: ${i.proof} of the ${i.bar} needed`), el('span', { class: 'bench-list__why' }, i.proof >= i.bar ? `Proved by ${i.proof - i.bar}` : `Short by ${i.bar - i.proof}`)))),
+      el('ul', { class: 'proof-list' }, ...r.record().map((i) => proofRow(i.name, i.proof, i.bar, i.proof >= i.bar ? (i.proof === i.bar ? 'Proved, with nothing to spare' : `Proved, with ${i.proof - i.bar} to spare`) : `Not proved: short by ${i.bar - i.proof}`))),
     );
 
   const moves = (m: Record<string, number>): string =>
@@ -99,6 +101,7 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
       opts.onFinish(r);
       drawResult();
     });
+    numbered(body.querySelectorAll('.bench-issue__calls .move'));
     foot.replaceChildren(vote);
   };
 
@@ -113,9 +116,9 @@ export function renderReview(root: HTMLElement, opts: ReviewScreenOptions): void
         { class: 'bench-result__head' },
         el('span', { class: `stamp bench-stamp bench-stamp--${v.score.standing}` }, STANDING_WORD[v.score.standing] ?? v.score.standing),
         el('p', { class: 'bench-result__verdict' }, v.label),
-        el('p', { class: 'chambers__sub' }, `${v.score.points} points · ${v.score.groundsRight} of ${v.score.grounds} grounds called right`),
+        el('p', { class: 'chambers__sub' }, `${v.score.points} of ${c.difficulty * TUNING.pointsPerDifficulty} points · ${v.score.groundsRight} of ${v.score.grounds} ${v.score.grounds === 1 ? 'ground' : 'grounds'} called right`),
       ),
-      el('ul', { class: 'bench-list' }, ...Object.entries(v.votes).map(([id, x]) => el('li', {}, `${justice(id)}: ${x === 'allow' ? 'allow' : 'dismiss'}${v.dissent === id ? ' (dissenting)' : ''}`))),
+      votesView(v.votes, justice, v.dissent),
       el('p', { class: 'board__intro' }, v.score.result ? (v.score.standing === 'standing' ? 'Your vote got the result right, on every ground.' : 'The right result, but you misjudged a ground on the way.') : 'Your vote went against what the record shows.'),
       el('h3', { class: 'drawer__h' }, 'How much each error mattered'),
       el('ul', { class: 'bench-list' }, ...r.grounds().map((g) => el('li', {}, el('b', {}, g.title), el('span', { class: 'bench-list__why' }, STRENGTH_WORD[g.strength])))),
