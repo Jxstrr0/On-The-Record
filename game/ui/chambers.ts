@@ -13,7 +13,9 @@ import type { Progress, Section } from '../rules/promotion.ts';
 import type { DocketEntry } from '../rules/docket.ts';
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
-import { el } from './dom.ts';
+import { ask } from './dialog.ts';
+import { arrive, el } from './dom.ts';
+import { gameMenuButton } from './game-menu.ts';
 import { setScene } from './scene.ts';
 import { setLoops, setMusic } from '../sound/engine.ts';
 
@@ -67,6 +69,11 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
 
   const back = el('button', { class: 'hud__back', type: 'button', 'aria-label': 'Back' }, '‹');
   back.addEventListener('click', opts.onBack);
+  const menu = gameMenuButton({
+    where: () => 'Chambers',
+    help: ['Pick a case from your court’s list and preside over it: rule on the motions and objections, then decide.', 'The Court of Appeal reads every judgment. The ones that stand earn points, and points move you up a court.'],
+    leave: { label: 'Back to the start screen', note: 'Your career is saved as you play.', go: opts.onBack },
+  });
 
   const tabs = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Your courts' });
   const body = el('div', { class: 'board__content' });
@@ -180,10 +187,10 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
     const done = !!entry?.result;
     const label = sitting === id ? 'Back to court' : done ? 'Sit it again (practice)' : id.startsWith('ca-') ? 'Hear the appeal' : 'Take the bench';
     const go = el('button', { class: 'btn btn--primary', type: 'button', disabled: entry?.status === 'locked' && !done }, label);
-    go.addEventListener('click', () => {
+    go.addEventListener('click', async () => {
       const here = sitting === id;
       // One sitting at a time: another one sets it aside, so ask first (an appeal hearing keeps its own place).
-      if (sitting && !here && !id.startsWith('ca-') && !window.confirm(`Your sitting in ${opts.brief(sitting)?.title ?? 'another case'} isn't finished and will be lost. Open ${b?.title ?? 'this one'}?`)) return;
+      if (sitting && !here && !id.startsWith('ca-') && !(await ask({ title: `Open ${b?.title ?? 'this one'}?`, text: `Your sitting in ${opts.brief(sitting)?.title ?? 'another case'} isn't finished and will be lost.`, yes: 'Open it', no: 'Keep my sitting' }))) return;
       opts.onSit(id, done && !here);
     });
     return el(
@@ -237,6 +244,7 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
         back,
         el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Chambers'), el('span', { class: 'hud__sub' }, court.title)),
         el('span', { class: 'hud__pill' }, `${t.points} points`),
+        menu,
       ),
       el(
         'div',
@@ -250,6 +258,7 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
       panel,
     ),
   );
+  arrive(root.firstElementChild, 'chambers');
   window.scrollTo(0, 0);
 }
 

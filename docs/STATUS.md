@@ -54,6 +54,16 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **1 January 2027, 1.18.0.0. Polish on every screen.** Kelbo asked for the
+  game, interface and quality of life to match the best itch.io games. A menu
+  button on every screen past the start screen (how to play, sound, text size,
+  pace, 3D, feedback, the way out; court waits while it's open). The whole game
+  plays from a keyboard. Lines in court can wait for the player. Scenes can go
+  back a line, and their box keeps one height, so Next stays put. The browser's
+  grey pop-ups are now the game's own questions. Screens fade in over the
+  room. Your desk fills the screen like the others. The judge's face shows
+  above the verdict on a PC. The game is dark on every device. Rules for new
+  screens: `docs/MENUS.md`.
 - **29 December 2026, 1.17.2.1. The itch.io copy fits again.** The game had
   grown to 1,168 files and itch takes 1,000, so `scripts/itch-zip.mjs` now
   packs the 186 people manifests into one file (983 files). Only the itch

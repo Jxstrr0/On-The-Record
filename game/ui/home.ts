@@ -18,16 +18,17 @@ import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
 import { cloudRestoreBlock } from './cloud-restore.ts';
 import type { PackManifest } from '../rules/catalog.ts';
 import { entryName } from '../rules/docket.ts';
-import { applyMenuTheme, applyTextScale, DETAILS, MENU_COLOURS, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
-import { playVoice } from '../voice/player.ts';
-import { applyVolumes, setLoops, setMusic, sfx, stopSting } from '../sound/engine.ts';
+import { applyMenuTheme, applyTextScale, settings } from '../settings.ts';
+import { setLoops, setMusic, stopSting } from '../sound/engine.ts';
 import { courtLoops } from '../sound/mix.ts';
 import { openFeedback } from './feedback.ts';
+import { ask } from './dialog.ts';
 import { el } from './dom.ts';
+import { displayFold, fold, oneFoldOpen, soundFold, toggle } from './settings-panel.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
 import { cloud, kept, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
 import { openOnSaves } from './career.ts';
-import { checkSupporter, isSupporter, onSupporter } from './supporter.ts';
+import { checkSupporter, onSupporter } from './supporter.ts';
 import { supporterLine } from './supporter-line.ts';
 import { whySupport } from './support-lines.ts';
 import { analyticsPref, PRIVACY_URL, setAnalytics } from './analytics.ts';
@@ -94,9 +95,6 @@ function slotLine(s: SlotSummary): string {
   if (s.inProgress) parts.push('a case in progress');
   return parts.join(' · ');
 }
-
-/** A short sample for the volume setting: Judge Okafor, from the shared library. */
-const SAMPLE_LINE = 'stock.okafor.overruled';
 
 let backdrop: Backdrop | null = null;
 let backdropLoading = false;
@@ -228,8 +226,8 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   if (restart && opts.quick?.onRestart) {
     const over = leave(opts.quick.onRestart);
     const title = opts.quick.title;
-    restart.addEventListener('click', () => {
-      if (window.confirm(`Your unfinished quick case, ${title}, will be lost. Start it over?`)) over();
+    restart.addEventListener('click', async () => {
+      if (await ask({ title: 'Start the quick case over?', text: `What you have done in ${title} so far will be lost.`, yes: 'Start over', no: 'Keep my place' })) over();
     });
   }
   const more = el(
@@ -260,6 +258,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
   const menu = el('nav', { class: 'home__menu', 'aria-label': 'Main menu' }, said, hero, ...items, more, shared);
   const panel = el('section', { class: 'home__panel', 'aria-live': 'polite' });
   panel.hidden = true;
+  oneFoldOpen(panel);
 
   const foot = el(
     'footer',
@@ -294,14 +293,6 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     main.scrollTop = 0;
     window.scrollTo(0, 0);
     heading.focus();
-    // Settings: one fold open at a time ("toggle" doesn't bubble, so listen on the way down).
-    panel.addEventListener('toggle', foldOne, true);
-  }
-
-  function foldOne(e: Event): void {
-    const d = e.target as HTMLDetailsElement;
-    if (!d.classList?.contains('mfold') || !d.open) return;
-    for (const x of panel.querySelectorAll<HTMLDetailsElement>('details.mfold[open]')) if (x !== d) x.open = false;
   }
 
   function close(): void {
@@ -393,9 +384,9 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
       .map((s) => {
         const name = PATHS[s.path].name;
         const b = el('button', { class: 'btn btn--small btn--quiet', type: 'button' }, `Start the ${name} career over`);
-        b.addEventListener('click', () => {
+        b.addEventListener('click', async () => {
           const keep = slots.some((o) => o.path !== s.path && o.started) ? ` Your ${PATHS[s.path === 'crown' ? 'defence' : 'crown'].name} career is kept.` : '';
-          if (!window.confirm(`Start your ${name} career over? Its record on this device (${s.finished} finished case${s.finished === 1 ? '' : 's'}${s.inProgress ? ' and the case in progress' : ''}) is replaced.${keep} This can’t be undone.`)) return;
+          if (!(await ask({ title: `Start your ${name} career over?`, text: `Its record on this device (${s.finished} finished case${s.finished === 1 ? '' : 's'}${s.inProgress ? ' and the case in progress' : ''}) is replaced.${keep} This can’t be undone.`, yes: 'Start over', no: 'Keep my career' }))) return;
           leave(() => opts.onNewCareer(s.path))();
         });
         return b;
@@ -437,7 +428,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
       const f = file.files?.[0];
       if (f) paste.value = (await f.text()).trim();
     });
-    load.addEventListener('click', () => {
+    load.addEventListener('click', async () => {
       const result = decodeSave(paste.value);
       if (!result.ok) {
         status.textContent = result.reason;
@@ -447,7 +438,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
       // A code fills its own chair's slot; the other career is untouched.
       const name = PATHS[result.career.path].name;
       const there = slotSummaries().find((x) => x.path === result.career.path);
-      if (there?.started && !window.confirm(`Replace your ${name} career on this device (${there.finished} finished case${there.finished === 1 ? '' : 's'}) with the one in the code (${n} finished case${n === 1 ? '' : 's'})? Your other career is kept. This can’t be undone.`)) return;
+      if (there?.started && !(await ask({ title: `Replace your ${name} career?`, text: `The one on this device (${there.finished} finished case${there.finished === 1 ? '' : 's'}) is replaced by the one in the code (${n} finished case${n === 1 ? '' : 's'}). Your other career is kept. This can’t be undone.`, yes: 'Replace it', no: 'Keep mine' }))) return;
       saveCareer(result.career);
       flash = loadedWords(result.career);
       leave(opts.onLoaded)();
@@ -466,110 +457,9 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     ];
   }
 
+  // The shared Longlight layout (1.3.0.0, Kelbo 8 December 2026): a Saves card on top,
+  // then folds Sound, Display and Help and about, one open at a time; a closed fold says what is set.
   function settingsPanel(): HTMLElement[] {
-    // Voices
-    const sample = el('button', { class: 'btn btn--small', type: 'button' }, '▶ Play a sample');
-    sample.addEventListener('click', () => playVoice(SAMPLE_LINE));
-    const volume = el('input', { type: 'range', min: '0', max: '100', step: '5', class: 'slider', id: 'set-volume', value: String(Math.round(settings.volume * 100)) }) as HTMLInputElement;
-    volume.addEventListener('input', () => {
-      settings.volume = Number(volume.value) / 100;
-    });
-    const paintVoice = () => {
-      volume.disabled = !settings.sound;
-      sample.toggleAttribute('disabled', voiceVolume() === 0);
-    };
-    const voices = toggle('Voices', 'The cast speaks their key lines. Captions are always on.', () => settings.sound, (on) => {
-      settings.sound = on;
-      paintVoice();
-    });
-    paintVoice();
-
-    // Sound effects and music (player experience suggestion 2)
-    const slider = (id: string, get: () => number, set: (v: number) => void): HTMLInputElement => {
-      const r = el('input', { type: 'range', min: '0', max: '100', step: '5', class: 'slider', id, value: String(Math.round(get() * 100)) }) as HTMLInputElement;
-      r.addEventListener('input', () => {
-        set(Number(r.value) / 100);
-        applyVolumes();
-      });
-      return r;
-    };
-    const sfxSlider = slider('set-sfx', () => settings.sfx, (v) => (settings.sfx = v));
-    // Let go of the slider: a gavel at the new level.
-    sfxSlider.addEventListener('change', () => sfx('shot.gavel'));
-    const musicSlider = slider('set-music', () => settings.music, (v) => (settings.music = v));
-
-    // Text size
-    const sizes = el(
-      'div',
-      { class: 'segmented', role: 'radiogroup', 'aria-labelledby': 'set-text' },
-      ...TEXT_SIZES.map((s) => {
-        const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.textScale === s.scale), style: `font-size:${s.scale}rem` }, s.label);
-        b.addEventListener('click', () => {
-          settings.textScale = s.scale;
-          for (const o of sizes.children) o.setAttribute('aria-checked', String(o === b));
-        });
-        return b;
-      }),
-    );
-
-    // 3D scenes
-    const view3d = toggle('3D scenes', 'Off plays the whole game as text: quicker on older phones and slow connections.', () => settings.view3d, (on) => {
-      settings.view3d = on;
-      if (!on) stopBackdrop();
-      else startBackdrop(stage);
-    });
-
-    // 3D detail: which files the rooms and people download (lighterFiles).
-    // It takes effect from the next 3D scene; what's on screen stays.
-    const details = el(
-      'div',
-      { class: 'segmented', role: 'radiogroup', 'aria-labelledby': 'set-detail' },
-      ...DETAILS.map((d) => {
-        const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.detail === d.value) }, d.label);
-        b.addEventListener('click', () => {
-          settings.detail = d.value;
-          for (const o of details.children) o.setAttribute('aria-checked', String(o === b));
-        });
-        return b;
-      }),
-    );
-
-    // Menu colour: a thank-you for Longlight Supporters, so only they see it.
-    const menuColour = isSupporter()
-      ? el(
-          'div',
-          { class: 'setting' },
-          el('span', { class: 'setting__label', id: 'set-menu' }, 'Menu colour'),
-          el(
-            'div',
-            { class: 'segmented segmented--two', role: 'radiogroup', 'aria-labelledby': 'set-menu' },
-            ...MENU_COLOURS.map((m) => {
-              const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(settings.menu === m.value) }, m.label);
-              b.addEventListener('click', () => {
-                settings.menu = m.value;
-                for (const o of b.parentElement!.children) o.setAttribute('aria-checked', String(o === b));
-              });
-              return b;
-            }),
-          ),
-        )
-      : null;
-
-    // ---- the shared Longlight layout (1.3.0.0, Kelbo 8 December 2026): a Saves card on top,
-    // then folds Sound, Display and Help and about, one open at a time; a closed fold says what is set.
-    const sums = {
-      sound: () => (settings.sound ? `voices on · effects ${Math.round(settings.sfx * 100)}%` : `voices off · effects ${Math.round(settings.sfx * 100)}%`),
-      display: () => `${settings.view3d ? '3D' : 'Text only'} · ${(DETAILS.find((d) => d.value === settings.detail)?.label ?? '').toLowerCase()} · text ${(TEXT_SIZES.find((x) => x.scale === settings.textScale)?.label ?? '').toLowerCase()}`,
-      help: () => 'credits, feedback',
-    };
-    const fold = (id: keyof typeof sums, name: string, ...body: (HTMLElement | null)[]): HTMLElement => {
-      const sum = el('span', { class: 'mfold__sum' }, sums[id]());
-      const d = el('details', { class: 'mfold', 'data-fold': id }, el('summary', {}, el('b', {}, name), sum), el('div', { class: 'mfold__body' }, ...body.filter((x): x is HTMLElement => !!x)));
-      // Any change inside the fold redraws its summary.
-      d.addEventListener('click', () => setTimeout(() => (sum.textContent = sums[id]()), 0));
-      d.addEventListener('input', () => (sum.textContent = sums[id]()));
-      return d;
-    };
     const helpLinks = (['credits', 'packs'] as const).map((p) => {
       const b = el('button', { class: 'btn btn--small', type: 'button' }, PANEL_TITLES[p]);
       b.addEventListener('click', () => open(p));
@@ -590,29 +480,12 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
     const savesCardEl = savesCard();
     return [
       savesCardEl,
-      fold(
-        'sound',
-        'Sound',
-        voices,
-        el('div', { class: 'setting' }, el('label', { for: 'set-volume', class: 'setting__label' }, 'Voice volume'), volume),
-        sample,
-        el('div', { class: 'setting' }, el('label', { for: 'set-sfx', class: 'setting__label' }, 'Sound effects'), sfxSlider),
-        el('div', { class: 'setting' }, el('label', { for: 'set-music', class: 'setting__label' }, 'Music'), musicSlider),
-        el('p', { class: 'panel__note' }, 'Sound effects covers the rooms too: the hum of the court, the weather on the office glass. Slide either to the left to turn it off.'),
-      ),
-      fold(
-        'display',
-        'Display',
-        el('div', { class: 'setting' }, el('span', { class: 'setting__label', id: 'set-text' }, 'Text size'), sizes),
-        view3d,
-        el('div', { class: 'setting' }, el('span', { class: 'setting__label', id: 'set-detail' }, '3D detail'), details),
-        el('p', { class: 'panel__note' }, 'Light downloads less than half as much and looks the same on a phone screen. Auto picks Light on phones and when your browser is saving data.'),
-        menuColour,
-        menuColour ? el('p', { class: 'panel__note' }, 'Lilac menus are a thank-you for supporting Longlight.') : null,
-      ),
+      soundFold(),
+      displayFold((on) => (on ? startBackdrop(stage) : stopBackdrop())),
       fold(
         'help',
         'Help and about',
+        () => 'credits, feedback',
         el('div', { class: 'row' }, ...helpLinks, fb),
         playCounts,
         playCountsNote,
@@ -791,18 +664,6 @@ function menuButton(label: string, lines: string[], extra = ''): HTMLButtonEleme
     el('span', { class: 'menu__label' }, label),
     ...lines.map((l) => el('span', { class: 'menu__sub' }, l)),
   );
-}
-
-/** An on/off switch with a label and a short explanation. */
-function toggle(label: string, help: string, get: () => boolean, set: (on: boolean) => void): HTMLElement {
-  const sw = el('button', { class: 'switch', type: 'button', role: 'switch', 'aria-checked': String(get()) }, el('span', { class: 'switch__knob' }));
-  const id = `sw-${label.replace(/\W+/g, '-').toLowerCase()}`;
-  sw.setAttribute('aria-labelledby', id);
-  sw.addEventListener('click', () => {
-    set(!get());
-    sw.setAttribute('aria-checked', String(get()));
-  });
-  return el('div', { class: 'setting setting--switch' }, el('div', {}, el('span', { class: 'setting__label', id }, label), el('span', { class: 'setting__help' }, help)), sw);
 }
 
 // Settings apply from the first screen on.

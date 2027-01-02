@@ -515,7 +515,7 @@ export class CourtStage {
       // room plays on by itself, so move on after a beat.
       else if (this.playing) {
         const step = this.step;
-        window.setTimeout(() => step === this.step && this.next(), 1200);
+        if (settings.pace === 'play') window.setTimeout(() => step === this.step && this.next(), 1200);
       } else if (this.events.bench) view.toChair();
       requestAnimationFrame(() => this.el.classList.add('stage--ready'));
     } catch {
@@ -662,7 +662,22 @@ export class CourtStage {
     return this.events.bench && id === 'bench' ? this.c.judge.id : id;
   }
 
+  /** The game menu is open: the line being said ends, and the next one waits. */
+  private paused = false;
+  private waiting = false;
+
+  pause(on: boolean): void {
+    this.paused = on;
+    if (on || !this.waiting) return;
+    this.waiting = false;
+    this.next();
+  }
+
   private next(): void {
+    if (this.paused) {
+      this.waiting = true;
+      return;
+    }
     const step = ++this.step;
     const item = this.queue.shift();
     if (!item) {
@@ -680,7 +695,8 @@ export class CourtStage {
     const view = this.view;
     // With 3D off, the player taps to move on (skip()), like turning a page.
     if (!view) return;
-    const after = (ms: number) => window.setTimeout(() => whenSeen(() => step === this.step && this.next()), ms);
+    // "Wait for me" in Settings: every line holds until Next (read when the line ends, so a change counts at once).
+    const after = (ms: number) => settings.pace === 'play' && window.setTimeout(() => whenSeen(() => step === this.step && this.next()), ms);
     const beat = beatFor(e);
     if (beat) this.stamp(beat);
     if (e.kind === 'verdict') buzz([40, 90, 80]);

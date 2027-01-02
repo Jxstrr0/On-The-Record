@@ -282,6 +282,14 @@ export function setScene(req: SceneRequest | null): void {
   })();
 }
 
+/** Draw the set again as it stands (3D scenes was switched on or off in the game menu). */
+export function refreshScene(): void {
+  const now = wanted;
+  if (!now) return;
+  setScene(null);
+  setScene(now);
+}
+
 // A phone turned on its side changes which screens count as tall.
 // (Guarded so the tests can import screens without a browser.)
 if (typeof window !== 'undefined') {

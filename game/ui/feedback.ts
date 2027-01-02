@@ -87,7 +87,7 @@ export function feedbackDetails(where: string): string[] {
   }
   const touch = window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse';
   out.push(`Screen: ${window.innerWidth}×${window.innerHeight} at ${Math.round(window.devicePixelRatio * 100) / 100}x, ${touch}`);
-  const text = TEXT_SIZES.find((s) => s.scale === settings.textScale)?.label ?? 'Standard';
+  const text = TEXT_SIZES.find((s) => s.value === settings.textScale)?.label ?? 'Standard';
   out.push(`Settings: 3D ${settings.view3d ? 'on' : 'off'}, voices ${settings.sound ? 'on' : 'off'}, text ${text}${settings.allLines ? ', all lines' : ''}`);
   out.push(`Browser: ${navigator.userAgent.slice(0, 200)}`);
   return out;
@@ -197,7 +197,7 @@ export function openFeedback(where: string): void {
       check.replaceChildren();
       widget = t.render(check, {
         sitekey: SITE_KEY,
-        theme: 'auto',
+        theme: 'dark',
         size: 'flexible',
         callback: (tk: string) => (token = tk),
         'expired-callback': () => (token = ''),

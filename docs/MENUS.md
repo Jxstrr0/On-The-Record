@@ -17,8 +17,17 @@ project files (`ontherecord/menus/`).
   choice and a way back.
 - **3D off still works.** With "3D scenes" off in Settings, on Save-Data, or with
   no WebGL, the same panels sit on a plain dark backdrop.
-- **Always the dark, after-hours look** over a room, whatever the device theme
-  (like the home screen), because the rooms are daylit.
+- **Always the dark, after-hours look**, whatever the device theme, because the
+  rooms are daylit. Since 1.18.0.0 the whole game is: no light theme is left.
+- **The menu button is in every top bar** past the start screen
+  (`gameMenuButton`): how this screen is played, Sound, Display and pace,
+  Feedback and the way out. In court the trial waits while it's open.
+- **The game asks its own questions** (`ask`, `game/ui/dialog.ts`), never
+  `window.confirm`. The heading is the question, the button a verb, and the
+  focus starts on the safe answer. `tests/dialogs.test.ts` checks it.
+- **A keyboard plays everything** (`game/ui/keys.ts`). A new list of choices
+  calls `numbered()`; a button with its own letter gets `data-hotkey`. The
+  rest works off the buttons' own classes.
 - **Results never rely on colour alone.** Stamps carry the word (Won, Partial,
   Lost).
 
@@ -32,6 +41,7 @@ project files (`ontherecord/menus/`).
 | Pretrial | Office, `laptop` | The offer plays as a scene first; Offer, Theory and Motion tabs with ✓ marks; a ruling plays as a scene; the bottom sheet lists what's missing before court | Done (0.78.0.0) |
 | Trial | Courtroom (each case's own court), full screen | Subtitles play each line as the room does; your move shows as a short list of buttons once the lines have played (Next, or Skip to my move); a slim issues strip; Record, Board and Log drawers. With 3D off, the lines step through on a tap | Done (0.81.0.0) |
 | Verdict | Courtroom, `judge` (after a deal or a withdrawn charge, the office `desk`) | Three pages: the stamp (and the appeal card), how the issues landed and the memento, what people said. Paged with dots on a phone; on a PC the first two sit side by side under the judge, with "What they said" a tap away | Done (0.82.0.0) |
+| Your desk | The office itself, tappable, full screen | Buttons for the things in the room and a sheet for the one picked: under the room on a phone, beside it on a PC. `game/ui/office-screen.ts` | On the set (1.18.0.0) |
 | Career and record | Office, `record` | Every verdict framed on the wall, mementos on the shelf; a win/partial/loss tally; Record, People, Look and Saves tabs | Done (0.78.0.0) |
 | Bench mode: chambers | The judge's chambers for the court they sit in now (`chambers1` to `chambers3`): the wide shot for a court's tab, `record` (the bound judgments) for Record, `desk` for a case's file. The empty courtroom picture with 3D scenes off | "The bench" on the home menu once the career is over. A tab per court (Provincial, King's Bench, Appeal) and Record; the front card is the case that needs you now; tapping a case opens its file with "Take the bench" (or practice once it's done). `game/ui/chambers.ts` | First pass (0.98.0.0), the room (0.99.5.0) |
 | Bench mode: the sitting | The same picture for the motions; the case's courtroom for the trial | The file and each motion with what counsel can point to (✓ shown, ✗ gaps), Grant or Deny. The trial as a lawyer's, but the moves panel holds the player's calls: Sustained or Overruled with what the ground means, and the step-ins. Bench book and Log drawers, no issues strip. Then findings with reasons, the jury charge or the vote on one page, and the result: how it held up, the appeal, the board revealed and every ruling with the right call. `game/ui/bench-screen.ts` | First pass (0.98.0.0) |
@@ -67,8 +77,14 @@ project files (`ontherecord/menus/`).
   the note. One visitor is kept at a time, until someone else is asked in. With 3D
   off the scene plays as text as before.
 - `game/ui/talk.ts`: `subtitles(lines, { playerId, done })`, a scene one line
-  at a time with a nameplate, its voice, Next, and "All lines" to read it as a
-  list.
+  at a time with a nameplate, its voice, Next, ‹ back a line, and "All lines" to read it as
+  a list. The box is as tall as the scene's longest line from the start, so
+  Next never moves.
+- Lines in court and in the career's big moments move on by themselves, or
+  wait for Next with Settings › Display and pace › Lines in court ›
+  "Wait for me" (`settings.pace`, `otr.pace`; 1.18.0.0).
+- `arrive(screen, name)` (`game/ui/dom.ts`) fades a new screen's panels in over
+  the room; drawing the same screen again doesn't.
 - The trial's moves panel (`.moves`) never pushes its button off a phone:
   the list scrolls inside `.moves__scroll` with a "More below ↓" hint, and
   the confirm button (Make the opening, Close) sits pinned in `.moves__foot`.

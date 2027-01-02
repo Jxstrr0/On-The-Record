@@ -5,6 +5,7 @@
 // goes through decodeSave (readCloudCopy, game/rules/career.ts).
 
 import { readCloudCopy, type Career } from '../rules/career.ts';
+import { ask } from './dialog.ts';
 import { el } from './dom.ts';
 import { activePath, cloud, loadedWords, loadSlot, saveCareer, started } from './save.ts';
 
@@ -45,7 +46,7 @@ export function cloudRestoreBlock(done: (words: string) => void, note = ''): HTM
       return;
     }
     const replaced = read.careers.filter((c) => started(loadSlot(c.path)));
-    if (replaced.length && !window.confirm(`Replace your ${replaced.map(chair).join(' and ')} career on this device with the cloud copy: ${read.careers.map(count).join(' and ')}? This can’t be undone.`)) {
+    if (replaced.length && !(await ask({ title: `Replace your ${replaced.map(chair).join(' and ')} career?`, text: `The cloud copy takes its place on this device: ${read.careers.map(count).join(' and ')}. This can’t be undone.`, yes: 'Replace it', no: 'Keep mine' }))) {
       status.textContent = '';
       return;
     }
