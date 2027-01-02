@@ -20,6 +20,10 @@ describe('credits', () => {
     expect(rows.some((r) => r.name.includes('Rocketbox') || r.by?.includes('Rocketbox'))).toBe(true);
   });
 
+  it('never shows a visitor a file path', () => {
+    for (const r of sections.flatMap((s) => s.rows)) expect(`${r.name} ${r.by ?? ''}`).not.toMatch(/\b(public|art|game)\/\S+\//);
+  });
+
   it('folds the voice log into one row per voice, with its count', () => {
     const voice = sections.find((s) => s.title === 'Voice')!;
     const names = voice.rows.map((r) => r.name);

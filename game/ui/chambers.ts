@@ -37,6 +37,8 @@ export interface ChambersOptions {
   brief: (id: string) => BenchBrief | null;
   /** Sit a case (or hear an appeal). `fresh` starts again instead of picking up the sitting in progress. */
   onSit: (id: string, fresh: boolean) => void;
+  /** Play a scene again: the appointment (0), a court's review (1 or 2), or the end of the term (3). */
+  onReplay?: (court: number) => void;
   onBack: () => void;
   /** The lawyer's career: its path, and the mementos for the shelf (by id, in order). */
   path: CareerPath;
@@ -84,7 +86,7 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
     tabs.replaceChildren(
       ...COURT_TAB.map((label, i) => {
         const reached = i < prog.stage;
-        return tabButton(reached ? label : `${label} 🔒`, tab === i, () => {
+        return tabButton(label, tab === i, () => {
           tab = i;
           picked = null;
           draw();
@@ -105,6 +107,17 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
   };
 
   /** One court: what needs you now, then each case in docket order, the review and any second-chance files. */
+  /** How many of the coming cases show before "Show all". */
+  const SOON = 4;
+  let allComing = false;
+
+  const replay = (court: number): HTMLElement | null => {
+    if (!opts.onReplay) return null;
+    const b = el('button', { class: 'btn btn--small', type: 'button' }, '▶ Watch it again');
+    b.addEventListener('click', () => opts.onReplay?.(court));
+    return b;
+  };
+
   const courtView = (i: number): HTMLElement => {
     const n = i + 1;
     const out = el('div', { class: 'chambers__court' });
@@ -118,8 +131,37 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
     if (next) out.append(nowCard(next));
     for (const s of sectionsOf(prog, n)) {
       if (s.kind === 'stage') {
-        if (s.standing) out.append(el('p', { class: 'chambers__standing' }, `${s.standing.points} of ${s.standing.max} points · ${s.standing.threshold} for promotion · the last case must hold up`));
-        out.append(entryList(s.entries));
+        // The court's points against its bar, until its last case decides the promotion.
+        const { points, max, threshold } = s.standing ?? { points: 0, max: 0, threshold: 0 };
+        const over = s.entries.every((e) => e.status === 'done');
+        if (s.standing && !over) {
+          const pct = (v: number): string => `${Math.min(100, Math.round((100 * v) / Math.max(1, max)))}%`;
+          out.append(
+            el(
+              'div',
+              { class: 'chambers__standing' },
+              el('div', { class: 'meter', 'aria-hidden': 'true' }, el('span', { class: 'meter__fill', style: `width:${pct(points)}` }), s.final ? null : el('span', { class: 'meter__bar', style: `left:${pct(threshold)}` })),
+              el('p', {}, s.final ? `${points} of ${max} points. The last court: every judgment here is for the record.` : points >= threshold ? `${points} of ${max} points. You have the ${threshold} for promotion; the last case here must hold up too.` : `${points} of ${max} points. ${threshold} earns promotion, if the last case here holds up.`),
+            ),
+          );
+        }
+        // What's coming (the next one is on the card above), then the judgments given, newest first.
+        const coming = s.entries.filter((e) => e.status !== 'done' && e.id !== next?.id);
+        const given = s.entries.filter((e) => e.status === 'done').reverse();
+        if (coming.length) {
+          out.append(el('h3', { class: 'chambers__h' }, `Coming up · ${coming.length}`), entryList(allComing ? coming : coming.slice(0, SOON)));
+          if (!allComing && coming.length > SOON) {
+            const more = el('button', { class: 'btn btn--small', type: 'button' }, `Show all ${coming.length}`);
+            more.addEventListener('click', () => {
+              allComing = true;
+              const at = body.scrollTop;
+              draw();
+              body.scrollTop = at;
+            });
+            out.append(more);
+          }
+        }
+        if (given.length) out.append(el('h3', { class: 'chambers__h' }, `Judgments given · ${given.length}`), entryList(given));
       } else if (s.kind === 'review') {
         const r = s.review;
         const to = COURTS[r.stage]?.name ?? '';
@@ -128,11 +170,12 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
             'div',
             { class: 'chambers__review' },
             el('b', {}, r.promoted ? `Appointed to the ${to}` : 'Passed over this time'),
-            el('span', {}, r.promoted ? `${r.points} points, and the last judgment held up.` : `${r.short ? `${r.points} points of the ${r.threshold} needed.` : ''}${r.lostMakeOrBreak ? ' The last judgment was overturned.' : ''} Sit the second-chance files, then move up.`),
+            el('span', {}, r.promoted ? `${r.points} points, and the last judgment held up.` : `${r.short ? `${r.points} points of the ${r.threshold} needed.` : ''}${r.lostMakeOrBreak ? ' The last judgment was overturned.' : ''} ${prog.cleared.includes(r.stage) ? 'Both second-chance files held up, so the appointment isn’t marked late.' : prog.late.includes(r.stage) ? 'You moved up after the second-chance files, marked late.' : 'Sit the second-chance files, then move up.'}`),
+            replay(r.stage),
           ),
         );
       } else if (s.kind === 'ending') {
-        out.append(el('div', { class: 'chambers__review' }, el('b', {}, 'The bench career is complete'), el('span', {}, `Your record: ${t.standing} stand, ${t.harmless} with a harmless error, ${t.overturned} overturned. Every case can still be sat for practice.`)));
+        out.append(el('div', { class: 'chambers__review' }, el('b', {}, 'The bench career is complete'), el('span', {}, 'Every case can still be sat for practice.'), replay(COURTS.length)));
       } else if (s.kind === 'second-chance') {
         out.append(el('h3', { class: 'chambers__h' }, 'Second-chance files'), entryList(s.entries));
       }
@@ -161,12 +204,12 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
       'ol',
       { class: 'record-list chambers__list' },
       ...entries.map((e) => {
-        const label = e.result ? STANDING_WORD[e.result.label] ?? e.result.label : e.status === 'open' ? (sitting === e.id ? 'In progress' : 'Next') : 'Later';
+        const label = e.result ? STANDING_WORD[e.result.label] ?? e.result.label : e.status === 'open' ? (sitting === e.id ? 'In progress' : 'Next') : '';
         const row = el(
           'button',
           { class: `record-row chambers__row chambers__row--${e.status}`, type: 'button', disabled: e.status === 'locked' && !e.result },
-          el('span', { class: `record-row__stamp chambers__stamp--${e.result?.label ?? e.status}` }, label),
-          el('span', { class: 'record-row__body' }, el('b', {}, opts.brief(e.id)?.title ?? e.title), e.result ? el('span', {}, `${e.result.points} points`) : null),
+          e.result || e.status === 'open' ? el('span', { class: `record-row__stamp chambers__stamp--${e.result?.label ?? e.status}` }, label) : null,
+          el('span', { class: 'record-row__body' }, el('b', {}, opts.brief(e.id)?.title ?? e.title), el('span', {}, e.result ? `${e.result.points} points` : opts.brief(e.id)?.charge ?? '')),
         );
         row.addEventListener('click', () => {
           picked = e.id;
@@ -211,7 +254,7 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
   /** The bench record: every judgment, newest first. */
   const recordView = (): HTMLElement => {
     if (!bench.record.length) return el('p', { class: 'board__empty' }, 'No judgments yet. Each one goes here, with how it fared on appeal.');
-    return el(
+    const rows = el(
       'ol',
       { class: 'record-list' },
       ...bench.record
@@ -226,10 +269,17 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
               'span',
               { class: 'record-row__body' },
               el('b', {}, e.title),
-              el('span', {}, `${e.points} points${e.rulings ? ` · ${e.right} of ${e.rulings} rulings right` : ''}${e.fairness.claim + e.fairness.defence ? ` · stepped in ${e.fairness.claim + e.fairness.defence} times` : ''}`),
+              el('span', {}, `${e.points} points${e.rulings ? ` · ${e.right} of ${e.rulings} rulings right` : ''}${e.fairness.claim + e.fairness.defence ? ` · stepped in ${times(e.fairness.claim + e.fairness.defence)}` : ''}`),
             ),
           ),
         ),
+    );
+    return el(
+      'div',
+      { class: 'chambers__court' },
+      prog.finished ? el('div', { class: 'chambers__review' }, el('b', {}, 'The bench career is complete'), el('span', {}, `${t.sittings} judgments, and every case can still be sat for practice.`), replay(COURTS.length)) : null,
+      rows,
+      el('div', { class: 'chambers__review' }, el('b', {}, 'Your appointment'), el('span', {}, 'The day the Chief Judge swore you in.'), replay(0)),
     );
   };
 
@@ -249,11 +299,11 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
       ),
       el(
         'div',
-        { class: 'career__tally glass' },
+        { class: 'career__tally chambers__tally glass' },
         el('span', {}, el('b', {}, String(t.standing)), ' stand'),
         el('span', {}, el('b', {}, String(t.harmless)), ' harmless'),
         el('span', {}, el('b', {}, String(t.overturned)), ' overturned'),
-        el('span', {}, el('b', {}, t.rulings ? `${Math.round((100 * t.right) / t.rulings)}%` : '–'), ' rulings right'),
+        el('span', {}, el('b', {}, t.rulings ? `${Math.round((100 * t.right) / t.rulings)}%` : '–'), ' right calls'),
       ),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       panel,
@@ -272,6 +322,32 @@ const INTRO = [
 /** The sections of the progress that belong to one court. */
 function sectionsOf(prog: Progress, court: number): Section[] {
   return prog.sections.filter((s) => (s.kind === 'stage' || s.kind === 'second-chance' ? s.stage : s.review.stage) === court);
+}
+
+/** "once", "twice", "3 times". */
+export const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+
+/** An appeal court's votes, side by side: who, which way, and who dissented. */
+export function votesView(votes: Record<string, string>, name: (id: string) => string, dissent?: string | null): HTMLElement {
+  return el(
+    'ul',
+    { class: 'votes' },
+    ...Object.entries(votes).map(([id, v]) =>
+      el('li', { class: `votes__one votes__one--${v}` }, el('span', { class: 'votes__who' }, name(id)), el('b', { class: 'votes__call' }, v === 'allow' ? 'Allow' : 'Dismiss'), dissent === id ? el('span', { class: 'votes__note' }, 'dissenting') : null),
+    ),
+  );
+}
+
+/** How far an issue was proved, as a bar with the mark it had to reach, and what that means in words. */
+export function proofRow(name: string, proof: number, bar: number, note: string): HTMLElement {
+  return el(
+    'li',
+    { class: 'proof-row' },
+    el('b', {}, name),
+    el('span', { class: 'proof-row__num' }, `${proof} of the ${bar} needed`),
+    el('div', { class: 'meter', 'aria-hidden': 'true' }, el('span', { class: 'meter__fill', style: `width:${Math.min(100, proof)}%` }), el('span', { class: 'meter__bar', style: `left:${bar}%` })),
+    el('span', { class: 'bench-list__why' }, note),
+  );
 }
 
 function tabButton(label: string, on: boolean, onClick: () => void, disabled = false): HTMLButtonElement {

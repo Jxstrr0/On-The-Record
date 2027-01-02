@@ -6,6 +6,7 @@
 // acts on its own inside `run()` until the player has a decision to make.
 // `choices()` lists what the player can do right now.
 
+import { midSentence } from './appeal.ts';
 import { chooseOpponentAction, chooseOpponentThemes, opponentAnswer, opponentClosing, opponentObjects, opponentRecesses } from './opponent.ts';
 import { hasPanel, panelDecision, seatPanel } from './panel.ts';
 import { Rng, stream, type RngState } from './rng.ts';
@@ -653,7 +654,7 @@ export class Trial {
           for (const x of this.availableCross(stand, p)) out.push({ action: { type: 'cross', id: x.id }, label: x.topic, cost: TUNING.cost[x.kind], tag: x.kind });
           if (TUNING.cost.question <= s.ap[p]) for (const t of this.pinnable(stand, p)) out.push({ action: { type: 'pin', id: t.id }, label: t.topic, cost: TUNING.cost.question, tag: 'pin' });
         }
-        for (const e of this.availableExhibits(p)) out.push({ action: { type: 'exhibit', id: e.id }, label: `Enter ${e.name}`, cost: TUNING.cost.exhibit, tag: 'exhibit' });
+        for (const e of this.availableExhibits(p)) out.push({ action: { type: 'exhibit', id: e.id }, label: `Enter ${midSentence(e.name)}`, cost: TUNING.cost.exhibit, tag: 'exhibit' });
         if (this.canRecess(p)) out.push({ action: { type: 'recess' }, label: 'Ask for a recess', cost: TUNING.cost.recess, tag: 'recess' });
         out.push({ action: { type: 'finish' }, label: 'Nothing further for this witness', cost: 0, tag: 'finish' });
         out.push({ action: { type: 'rest' }, label: 'Rest: no more questions in this part', cost: 0, tag: 'rest' });
@@ -694,8 +695,8 @@ export class Trial {
           choice('pass', 'Let counsel go on');
         } else if (step?.kind === 'warn') {
           choice('carry-on', 'Carry on');
-          choice('warn-claim', `Warn ${this.partyName('claim')}`);
-          choice('warn-defence', `Warn ${this.partyName('defence')}`);
+          choice('warn-claim', `Warn ${midSentence(this.partyName('claim'))}`);
+          choice('warn-defence', `Warn ${midSentence(this.partyName('defence'))}`);
         }
         break;
       }

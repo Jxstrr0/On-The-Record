@@ -3,7 +3,7 @@
 // file), cloud backup (game/ui/cloud.ts) and starting over. On the set: panels with tabs over the record wall in your
 // office (game/ui/scene.ts), where every verdict hangs in a frame.
 
-import { backupFileName, decodeSave, encodeSave, newCareer, tally } from '../rules/career.ts';
+import { backupFileName, decodeSave, encodeSave, newCareer, tally, type Career } from '../rules/career.ts';
 import { ON_ITCH } from './on-itch.ts';
 import { showCloudCode } from './cloud.ts';
 import { cloudRestoreBlock, copyWords } from './cloud-restore.ts';
@@ -39,7 +39,7 @@ function castName(cases: CareerCase[], id: string): string {
   return id;
 }
 
-export function renderCareer(root: HTMLElement, onBack: () => void, cases: CareerCase[] = []): void {
+export function renderCareer(root: HTMLElement, onBack: () => void, cases: CareerCase[] = [], chapters: (career: Career) => { title: string; entries: Career['record'] }[] = () => []): void {
   const career = loadCareer();
   // The office, the camera on the record wall, every verdict framed on it.
   setScene({
@@ -72,23 +72,35 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     leave: { label: 'Back', note: 'Your career is saved as you play.', go: onBack },
   });
 
-  const record = career.record.length
-    ? el(
-        'ol',
-        { class: 'record-list' },
-        ...career.record
-          .slice()
-          .reverse()
-          .map((e) =>
-            el(
-              'li',
-              { class: 'record-row' },
-              el('span', { class: `record-row__stamp record-row__stamp--${e.outcome}` }, OUTCOME[e.outcome]),
-              el('span', { class: 'record-row__body' }, el('b', {}, e.title), el('span', {}, `${e.label.replace(/[.!]$/, '')} · ${e.points} points`), el('span', { class: 'record-row__memento' }, `For the office: ${e.memento.replace(/[.!]$/, '')}`)),
-            ),
+  const recordRows = (entries: Career['record']): HTMLElement =>
+    el(
+      'ol',
+      { class: 'record-list' },
+      ...entries
+        .slice()
+        .reverse()
+        .map((e) =>
+          el(
+            'li',
+            { class: 'record-row' },
+            el('span', { class: `record-row__stamp record-row__stamp--${e.outcome}` }, OUTCOME[e.outcome]),
+            el('span', { class: 'record-row__body' }, el('b', {}, e.title), el('span', {}, `${e.label.replace(/[.!]$/, '')} · ${e.points} points`), el('span', { class: 'record-row__memento' }, `For the office: ${e.memento.replace(/[.!]$/, '')}`)),
           ),
-      )
-    : el('p', { class: 'board__empty' }, 'No finished cases yet. Every verdict goes up on this wall, win or lose.');
+        ),
+    );
+  // Past the first stage the record is long, so it's split by job, the latest first.
+  // Anything no stage claims (a file that has since left the game) goes last.
+  const parts = chapters(career).reverse();
+  const loose = career.record.filter((e) => !parts.some((p) => p.entries.includes(e)));
+  const record = !career.record.length
+    ? el('p', { class: 'board__empty' }, 'No finished cases yet. Every verdict goes up on this wall, win or lose.')
+    : parts.length < 2
+      ? recordRows(career.record)
+      : el(
+          'div',
+          { class: 'record-chapters' },
+          ...[...parts, ...(loose.length ? [{ title: 'Other cases', entries: loose }] : [])].flatMap((p) => [el('h2', { class: 'record-chapters__h' }, p.title, el('span', {}, `${p.entries.filter((e) => e.outcome === 'win').length} of ${p.entries.length} won`)), recordRows(p.entries)]),
+        );
 
   // ---- export ----
   const codeBox = el('textarea', { class: 'code', readonly: '', rows: '3', 'aria-label': 'Your save code', spellcheck: 'false' }) as HTMLTextAreaElement;
@@ -152,7 +164,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
     if (!ok) return;
     saveCareer(result.career);
     justLoaded = loadedWords(result.career);
-    renderCareer(root, onBack, cases);
+    renderCareer(root, onBack, cases, chapters);
   });
 
   // ---- start over ----
@@ -181,7 +193,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
   const cloudHead = el('h2', { class: 'saves__h' });
   const [cloudFind, cloudRestore, cloudNote] = cloudRestoreBlock((words) => {
     justCloud = words;
-    renderCareer(root, onBack, cases);
+    renderCareer(root, onBack, cases, chapters);
   }, justCloud);
   justCloud = '';
   const drawCloud = () => {

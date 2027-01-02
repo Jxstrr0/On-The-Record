@@ -16,6 +16,12 @@ export function roleOf(c: CaseFile, id: string): string {
   return role ? `${role.charAt(0).toUpperCase()}${role.slice(1)}` : '';
 }
 
+/** Who is charged in a criminal file, by cast id: their written role starts
+ *  "the accused". Falls back to whoever the file opens with. */
+export function accusedOf(c: Pick<CaseFile, 'cast' | 'intake'>): string {
+  return c.cast.find((m) => /^the accused(,|$)/.test(m.role?.trim() ?? ''))?.id ?? c.intake.client;
+}
+
 /**
  * "Who's who": the people given, in the case file's cast order, each with
  * their role. Only people the player has met or will meet in court are

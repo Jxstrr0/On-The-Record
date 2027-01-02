@@ -115,9 +115,12 @@ const DEFAULT_REMEDY: Record<Remedy['kind'], string> = {
 /** "The appeal is allowed, two to one, Justice Marr dissenting. A new trial is ordered." */
 export function panelLabel(c: CaseFile, d: PanelDecision): string {
   const name = (id: string): string => c.cast.find((m) => m.id === id)?.name ?? id;
-  const head = d.allowed ? 'The appeal is allowed' : 'The appeal is dismissed';
+  const ground = d.allowed && d.remedy ? d.grounds.map((id) => remedyOf(c, id)).find((r) => r.kind === d.remedy && r.label)?.label : undefined;
+  // A remedy written as "The appeal is allowed in part. ..." says so at the head, not as a second ruling after it.
+  const part = 'The appeal is allowed in part';
+  const inPart = !!ground?.startsWith(`${part}. `);
+  const head = inPart ? part : d.allowed ? 'The appeal is allowed' : 'The appeal is dismissed';
   const split = d.dissent ? `, two to one, ${name(d.dissent)} dissenting.` : '. The court is unanimous.';
   if (!d.allowed || !d.remedy) return `${head}${split}`;
-  const ground = d.grounds.map((id) => remedyOf(c, id)).find((r) => r.kind === d.remedy && r.label);
-  return `${head}${split} ${ground?.label ?? DEFAULT_REMEDY[d.remedy]}`;
+  return `${head}${split} ${inPart ? ground!.slice(part.length + 2) : (ground ?? DEFAULT_REMEDY[d.remedy])}`;
 }

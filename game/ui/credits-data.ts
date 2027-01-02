@@ -20,7 +20,9 @@ export interface CreditSection {
 /** Plain text from a Markdown cell: no backticks, link brackets or bold. */
 function plain(cell: string): string {
   return cell
-    .replace(/\s*\(`[^`]*`\)/g, '') // a file path in brackets is for us, not players
+    .replace(/\s*\((?:in )?`[^)]*`\)/g, '') // file paths in brackets are for us, not players
+    .replace(/ in `[a-z]+\/[^`]*`/g, '')
+    .replace(/\(`[a-z]+\/[^`]*`, /g, '(')
     .replace(/`([^`]*)`/g, '$1')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\*\*([^*]*)\*\*/g, '$1')
