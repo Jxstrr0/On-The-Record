@@ -6,6 +6,7 @@
 //
 // Used by the case screens on the set (game/ui/play.ts).
 
+import { announce } from './announce.ts';
 import { el, fadeIn } from './dom.ts';
 import { voiceButton } from '../voice/player.ts';
 import { settings } from '../settings.ts';
@@ -39,6 +40,9 @@ export interface TalkOptions {
   replay?: () => boolean;
 }
 
+/** The line last read out. */
+let told = '';
+
 export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
   let at = Math.min(Math.max(0, opts.start ?? 0), Math.max(0, lines.length - 1));
   // "All lines" is remembered from scene to scene (playtest round 1).
@@ -46,7 +50,7 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
 
   const plate = el('span', { class: 'say__name' });
   const role = el('p', { class: 'say__role' });
-  const text = el('p', { class: 'say__text', 'aria-live': 'polite' });
+  const text = el('p', { class: 'say__text' });
   // Every line lies under the one showing, unseen, so the box is as tall as
   // the longest from the start and Next never moves under a thumb.
   const room = lines.map((l) => el('div', { class: 'say__line say__line--room', 'aria-hidden': 'true' }, el('p', { class: 'say__role' }, l.role ?? ''), el('p', { class: 'say__text' }, l.text)));
@@ -100,6 +104,9 @@ export function subtitles(lines: TalkLine[], opts: TalkOptions): HTMLElement {
     voice.replaceChildren(...(v ? [v] : []));
     count.textContent = lines.length > 1 ? `${at + 1} / ${lines.length}` : '';
     actions.replaceChildren(...(at > 0 ? [before] : []), last ? opts.done : next);
+    // Read out once, with who says it: a redraw of the same line isn't news.
+    if (l && (l.lineId ?? l.text) !== told) announce(`${l.speaker}${l.role ? `, ${l.role}` : ''}: ${l.text}`);
+    told = l?.lineId ?? l?.text ?? '';
     opts.onLine?.(at);
   };
 

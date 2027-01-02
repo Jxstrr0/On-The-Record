@@ -58,11 +58,29 @@ function act(key: string): boolean {
   return false;
 }
 
+/** Arrows (and Home, End) along a row of tabs or a set of choices, picking as they go, the way a screen reader says they will. */
+function along(on: Element | null, key: string): boolean {
+  const row = on?.closest('[role="tablist"], [role="radiogroup"]');
+  if (!row) return false;
+  const all = [...row.querySelectorAll<HTMLElement>('[role="tab"], [role="radio"]')].filter((b) => !(b as HTMLButtonElement).disabled);
+  const at = all.indexOf(on as HTMLElement);
+  const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[key];
+  if (at < 0 || to === undefined) return false;
+  const b = all[(to + all.length) % all.length];
+  // Picking one redraws the screen, which gives the focus to its new copy (keepFocus).
+  b?.focus();
+  b?.click();
+  return true;
+}
+
 export function startKeys(): void {
   document.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+    if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const on = e.target instanceof Element ? e.target : null;
     if (on?.closest('input, textarea, select')) return;
+    // Inside a row of tabs or choices the arrows move along it.
+    if (along(on, e.key)) return e.preventDefault();
+    if (document.querySelector('dialog[open]')) return;
     // A focused button (or fold) answers Space and Enter itself.
     if ((e.key === ' ' || e.key === 'Enter') && on?.closest('button, a, summary')) return;
     if (act(e.key)) e.preventDefault();

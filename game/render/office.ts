@@ -12,8 +12,10 @@ import { Person, type Look } from './person.ts';
 import { StaffLife } from './staff-life.ts';
 import { Visitor, visitorChair, type VisitorLine, type VisitorSpot } from './visitor.ts';
 import { virtualScreen, type ScreenGap } from './framing.ts';
-import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
+import { Progress } from '../net.ts';
+import { addLiveLight, FramePace, loadRoom, makeLoaders, makeRenderer, roomManifest, warm, watchGraphics, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { buildSupporterProps } from './supporter-props.ts';
+import { lessMotion } from '../settings.ts';
 import { isSupporter, onSupporter } from '../ui/supporter.ts';
 
 export interface OfficeObject {
@@ -134,7 +136,9 @@ export class OfficeView {
   private loaders: ReturnType<typeof makeLoaders> | null = null;
   private dir = '';
   private manifest: OfficeManifest;
-  private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private get reduced(): boolean {
+    return lessMotion();
+  }
   private pointer = new THREE.Vector2();
   private ray = new THREE.Raycaster();
   /** Draw only when something changes (behind the menus the room is still). */
@@ -168,9 +172,6 @@ export class OfficeView {
     this.resize = new ResizeObserver(() => this.fit());
     this.resize.observe(el);
     canvas.addEventListener('click', (e) => this.tap(e));
-    // A phone can take the graphics away in the background and hand them back
-    // empty. three.js sets itself up again first, then the room is drawn.
-    canvas.addEventListener('webglcontextrestored', () => (this.dirty = true));
   }
 
   /**
@@ -178,17 +179,14 @@ export class OfficeView {
    * view resizes (the set behind the menus, game/ui/scene.ts); `interactive:
    * false` ignores taps on the room.
    */
-  static async open(base: string, room = 'office1', opts: { idle?: boolean; interactive?: boolean } = {}): Promise<OfficeView> {
+  static async open(base: string, room = 'office1', opts: { idle?: boolean; interactive?: boolean; onProgress?: (share: number) => void } = {}): Promise<OfficeView> {
     const canvas = document.createElement('canvas');
     canvas.className = 'office__canvas';
     const el = document.createElement('div');
     el.className = 'office__view';
     el.append(canvas);
     const dir = `${base}proof/court/`;
-    const manifest = (await fetch(`${dir}${room}.json`).then((r) => {
-      if (!r.ok) throw new Error('No office');
-      return r.json();
-    })) as OfficeManifest;
+    const manifest = await roomManifest<OfficeManifest>(dir, room);
     const view = new OfficeView(el, canvas, manifest);
     view.idle = !!opts.idle;
     if (opts.interactive === false) canvas.style.pointerEvents = 'none';
@@ -196,7 +194,10 @@ export class OfficeView {
     view.loaders = loaders;
     view.dir = dir;
     view.base = base;
-    const group = await loadRoom(view.renderer, loaders, dir, manifest);
+    const group = await loadRoom(view.renderer, loaders, dir, manifest, new Progress(opts.onProgress)).catch((e: unknown) => {
+      view.dispose();
+      throw e;
+    });
     view.scene.add(group);
     if (manifest.visitor?.chair) view.scene.add(visitorChair(manifest.visitor));
     addLiveLight(view.scene, new THREE.Vector3(0, 1, 0), view.renderer);
@@ -540,7 +541,7 @@ export class OfficeView {
     const ready = Person.load(loader, `${this.base}proof/`, guest.person, guest.look).then(
       async (p) => {
         // get the graphics ready now, so the cut to them doesn't stutter
-        await this.renderer.compileAsync(p.body, this.camera, this.scene).catch(() => undefined);
+        await warm(this.renderer, p.body, this.camera, this.scene, () => this.disposed);
         if (this.disposed || this.guest?.ready !== ready) {
           p.dispose();
           return false;
@@ -676,9 +677,18 @@ export class OfficeView {
     this.dirty = true;
   }
 
+  /** The phone took the graphics away and never gave them back: the owner opens the room again. */
+  onGone: (() => void) | null = null;
+  private stopWatching: (() => void) | null = null;
+
   private start(): void {
-    this.renderer.setAnimationLoop(() => {
+    const pace = new FramePace(this.renderer);
+    this.stopWatching = watchGraphics(this.renderer, this.scene, () => (this.dirty = true), () => this.onGone?.());
+    this.renderer.setAnimationLoop((now) => {
       if (this.disposed) return;
+      const ratio = this.renderer.getPixelRatio();
+      if (!pace.due(now)) return;
+      if (this.renderer.getPixelRatio() !== ratio) this.dirty = true;
       this.timer.update();
       const dt = Math.min(this.timer.getDelta(), 0.1);
       if (this.glide < 1) {
@@ -710,6 +720,7 @@ export class OfficeView {
     this.stopSupporter?.();
     this.stopSupporter = null;
     this.disposed = true;
+    this.stopWatching?.();
     this.renderer.setAnimationLoop(null);
     this.visitor?.dispose();
     this.visitor = null;
@@ -730,6 +741,7 @@ export class OfficeView {
       }
     });
     this.renderer.dispose();
+    this.renderer.forceContextLoss(); // as in court.ts
     this.el.remove();
   }
 }

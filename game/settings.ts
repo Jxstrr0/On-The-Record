@@ -11,6 +11,8 @@
 //   otr.textsize  "1", "1.125" or "1.25": the interface's text scale
 //   otr.alllines  "on" shows a scene's lines as one list ("All lines") until switched back
 //   otr.pace      "wait": in court each line waits for Next; unset plays on
+//   otr.motion    "less" keeps cameras still and screens from sliding; unset follows the device
+//   otr.soundwords "on" writes what the sound effects are (game/ui/sound-words.ts)
 //   otr.detail    "sharp" or "light": the 3D files to download (lighterFiles); unset is Auto
 //   otr.menu      "lilac" turns the menus lilac, for a Longlight Supporter (applyMenuTheme)
 
@@ -24,6 +26,8 @@ const MUSIC_KEY = 'otr.music';
 const TEXT_KEY = 'otr.textsize';
 const ALL_LINES_KEY = 'otr.alllines';
 const PACE_KEY = 'otr.pace';
+const MOTION_KEY = 'otr.motion';
+const SOUND_WORDS_KEY = 'otr.soundwords';
 const DETAIL_KEY = 'otr.detail';
 const MENU_KEY = 'otr.menu';
 
@@ -132,6 +136,21 @@ export const settings = {
   set pace(v: Pace) {
     write(PACE_KEY, v);
   },
+  /** Less movement, whatever the device says (lessMotion). */
+  get lessMotion(): boolean {
+    return read(MOTION_KEY) === 'less';
+  },
+  set lessMotion(on: boolean) {
+    write(MOTION_KEY, on ? 'less' : 'auto');
+    applyMotion();
+  },
+  /** Sound effects written out on screen. */
+  get soundWords(): boolean {
+    return read(SOUND_WORDS_KEY) === 'on';
+  },
+  set soundWords(on: boolean) {
+    write(SOUND_WORDS_KEY, on ? 'on' : 'off');
+  },
   /** 3D detail, one of DETAILS. */
   get detail(): Detail {
     const v = read(DETAIL_KEY);
@@ -164,6 +183,18 @@ export function applyTextScale(): void {
   document.documentElement.style.setProperty('--text-scale', String(settings.textScale));
   // For the few layouts that change with the size, not just scale (style.css).
   document.documentElement.dataset.textsize = settings.textScale > 1 ? 'large' : 'standard';
+}
+
+/** The device asks for less movement (its own accessibility setting). */
+export const deviceLessMotion = (): boolean => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Keep still: the player chose Less motion, or their device asks for it. */
+export const lessMotion = (): boolean => settings.lessMotion || deviceLessMotion();
+
+/** Tell the page (style.css reads data-motion, next to prefers-reduced-motion). */
+export function applyMotion(): void {
+  if (settings.lessMotion) document.documentElement.dataset.motion = 'less';
+  else delete document.documentElement.dataset.motion;
 }
 
 /** Put the menu colour on the page (style.css reads data-menu). A player who

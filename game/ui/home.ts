@@ -18,12 +18,12 @@ import { decodeSave, encodeSave, type CareerPath } from '../rules/career.ts';
 import { cloudRestoreBlock } from './cloud-restore.ts';
 import type { PackManifest } from '../rules/catalog.ts';
 import { entryName } from '../rules/docket.ts';
-import { applyMenuTheme, applyTextScale, settings } from '../settings.ts';
+import { applyMenuTheme, applyMotion, applyTextScale, lessMotion, settings } from '../settings.ts';
 import { setLoops, setMusic, stopSting } from '../sound/engine.ts';
 import { courtLoops } from '../sound/mix.ts';
 import { openFeedback } from './feedback.ts';
 import { ask } from './dialog.ts';
-import { el } from './dom.ts';
+import { arrive, el } from './dom.ts';
 import { displayFold, fold, oneFoldOpen, soundFold, toggle } from './settings-panel.ts';
 import { canOpenPassport, openCareerPassport } from './passport.ts';
 import { cloud, kept, loadCareer, loadedWords, saveCareer, slotSummaries, type SlotSummary } from './save.ts';
@@ -275,6 +275,7 @@ export function renderHome(root: HTMLElement, opts: HomeOptions, first?: 'path')
 
   const main = el('main', { class: 'home__main' }, brand, menu, panel, foot);
   root.replaceChildren(el('div', { class: 'home' }, stage, main));
+  arrive(root.firstElementChild, 'home', false);
   window.scrollTo(0, 0);
 
   // ---- panels ----
@@ -635,7 +636,7 @@ function sharedButton(label: string, icon: string, extra: HTMLElement | null = n
 function startBackdrop(stage: HTMLElement): void {
   if (backdrop || backdropLoading) return;
   backdropLoading = true;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = lessMotion();
   void import('../render/backdrop.ts')
     .then(({ Backdrop }) => Backdrop.open(import.meta.env.BASE_URL, reduced))
     .then((b) => {
@@ -668,6 +669,7 @@ function menuButton(label: string, lines: string[], extra = ''): HTMLButtonEleme
 
 // Settings apply from the first screen on.
 applyTextScale();
+applyMotion();
 applyMenuTheme();
 // Ask whether this player is a Longlight Supporter (game/ui/supporter.ts);
 // the menu colour follows the answer.

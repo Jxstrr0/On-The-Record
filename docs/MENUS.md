@@ -30,6 +30,12 @@ project files (`ontherecord/menus/`).
   rest works off the buttons' own classes.
 - **Results never rely on colour alone.** Stamps carry the word (Won, Partial,
   Lost).
+- **A screen reader and the keyboard keep their place.** `arrive()` titles the
+  page and moves the focus to the screen's `h1`, so every screen has one. A
+  redraw of the same screen goes through `keepFocus()`. New lines are read
+  out with `announce()`. Arrows move along any `tablist` or `radiogroup`.
+- **Taps are 44 px tall**, by size or by an `::after` that widens the area
+  (the end of `game/style.css`).
 
 ## Screens
 

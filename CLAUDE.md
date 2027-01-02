@@ -189,6 +189,13 @@ own read of the diff is the real check.
   button in the top bar, `ask()` instead of `window.confirm`, and choices a
   keyboard can pick (`numbered`, `data-hotkey`). Dark on every device: no
   light theme. How: `docs/MENUS.md`.
+- **Loading and access** (1.19.0.0): downloads for the 3D go through
+  `game/net.ts` (`retry`, then `whenBack`), and a room that loads shows
+  `showLoading` (`game/ui/loading.ts`; its soft pictures come from
+  `tools/room-stills.cjs`, run again after a rebake). Anything that moves asks
+  `lessMotion()`, never `matchMedia`. Words a screen reader should hear go
+  through `announce()`, not a new `aria-live` box. Settings on this phone
+  only: `otr.motion` (Less motion), `otr.soundwords` (Sound effects in words).
 - **Start screen** (1.4.0.0, Kelbo 8 December 2026: one start screen layout
   in every Longlight game, each keeping its own look): `renderHome`
   (`game/ui/home.ts`) has the title, one big Continue / Start your career,

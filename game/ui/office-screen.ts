@@ -8,7 +8,9 @@
 
 import type { CareerPath, RecordEntry } from '../rules/career.ts';
 import { entryName, type DocketEntry } from '../rules/docket.ts';
-import { arrive, el } from './dom.ts';
+import { NoGraphics, whenBack } from '../net.ts';
+import { arrive, el, keepFocus } from './dom.ts';
+import { showLoading } from './loading.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { settings } from '../settings.ts';
 import { setLoops, setMusic } from '../sound/engine.ts';
@@ -55,7 +57,11 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   let view: View | null = null;
   // Keep what's tapped clear of the panels: above them on a phone, left of them on a PC.
   const lift = () => (window.innerHeight > window.innerWidth * 1.1 ? view?.setLift(0.17) : view?.setLift(0, 0.32));
+  let left = false;
+  let cancelRetry = (): void => {};
   const close = () => {
+    left = true;
+    cancelRetry();
     window.removeEventListener('resize', lift);
     view?.dispose();
     view = null;
@@ -76,7 +82,7 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
       return true;
     },
   });
-  const stage = el('section', { class: 'office__stage office__stage--loading', 'aria-label': 'Your desk' });
+  const stage = el('section', { class: 'office__stage', 'aria-label': 'Your desk' });
   const buttons = el('nav', { class: 'office__objects', 'aria-label': 'On your desk' });
   const sheet = el('section', { class: 'office__sheet glass', 'aria-live': 'polite' });
 
@@ -114,17 +120,19 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
   addButtons(FALLBACK);
   show('casefile');
 
-  void (async () => {
-    // "3D scenes" off in Settings: the buttons and sheet work on their own.
-    if (!settings.view3d) {
-      stage.classList.remove('office__stage--loading');
-      stage.classList.add('office__stage--off');
-      return;
-    }
+  // Where the panels leave the room showing: above the buttons on a phone, left of them on a PC.
+  const open3d = () => {
+    const b = buttons.getBoundingClientRect();
+    const tall = b.left < 100;
+    return { top: 70, bottom: tall ? b.top : window.innerHeight, left: 0, right: tall ? window.innerWidth : b.left };
+  };
+  const openRoom = async (tries: number): Promise<void> => {
+    const room = officeRoom(opts.path, opts.stage);
+    const loading = showLoading(stage, room, 'Opening the office…', open3d);
     try {
       const { OfficeView } = await import('../render/office.ts');
-      const v = await OfficeView.open(import.meta.env.BASE_URL, officeRoom(opts.path, opts.stage));
-      if (!stage.isConnected) {
+      const v = await OfficeView.open(import.meta.env.BASE_URL, room, { onProgress: loading.tell });
+      if (left || !stage.isConnected) {
         v.dispose();
         return;
       }
@@ -139,14 +147,26 @@ export function renderOffice(root: HTMLElement, opts: OfficeOptions): void {
       v.setSign(opts.firm ?? '');
       void v.setStaff(opts.staff ?? []);
       v.onPick = (o) => show(o.name);
-      addButtons(v.objects);
-      show('casefile');
-    } catch {
-      stage.classList.add('office__stage--failed');
+      // The phone took the graphics back and never returned them: open the room again.
+      v.onGone = () => {
+        v.el.remove();
+        v.dispose();
+        view = null;
+        void openRoom(0);
+      };
+      // A room that arrives late leaves the player's place as it was.
+      const at = buttons.querySelector<HTMLElement>('[aria-pressed="true"]')?.dataset.name ?? 'casefile';
+      keepFocus(buttons, () => addButtons(v.objects));
+      keepFocus(sheet, () => show(at));
+    } catch (e) {
+      // The buttons and the sheet do everything the room does. Ask again once the connection is back.
+      if (!left && !(e instanceof NoGraphics)) cancelRetry = whenBack(() => void openRoom(tries + 1), tries);
     } finally {
-      stage.classList.remove('office__stage--loading');
+      loading.done();
     }
-  })();
+  };
+  // "3D scenes" off in Settings: the buttons and sheet work on their own.
+  if (settings.view3d) void openRoom(0);
 }
 
 /** Which baked office a career sits in: one room per stage, the Crown's

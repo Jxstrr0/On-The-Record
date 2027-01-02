@@ -3,6 +3,7 @@
 // the result as its own page for now. With 3D off the same panels sit on a
 // plain backdrop. The rules underneath (game/rules/caserun.ts) are the same.
 
+import { announce } from './announce.ts';
 import { debrief, isEmpty, type Debrief } from '../rules/debrief.ts';
 import { ON_ITCH } from './on-itch.ts';
 import { CaseRun } from '../rules/caserun.ts';
@@ -17,7 +18,7 @@ import type { CaseFile, Ground, Lead, Memory } from '../rules/types.ts';
 import { ask } from './dialog.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { numbered } from './keys.ts';
-import { arrive, el, fadeIn } from './dom.ts';
+import { adrift, arrive, el, fadeIn, keepFocus } from './dom.ts';
 import { openFeedback } from './feedback.ts';
 import { CourtStage, primeCourtOpening } from './court-stage.ts';
 import { sfx, sting } from '../sound/engine.ts';
@@ -222,7 +223,14 @@ export class PlayScreen {
     return b;
   }
 
+  /** Draw the screen as the case now stands; the button just pressed keeps the keyboard. */
   render(): void {
+    keepFocus(this.root, () => this.redraw());
+    // The move just made is gone and its lines are playing: the keyboard goes to Next.
+    if (adrift() && this.stage?.busy) this.root.querySelector<HTMLElement>('.say__next')?.focus({ preventScroll: true });
+  }
+
+  private redraw(): void {
     // The trial screen stays up while the verdict plays, until "See the verdict".
     const st = this.run.state;
     const inCourt = st.stage === 'trial' || (this.holdTrial && !!st.trial);
@@ -865,7 +873,7 @@ export class PlayScreen {
     const s = this.run.state;
     const c = this.c;
     // The court's first lines, fetched now so the trial opens on time.
-    primeCourtOpening(c);
+    primeCourtOpening(c, () => this.run.state.stage === 'pretrial' && this.root.isConnected);
     const appeal = c.court === 'appeal';
     const offer = c.offer;
     const offerOpen = !!offer && s.offer === 'open';
@@ -1351,7 +1359,7 @@ export class PlayScreen {
     const close = el('button', { class: 'drawer__close', type: 'button', 'aria-label': 'Close' }, '×');
     close.addEventListener('click', () => this.openDrawer(null));
     const title = which === 'record' ? 'On the record' : which === 'board' ? (t.panel ? 'The grounds and the bench' : 'The board') : 'Everything said';
-    const body = el('div', { class: 'drawer__body' });
+    const body = el('div', { class: 'drawer__body', tabindex: '0', role: 'group', 'aria-label': title });
     if (which === 'record') {
       body.append(el('p', { class: 'board__intro' }, t.panel ? 'What the trial record holds. Only answers it supports land.' : 'What the court has heard. Only points on the record land in a closing.'), this.recordList(t));
       if (!t.panel) body.append(...this.closingCheck(t));
@@ -1392,8 +1400,9 @@ export class PlayScreen {
     const me = e.speaker === this.c.counsel.player;
     const plate =
       e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'ruling' ? (t => (t.panel ? 'The court' : this.name(this.c.judge.id)))(this.run.trial) : e.kind === 'jury' ? (this.c.verdictBy === 'panel' ? 'The bench' : 'The jury') : '';
-    const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
-    if (e !== this.faded) fadeIn(text);
+    const text = el('p', { class: 'say__text' }, e.text);
+    const unsaid = e !== this.faded;
+    if (unsaid) fadeIn(text);
     this.faded = e;
     // A new part of the trial: how many actions it brings, and why.
     const t = this.run.trial;
@@ -1416,19 +1425,23 @@ export class PlayScreen {
     const at = t.state.log.indexOf(e);
     const firstLine = e.kind === 'line' && at >= 0 && !t.state.log.slice(0, at).some((x) => x.kind === 'line' && x.speaker === e.speaker);
     const role = firstLine ? roleOf(this.c, e.speaker ?? '') : '';
+    const chips = this.scoreChips(t);
+    // Said as one: who, the line, and what it moved.
+    if (unsaid) announce([plate && `${plate}:`, e.text, ...(chips ? [...chips.children].map((x) => `${x.textContent}.`) : [])].filter(Boolean).join(' '));
+    const keyboard = busy && (node.contains(document.activeElement) || adrift());
     node.replaceChildren(
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
       role ? el('p', { class: 'say__role' }, role) : '',
       text,
       fresh,
       opening ? el('p', { class: 'say__budget' }, opening) : '',
-      this.scoreChips(t),
+      chips,
       // Once the lines have played and your moves show, the bar only keeps a
       // voice button: Log is in the top row too, and the moves need the room.
       busy || voice ? el('div', { class: 'say__bar' }, voice ?? '', busy ? log : '', busy && skip ? skip : '', el('span', { class: 'say__actions' }, busy ? next : '')) : '',
     );
     // Keep the keyboard on Next while lines play.
-    if (busy && node.contains(document.activeElement)) next.focus();
+    if (keyboard) next.focus({ preventScroll: true });
   }
 
   /**
@@ -1451,7 +1464,7 @@ export class PlayScreen {
     }
     if (!chips.length) return '';
     // After a skip, the chips add up every line skipped, not just the one showing.
-    return el('div', { class: 'say__chips', role: 'status' }, this.skipped ? el('span', { class: 'say__since' }, 'While you skipped:') : '', ...chips);
+    return el('div', { class: 'say__chips' }, this.skipped ? el('span', { class: 'say__since' }, 'While you skipped:') : '', ...chips);
   }
 
   /** What wins this case, in one or two sentences: on the opening card and in the Board drawer. */
@@ -1932,6 +1945,12 @@ export class PlayScreen {
       foot ? el('div', { class: 'moves__foot' }, foot) : '',
     );
     numbered(list.querySelectorAll('.move'));
+    // The button that had the keyboard went with the last line: start at what's being asked.
+    const asked = node.querySelector<HTMLElement>('.moves__prompt');
+    if (asked && adrift()) {
+      asked.tabIndex = -1;
+      asked.focus({ preventScroll: true });
+    }
     this.fitMoves();
     requestAnimationFrame(hint);
   }

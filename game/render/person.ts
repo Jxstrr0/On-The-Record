@@ -11,6 +11,7 @@ import type { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { visemeTrack, wordTimes, type VisemeKey, type WordTiming } from './visemes.ts';
 import { Hands, planGestures } from './gestures.ts';
 import type { Emotion } from '../rules/types.ts';
+import { retry } from '../net.ts';
 import { lighterFiles, voiceVolume } from '../settings.ts';
 import { stopLine, watchVoice } from '../sound/engine.ts';
 import { ON_ITCH } from '../ui/on-itch.ts';
@@ -152,6 +153,9 @@ function boneNode(name: string): string {
   return THREE.PropertyBinding.sanitizeNodeName(name);
 }
 
+/** How long a recorded line may take to start before the person says it without sound, in ms. */
+const VOICE_WAIT_MS = 4000;
+
 export class Person {
   readonly id: string;
   readonly body: THREE.Object3D;
@@ -283,11 +287,11 @@ export class Person {
    *  look is always dressed (its scalp is painted in the game), in the
    *  player's own hair colour, skin tone and beard if given. */
   static async load(loader: GLTFLoader, dir: string, id: string, look?: Look): Promise<Person> {
-    const manifest = await readManifest(dir, id);
+    const manifest = await retry(() => readManifest(dir, id));
     // Phones take the copy with half-size textures. A player look has none
     // (tools/pack-lib.mjs hasSmall): the look picker shows it up close.
     const file = (lighterFiles() && manifest.small) || manifest.glb;
-    const gltf = await loader.loadAsync(`${dir}people/${file}`);
+    const gltf = await retry(() => loader.loadAsync(`${dir}people/${file}`));
     const person = new Person(id, gltf, manifest);
     if (manifest.looks && (look || manifest.looks.player)) person.mask = await dressPerson(person.body, dir, manifest.looks, look ?? {});
     if (look?.face && manifest.identity?.length) person.setFace(look.face, manifest.identity, manifest.identityRange);
@@ -430,6 +434,12 @@ export class Person {
       };
       audio.addEventListener('error', giveUp);
       audio.play().catch(giveUp);
+      // On a stalled connection neither happens: don't leave them standing there with their mouth shut.
+      setTimeout(() => {
+        if (this.voice !== audio || audio.currentTime > 0 || document.hidden) return;
+        giveUp();
+        stopLine(audio);
+      }, VOICE_WAIT_MS);
     }
     this.fadeTo('talk');
   }
@@ -721,7 +731,7 @@ export async function dressPerson(root: THREE.Object3D, dir: string, looks: Look
   }
   if (!looks.mask || !looks.materials) return null;
   const materials = looks.materials;
-  const mask = await new THREE.TextureLoader().loadAsync(`${dir}people/${looks.mask}`).catch(() => null);
+  const mask = await retry(() => new THREE.TextureLoader().loadAsync(`${dir}people/${looks.mask}`)).catch(() => null);
   if (!mask) return null;
   mask.flipY = false; // the same UV layout as the glTF's own textures
   mask.colorSpace = THREE.NoColorSpace;

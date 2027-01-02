@@ -24,7 +24,10 @@ import type { Party } from '../rules/types.ts';
 import { preload, preloadMusic, setLoops, setMusic, sfx } from '../sound/engine.ts';
 import { courtLoops, REST_SECS, type MusicId } from '../sound/mix.ts';
 import { threshold } from '../rules/verdict.ts';
-import { settings } from '../settings.ts';
+import { lessMotion, settings } from '../settings.ts';
+import { NoGraphics, whenBack } from '../net.ts';
+import { centre, showLoading, type Open } from './loading.ts';
+import { prefetchRoom } from './prefetch.ts';
 
 type View = import('../render/court.ts').CourtView;
 /** Mirrors Seat in render/court.ts (kept here so this file loads without three.js). */
@@ -79,10 +82,35 @@ export function courtShows(): boolean {
 
 /**
  * Before court (the pretrial screen): fetch the clerk's opening lines, so the
- * trial's first sounds start on time when the player walks in.
+ * trial's first sounds start on time when the player walks in, then the
+ * courtroom and the people who'll be in it, for as long as `wanted`.
  */
-export function primeCourtOpening(c: CaseFile): void {
-  if (courtShows()) primeVoice(['open', 'seated'].map((l) => clerkLine(c, l)));
+export function primeCourtOpening(c: CaseFile, wanted: () => boolean): void {
+  if (!courtShows()) return;
+  primeVoice(['open', 'seated'].map((l) => clerkLine(c, l)));
+  void castFor(c, false).then(
+    (seats) => prefetchRoom(courtRoom(c), seats.map((s) => s.person), () => wanted() && courtShows()),
+    () => {}, // no connection: the room fetches them itself
+  );
+}
+
+/** Who sits where in this case's courtroom, with the lists it takes to know that. */
+async function castFor(c: CaseFile, bench: boolean): Promise<Seat[]> {
+  const list = <T extends object>(file: string): Promise<T> =>
+    fetch(`${import.meta.env.BASE_URL}proof/people/${file}.json`)
+      .then((r) => r.json() as Promise<T>)
+      .catch(() => ({}) as T);
+  const [{ people, casting }, juries, gallery] = await Promise.all([
+    peopleLists(),
+    // who sits on each jury; without it the jury box is empty
+    list<Juries>('juries'),
+    // who watches from the public gallery; without it the benches are bare
+    list<Gallery>('gallery'),
+  ]);
+  // the player's look: at their counsel table, or on the bench in the
+  // judge's seat (their chair's counsel then wears an original look)
+  const me = myLook();
+  return courtSeats(c, people, bench ? counselLook(me.id) : me.id, casting, juries[c.id] ?? [], gallery[c.id] ?? [], bench ? me.id : undefined, lookFor(me));
 }
 
 /** Counsel and the bench are robed in King's Bench and the Court of
@@ -188,7 +216,7 @@ export interface StageEvents {
   lift: () => number;
   /** Where the panels leave the room showing (screen pixels), so each shot
    *  keeps its speaker in view (render/framing.ts). */
-  gap?: () => { top: number; bottom: number } | null;
+  gap?: () => Open | null;
   /**
    * Bench mode (docs/BENCH.md): the player is the judge. The bench's lines
    * (speaker "bench", BENCH_SPEAKER in game/rules/trial.ts) are said from the
@@ -239,7 +267,7 @@ function beatFor(e: TrialEvent): Beat | null {
 
 /** A short buzz on phones that can (Android) under a stamp or the verdict; none with effects off or reduced motion. */
 function buzz(pattern: number | number[]): void {
-  if (settings.sfx === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (settings.sfx === 0 || lessMotion()) return;
   navigator.vibrate?.(pattern);
 }
 
@@ -462,35 +490,21 @@ export class CourtStage {
   private async open(): Promise<void> {
     if (this.view || this.opening || this.closed) return;
     this.opening = true;
-    this.el.classList.add('stage--loading');
+    this.clearFailed();
+    const loading = showLoading(this.el, courtRoom(this.c), 'Opening the courtroom…', () => this.events.gap?.() ?? null);
     try {
       const base = import.meta.env.BASE_URL;
-      const [{ CourtView }, { people, casting }, juries, gallery] = await Promise.all([
-        import('../render/court.ts'),
-        peopleLists(),
-        // who sits on each jury; without it the jury box is empty
-        fetch(`${base}proof/people/juries.json`)
-          .then((r) => r.json() as Promise<Juries>)
-          .catch(() => ({}) as Juries),
-        // who watches from the public gallery; without it the benches are bare
-        fetch(`${base}proof/people/gallery.json`)
-          .then((r) => r.json() as Promise<Gallery>)
-          .catch(() => ({}) as Gallery),
-      ]);
       const c = this.c;
-      // the player's look: at their counsel table, or on the bench in the
-      // judge's seat (their chair's counsel then wears an original look)
-      const me = myLook();
-      const mine = me.id;
-      const other = counselLook(mine);
       const bench = !!this.events.bench;
+      const [{ CourtView }, seats] = await Promise.all([import('../render/court.ts'), castFor(c, bench)]);
       const view = await CourtView.open({
         base,
         room: courtRoom(c),
         robed: robedCourt(courtRoom(c)),
-        seats: courtSeats(c, people, bench ? other : mine, casting, juries[c.id] ?? [], gallery[c.id] ?? [], bench ? mine : undefined, lookFor(me)),
+        seats,
         judge: c.judge.id,
         bench,
+        onProgress: loading.tell,
         // the word timings of this case's own lines (their ids start with the case's short id)
         voiceGroups: [...new Set(c.lines.map((l) => groupOf(l.id)))],
         counsel: {
@@ -498,11 +512,19 @@ export class CourtStage {
           defence: c.playerParty === 'claim' ? c.counsel.opponent : c.counsel.player,
         },
       });
-      if (this.closed) {
+      // Left, or 3D switched off, while it loaded.
+      if (this.closed || !this.live) {
         view.dispose();
         return;
       }
       this.view = view;
+      this.tries = 0;
+      // The phone took the graphics back and never returned them: open the room
+      // again. The line it was on waits for a tap meanwhile.
+      view.onGone = () => {
+        this.dropView();
+        void this.open();
+      };
       this.el.prepend(view.el);
       view.setLift(this.events.lift());
       if (this.events.gap) view.setGap(this.events.gap);
@@ -518,44 +540,74 @@ export class CourtStage {
         if (settings.pace === 'play') window.setTimeout(() => step === this.step && this.next(), 1200);
       } else if (this.events.bench) view.toChair();
       requestAnimationFrame(() => this.el.classList.add('stage--ready'));
-    } catch {
+    } catch (e) {
       // No WebGL or no files: the trial goes on as text over the plain backdrop,
       // with a line in the courtroom's place saying so (not a blank window).
-      if (this.closed) return;
-      this.el.classList.add('stage--failed');
-      this.showFailed();
+      if (this.closed || !this.live) return;
+      this.showFailed(e instanceof NoGraphics);
     } finally {
       this.opening = false;
-      this.el.classList.remove('stage--loading');
+      loading.done();
     }
+  }
+
+  /** Let the room go; the trial carries on as text. */
+  private dropView(): void {
+    this.view?.dispose();
+    this.view = null;
+    this.el.classList.remove('stage--ready');
+    // A line that was waiting on the room's voice now waits for a tap.
+    this.step++;
   }
 
   /** The note shown in the courtroom's place when the 3D room couldn't start. */
   private failedNote: HTMLElement | null = null;
+  /** How often the room has failed to load in a row, and the next try by itself. */
+  private tries = 0;
+  private cancelRetry = (): void => {};
 
   /** Say in the courtroom's window that the 3D room couldn't start, and how to
-   *  carry on, like the other Longlight games do. */
-  private showFailed(): void {
-    if (!this.failedNote) {
-      this.failedNote = el(
-        'p',
-        { class: 'stage__failed' },
+   *  carry on. A browser that can't draw it is told so; a download that failed
+   *  is tried again when the connection is back, or when the player asks. */
+  private showFailed(noGraphics: boolean): void {
+    this.clearFailed();
+    const note = el('p', { class: 'stage__failed' });
+    if (noGraphics) {
+      note.append(
         el('b', {}, 'The 3D courtroom couldn’t start in this browser.'),
         ' The trial goes on as text. For the room, try Chrome or Safari with hardware acceleration on, or turn off 3D scenes in Settings.',
       );
-      this.el.append(this.failedNote);
+    } else {
+      // Twice in a row, with a connection, usually means a newer version of the game replaced the files.
+      const reload = this.tries > 0 && navigator.onLine;
+      const again = (): void => {
+        this.tries++;
+        void this.open();
+      };
+      const b = el('button', { class: 'btn btn--small', type: 'button' }, reload ? 'Reload the game' : 'Try again');
+      b.addEventListener('click', () => (reload ? location.reload() : again()));
+      note.append(el('b', {}, 'The courtroom didn’t download.'), ' The trial goes on as text, and the room opens when your connection is back. ', b);
+      this.cancelRetry = whenBack(again, this.tries);
     }
+    this.failedNote = note;
+    this.el.append(note);
+    this.el.classList.add('stage--failed');
+    // The room is only for the eye, but this is for everyone.
+    this.el.removeAttribute('aria-hidden');
     this.placeFailed();
   }
 
-  /** Centre the note in the gap between the trial's panels (or the screen). */
+  private clearFailed(): void {
+    this.cancelRetry();
+    this.failedNote?.remove();
+    this.failedNote = null;
+    this.el.classList.remove('stage--failed');
+    this.el.setAttribute('aria-hidden', 'true');
+  }
+
+  /** Keep the note in the gap between the trial's panels (out of the way when there's hardly any). */
   private placeFailed(): void {
-    const note = this.failedNote;
-    if (!note) return;
-    const gap = this.events.gap?.();
-    if (gap && gap.bottom - gap.top > 60) {
-      note.style.top = `${(gap.top + gap.bottom) / 2}px`;
-    } else note.style.removeProperty('top');
+    if (this.failedNote) centre(this.failedNote, this.events.gap?.() ?? null, 'stage__failed--tight');
   }
 
   /** Hold one camera behind a page that isn't the trial (the verdict): nothing more plays. */
@@ -574,18 +626,10 @@ export class CourtStage {
   /** Turn the room on or off from the trial (the same switch as Settings). */
   setLive(on: boolean): void {
     store(VIEW_KEY, on ? 'on' : 'off');
-    this.el.classList.remove('stage--failed');
-    this.failedNote?.remove();
-    this.failedNote = null;
-    if (on) {
-      void this.open();
-      return;
-    }
-    this.view?.dispose();
-    this.view = null;
-    this.el.classList.remove('stage--ready');
-    // A line that was waiting on the room's voice now waits for a tap.
-    this.step++;
+    this.clearFailed();
+    this.tries = 0;
+    if (on) void this.open();
+    else this.dropView();
   }
 
   /** The screen was resized (a phone turned): re-aim the lift. */
@@ -689,6 +733,7 @@ export class CourtStage {
     }
     const e = item.e;
     this.playing = true;
+    this.placeFailed();
     this.primeAhead();
     this.soundsFor(e, item.from, item.upTo);
     this.events.onShow(e, item.upTo);
@@ -767,6 +812,7 @@ export class CourtStage {
 
   close(): void {
     this.closed = true;
+    this.clearFailed();
     window.removeEventListener('resize', this.onResize);
     this.queue = [];
     this.step++;

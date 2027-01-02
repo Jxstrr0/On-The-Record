@@ -20,6 +20,8 @@ import { officeRoom, officeSound } from './office-screen.ts';
 import { guestFor } from './guest.ts';
 import { sfx } from '../sound/engine.ts';
 import { holdChatter } from '../sound/chatter.ts';
+import { NoGraphics, whenBack } from '../net.ts';
+import { showLoading, type Open } from './loading.ts';
 
 type OfficeView = import('../render/office.ts').OfficeView;
 type Frame = import('../render/office.ts').Frame;
@@ -97,11 +99,15 @@ let loading: Promise<void> | null = null;
 let wanted: SceneRequest | null = null;
 let firm = '';
 let staff: string[] = [];
+/** The room that didn't load, and the next try at it. Until then the screens stay on the plain set. */
+let missed: { room: string; tries: number; cancel: () => void } | null = null;
+/** This browser can't draw 3D: don't keep asking (until 3D scenes is switched on again). */
+let noGraphics = false;
 
 /** The 3D set is skipped when 3D scenes are off or the connection asks to save data. */
-function wantsLive(): boolean {
+export function wantsLive(): boolean {
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return settings.view3d && !conn?.saveData;
+  return settings.view3d && !conn?.saveData && !noGraphics;
 }
 
 function ensureHost(): HTMLElement {
@@ -160,13 +166,13 @@ function seat(who: string | null): void {
 /** Where the panels leave the room showing: under the top panels, above the
  *  subtitles or whatever panel starts highest below the gap (on a wide
  *  screen the side panels are beside the gap, not under it). */
-function panelGap(): { top: number; bottom: number } | null {
+function panelGap(): Open | null {
   const page = document.querySelector('.screen--set');
   const r = page?.querySelector(':scope > .set__window')?.getBoundingClientRect();
   if (!page || !r) return null;
   const say = page.querySelector(':scope > .say')?.getBoundingClientRect();
   const bottom = Math.min(r.bottom, say?.height ? say.top : Infinity);
-  return bottom > r.top ? { top: r.top, bottom } : null;
+  return bottom > r.top ? { top: r.top, bottom, left: r.left, right: r.right } : null;
 }
 
 function aim(req: SceneRequest, cut = false): void {
@@ -233,6 +239,7 @@ export function setScene(req: SceneRequest | null): void {
     dressed = '';
     host?.remove();
     host = null;
+    forget();
     return;
   }
   // Sound plays with or without the 3D room.
@@ -247,16 +254,19 @@ export function setScene(req: SceneRequest | null): void {
     aim(req);
     return;
   }
-  if (loading) return; // the load in flight picks up the newest request
+  if (loading || missed?.room === room) return; // the load in flight, or the next try, picks up the newest request
+  const tries = missed?.tries ?? 0;
+  forget();
   view?.dispose();
   view = null;
   seat(null);
   dressed = '';
-  el.classList.add('set--loading');
+  el.classList.remove('set--ready', 'set--plain');
+  const bar = showLoading(el, room, req.room === 'chambers' ? 'Opening your chambers…' : 'Opening the office…', panelGap);
   loading = (async () => {
     try {
       const { OfficeView } = await import('../render/office.ts');
-      const v = await OfficeView.open(import.meta.env.BASE_URL, room, { idle: true, interactive: false });
+      const v = await OfficeView.open(import.meta.env.BASE_URL, room, { idle: true, interactive: false, onProgress: bar.tell });
       // The player may have left (or asked for another room) while it loaded.
       if (!wanted || !host || roomFor(wanted) !== room) {
         v.dispose();
@@ -265,25 +275,42 @@ export function setScene(req: SceneRequest | null): void {
       view = v;
       viewRoom = room;
       dressed = '';
+      // The phone took the graphics back and never returned them: open the room again.
+      v.onGone = refreshScene;
       host.prepend(v.el);
       // ?debug3d lets the screenshot tests look inside, as in court.
       if (new URLSearchParams(location.search).has('debug3d')) Object.assign(window, { otrOffice: v });
       aim(wanted, true);
       if (v.hasBoard) wanted.board?.onShown?.();
       requestAnimationFrame(() => host?.classList.add('set--ready'));
-    } catch {
+    } catch (e) {
       host?.classList.add('set--plain');
+      if (e instanceof NoGraphics) noGraphics = true;
+      else if (wanted) {
+        const again = (): void => {
+          missed = { room: '', tries: tries + 1, cancel: () => {} };
+          if (wanted) setScene(wanted);
+        };
+        missed = { room, tries, cancel: whenBack(again, tries) };
+      }
     } finally {
-      host?.classList.remove('set--loading');
+      bar.done();
       loading = null;
       // A request for a different room arrived mid-load: load that one now.
-      if (wanted && roomFor(wanted) !== viewRoom && wantsLive()) setScene(wanted);
+      if (wanted && roomFor(wanted) !== room && wantsLive()) setScene(wanted);
     }
   })();
 }
 
+/** Stop waiting for a room that didn't load. */
+function forget(): void {
+  missed?.cancel();
+  missed = null;
+}
+
 /** Draw the set again as it stands (3D scenes was switched on or off in the game menu). */
 export function refreshScene(): void {
+  noGraphics = false;
   const now = wanted;
   if (!now) return;
   setScene(null);
