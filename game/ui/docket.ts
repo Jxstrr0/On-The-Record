@@ -753,7 +753,7 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
         'header',
         { class: 'hud glass' },
         back,
-        el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your docket'), el('span', { class: 'hud__sub' }, docketSub(opts.path, opts.stageTitle(opts.progress.stage)))),
+        el('div', { class: 'hud__title' }, el('h1', { class: 'hud__name' }, 'Your docket'), el('span', { class: 'hud__sub' }, sub)),
         el('span', { class: 'hud__pill', title: opts.recordLine || undefined }, record || 'No verdicts yet'),
         menu,
       ),

@@ -185,6 +185,10 @@ own read of the diff is the real check.
   Supporter badge and the Supporters' lilac menus. Logo files in `public/brand/` are the official press-kit copies:
   never redraw or recolour them. Footer line: `© <year> Kelbo / Longlight
   Interactive`. The issues board never relies on colour alone.
+- **Every screen past the start** (1.18.0.0, Kelbo 1 January 2027): the menu
+  button in the top bar, `ask()` instead of `window.confirm`, and choices a
+  keyboard can pick (`numbered`, `data-hotkey`). Dark on every device: no
+  light theme. How: `docs/MENUS.md`.
 - **Start screen** (1.4.0.0, Kelbo 8 December 2026: one start screen layout
   in every Longlight game, each keeping its own look): `renderHome`
   (`game/ui/home.ts`) has the title, one big Continue / Start your career,

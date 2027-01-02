@@ -242,32 +242,6 @@ html, body {
 /* ---- Screens ---- */
 .screen { min-height: 100svh; display: flex; flex-direction: column; }
 .body { width: 100%; max-width: 40rem; margin: 0 auto; padding: 0.5rem 1rem 3rem; }
-.bar {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: max(0.5rem, env(safe-area-inset-top)) 1rem 0.5rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-.bar__back {
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font-size: 1.8rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.bar__title { display: flex; flex-direction: column; line-height: 1.2; }
-.bar__case { font-weight: 700; }
-.bar__step { color: var(--muted); font-size: 0.85rem; }
-
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.9rem; margin: 0.6rem 0 0; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
@@ -401,15 +375,6 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 
 .result--win { border-color: var(--accent); }
 .result__outcome { font-weight: 700; }
-
-@media (min-width: 900px) {
-  .screen--trial { display: grid; grid-template-columns: 1fr 24rem; grid-template-rows: auto auto auto 1fr; }
-  .screen--trial .bar { grid-column: 1 / -1; }
-  .screen--trial .board { grid-column: 1 / -1; grid-row: 2; }
-  .screen--trial .stage { grid-column: 1; grid-row: 3; height: 46svh; }
-  .screen--trial .log { grid-column: 1; grid-row: 4; }
-  .screen--trial .actions { grid-column: 2; grid-row: 3 / span 2; max-height: none; border-top: 0; border-left: 1px solid var(--line); }
-}
 
 /* ---- The 3D office (game/ui/office-screen.ts) ---- */
 .office__stage { position: fixed; inset: 0; overflow: hidden; background: #121922; }
@@ -1699,7 +1664,7 @@ html.has-set #app { position: relative; z-index: 1; }
 /* The plain question, while the trial opens: its own row under the issue. */
 .strip__q { grid-column: 1 / -1; margin: -0.15rem 0 0.15rem; font-size: 0.74rem; font-style: italic; color: var(--set-muted); line-height: 1.25; }
 @media (min-width: 900px) and (min-aspect-ratio: 11/10) {
-  .strip { flex: 1 1 18rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 0.9rem; }
+  .strip { align-items: start; flex: 1 1 18rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 0.9rem; }
   .strip__item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; align-content: start; gap: 0.25rem 0.35rem; min-width: 0; }
   .strip__item .meter { grid-column: 1 / -1; grid-row: 2; }
   .strip__delta:empty { display: none; }
@@ -2588,6 +2553,9 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
     opacity: 0.55;
     pointer-events: none;
   }
+  /* a move's cost sits at its right edge: the number goes past it */
+  .moves [data-key] { padding-right: 2.5rem; }
+  .moves [data-key]::after { top: calc(50% - 0.6rem); }
 }
 
 /* the talk box keeps one height for the whole scene (game/ui/talk.ts) */

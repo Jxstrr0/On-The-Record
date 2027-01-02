@@ -586,7 +586,7 @@ export class PlayScreen {
     const page = el(
       'div',
       { class: 'screen screen--set play play--intake' },
-      this.hud('Intake', `Difficulty ${this.c.difficulty} of 5`),
+      this.hud('Intake'),
       this.steps(0),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       file,
@@ -2632,9 +2632,11 @@ export function trialGap(page: HTMLElement | undefined | null): { top: number; b
   const shown = (sel: string) =>
     [...page.querySelectorAll<HTMLElement>(sel)].filter((e) => !e.hidden).map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0 && r.width > 0);
   const tops = shown(':scope > .hud, :scope > .trial__top');
-  const bottoms = shown(':scope > .say, :scope > .moves, :scope > .drawer, :scope > .verdict');
+  const bottoms = shown(':scope > .say, :scope > .moves, :scope > .drawer');
   const top = Math.max(0, ...tops.map((r) => r.bottom));
-  const bottom = Math.min(window.innerHeight, ...bottoms.map((r) => r.top));
+  // The verdict's panel leaves a low gap: the judge's chest may go behind it, so the whole face shows above.
+  const verdict = shown(':scope > .verdict').map((r) => r.top + window.innerHeight * 0.12);
+  const bottom = Math.min(window.innerHeight, ...bottoms.map((r) => r.top), ...verdict);
   return bottom > top ? { top, bottom } : null;
 }
 
