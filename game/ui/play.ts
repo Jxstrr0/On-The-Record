@@ -586,7 +586,7 @@ export class PlayScreen {
     const page = el(
       'div',
       { class: 'screen screen--set play play--intake' },
-      this.hud('Intake'),
+      this.hud('Intake', null),
       this.steps(0),
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       file,
