@@ -14,7 +14,7 @@ import type { DocketEntry } from '../rules/docket.ts';
 import type { CareerPath } from '../rules/career.ts';
 import { settings } from '../settings.ts';
 import { ask } from './dialog.ts';
-import { arrive, el } from './dom.ts';
+import { arrive, el, keepFocus } from './dom.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { setScene } from './scene.ts';
 import { setLoops, setMusic } from '../sound/engine.ts';
@@ -79,7 +79,8 @@ export function renderChambers(root: HTMLElement, opts: ChambersOptions): void {
   const body = el('div', { class: 'board__content' });
   const panel = el('section', { class: 'glass set__panel board-panel chambers__panel', 'aria-label': 'Your docket' }, tabs, body);
 
-  const draw = (): void => {
+  const draw = (): void => keepFocus(panel, redraw);
+  const redraw = (): void => {
     tabs.replaceChildren(
       ...COURT_TAB.map((label, i) => {
         const reached = i < prog.stage;

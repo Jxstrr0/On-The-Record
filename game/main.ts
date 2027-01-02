@@ -28,13 +28,16 @@ import { renderDocket } from './ui/docket.ts';
 import { renderHome } from './ui/home.ts';
 import { loadRecorded } from './voice/player.ts';
 import { setChatterPeople } from './sound/chatter.ts';
-import { renderOffice } from './ui/office-screen.ts';
-import { setScene } from './ui/scene.ts';
+import { officeRoom, renderOffice } from './ui/office-screen.ts';
+import { setScene, wantsLive } from './ui/scene.ts';
 import { benchMoments, benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, sawMoments, type BenchCareer, type BenchMoment, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
 import { renderChambers, type BenchBrief } from './ui/chambers.ts';
 import { BenchScreen } from './ui/bench-screen.ts';
 import { renderReview } from './ui/review-screen.ts';
 import { startKeys } from './ui/keys.ts';
+import { startSoundWords } from './ui/sound-words.ts';
+import { watchConnection } from './ui/offline.ts';
+import { goodConnection, prefetchRoom } from './ui/prefetch.ts';
 import { notice } from './ui/notice.ts';
 import { playMoment, type MomentLine, type MomentStep } from './ui/moment.ts';
 import type { Frame } from './render/office.ts';
@@ -52,6 +55,10 @@ onSaveTrouble((what) => notice(TROUBLE[what]));
 
 // A keyboard plays the whole game (PCs, and tablets with one).
 startKeys();
+// Sound effects written out, for players who switch that on (Settings › Sound).
+startSoundWords();
+// A lost connection is said once, and that the game carries on.
+watchConnection();
 
 // Which lines have a recording (play buttons appear once this arrives).
 void loadRecorded();
@@ -189,7 +196,15 @@ function startScreen(first?: 'path'): void {
   prefetchCase(saved?.caseId ?? prog.next?.id);
   // And the office's music Continue lands on, once the theme has had a few
   // seconds' head start, so the docket's music starts on time too.
-  if (career.record.length || saved) window.setTimeout(() => screenNow() === 'home' && preloadMusic([stageMusic(prog.stage)]), 4000);
+  // So does the office itself (not on a slow connection, where the start screen's own files come first).
+  if (career.record.length || saved) {
+    const waiting = (): boolean => screenNow() === 'home';
+    window.setTimeout(() => {
+      if (!waiting()) return;
+      preloadMusic([stageMusic(prog.stage)]);
+      if (goodConnection()) void prefetchRoom(officeRoom(career.path, prog.stage), [], () => waiting() && wantsLive());
+    }, 4000);
+  }
   // Today's case of the day, and where the day streak stands.
   const today = dailyToday();
   dayShown = todayKey();

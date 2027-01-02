@@ -3,7 +3,7 @@
 // whose closed row says what is set; every change applies at once.
 
 import { el } from './dom.ts';
-import { DETAILS, MENU_COLOURS, PACES, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
+import { deviceLessMotion, DETAILS, MENU_COLOURS, PACES, settings, TEXT_SIZES, voiceVolume } from '../settings.ts';
 import { applyVolumes, sfx } from '../sound/engine.ts';
 import { playVoice } from '../voice/player.ts';
 import { isSupporter } from './supporter.ts';
@@ -103,6 +103,7 @@ export function soundFold(): HTMLElement {
     voices,
     el('div', { class: 'setting' }, el('label', { for: 'set-volume', class: 'setting__label' }, 'Voice volume'), volume),
     sample,
+    toggle('Sound effects in words', 'Writes out what you would hear: [ Gavel ], [ Gasps of shock ].', () => settings.soundWords, (on) => (settings.soundWords = on)),
     el('div', { class: 'setting' }, el('label', { for: 'set-sfx', class: 'setting__label' }, 'Sound effects'), sfxSlider),
     el('div', { class: 'setting' }, el('label', { for: 'set-music', class: 'setting__label' }, 'Music'), musicSlider),
     el('p', { class: 'panel__note' }, 'Sound effects covers the rooms too: the hum of the court, the weather on the office glass. Slide either to the left to turn it off.'),
@@ -143,6 +144,8 @@ export function displayFold(on3d: (on: boolean) => void): HTMLElement {
     labelled('set-pace', 'Lines in court', choices('set-pace', PACES, () => settings.pace, (v) => (settings.pace = v))),
     el('p', { class: 'panel__note' }, 'Wait for me holds each line until you press Next, for reading at your own speed.'),
     full,
+    // When the device already asks for less, there's nothing to switch.
+    deviceLessMotion() ? null : toggle('Less motion', 'Cameras hold still and screens change without sliding.', () => settings.lessMotion, (on) => (settings.lessMotion = on)),
     view3d,
     // Which files the rooms and people download (lighterFiles), from the next 3D scene on.
     labelled('set-detail', '3D detail', choices('set-detail', DETAILS, () => settings.detail, (v) => (settings.detail = v))),

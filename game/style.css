@@ -177,6 +177,13 @@ html, body {
     transition-duration: 0.01ms !important;
   }
 }
+/* the same, asked for in Settings › Display › Less motion (game/settings.ts) */
+html[data-motion='less'] *,
+html[data-motion='less'] *::before,
+html[data-motion='less'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
 
 /* The home screen's styles are at the end of this file. */
 
@@ -363,15 +370,6 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
 .stage__who { font-weight: 700; color: #e9dcff; }
 .stage__toggle { position: absolute; top: 0.5rem; right: 0.5rem; }
 .stage--off .stage__toggle { position: static; margin: 0.4rem 1rem; }
-.stage--loading::after {
-  content: 'Opening the courtroom…';
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #141413;
-  font-size: 0.95rem;
-}
 
 .result--win { border-color: var(--accent); }
 .result__outcome { font-weight: 700; }
@@ -385,14 +383,6 @@ button.choice { width: 100%; text-align: left; font: inherit; color: inherit; }
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(to bottom, rgb(15 20 27 / 0.5) 0%, rgb(15 20 27 / 0) 18%, rgb(15 20 27 / 0) 50%, rgb(15 20 27 / 0.55) 100%);
-}
-.office__stage--loading::after {
-  content: 'Opening the office…';
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--set-muted);
 }
 .office__view, .office__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .office__canvas { cursor: pointer; touch-action: manipulation; }
@@ -1118,7 +1108,7 @@ html.has-set #app { position: relative; z-index: 1; }
   font-weight: 600;
   cursor: pointer;
 }
-.folder__tab--locked { opacity: 0.6; }
+.folder__tab--locked { opacity: 0.8; }
 .folder__tab--on { background: #e9dcb8; border-color: #e9dcb8; color: var(--ink); opacity: 1; }
 /* the manila front page */
 .folder__front {
@@ -1248,7 +1238,7 @@ html.has-set #app { position: relative; z-index: 1; }
 .folder__file:hover { border-color: var(--steel); }
 .folder__file--now { border-color: var(--brass); background: rgb(var(--brass-rgb) / 0.16); }
 .folder__file--now span { color: #f0a084; }
-.folder__file--locked { opacity: 0.55; }
+.folder__file--locked { opacity: 0.8; }
 .folder__file--unwritten { opacity: 0.35; border-style: dashed; cursor: default; }
 .folder__file--review { border-style: dashed; }
 .folder__file--on { outline: 2px solid #e9dcb8; outline-offset: -1px; }
@@ -2400,7 +2390,7 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
 .menu__hero:hover { filter: brightness(1.08); }
 .menu__hero { border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), 0 6px 22px rgb(0 0 0 / 0.35); }
 .menu__hero .menu__label { font-size: 1.35rem; }
-.menu__hero .menu__sub { color: rgb(15 20 27 / 0.8); }
+.menu__hero .menu__sub { color: rgb(15 20 27 / 0.92); }
 .menu__more { justify-content: space-evenly; gap: 0; margin-top: 0.1rem; }
 .menu__small { flex: 0 0 auto; min-height: 44px; padding: 0.4rem 0.2rem; border: 0; border-radius: 0; background: none; color: var(--home-muted); font-size: 0.92rem; text-decoration: underline; text-decoration-color: rgb(242 236 223 / 0.3); text-underline-offset: 4px; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .menu__small:hover { color: var(--home-text); text-decoration-color: var(--brass); }
@@ -2579,3 +2569,112 @@ h1, h2, h3, .panel__title, .path-card__name, .menu__label { font-weight: 600; le
   cursor: pointer;
 }
 .sheet .btn { text-align: center; }
+
+/* ---- waiting for a 3D room (game/ui/loading.ts) ----
+   The room's own colours behind, and a slim bar in the gap between the panels. */
+.room-still {
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  background: center / cover no-repeat;
+  filter: blur(14px) brightness(0.8);
+}
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #f2ecdf;
+  font-family: var(--serif);
+  font-size: 1rem;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
+  pointer-events: none;
+  animation: fade-in 0.3s ease-out 0.4s backwards;
+}
+.loading__track { width: 9rem; height: 3px; background: rgb(242 236 223 / 0.25); overflow: hidden; }
+.loading__track i { display: block; height: 100%; background: #c9a45c; transform: scaleX(0.03); transform-origin: left; transition: transform 0.3s ease-out; }
+/* hardly any gap: just the line, along the top edge of the screen */
+.loading--tight { top: 0; left: 0; right: 0; transform: none; }
+.loading--tight .loading__words { display: none; }
+.loading--tight .loading__track { width: 100%; }
+/* the courtroom's "didn't download" note takes its own taps, through the gap above it */
+.stage__failed .btn { display: block; width: auto; margin: 0.6rem auto 0; padding-inline: 1.1rem; }
+.trial:has(> .stage--failed) > .set__window { pointer-events: none; }
+.stage__failed--tight { display: none; }
+
+/* a slow device lets the frosted glass go first (FramePace, game/render/room.ts) */
+html[data-glass='plain'] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-glass='plain'] .screen--set { --glass: rgb(16 22 30 / 0.9); }
+
+/* no connection (game/ui/offline.ts) */
+.offline {
+  position: fixed;
+  left: 50%;
+  top: calc(max(0.6rem, env(safe-area-inset-top)) + 4rem); /* under the top bar, so Back and the menu stay free */
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.1rem 0.2rem 0.1rem 0.8rem;
+  transform: translateX(-50%);
+  border: 1px solid rgb(201 164 92 / 0.55);
+  background: #0f141b;
+  color: #f2ecdf;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+.offline__close { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+
+/* sound effects in words (game/ui/sound-words.ts) */
+.sound-word {
+  position: fixed;
+  left: 50%;
+  bottom: auto;
+  top: 30%;
+  z-index: 40;
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  transform: translateX(-50%);
+  background: rgb(15 20 27 / 0.86);
+  color: #f2ecdf;
+  font-size: 0.9rem;
+  font-style: italic;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- easier to see, reach and follow ---- */
+/* headings take the focus when a screen opens, so a screen reader starts there; nothing to press, so no ring */
+h1[tabindex='-1']:focus, h2[tabindex='-1']:focus, .moves__prompt:focus { outline: none; }
+.drawer__body:focus-visible { outline: 2px solid var(--steel); outline-offset: -2px; }
+/* thumb-sized taps for the rest of the small controls */
+.switch::after { content: ''; position: absolute; inset: -8px -4px; }
+.drawer__close, .btn--small, .folder__tab { position: relative; }
+.drawer__close::after { content: ''; position: absolute; inset: -5px; }
+.btn--small::after { content: ''; position: absolute; inset: -4px 0; }
+.slider { min-height: 44px; }
+
+/* the device asks for more contrast */
+@media (prefers-contrast: more) {
+  :root, .home, .screen--set { --muted: var(--text); --home-muted: #f2ecdf; --set-muted: #f2ecdf; }
+  .screen--set { --glass: #10161e; --glass-edge: rgb(242 236 223 / 0.6); }
+  .menu__hero .menu__sub { color: #0f141b; }
+  .folder__tab--locked, .folder__file--locked { opacity: 1; }
+}
+/* Windows high contrast throws backgrounds away: keep what the meters and switches say */
+@media (forced-colors: active) {
+  .meter, .loading__track { border: 1px solid CanvasText; }
+  .meter__fill, .loading__track i { forced-color-adjust: none; background: Highlight; }
+  .meter__bar { forced-color-adjust: none; background: CanvasText; }
+  .switch { border-color: ButtonText; }
+  .switch__knob { forced-color-adjust: none; background: ButtonText; }
+  .tabs__tab--on, .folder__tab--on, .pick-card--on, .segmented [aria-checked='true'], .swatch[aria-checked='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .swatch { forced-color-adjust: none; }
+}

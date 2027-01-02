@@ -13,9 +13,9 @@
 // see game/voice/extras.ts) is spoken, and moves on a beat after the voice
 // ends instead of after the reading pause.
 
-import { el, fadeIn, whenSeen } from './dom.ts';
+import { arrive, el, fadeIn, whenSeen } from './dom.ts';
 import { setScene, type SceneRequest } from './scene.ts';
-import { settings } from '../settings.ts';
+import { lessMotion, settings } from '../settings.ts';
 import { cancelShots, preload, preloadMusic, setMusic, sfx, sting, stopSting } from '../sound/engine.ts';
 import type { MusicId, ShotId } from '../sound/mix.ts';
 import { playTake, primeVoice, stopVoice } from '../voice/player.ts';
@@ -62,8 +62,6 @@ export interface MomentOptions {
   onDone: () => void;
 }
 
-const reduced = (): boolean => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /** Time to read a line before it moves on by itself: slower than the trial's, these are the moments to sit in. */
 function readingMs(text: string): number {
   return Math.min(9000, 1800 + text.length * 45);
@@ -96,6 +94,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     box,
   );
   root.replaceChildren(screen);
+  arrive(screen, `moment:${opts.label}`, false);
   window.scrollTo(0, 0);
 
   const finish = (): void => {
@@ -187,7 +186,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
       plate.hidden = false;
       // Let the camera arrive before the plate catches the light.
       plate.classList.remove('moment__plate--in');
-      window.setTimeout(() => plate.classList.add('moment__plate--in'), reduced() ? 0 : 1400);
+      window.setTimeout(() => plate.classList.add('moment__plate--in'), lessMotion() ? 0 : 1400);
     }
     // The last card waits for the player.
     if (step < opts.steps.length - 1) later(s.secs * 1000, advance);
@@ -207,7 +206,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
       }
       roll.append(el('p', { class: 'moment__text moment__end' }, `© ${new Date().getFullYear()} Kelbo / Longlight Interactive`));
       // The roll drifts up on its own (the player can scroll it too); still for reduced motion.
-      if (reduced()) return;
+      if (lessMotion()) return;
       let last = performance.now();
       const drift = (now: number): void => {
         if (done || !scroller.isConnected) return;
@@ -243,7 +242,7 @@ export function playMoment(root: HTMLElement, opts: MomentOptions): void {
     box.hidden = s.kind === 'look';
     if (s.kind === 'talk') drawTalk(s);
     else if (s.kind === 'card') drawCard(s);
-    else if (s.kind === 'look') later((reduced() ? Math.min(s.secs, 2) : s.secs) * 1000, advance);
+    else if (s.kind === 'look') later((lessMotion() ? Math.min(s.secs, 2) : s.secs) * 1000, advance);
     else drawCredits(s);
   }
 

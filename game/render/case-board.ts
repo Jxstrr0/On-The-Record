@@ -9,7 +9,7 @@
 
 import * as THREE from 'three';
 import type { BoardPin, CaseBoard } from '../rules/types.ts';
-import { lighterFiles } from '../settings.ts';
+import { lessMotion, lighterFiles } from '../settings.ts';
 
 /** Where a room's case board is (its manifest's `pinboard`): the middle of the cork's face. */
 export interface Pinboard {
@@ -84,7 +84,9 @@ export class CaseBoardView {
   private stringMat = new THREE.MeshBasicMaterial({ color: '#b3231b', toneMapped: false });
   private stringShade = new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: 0.28, depthWrite: false });
   private shade = new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, toneMapped: false });
-  private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private get reduced(): boolean {
+    return lessMotion();
+  }
 
   constructor(spec: Pinboard, base: string, changed: () => void) {
     this.spec = spec;

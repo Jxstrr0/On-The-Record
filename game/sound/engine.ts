@@ -589,6 +589,22 @@ export function startAt(at: number, now: number): number | null {
  * if it can't make it within LATE of that, it isn't played at all.
  */
 export function sfx(id: ShotId, opts: { delay?: number; level?: number } = {}): void {
+  tellSfx(id, opts.delay ?? 0);
+  play(id, opts);
+}
+
+/** Who writes effects out in words (game/ui/sound-words.ts). Told as each is due, even when the sliders are at 0. */
+let heard: ((id: ShotId) => void) | null = null;
+export function onSfx(tell: (id: ShotId) => void): void {
+  heard = tell;
+}
+function tellSfx(id: ShotId, delay: number): void {
+  if (!heard) return;
+  const gen = shotGen;
+  setTimeout(() => gen === shotGen && heard?.(id), delay * 1000);
+}
+
+function play(id: ShotId, opts: { delay?: number; level?: number }): void {
   if (busLevel('sfx') === 0) return;
   const delay = Math.max(0, opts.delay ?? 0);
   const gen = shotGen;
@@ -599,7 +615,7 @@ export function sfx(id: ShotId, opts: { delay?: number; level?: number } = {}): 
     void unlocking.then(() => {
       if (gen !== shotGen) return;
       const left = delay - (performance.now() - asked) / 1000;
-      if (left >= -LATE) sfx(id, { ...opts, delay: Math.max(0, left) });
+      if (left >= -LATE) play(id, { ...opts, delay: Math.max(0, left) });
     });
     return;
   }
@@ -626,7 +642,7 @@ export function sfx(id: ShotId, opts: { delay?: number; level?: number } = {}): 
     });
     return;
   }
-  const play = (): void => {
+  const start = (): void => {
     if (gen !== shotGen) return;
     const a = new Audio(url(id));
     a.volume = clamp(mix * busLevel('sfx'));
@@ -636,10 +652,10 @@ export function sfx(id: ShotId, opts: { delay?: number; level?: number } = {}): 
     a.addEventListener('error', done);
     a.play().catch(done);
   };
-  if (!delay) return play();
+  if (!delay) return start();
   const timer = window.setTimeout(() => {
     shotTimers.delete(timer);
-    play();
+    start();
   }, delay * 1000);
   shotTimers.add(timer);
 }

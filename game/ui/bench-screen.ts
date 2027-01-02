@@ -6,6 +6,7 @@
 // game/rules/bench.ts; this file only shows them and passes the player's
 // calls on.
 
+import { announce } from './announce.ts';
 import { AGREED, BURDEN, asksReason, pendingRuling, type BenchSitting, type Finding, type BookPage, type Submission } from '../rules/bench.ts';
 import benchScenes from '../../cases/career/bench-scenes.json';
 import { COURTS } from '../rules/benchcareer.ts';
@@ -16,7 +17,7 @@ import { threshold } from '../rules/verdict.ts';
 import { BENCH_SPEAKER, rightRulingReason, rulingReasonText, type Choice, type Trial, type TrialEvent } from '../rules/trial.ts';
 import type { CaseFile, Ground, Party } from '../rules/types.ts';
 import type { Strength } from '../rules/appeal.ts';
-import { arrive, el, fadeIn } from './dom.ts';
+import { adrift, arrive, el, fadeIn, keepFocus } from './dom.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { numbered } from './keys.ts';
 import { roleOf } from './roles.ts';
@@ -153,6 +154,12 @@ export class BenchScreen {
   }
 
   render(): void {
+    keepFocus(this.root, () => this.redraw());
+    // The move just made is gone and its lines are playing: the keyboard goes to Next.
+    if (adrift() && this.stage?.busy) this.root.querySelector<HTMLElement>('.say__next')?.focus({ preventScroll: true });
+  }
+
+  private redraw(): void {
     const st = this.s.state;
     if (st.stage === 'done') {
       if (!this.finished) this.opts.onFinish(this.s);
@@ -339,13 +346,13 @@ export class BenchScreen {
     }
     const close = el('button', { class: 'drawer__close', type: 'button', 'aria-label': 'Close' }, '×');
     close.addEventListener('click', () => this.openDrawer(null));
-    const body = el('div', { class: 'drawer__body' });
+    const title = this.drawer === 'book' ? 'Bench book' : 'Everything said';
+    const body = el('div', { class: 'drawer__body', tabindex: '0', role: 'group', 'aria-label': title });
     if (this.drawer === 'book') body.append(this.bookView(this.s.book()));
     else {
       body.append(el('div', { class: 'log' }, ...t.state.log.map((e) => this.eventNode(e)).filter((n): n is HTMLElement => !!n)));
       requestAnimationFrame(() => (body.scrollTop = body.scrollHeight));
     }
-    const title = this.drawer === 'book' ? 'Bench book' : 'Everything said';
     node.setAttribute('aria-label', title);
     node.replaceChildren(el('div', { class: 'drawer__head' }, el('h2', { class: 'drawer__title' }, title), close), body);
   }
@@ -397,8 +404,11 @@ export class BenchScreen {
     }
     const me = e.speaker === BENCH_SPEAKER;
     const plate = e.kind === 'line' || e.kind === 'verdict' ? this.name(e.speaker ?? '') : e.kind === 'jury' ? (this.c.verdictBy === 'panel' ? 'The bench' : 'The jury') : '';
-    const text = el('p', { class: 'say__text', 'aria-live': 'polite' }, e.text);
-    if (e !== this.faded) fadeIn(text);
+    const text = el('p', { class: 'say__text' }, e.text);
+    if (e !== this.faded) {
+      fadeIn(text);
+      announce(plate ? `${plate}: ${e.text}` : e.text);
+    }
     this.faded = e;
     text.addEventListener('click', () => this.stage?.skip());
     const next = this.button('Next ›', () => this.stage?.skip(), 'say__next');
@@ -408,13 +418,14 @@ export class BenchScreen {
     const at = log.indexOf(e);
     const first = e.kind === 'line' && !me && at >= 0 && !log.slice(0, at).some((x) => x.kind === 'line' && x.speaker === e.speaker);
     const role = first ? roleOf(this.c, e.speaker ?? '') : '';
+    const keyboard = busy && (node.contains(document.activeElement) || adrift());
     node.replaceChildren(
       el('span', { class: `say__name${me ? ' say__name--me' : ''}` }, plate),
       role ? el('p', { class: 'say__role' }, role) : '',
       text,
       busy ? el('div', { class: 'say__bar' }, skip, el('span', { class: 'say__actions' }, next)) : '',
     );
-    if (busy && node.contains(document.activeElement)) next.focus();
+    if (keyboard) next.focus({ preventScroll: true });
   }
 
   private act(choice: Choice): void {
