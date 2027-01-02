@@ -196,6 +196,10 @@ own read of the diff is the real check.
   `lessMotion()`, never `matchMedia`. Words a screen reader should hear go
   through `announce()`, not a new `aria-live` box. Settings on this phone
   only: `otr.motion` (Less motion), `otr.soundwords` (Sound effects in words).
+- **Small text and quiet rooms** (1.20.0.0): no text under 0.75rem, and a tap
+  is 44 px. A 3D view says when it is `quiet` (`FramePace`, `game/render/room.ts`)
+  and then draws about 30 times a second. `main.ts` reaches the trial and bench
+  screens only through `playScreens()` and `benchScreens()`, never a plain import.
 - **Start screen** (1.4.0.0, Kelbo 8 December 2026: one start screen layout
   in every Longlight game, each keeping its own look): `renderHome`
   (`game/ui/home.ts`) has the title, one big Continue / Start your career,

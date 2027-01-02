@@ -10,7 +10,7 @@
 
 import * as THREE from 'three';
 import type { Emotion } from '../rules/types.ts';
-import { driftPose, frameShot, planDrift, screenWindow, virtualScreen, type Drift, type ScreenGap } from './framing.ts';
+import { driftPose, frameShot, planDrift, screenWindow, SETTLE_SECS, virtualScreen, type Drift, type ScreenGap } from './framing.ts';
 import type { Person, Reaction } from './person.ts';
 import type { Mark, RoomCamera } from './room.ts';
 import { visemeTrack, type WordTiming } from './visemes.ts';
@@ -266,6 +266,11 @@ export class Visitor {
     if (key === this.lastGap) return;
     this.lastGap = key;
     if (this.pose) this.to = this.frame() ?? this.to;
+  }
+
+  /** Talking, or just cut to a new shot: every frame counts (room.ts FramePace). */
+  get moving(): boolean {
+    return this.person.speaking || this.clock - this.drift.start < SETTLE_SECS;
   }
 
   /** One frame: the talk, then the camera. Leaves the office's camera on the shot. */

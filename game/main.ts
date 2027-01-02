@@ -17,7 +17,6 @@ import { AREAS, canChooseFocus, chooseFocus, FIRM_NAME_MAX, firmName, focusOf, h
 import { extraPrepDays } from './rules/caserun.ts';
 import { isChoice } from './rules/docket.ts';
 import { briefOf, type EndingView, type FirmView } from './ui/docket.ts';
-import { PlayScreen } from './ui/play.ts';
 import { dailyToday, finishDaily, todayKey } from './ui/daily.ts';
 import { outcomeWord } from './rules/daily.ts';
 import { canChoosePath, choosePath, newCareer, onRecord, tally, type CareerPath } from './rules/career.ts';
@@ -32,9 +31,7 @@ import { setChatterPeople } from './sound/chatter.ts';
 import { officeRoom, renderOffice } from './ui/office-screen.ts';
 import { setScene, wantsLive } from './ui/scene.ts';
 import { benchMoments, benchOpen, benchPlans, benchProgress, benchTally, courtOf, COURTS, finishReview, sawMoments, type BenchCareer, type BenchMoment, finishSitting, newBench, resumeSitting, REVIEW_PREFIX, reviewDocket, startReview, startSitting } from './rules/benchcareer.ts';
-import { renderChambers, type BenchBrief } from './ui/chambers.ts';
-import { BenchScreen } from './ui/bench-screen.ts';
-import { renderReview } from './ui/review-screen.ts';
+import type { BenchBrief } from './ui/chambers.ts';
 import { startKeys } from './ui/keys.ts';
 import { startSoundWords } from './ui/sound-words.ts';
 import { watchConnection } from './ui/offline.ts';
@@ -82,6 +79,11 @@ function lockUpright(): void {
   if (installed && phone && typeof orientation?.lock === 'function') orientation.lock('portrait').catch(() => {});
 }
 lockUpright();
+
+// The screens a case is played on are a download of their own, so the start
+// screen comes up sooner; they are fetched quietly once it is up (startScreen).
+const playScreens = () => import('./ui/play.ts');
+const benchScreens = () => import('./ui/bench-screens.ts');
 
 /** Every case a career on this path can open (its stages, both files of each slot, second-chance files, packs). */
 const all = (path: CareerPath): CaseMeta[] => CATALOG.all(path);
@@ -195,6 +197,8 @@ function startScreen(first?: 'path'): void {
   const saved = savedCase(career.path);
   // The case Continue is most likely to open: fetch its file now, so it opens at once.
   prefetchCase(saved?.caseId ?? prog.next?.id);
+  // The screens a case is played on, as soon as this one is drawn.
+  window.setTimeout(() => void (career.bench ? Promise.all([playScreens(), benchScreens()]) : playScreens()).catch(() => {}), 300);
   // And the office's music Continue lands on, once the theme has had a few
   // seconds' head start, so the docket's music starts on time too.
   // So does the office itself (not on a slow connection, where the start screen's own files come first).
@@ -284,8 +288,8 @@ function quickCase(fresh = false): void {
   changeScreen('case');
   const root = app;
   opening(
-    () => loadCase(QUICK.caseId, 'defence'),
-    (c) => {
+    () => Promise.all([loadCase(QUICK.caseId, 'defence'), playScreens()]),
+    ([c, { PlayScreen }]) => {
       resume('quick', (over) => void new PlayScreen(root, c, home, fresh || over, undefined, { path: 'defence', stage: 1, firm: null, staff: [], quick: true, career: intoCareer() }));
     },
     () => {},
@@ -308,8 +312,8 @@ function dailyCase(): void {
   const root = app;
   const { pick } = today;
   opening(
-    () => loadCase(pick.id, pick.path),
-    (c) => resume('daily', (over) => void new PlayScreen(root, c, home, over, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], career: intoCareer(), daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } })),
+    () => Promise.all([loadCase(pick.id, pick.path), playScreens()]),
+    ([c, { PlayScreen }]) => resume('daily', (over) => void new PlayScreen(root, c, home, over, undefined, { path: pick.path, stage: pick.stage, firm: null, staff: [], career: intoCareer(), daily: { seed: today.seed, finish: (outcome, points) => finishDaily(today, outcome, points) } })),
     () => {},
   );
 }
@@ -445,8 +449,8 @@ function play(caseId: string, fresh: boolean): void {
   const root = app;
   // The case's full file is its own download (game/cases.ts).
   opening(
-    () => loadCase(caseId, career.path),
-    (c) => {
+    () => Promise.all([loadCase(caseId, career.path), playScreens()]),
+    ([c, { PlayScreen }]) => {
       const ALL = all(career.path);
       // What the judge, the rival and the firm remember from this career's earlier cases.
       const plans = CATALOG.plans(career);
@@ -806,19 +810,28 @@ function bench(): void {
     playBench(due, career.path, b, prog, scene);
     return;
   }
-  renderChambers(app, {
-    bench: b,
-    progress: prog,
-    brief: benchBrief,
-    onSit: sit,
-    onReplay: (court) => replayBench(court, career.path, b, prog, scene),
-    onBack: home,
-    path: career.path,
-    // the lawyer's mementos come along to chambers, on their own shelf
-    mementos,
-    // a bound volume for each judgment, in its court's binding
-    judgments: judgments.map((j) => j.court),
-  });
+  const root = app;
+  opening(
+    benchScreens,
+    ({ renderChambers }) => {
+      // Gone somewhere else while it loaded: leave that screen alone.
+      if (screenNow() !== 'chambers') return;
+      renderChambers(root, {
+        bench: b,
+        progress: prog,
+        brief: benchBrief,
+        onSit: sit,
+        onReplay: (court) => replayBench(court, career.path, b, prog, scene),
+        onBack: home,
+        path: career.path,
+        // the lawyer's mementos come along to chambers, on their own shelf
+        mementos,
+        // a bound volume for each judgment, in its court's binding
+        judgments: judgments.map((j) => j.court),
+      });
+    },
+    home,
+  );
 }
 
 /** Sit a case from chambers (or pick up the sitting in progress), or hear an appeal from another judge. */
@@ -832,8 +845,8 @@ function sit(id: string, fresh: boolean): void {
     const slot = reviewDocket(CATALOG).find((r) => r.id === id);
     if (!slot) return bench();
     opening(
-      () => loadCase(slot.caseId, 'defence'),
-      (file) => {
+      () => Promise.all([loadCase(slot.caseId, 'defence'), benchScreens()]),
+      ([file, { renderReview }]) => {
         const review = startReview(b, CATALOG, id, (caseId) => (caseId === file.id ? file : undefined));
         if (!review) return bench();
         saveCareer(career);
@@ -851,11 +864,11 @@ function sit(id: string, fresh: boolean): void {
     return;
   }
   if (!CATALOG.get(id, 'defence')) return bench();
-  opening(() => loadCase(id, 'defence'), (c) => sitCase(root, career, b, c, fresh), () => {});
+  opening(() => Promise.all([loadCase(id, 'defence'), benchScreens()]), ([c, screens]) => sitCase(screens, root, career, b, c, fresh), () => {});
 }
 
 /** The sitting itself, once the case's file is here. */
-function sitCase(root: HTMLElement, career: ReturnType<typeof loadCareer>, b: NonNullable<ReturnType<typeof loadCareer>['bench']>, c: CaseFile, fresh: boolean): void {
+function sitCase({ BenchScreen }: Awaited<ReturnType<typeof benchScreens>>, root: HTMLElement, career: ReturnType<typeof loadCareer>, b: NonNullable<ReturnType<typeof loadCareer>['bench']>, c: CaseFile, fresh: boolean): void {
   const id = c.id;
   let resumed: ReturnType<typeof resumeSitting> = null;
   try {

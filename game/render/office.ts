@@ -683,11 +683,12 @@ export class OfficeView {
 
   private start(): void {
     const pace = new FramePace(this.renderer);
+    let boardMoves = false;
     this.stopWatching = watchGraphics(this.renderer, this.scene, () => (this.dirty = true), () => this.onGone?.());
     this.renderer.setAnimationLoop((now) => {
       if (this.disposed) return;
       const ratio = this.renderer.getPixelRatio();
-      if (!pace.due(now)) return;
+      if (!pace.due(now, false, this.glide >= 1 && !boardMoves && !this.visitor?.moving)) return;
       if (this.renderer.getPixelRatio() !== ratio) this.dirty = true;
       this.timer.update();
       const dt = Math.min(this.timer.getDelta(), 0.1);
@@ -696,7 +697,8 @@ export class OfficeView {
         this.apply(this.glide);
         this.dirty = true;
       }
-      if (this.board?.update(dt)) this.dirty = true;
+      boardMoves = this.board?.update(dt) ?? false;
+      if (boardMoves) this.dirty = true;
       // The staff breathe and blink, except behind the menus, where the
       // room only draws when something changes.
       if (!this.idle && this.staff.size) {

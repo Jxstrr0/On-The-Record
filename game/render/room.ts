@@ -62,6 +62,10 @@ const SLOW_MS = 25;
 const WINDOW_MS = 1500;
 /** Screens faster than about 105 Hz draw every second frame: a courtroom looks the same, and the phone stays cool. */
 const SOONEST_MS = 9.5;
+/** While nobody speaks and the camera holds, a room draws about 30 times a second, as the start screen does: half the work, and a cooler phone. */
+const QUIET_MS = 29;
+/** A quiet frame slower than this says the device can't manage even that: then it is judged as usual. */
+const QUIET_SLOW_MS = 42;
 
 /**
  * Keeps a room moving smoothly on a slow device: while frames come slower
@@ -85,13 +89,14 @@ export class FramePace {
     this.floor = Math.max(0.75, Math.min(window.devicePixelRatio, 2) / 2);
   }
 
-  /** Call once a frame, before drawing: false to sit this one out. `busy`: still loading, so don't judge by it. */
-  due(now: number, busy = false): boolean {
+  /** Call once a frame, before drawing: false to sit this one out. `busy`: still loading, so don't judge by it.
+   *  `quiet`: nobody is speaking and the camera holds, so fewer frames will do. */
+  due(now: number, busy = false, quiet = false): boolean {
     const ms = now - this.last;
-    if (ms < SOONEST_MS) return false;
+    if (ms < (quiet ? QUIET_MS : SOONEST_MS)) return false;
     this.last = now;
-    // Back from a hidden tab, or in the middle of a load: start measuring again.
-    if (busy || ms > 250) {
+    // Back from a hidden tab, in the middle of a load, or held back on purpose: start measuring again.
+    if (busy || ms > 250 || (quiet && ms < QUIET_SLOW_MS)) {
       this.sum = 0;
       this.frames = 0;
       return true;

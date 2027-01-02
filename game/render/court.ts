@@ -15,7 +15,7 @@ import { Progress, whenBack } from '../net.ts';
 import { addLiveLight, FramePace, loadRoom, makeLoaders, makeRenderer, roomManifest, warm, watchGraphics, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack } from './visemes.ts';
 import { isRecorded, loadGroup, loadWords, wordsOf, wordsReady } from '../voice/timings.ts';
-import { driftPose, frameShot, planDrift, screenWindow, type Drift, type ScreenGap } from './framing.ts';
+import { driftPose, frameShot, planDrift, screenWindow, SETTLE_SECS, type Drift, type ScreenGap } from './framing.ts';
 
 /** Recorded lines live on the studio's asset host, named by line ID
  *  (Kelbo OK'd loading voice from there on 3 December 2026). */
@@ -705,12 +705,19 @@ export class CourtView {
   onGone: (() => void) | null = null;
   private stopWatching: (() => void) | null = null;
 
+  /** Nobody is speaking, and the camera has settled into its slow drift: the room only breathes (FramePace). */
+  private quiet(): boolean {
+    if (this.aim.easing || Math.abs(this.punch.to - this.punch.now) > 1e-3 || this.time - this.drift.start < SETTLE_SECS) return false;
+    for (const p of this.people.values()) if (p.speaking) return false;
+    return true;
+  }
+
   private start(): void {
     const pace = new FramePace(this.renderer);
     this.stopWatching = watchGraphics(this.renderer, this.scene, () => undefined, () => this.onGone?.());
     this.renderer.setAnimationLoop((now) => {
       // People still arriving make for slow frames that say nothing about the device.
-      if (this.disposed || !pace.due(now, this.people.size < this.pending.size)) return;
+      if (this.disposed || !pace.due(now, this.people.size < this.pending.size, this.quiet())) return;
       this.timer.update();
       const dt = Math.min(this.timer.getDelta(), 0.1);
       this.time += dt;

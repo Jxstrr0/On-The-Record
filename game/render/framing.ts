@@ -334,6 +334,9 @@ export function frameShot(input: FrameInput): Framing {
 // covered by someone nearer, and the camera never through anyone's head
 // (court.ts also keeps it off the walls).
 
+/** How long after a cut the picture still counts as moving (seconds); then the drift is slow enough for a quiet room's fewer frames (room.ts FramePace). */
+export const SETTLE_SECS = 1.5;
+
 /** How a shot drifts: an arc of `angle` radians (about the room's up,
  *  positive turns the camera to its left) round `pivot`, and a push in that
  *  narrows the lens by `push` (a share of tan(fov / 2)), both reached at

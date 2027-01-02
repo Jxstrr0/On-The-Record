@@ -54,6 +54,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **2 January 2027, 1.20.0.0. Easier to read, lighter to run.** Kelbo: make
+  every public game easier to play, then faster on a phone.
+  Reading: nothing is set smaller than 12 px at Standard text (the steps, lead
+  labels, stamps and case tabs were 9 to 11.5), the two faint labels on the
+  manila folder are darker (4.5 to 1 or better), the last small buttons take a
+  44 px tap, and at Larger text on a short phone the folder keeps room to read.
+  Running: while nobody speaks and the camera only drifts, the courtroom, and
+  the office with staff or a visitor in it, draws about 30 pictures a second
+  instead of 60 (`quiet` in `FramePace`, `game/render/room.ts`; all of them
+  again the moment someone talks or the shot cuts). The trial and bench screens
+  are downloads of their own, fetched quietly once the start screen is up: the
+  script before the start screen went from 205 to 165 KB. Measured in Chrome
+  only, not on a phone.
 - **2 January 2027, 1.19.1.1. A damaged career no longer drops out of the
   cloud copy.** When one chair's career on the phone can't be read, cloud
   backup now waits. It used to send a copy with only the other chair in it,
