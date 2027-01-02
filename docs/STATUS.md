@@ -54,7 +54,7 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
-- **2 January 2027, 1.18.1.0. The later career and Bench mode, finished to
+- **2 January 2027, 1.19.1.0. The later career and Bench mode, finished to
   the opening's standard.** Kelbo: bring the game's interface to itch quality.
   Later career: a Crown file names the accused, with whoever came in on a line
   of its own; the docket's buttons are readable again; the top bar keeps the
@@ -67,6 +67,19 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
   each issue as a bar against its mark and every ruling marked right or wrong;
   the charge conference can change the draft on the spot; questions are
   quoted, not folded into the sentence. No rule, score or voice line changed.
+- **2 January 2027, 1.19.0.0. Loading, smoothness and access.** A room that is
+  still downloading shows its own colours, softly, with a progress bar. The
+  courtroom is fetched ahead during pretrial and the office from the start
+  screen. Lost connections: every 3D download tries again, people who didn't
+  arrive turn up once the connection is back, a courtroom that can't load says
+  so with Try again, and a small line says when there's no connection. (Before,
+  a room that failed was asked for about 500 times a second.) A phone that
+  takes its graphics back gets the room again. On a slow device the picture
+  gives up a little sharpness to stay smooth, and a jury takes its seats
+  without freezing the room. Screen readers hear each line with who says it and
+  what it moved, every screen has its own title, and the focus stays put. Two
+  new settings: Less motion, and Sound effects in words (off to start with).
+  Full offline play is still not built: it needs Kelbo's yes.
 - **1 January 2027, 1.18.0.0. Polish on every screen.** Kelbo asked for the
   game, interface and quality of life to match the best itch.io games. A menu
   button on every screen past the start screen (how to play, sound, text size,

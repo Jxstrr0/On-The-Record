@@ -534,7 +534,7 @@ Kelbo's call (5 December 2026): finish Bench mode with the writing pass
   lift a careful judge further (cut-offs are now its biggest miss), but
   it lifts a random judge too, and 90% is the target.
 
-## 16. Screens polish (1.18.1.0)
+## 16. Screens polish (1.19.1.0)
 
 No rule or score changed. What the screens do now:
 

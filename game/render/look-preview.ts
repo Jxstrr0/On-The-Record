@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { Person, type Look } from './person.ts';
 import { addLiveLight, makeLoaders, makeRenderer } from './room.ts';
+import { lessMotion } from '../settings.ts';
 
 export type Frame = 'face' | 'body';
 
@@ -61,7 +62,7 @@ export class LookPreview {
       const dt = this.last ? Math.min(0.1, (t - this.last) / 1000) : 0;
       this.last = t;
       // still for reduced motion: one pose, no breathing
-      if (this.person && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.person.update(dt);
+      if (this.person && !lessMotion()) this.person.update(dt);
       this.renderer.render(this.scene, this.camera);
       this.raf = requestAnimationFrame(tick);
     };

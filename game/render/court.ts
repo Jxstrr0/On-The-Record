@@ -7,11 +7,12 @@
 // Loaded on demand, so the text game never downloads three.js.
 
 import * as THREE from 'three';
-import { voiceVolume } from '../settings.ts';
+import { lessMotion, voiceVolume } from '../settings.ts';
 import { playVoice, stopVoice, voiceSrc } from '../voice/player.ts';
 import type { Emotion } from '../rules/types.ts';
 import { Person, type Look, type Reaction } from './person.ts';
-import { addLiveLight, loadRoom, makeLoaders, makeRenderer, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
+import { Progress, whenBack } from '../net.ts';
+import { addLiveLight, FramePace, loadRoom, makeLoaders, makeRenderer, roomManifest, warm, watchGraphics, type Mark, type RoomCamera, type RoomManifest } from './room.ts';
 import { visemeTrack } from './visemes.ts';
 import { isRecorded, loadGroup, loadWords, wordsOf, wordsReady } from '../voice/timings.ts';
 import { driftPose, frameShot, planDrift, screenWindow, type Drift, type ScreenGap } from './framing.ts';
@@ -48,6 +49,8 @@ export interface CourtOptions {
   bench?: boolean;
   /** Groups of voice keys to fetch word timings for up front, besides the courtroom library (the case id). */
   voiceGroups?: string[];
+  /** How much of the room and its people is in, from 0 to 1. */
+  onProgress?: (share: number) => void;
 }
 
 type Cam = RoomCamera & { aspect?: number };
@@ -136,7 +139,9 @@ export class CourtView {
   private room: THREE.Object3D | null = null;
   private ray = new THREE.Raycaster();
   /** Players who asked their system for less motion get still cameras. */
-  private still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private get still(): boolean {
+    return lessMotion();
+  }
 
   private constructor(el: HTMLElement, canvas: HTMLCanvasElement, opts: CourtOptions, manifest: RoomManifest) {
     this.el = el;
@@ -165,17 +170,18 @@ export class CourtView {
     el.append(canvas);
     const dir = `${opts.base}proof/court/`;
     const room = opts.room ?? 'provincial';
-    const manifest = (await fetch(`${dir}${room}.json`).then((r) => {
-      if (!r.ok) throw new Error('No courtroom');
-      return r.json();
-    })) as RoomManifest;
+    const manifest = await roomManifest<RoomManifest>(dir, room);
     const view = new CourtView(el, canvas, opts, manifest);
+    const progress = new Progress(opts.onProgress);
     const [group] = await Promise.all([
-      loadRoom(view.renderer, view.loaders, dir, manifest),
+      loadRoom(view.renderer, view.loaders, dir, manifest, progress),
       view.loadTimings(),
       // Witnesses, jurors and the gallery come in the background (preload).
-      ...opts.seats.filter((s) => s.mark !== 'witness' && !isJuror(s) && !isSpectator(s)).map((s) => view.bring(s.castId)),
-    ]);
+      ...opts.seats.filter((s) => s.mark !== 'witness' && !isJuror(s) && !isSpectator(s)).map((s) => progress.track(() => view.bring(s.castId))),
+    ]).catch((e: unknown) => {
+      view.dispose();
+      throw e;
+    });
     view.scene.add(group);
     view.room = group;
     view.cut('wide');
@@ -195,7 +201,9 @@ export class CourtView {
     const seat = this.seats.get(castId);
     if (!seat) return Promise.resolve(null);
     const p = Person.load(this.loaders.loader, `${this.opts.base}proof/`, seat.person, seat.look)
-      .then((person) => {
+      .then(async (person) => {
+        // One at a time, between frames: a jury arriving together would freeze the room.
+        await (this.queue = this.queue.then(() => warm(this.renderer, person.body, this.camera, this.scene, () => this.disposed, this.stopWatching ? undefined : 0)));
         if (this.disposed) {
           person.dispose();
           return null;
@@ -211,9 +219,42 @@ export class CourtView {
         if (this.subjects.includes(castId) && person.body.parent) this.fit(true);
         return person;
       })
-      .catch(() => null);
+      .catch(() => {
+        // Their chair is empty for now: ask again once the connection is back.
+        this.pending.delete(castId);
+        if (!this.disposed) this.missing.add(castId);
+        this.callAgain();
+        return null;
+      });
     this.pending.set(castId, p);
     return p;
+  }
+
+  /** People getting ready for the room, in turn. */
+  private queue: Promise<void> = Promise.resolve();
+  /** People who didn't download. */
+  private missing = new Set<string>();
+  private stopWaiting: (() => void) | null = null;
+  private calls = 0;
+
+  /** Fetch whoever is missing once the connection is back. */
+  private callAgain(): void {
+    if (this.disposed || this.stopWaiting || !this.missing.size) return;
+    this.stopWaiting = whenBack(() => {
+      this.stopWaiting = null;
+      const ids = [...this.missing];
+      this.missing.clear();
+      for (const id of ids) void this.bring(id).then((p) => p && this.seatLate(id, p));
+    }, this.calls++);
+  }
+
+  /** Someone who arrived late may already be on the stand: put them in the box. */
+  private seatLate(castId: string, p: Person): void {
+    const box = this.marks.witness;
+    if (this.stand !== castId || !box) return;
+    p.place(box.feet, box.face, box.seated, box.back);
+    this.scene.add(p.body);
+    if (this.subjects.includes(castId)) this.fit(true);
   }
 
   /** Load the jury, then every witness, then the public gallery, in the
@@ -660,9 +701,16 @@ export class CourtView {
     return this.lastCounsel;
   }
 
+  /** The phone took the graphics away and never gave them back: the owner opens the room again. */
+  onGone: (() => void) | null = null;
+  private stopWatching: (() => void) | null = null;
+
   private start(): void {
-    this.renderer.setAnimationLoop(() => {
-      if (this.disposed) return;
+    const pace = new FramePace(this.renderer);
+    this.stopWatching = watchGraphics(this.renderer, this.scene, () => undefined, () => this.onGone?.());
+    this.renderer.setAnimationLoop((now) => {
+      // People still arriving make for slow frames that say nothing about the device.
+      if (this.disposed || !pace.due(now, this.people.size < this.pending.size)) return;
       this.timer.update();
       const dt = Math.min(this.timer.getDelta(), 0.1);
       this.time += dt;
@@ -678,6 +726,8 @@ export class CourtView {
 
   dispose(): void {
     this.disposed = true;
+    this.stopWatching?.();
+    this.stopWaiting?.();
     this.renderer.setAnimationLoop(null);
     this.resize.disconnect();
     for (const p of this.people.values()) p.dispose();
@@ -691,6 +741,8 @@ export class CourtView {
       m.dispose();
     });
     this.renderer.dispose();
+    // Hand the graphics back now: a browser only allows so many at once, and a career opens many rooms.
+    this.renderer.forceContextLoss();
     this.el.remove();
   }
 }

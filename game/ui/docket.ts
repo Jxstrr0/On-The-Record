@@ -20,7 +20,7 @@ import type { Area, Health, Staff } from '../rules/practice.ts';
 import type { Progress, Review, Section } from '../rules/promotion.ts';
 import type { CaseMeta } from '../rules/meta.ts';
 import { ask } from './dialog.ts';
-import { arrive, el } from './dom.ts';
+import { arrive, el, keepFocus } from './dom.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { openFeedback } from './feedback.ts';
 import { setScene } from './scene.ts';
@@ -623,7 +623,8 @@ export function renderDocket(root: HTMLElement, opts: DocketOptions): void {
     return isChoice(c) ? 'Pick one' : mob ? 'Make-or-break' : 'Open now';
   };
 
-  const draw = () => {
+  const draw = () => keepFocus(root, redraw);
+  const redraw = () => {
     remembered = { tab, focus };
     drawTabs();
     let frontParts: (Node | null)[] = [];

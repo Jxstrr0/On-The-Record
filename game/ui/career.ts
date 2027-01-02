@@ -9,7 +9,7 @@ import { showCloudCode } from './cloud.ts';
 import { cloudRestoreBlock, copyWords } from './cloud-restore.ts';
 import { describeStanding, standings, type CaseFacts } from '../rules/memory.ts';
 import { ask } from './dialog.ts';
-import { arrive, el } from './dom.ts';
+import { arrive, el, keepFocus } from './dom.ts';
 import { gameMenuButton } from './game-menu.ts';
 import { lookPanel } from './look-picker.ts';
 import { cloud, cloudCopy, loadCareer, loadedWords, loadSlot, saveCareer, slotSummaries, started } from './save.ts';
@@ -140,7 +140,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
 
   // ---- import ----
   const paste = el('textarea', { class: 'code', rows: '3', 'aria-label': 'Paste a save code', placeholder: 'OTR1:…', spellcheck: 'false' }) as HTMLTextAreaElement;
-  const file = el('input', { type: 'file', accept: '.txt,text/plain', class: 'file' }) as HTMLInputElement;
+  const file = el('input', { type: 'file', accept: '.txt,text/plain', class: 'file', 'aria-label': 'Or pick a backup file' }) as HTMLInputElement;
   const importNote = el('p', { class: 'saves__note', role: 'status' }, justLoaded);
   justLoaded = '';
   const load = el('button', { class: 'btn', type: 'button' }, 'Load this career');
@@ -300,7 +300,7 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
         const b = el('button', { class: `tabs__tab${on ? ' tabs__tab--on' : ''}`, type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false' }, t.label);
         b.addEventListener('click', () => {
           shown = t.id;
-          show();
+          keepFocus(tabs, show);
         });
         return b;
       }),
@@ -333,5 +333,6 @@ export function renderCareer(root: HTMLElement, onBack: () => void, cases: Caree
       el('div', { class: 'set__window', 'aria-hidden': 'true' }),
       el('section', { class: 'glass set__panel board-panel', 'aria-label': 'Your career' }, tabs, body),
     ),
-  );
+  );  arrive(root.firstElementChild, 'career');
+
 }

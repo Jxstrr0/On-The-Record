@@ -48,6 +48,9 @@ export function preset(): PlayerPreset {
  * can't play (blocked, offline, or another line cut in), so a caller that
  * waits on the voice never waits forever.
  */
+/** How long a recorded line may take to start, in ms. */
+const STALL_MS = 8000;
+
 export function playVoice(key: string, onEnd?: (played: boolean) => void, level = 1): HTMLAudioElement {
   stopLine(current);
   const audio = new Audio(voiceSrc(key));
@@ -66,6 +69,12 @@ export function playVoice(key: string, onEnd?: (played: boolean) => void, level 
   audio.addEventListener('pause', () => {
     if (!audio.ended && !voiceWaiting(audio)) end(false);
   });
+  // A stalled download never ends or fails by itself: give it up, so the scene moves on.
+  setTimeout(() => {
+    if (ended || audio.currentTime > 0 || voiceWaiting(audio)) return;
+    stopLine(audio);
+    end(false);
+  }, STALL_MS);
   audio.play().catch(() => {
     // Blocked or offline: the text is on screen anyway.
     end(false);
