@@ -54,6 +54,11 @@ Microsoft Rocketbox (Kelbo's choice, 3 December 2026), so MPFB isn't needed.
 
 ## Log
 
+- **2 January 2027, 1.19.1.1. A damaged career no longer drops out of the
+  cloud copy.** When one chair's career on the phone can't be read, cloud
+  backup now waits. It used to send a copy with only the other chair in it,
+  over the good one the message tells you to load. It goes on once that
+  career is loaded again or a new one takes its place.
 - **2 January 2027, 1.19.1.0. The later career and Bench mode, finished to
   the opening's standard.** Kelbo: bring the game's interface to itch quality.
   Later career: a Crown file names the accused, with whoever came in on a line

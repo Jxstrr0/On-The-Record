@@ -49,7 +49,7 @@ import { preloadMusic } from './sound/engine.ts';
 // Saves that can't be kept or read are said out loud, wherever the player is.
 const TROUBLE: Record<SaveTrouble, string> = {
   unkept: "Your progress isn't being saved: this browser's storage is full or blocked. You can play on, but copy a backup code from Saves before you close the game.",
-  unread: "A career saved on this phone can't be read. If you have its backup code or cloud code, load it from Saves. The damaged save is put aside if you start again.",
+  unread: "A career saved on this phone can't be read. If you have its backup code or cloud code, load it from Saves. The damaged save is put aside if you start again, and cloud backup waits until then.",
   newer: 'Cloud backup is paused: another device sent a different career to your cloud code. Choose which one to keep in Saves.',
 };
 onSaveTrouble((what) => notice(TROUBLE[what]));

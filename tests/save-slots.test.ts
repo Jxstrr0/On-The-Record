@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { CaseRun } from '../game/rules/caserun.ts';
 import { newCareer, type Career } from '../game/rules/career.ts';
 import { MINI } from './fixtures/mini-case.ts';
-import { activePath, clearRun, clearSlot, cloudCopy, keepQuick, kept, loadCareer, loadQuick, loadRun, loadSlot, onSaveTrouble, saveCareer, saveRun, slotSummaries, useSlot } from '../game/ui/save.ts';
+import { activePath, clearRun, clearSlot, cloud, cloudCopy, keepQuick, kept, loadCareer, loadQuick, loadRun, loadSlot, onSaveTrouble, saveCareer, saveRun, slotSummaries, useSlot } from '../game/ui/save.ts';
 
 /** A plain in-memory stand-in for the browser's localStorage. */
 class MemoryStorage {
@@ -196,5 +196,45 @@ describe('a quick case or the case of the day, part-way', () => {
     keepQuick('quick', at('q'));
     expect(loadCareer().run).toBeNull();
     expect(cloudCopy()).toBeNull();
+  });
+});
+
+describe('cloud backup with a career here that can’t be read', () => {
+  it('waits, so the copy up there keeps that career', async () => {
+    const sent: string[] = [];
+    let there: { code: string; receivedAt: number } | null = null;
+    const settled = () => new Promise((r) => setTimeout(r, 20)); // the look, the copy and the answer
+    const fetchBefore = globalThis.fetch;
+    globalThis.fetch = (async (_url: string, o?: { method?: string; body?: string }) => {
+      if (o?.method !== 'PUT') return there ? { ok: true, status: 200, json: async () => there } : { ok: false, status: 404, json: async () => null };
+      sent.push((JSON.parse(o.body ?? '{}') as { code: string }).code);
+      there = { code: sent[sent.length - 1]!, receivedAt: sent.length };
+      return { ok: true, status: 200, json: async () => ({ receivedAt: sent.length }) };
+    }) as unknown as typeof fetch;
+    try {
+      saveCareer(played('crown', 1));
+      saveCareer(played('defence', 3));
+      cloud.setOn(true);
+      await settled();
+      expect(sent).toHaveLength(1);
+      const both = sent[0]!;
+      expect(both.split('$')).toHaveLength(2);
+
+      // The Defence career is cut short on this phone; the player goes on in the Crown's chair.
+      store.setItem('otr.career.defence', store.getItem('otr.career.defence')!.slice(0, 40));
+      saveCareer(played('crown', 2));
+      cloud.now();
+      await settled();
+      expect(there!.code).toBe(both);
+
+      // A new career takes the damaged one's place: backups go on.
+      saveCareer(played('defence', 1));
+      cloud.now();
+      await settled();
+      expect(sent).toHaveLength(2);
+    } finally {
+      cloud.setOn(false);
+      globalThis.fetch = fetchBefore;
+    }
   });
 });

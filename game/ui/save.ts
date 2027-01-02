@@ -177,7 +177,11 @@ export function cloudCopy(): string | null {
 export const cloud = new Cloud({
   url: 'https://saves.longlight.games/v1/ontherecord/',
   key: 'otr.cloud',
-  backup: cloudCopy,
+  // A career here that can't be read holds backups back: a copy made without it would replace the good one up there.
+  backup: () => {
+    const copy = cloudCopy();
+    return unread.size ? null : copy;
+  },
   changed: () => {
     if (cloud.error === 'newer') trouble('newer');
   },
